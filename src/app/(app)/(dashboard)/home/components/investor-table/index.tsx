@@ -1,23 +1,8 @@
-/** @format */
-
-import { Filter, Plus, Badge } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "../../../../../../../packages/card";
-
-import {
-  TableHeader,
-  TableRow,
-  TableHead,
-  TableBody,
-  TableCell,
-  Table,
-} from "../../../../../../../packages/table";
-import { Button } from "../../../../../../../packages/button";
-import SearchInput from "@/components/search-input";
+import { Filter } from "lucide-react";
+import SearchInput from "@llh/components/search-input";
+import { Card, CardContent, CardHeader, CardTitle } from "@packages/card";
+import { Button } from "@packages/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@packages/table";
 
 interface Investor {
   id: string;
@@ -97,9 +82,9 @@ const investors: Investor[] = [
 
 export function InvestorsDashboard() {
   return (
-    <div className="flex mt-10 flex-col gap-6 ">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-xl border border-gray-100">
+    <div className="flex flex-col gap-6 mt-10 ">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="border border-gray-100 rounded-xl">
           <Card className="">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm">Total Investors</CardTitle>
@@ -109,7 +94,7 @@ export function InvestorsDashboard() {
             </CardContent>
           </Card>
         </div>
-        <div className="rounded-xl border border-gray-100">
+        <div className="border border-gray-100 rounded-xl">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm">Default Investors</CardTitle>
@@ -119,7 +104,7 @@ export function InvestorsDashboard() {
             </CardContent>
           </Card>
         </div>
-        <div className="rounded-xl border border-gray-100">
+        <div className="border border-gray-100 rounded-xl">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm">Active Investors</CardTitle>
@@ -129,7 +114,7 @@ export function InvestorsDashboard() {
             </CardContent>
           </Card>
         </div>
-        <div className="rounded-xl border border-gray-100">
+        <div className="border border-gray-100 rounded-xl">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm">Inactive Investors</CardTitle>
@@ -142,14 +127,14 @@ export function InvestorsDashboard() {
       </div>
 
       {/* Investors Table Card */}
-      <div className="rounded-xl border border-gray-100">
-        <Card className="flex-1  rounded-xl ">
+      <div className="border border-gray-100 rounded-xl">
+        <Card className="flex-1 rounded-xl ">
           <CardHeader>
             <CardTitle className="text-xl font-semibold">Investors</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="flex flex-col sm:flex-row items-center w-full justify-between gap-4 mb-4">
-              <div className=" w-60  ">
+            <div className="flex flex-col items-center justify-between w-full gap-4 mb-4 sm:flex-row">
+              <div className=" w-60">
                 <SearchInput
                   className="w-60"
                   placeholder="Search transactions"
@@ -157,12 +142,12 @@ export function InvestorsDashboard() {
                   value=""
                 />
               </div>
-              <div className="flex gap-2 w-full sm:w-auto">
+              <div className="flex w-full gap-2 sm:w-auto">
                 <Button
                   variant="outline"
-                  className="flex items-center gap-2 w-full border-gray-200 text-black sm:w-auto"
+                  className="flex items-center w-full gap-2 text-black border-gray-200 sm:w-auto"
                 >
-                  <Filter className="h-4 w-4" /> Filters
+                  <Filter className="w-4 h-4" /> Filters
                 </Button>
                 <Button className="flex items-center gap-2 bg-[#008080] hover:bg-[#006666] text-white w-full sm:w-auto">
                   Add Investor

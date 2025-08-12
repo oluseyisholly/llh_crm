@@ -1,6 +1,6 @@
 "use client";
 
-import BackButton from "@/components/general/backbutton";
+import BackButton from "@llh/components/general/backbutton";
 import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";

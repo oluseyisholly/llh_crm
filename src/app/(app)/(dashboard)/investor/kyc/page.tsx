@@ -9,10 +9,10 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../../../../../packages/select";
+} from "@packages/select";
 import { Label } from "@radix-ui/react-dropdown-menu";
-import VerificationStatus from "@/components/general/verification-status";
 import { useRouter } from "next/navigation";
+import VerificationStatus from "@llh/components/general/verification-status";
 
 type navlinktype = {
   name: string;
@@ -60,7 +60,7 @@ export default function Kyc() {
         className="flex items-center gap-5 cursor-pointer"
       >
         <GoArrowLeft className="text-[20px] font-bold" />
-        <p className="font-semibold text-lg">{profileName}</p>
+        <p className="text-lg font-semibold">{profileName}</p>
         <VerificationStatus status={status} />
       </div>
       <Navigation navlinks={navlinks} style="mt-8" />

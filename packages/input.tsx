@@ -1,7 +1,6 @@
-/** @format */
 
+import { cn } from "@llh/_shared/_utils/cn";
 import * as React from "react";
-import { cn } from "@/_shared/_utils/cn";
 
 export type InputProps = React.InputHTMLAttributes<HTMLInputElement>;
 

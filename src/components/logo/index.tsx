@@ -1,8 +1,6 @@
-/** @format */
-
 "use client";
 
-import { cn } from "@/_shared/_utils/cn";
+import { cn } from "@llh/_shared/_utils/cn";
 import Image from "next/image";
 import Link from "next/link";
 

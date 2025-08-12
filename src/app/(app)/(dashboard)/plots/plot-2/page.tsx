@@ -1,11 +1,9 @@
 "use client";
 
-import BackButton from "@/components/general/backbutton";
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import { IoIosAdd } from "react-icons/io";
 import { useSearchParams, useRouter } from "next/navigation";
 import { propertyOptions } from "../page";
-import { useState } from "react";
 import Form from "next/form";
 import Image from "next/image";
 import {
@@ -14,15 +12,15 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../../../../../packages/select";
-import { Input } from "../../../../../../packages/input";
-import { Textarea } from "../../../../../../packages/textarea";
-import { Calendar22 } from "../../../../../../packages/date-picker2";
+} from "@packages/select";
+
+import BackButton from "@llh/components/general/backbutton";
+import { Calendar22 } from "@packages/date-picker2";
+import { Textarea } from "@packages/textarea";
+import { Input } from "@packages/input";
 
 export default function Page() {
-  const [startDate,setStartDate] = useState<Date | undefined>();
-  const [completionDate, setCompletetionDate] = useState<Date | undefined>();
-  const [permissibleDate, setPermissibleDate] = useState<Date | undefined>();
+  const [startDate, setStartDate] = useState<Date | undefined>();
 
   const inputValues = {
     district: "",
@@ -38,7 +36,7 @@ export default function Page() {
   };
   const [formValue, setFormValue] = useState(inputValues);
   const [isPlot, setPlot] = useState(true);
-  const router = useRouter()
+  const router = useRouter();
 
   const searchParams = useSearchParams();
   const defaultPhase = searchParams.get("phase") || "";
@@ -64,7 +62,12 @@ export default function Page() {
         {/*  */}
         <p className="text-[12px] font-semibold">1 / 4: Plot informations</p>
 
-        <Form action={(data: FormData) => {console.log(data.get("qualities"))}} className="grid gap-5 *:w-[300px] mt-5 sm:grid-cols-2">
+        <Form
+          action={(data: FormData) => {
+            console.log(data.get("qualities"));
+          }}
+          className="grid gap-5 *:w-[300px] mt-5 sm:grid-cols-2"
+        >
           <div hidden>
             <input
               type="text"
@@ -157,7 +160,7 @@ export default function Page() {
               className="absolute top-[50%] translate-y-[-50%] right-5"
             />
             <Calendar22
-            showIcon={false}
+              showIcon={false}
               onValueChange={setStartDate}
               htmlFor=""
               placeholder=""
@@ -194,8 +197,8 @@ export default function Page() {
               className="absolute top-[50%] translate-y-[-50%] right-5"
             />
             <Calendar22
-            showIcon={false}
-            placeholder=""
+              showIcon={false}
+              placeholder=""
               onValueChange={() => {}}
               htmlFor=""
               className="py-[22px] justify-start border-black/10 shadow-none"
@@ -231,14 +234,13 @@ export default function Page() {
               className="absolute top-[50%] translate-y-[-50%] right-5"
             />
             <Calendar22
-            showIcon={false}
-            placeholder=""
+              showIcon={false}
+              placeholder=""
               onValueChange={() => {}}
               htmlFor=""
               className="py-[22px] justify-start border-black/10 shadow-none"
             />
           </div>
-
 
           {/* land use */}
           <Select
@@ -260,7 +262,7 @@ export default function Page() {
           </Select>
 
           <Textarea
-          onChange={(e) =>
+            onChange={(e) =>
               setFormValue({ ...formValue, description: e.target.value })
             }
             className="  resize-none h-[150px] sm:h-full sm:row-span-2 "
@@ -286,7 +288,6 @@ export default function Page() {
             </SelectContent>
           </Select>
 
-          {/* number of plots */}
           <Input
             onChange={(e) =>
               setFormValue({ ...formValue, numberOfPlot: e.target.value })
@@ -328,7 +329,9 @@ export default function Page() {
 
       {/* continue button */}
       <button
-        onClick={() => {router.push("/plot/plot-3")}}
+        onClick={() => {
+          router.push("/plot/plot-3");
+        }}
         className=" hover:opacity-80 cursor-pointer w-40 bg-Green_primary text-[18px] py-2 mt-20 rounded-[5px] text-white"
       >
         Continue

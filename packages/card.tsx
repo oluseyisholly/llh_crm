@@ -1,6 +1,4 @@
-/** @format */
-
-import { cn } from "@/_shared/_utils/cn";
+import { cn } from "@llh/_shared/_utils/cn";
 import * as React from "react";
 
 const Card = React.forwardRef<

@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import PropertyDetails from "@/components/general/property-details";
-import Transactions from "@/components/general/transactions";
-import Payment from "@/components/general/payment";
-import InvestorTable from "@/components/investor/investor-table";
-import Offers from "@/components/general/offers";
+import PropertyDetails from "@llh/components/general/property-details";
+import Transactions from "@llh/components/general/transactions";
+import Payment from "@llh/components/general/payment";
+import InvestorTable from "@llh/components/investor/investor-table";
+import Offers from "@llh/components/general/offers";
 
 type View =
   | "Property Details"

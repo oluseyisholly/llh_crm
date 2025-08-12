@@ -16,15 +16,12 @@ import { useRouter } from "next/navigation";
 
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
-} from "../../../packages/card";
+} from "@packages/card";
 import Filter from "./fliter";
-import VerificationStatus from "./verification-status";
 
 type Transactions = {
   id: string;
@@ -111,7 +108,7 @@ const transactions: Transactions[] = [
 ];
 
 export default function Transactions() {
- const router = useRouter()
+  const router = useRouter();
 
   return (
     <div>
@@ -120,7 +117,7 @@ export default function Transactions() {
           <CardTitle className="text-[24px] font-semibold">
             Transactions
           </CardTitle>
-          <CardDescription className="flex justify-between items-center pt-4">
+          <CardDescription className="flex items-center justify-between pt-4">
             <div className="flex justify-between">
               <div className="w-60">
                 <SearchInput
@@ -131,7 +128,7 @@ export default function Transactions() {
                 />
               </div>
             </div>
-            <div className="flex gap-7 items-center">
+            <div className="flex items-center gap-7">
               <Filter />
             </div>
           </CardDescription>
@@ -153,7 +150,13 @@ export default function Transactions() {
             </TableHeader>
             <TableBody>
               {transactions.map((tran) => (
-                <TableRow onClick={() => {router.push("/wallet/wallet2")}} key={tran.id} className="*:text-[14px] *:py-3 cursor-pointer">
+                <TableRow
+                  onClick={() => {
+                    router.push("/wallet/wallet2");
+                  }}
+                  key={tran.id}
+                  className="*:text-[14px] *:py-3 cursor-pointer"
+                >
                   <TableCell>{tran.transactionId}</TableCell>
                   <TableCell> {tran.name}</TableCell>
                   <TableCell className="">{tran.district}</TableCell>

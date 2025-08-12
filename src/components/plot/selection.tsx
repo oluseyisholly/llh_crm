@@ -1,7 +1,6 @@
 "use client";
 import { useState, Fragment } from "react";
 
-import { addPlot } from "@/server-action";
 import {
   Select,
   SelectContent,
@@ -43,7 +42,7 @@ export default function Selection() {
   const handleSelectValueChange = () => {};
 
   return (
-    <form action={addPlot} id="add-new-plot">
+    <form id="add-new-plot">
       <div className="w-full flex justify-end mt-10 mb-5 pr-10">
         <button
           className=" bg-Green_primary h-[50px] px-5 text-white text-[16px] rounded-[8px]"

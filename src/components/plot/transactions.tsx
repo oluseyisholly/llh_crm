@@ -9,18 +9,14 @@ import {
 } from "../../../packages/table";
 
 import { Badge } from "../../../packages/badge";
-import { IoSearchOutline } from "react-icons/io5";
-import { Input } from "../../../packages/input";
 
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
-} from "../../../packages/card";
+} from "@packages/card";
 import SearchInput from "../search-input";
 import Filter from "../general/fliter";
 
@@ -116,14 +112,14 @@ export default function Transactions() {
           <CardTitle className="text-[24px] font-semibold">
             Transactions
           </CardTitle>
-          <CardDescription className="flex justify-between items-center">
+          <CardDescription className="flex items-center justify-between">
             <SearchInput
               placeholder="Search Transactions"
               value=""
               onChange={() => {}}
               containerClass="w-[200px]"
             />
-            <Filter/>
+            <Filter />
           </CardDescription>
         </CardHeader>
         <CardContent>

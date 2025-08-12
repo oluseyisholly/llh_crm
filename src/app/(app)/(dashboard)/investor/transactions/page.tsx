@@ -1,10 +1,9 @@
 "use client";
-import Navigation from "../../../../../components/general/navigation";
-import Transactions from "@/components/general/transactions";
+import Navigation from "@llh/components/general/navigation";
+import Transactions from "@llh/components/general/transactions";
 import { GoArrowLeft } from "react-icons/go";
-import VerificationStatus from "@/components/general/verification-status";
+import VerificationStatus, { Verification } from "@llh/components/general/verification-status";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Verification } from "@/components/general/verification-status";
 
 type navlinktype = {
   name: string;
@@ -33,7 +32,7 @@ export default function Page() {
         className="flex items-center gap-5 cursor-pointer"
       >
         <GoArrowLeft className="text-[20px] font-bold" />
-        <p className="font-semibold text-lg">{profileName}</p>
+        <p className="text-lg font-semibold">{profileName}</p>
         <VerificationStatus status={status as Verification} />
       </div>
       <Navigation navlinks={navlinks} style="mt-8" />

@@ -1,4 +1,4 @@
-import BackButton from "@/components/general/backbutton";
+import BackButton from "@llh/components/general/backbutton";
 import { Label } from "../../../../../../packages/label";
 
 export default function Page() {

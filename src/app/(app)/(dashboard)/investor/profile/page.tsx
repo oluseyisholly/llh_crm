@@ -12,12 +12,11 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "../../../../../../packages/alert-dialog";
-import { Button } from "../../../../../../packages/button";
+} from "@packages/alert-dialog";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import VerificationStatus from "@/components/general/verification-status";
-
+import VerificationStatus from "@llh/components/general/verification-status";
+import { Button } from "@packages/button";
 type navlinktype = {
   name: string;
   path: string;

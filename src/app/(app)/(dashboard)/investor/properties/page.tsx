@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { GoArrowLeft } from "react-icons/go";
-import VerificationStatus from "@/components/general/verification-status";
-import Navigation from "../../../../../components/general/navigation";
+import Navigation from "@llh/components/general/navigation";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import VerificationStatus from "@llh/components/general/verification-status";
 
 type property = {
   id: number;

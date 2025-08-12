@@ -1,8 +1,8 @@
 "use client";
-import SearchInput from "@/components/search-input";
+import SearchInput from "@llh/components/search-input";
 import { Calendar22 } from "../../../../../packages/date-picker2";
 import Image from "next/image";
-import DisplayPlot from "@/components/plot/displayPlot";
+import DisplayPlot from "@llh/components/plot/displayPlot";
 import Form from "next/form";
 
 import {
@@ -11,15 +11,15 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../../../../packages/select";
+} from "@packages/select";
 
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-} from "../../../../../packages";
-import { Label } from "../../../../../packages/label";
+} from "@packages/card";
+import { Label } from "@packages/label";
 import { useState } from "react";
 
 type statProp = {

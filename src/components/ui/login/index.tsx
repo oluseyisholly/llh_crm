@@ -1,6 +1,6 @@
 /** @format */
 
-import { Logo } from "@/components/logo";
+import { Logo } from "@llh/components/logo";
 import React from "react";
 import { Input } from "../../../../packages/input";
 import { Button } from "../../../../packages/button";

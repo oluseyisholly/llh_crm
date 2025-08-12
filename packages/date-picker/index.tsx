@@ -6,11 +6,11 @@ import * as React from "react";
 import { endOfToday, format, isAfter } from "date-fns";
 import Image from "next/image";
 import { useState } from "react";
-import { cn } from "@/_shared/_utils/cn";
 import { Button } from "../button";
 import { Popover, PopoverContent, PopoverTrigger } from "../popover";
 import { Calendar } from "../calendar";
 import { ChevronDown } from "lucide-react";
+import { cn } from "@llh/_shared/_utils/cn";
 
 type IProps = {
   showIcon?: boolean;
@@ -24,7 +24,7 @@ export function DatePicker({
   placeholder,
   className,
   setDate,
-}: IProps) {
+}: Readonly<IProps>) {
   const [selectedDate, setSelectedDate] = useState<Date>();
 
   // Whenever date changes, call setDate with formatted value

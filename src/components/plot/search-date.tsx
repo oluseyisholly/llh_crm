@@ -1,6 +1,6 @@
+import { Calendar22 } from "@packages/date-picker2";
 import { Input } from "../../../packages/input";
 import { IoSearchOutline } from "react-icons/io5";
-import { Calendar22 } from "../../../packages/date";
 
 export default function SearchandDate() {
   return (
@@ -12,7 +12,7 @@ export default function SearchandDate() {
           className="w-[300px] h-[48] pl-11 placeholder:text-[16px]"
         />
       </div>
-      <Calendar22 />
+      <Calendar22 showIcon={true} className="flex justify-between w-32" htmlFor="" placeholder="Date"/>
     </div>
   );
 }

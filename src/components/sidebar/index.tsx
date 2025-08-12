@@ -10,7 +10,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Label } from "@radix-ui/react-dropdown-menu";
 
 import { Logo } from "../logo";
-import { navigationOptions } from "@/_shared/mockdata";
+import { navigationOptions } from "@llh/_shared/mockdata";
 import {
   Tooltip,
   TooltipContent,
@@ -87,7 +87,7 @@ const SideBarScreen = ({ isOpen, isTab, setIsOpen }: Props) => {
       initial={{ x: isTab ? -250 : 0 }}
       variants={Sidebar_animation}
       animate={isOpen ? "open" : "closed"}
-      className="flex flex-col justify-between border-r border-r-gray-100 h-full bg-white z-50 w-60 fixed left-0"
+      className="fixed left-0 z-50 flex flex-col justify-between h-full bg-white border-r border-r-gray-100 w-60"
     >
       <ul
         className={`flex flex-col ${
@@ -132,7 +132,7 @@ const SideBarScreen = ({ isOpen, isTab, setIsOpen }: Props) => {
                       <Tooltip>
                         <TooltipTrigger>{data.icon}</TooltipTrigger>
                         <TooltipContent>
-                          <Label className=" text-sm text-black">
+                          <Label className="text-sm text-black ">
                             {data.title}
                           </Label>
                         </TooltipContent>

@@ -1,14 +1,13 @@
 "use client";
-import SearchInput from "@/components/search-input";
-// import { InvestorsDashboard } from "../home/components/investor-table";
-import InvestorTable from "@/components/investor/investor-table";
+import SearchInput from "@llh/components/search-input";
+import InvestorTable from "@llh/components/investor/investor-table";
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-} from "../../../../../packages";
-import { Calendar22 } from "../../../../../packages/date-picker2";
+} from "@packages/card";
+import { Calendar22 } from "@packages/date-picker2";
 
 type statProp = {
   id: string
@@ -26,8 +25,8 @@ const investorsStat: statProp[] = [
 const Page = () => {
   return (
     <div className="w-full">
-      <section className="flex justify-between items-center">
-        <h1 className="font-semibold text-2xl">Investors</h1>
+      <section className="flex items-center justify-between">
+        <h1 className="text-2xl font-semibold">Investors</h1>
         <div className="flex items-center gap-x-3">
           <SearchInput
             className="w-60"
@@ -35,15 +34,15 @@ const Page = () => {
             onChange={() => {}}
             value=""
           />
-          <Calendar22 showIcon={true} className="w-32 flex justify-between" htmlFor="" placeholder="Date"/>
+          <Calendar22 showIcon={true} className="flex justify-between w-32" htmlFor="" placeholder="Date"/>
         </div>
       </section>
 
-      <div className="my-10 w-full">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="w-full my-10">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {investorsStat.map((stat) => {
             return (
-              <div key={stat.id} className="rounded-xl border border-gray-100">
+              <div key={stat.id} className="border border-gray-100 rounded-xl">
                 <Card className="">
                   <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-sm">{stat.title}</CardTitle>

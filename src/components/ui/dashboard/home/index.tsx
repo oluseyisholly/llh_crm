@@ -1,9 +1,9 @@
 /** @format */
 "use client";
-import SearchInput from "@/components/search-input";
+import SearchInput from "@llh/components/search-input";
 import React from "react";
 import { DatePicker } from "../../../../../packages/date-picker";
-import { InvestorsDashboard } from "@/app/(app)/(dashboard)/home/components/investor-table";
+import { InvestorsDashboard } from "@llh/app/(app)/(dashboard)/home/components/investor-table";
 
 const HomePage = () => {
   return (

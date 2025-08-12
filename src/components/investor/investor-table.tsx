@@ -1,8 +1,8 @@
 'use client'
-import { Button } from "../../../packages/button";
-import { Badge } from "../../../packages/badge";
+import { Button } from "@/packages/button";
+import { Badge } from "@/packages/badge";
 import SearchInput from "../search-input";
-import { Pagination } from "../../../packages/pagination";
+import { Pagination } from "@/packages/pagination";
 
 
 import {
@@ -112,7 +112,7 @@ function InvestorTable() {
                 type="text"
               />
               </div>
-              <div className="flex gap-7 items-center">
+              <div className="flex items-center gap-7">
                 <Filter />
                 <Button onClick={() => {router.push("/investor/add")}} className="px-3 hover:opacity-80 hover:bg-Green_primary transition-all cursor-pointer rounded-[8px] bg-btn-primary text-[16px] text-white">
                   Add Investor
@@ -122,7 +122,7 @@ function InvestorTable() {
             </div>
 
             {/* investors table */}
-            <Table className=" mt-5">
+            <Table className="mt-5 ">
               <TableHeader className="bg-[rgba(248,255,255,1)] hover:bg-[rgba(248,255,255,1)]">
                 <TableRow>
                   <TableHead className="">Investor Name</TableHead>

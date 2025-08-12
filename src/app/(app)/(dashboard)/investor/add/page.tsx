@@ -2,7 +2,7 @@
 import { useFormStatus } from "react-dom";
 import Title from "../../../../../components/general/backbutton";
 import { Input } from "../../../../../../packages/input";
-import Form from "next/form"
+import Form from "next/form";
 import { useRouter } from "next/navigation";
 import {
   Select,
@@ -10,12 +10,12 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../../../../../packages/select";
+} from "@packages/select";
 
 export default function Page() {
   // to be used later to set the form pending state
   const ispending = useFormStatus();
-  const router = useRouter()
+  const router = useRouter();
 
   return (
     <div className="px-10">
@@ -25,7 +25,6 @@ export default function Page() {
         <Input placeholder="Last Name" className="w-[250px] h-[50px]" />
         <Input placeholder="Email Address" className="w-[250px] h-[50px]" />
 
-        {/*  */}
         <Select>
           <SelectTrigger className="w-[250px] py-6">
             <SelectValue placeholder="City" />
@@ -50,7 +49,9 @@ export default function Page() {
         </Select>
 
         <button
-        onClick={() => {router.back()}}
+          onClick={() => {
+            router.back();
+          }}
           type="submit"
           className={`bg-Green_primary cursor-pointer hover:opacity-80 transition-all text-white mt-11  w-[130px] border-2 p-2 h-[45px] rounded-[8px] cursor-pointer"`}
         >

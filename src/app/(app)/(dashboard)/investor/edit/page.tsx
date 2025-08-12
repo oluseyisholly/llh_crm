@@ -9,7 +9,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../../../../../packages/select";
+} from "@packages/select";
 
 export default function Page() {
   // to be used later to set the form pending state

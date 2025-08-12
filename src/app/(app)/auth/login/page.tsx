@@ -1,6 +1,6 @@
 /** @format */
 
-import LoginComponent from "@/components/ui/login";
+import LoginComponent from "@llh/components/ui/login";
 import React from "react";
 
 const LoginPage = () => {

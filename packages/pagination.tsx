@@ -6,8 +6,8 @@ import {
   ChevronRightIcon,
   MoreHorizontalIcon,
 } from "lucide-react";
-import { cn } from "@/_shared/_utils/cn";
 import { Button, buttonVariants } from "./button";
+import { cn } from "@llh/_shared/_utils/cn";
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (

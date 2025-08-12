@@ -14,8 +14,6 @@ import {
   TableRow,
 } from "../../../packages/table";
 
-import { RadioGroup, RadioGroupItem } from "../../../packages/radio-group";
-
 type paymentTerm = {
   id: string;
   deposit: string;

@@ -2,10 +2,10 @@
 
 import * as React from "react";
 import { Button } from "./button";
-import { Calendar } from "@/components/ui/calendar";
 import { Label } from "./label";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import { ChevronDownIcon } from "lucide-react";
+import { Calendar } from "@llh/components/ui/calendar";
 
 export function Calendar22({
   className,
@@ -13,13 +13,13 @@ export function Calendar22({
   onValueChange,
   placeholder,
   showIcon
-}: {
+}: Readonly<{
   className: string;
   htmlFor: string;
   onValueChange?: (value: Date | undefined) => void;
   placeholder: string;
   showIcon: boolean
-}) {
+}>) {
   const [open, setOpen] = React.useState(false);
   const [date, setDate] = React.useState<Date | undefined>(undefined);
 
@@ -41,7 +41,7 @@ export function Calendar22({
             {showIcon && <ChevronDownIcon />}
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-auto overflow-hidden p-0" align="start">
+        <PopoverContent className="w-auto p-0 overflow-hidden" align="start">
           <Calendar
             mode="single"
             selected={date}

@@ -1,5 +1,3 @@
-/** @format */
-
 import { ChevronDown } from "lucide-react";
 import React from "react";
 import { FaUserLarge } from "react-icons/fa6";
