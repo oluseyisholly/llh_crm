@@ -5,21 +5,20 @@ export const PATCH = 'PATCH';
 export const DELETE = 'DELETE';
 
 /** URL */
-export const AUTH = {
-    signUpUrl: 'auth/sign-up',
-    signInUrl: 'auth/sign-in',
-    socialUrl: 'auth/social',
-    verifyEmailUrl: 'auth/verify-email',
-    sendVerificationUrl: 'auth/send-verification',
-    forgotPasswordUrl: 'auth/password-reset',
-    updatePasswordUrl: 'auth/reset-password',
-    changePasswordUrl: 'auth/change-password',
+export const AUTH_ADMIN = {
+    signInUrl: 'admins/login',
+    forgotPasswordUrl: 'admins/forgot-password',
+    resetPasswordUrl: 'admins/reset-password',
+    changePasswordUrl: 'admins/change-password',
     roles: 'roles',
     user: 'users/me'
 };
 
 export const INVESTOR = {
-    links: 'shtner/links',
+    signInUrl: 'investors/login',
+};
+export const PLOT = {
+    signInUrl: 'investors/login',
 };
 
 export const AUTH_TOKEN_KEY = process.env.NEXT_PUBLIC_STORAGE_KEY as string;

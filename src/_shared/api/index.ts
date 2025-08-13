@@ -1,8 +1,8 @@
 import { FetchArgs, fetchBaseQuery, BaseQueryApi } from '@reduxjs/toolkit/query';
-import { Dict } from '@shtcut-ui/react';
 import { AppCookie } from '../helpers';
-import { RootState } from '@shtcut/redux/store';
+import { RootState } from '@llh/redux/store';
 import qs from 'qs';
+import { Dict } from '@llh/types/types';
 
 const baseQuery = (baseUrl: string) =>
     fetchBaseQuery({
