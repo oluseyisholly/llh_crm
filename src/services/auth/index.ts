@@ -4,41 +4,27 @@ import {
   AuthResponseType,
   ForgotPasswordRequestType,
   SignInRequestType,
-  SignUpRequestType,
   UpdatePasswordRequestType,
 } from "./auth";
-import { AUTH, POST, PUT } from "@llh/_shared/constant";
+import { ADMIN_URLS, POST, PUT } from "@llh/_shared/constant";
+
+const AUTH_URL = ADMIN_URLS.AUTH;
 
 export const authApi = api?.injectEndpoints({
   endpoints: (builder) => ({
     signIn: builder.mutation<AuthResponseType, SignInRequestType>({
       query: ({ payload }) => {
         return {
-          url: AUTH.signInUrl,
+          url: AUTH_URL.signInUrl,
           method: POST,
           body: payload,
         };
       },
-      async onQueryStarted() {
-        try {
-          // todo dispatch to go get current logged user
-        } catch (_) {}
-      },
     }),
-    signUp: builder.mutation<AuthResponseType, SignUpRequestType>({
+    updateUser: builder.mutation<AuthResponseType, any>({
       query: ({ payload }) => {
         return {
-          url: AUTH.signUpUrl,
-          method: POST,
-          body: payload,
-        };
-      },
-      async onQueryStarted() {},
-    }),
-    updateUser: builder.mutation<AuthResponseType, SignUpRequestType>({
-      query: ({ payload }) => {
-        return {
-          url: AUTH.user,
+          url: AUTH_URL.user,
           method: PUT,
           body: payload,
         };
@@ -51,7 +37,7 @@ export const authApi = api?.injectEndpoints({
     >({
       query: ({ payload }) => {
         return {
-          url: AUTH.forgotPasswordUrl,
+          url: AUTH_URL.forgotPasswordUrl,
           method: POST,
           body: payload,
         };
@@ -63,7 +49,7 @@ export const authApi = api?.injectEndpoints({
     >({
       query: ({ payload }) => {
         return {
-          url: AUTH.updatePasswordUrl,
+          url: AUTH_URL.resetPasswordUrl,
           method: POST,
           body: payload,
         };
@@ -75,7 +61,7 @@ export const authApi = api?.injectEndpoints({
     >({
       query: ({ payload }) => {
         return {
-          url: AUTH.changePasswordUrl,
+          url: AUTH_URL.changePasswordUrl,
           method: POST,
           body: payload,
         };
@@ -85,11 +71,7 @@ export const authApi = api?.injectEndpoints({
 });
 
 export const {
-  useSignUpMutation,
   useSignInMutation,
-  useSocialMutation,
-  useVerifyEmailMutation,
-  useSendVerificationMutation,
   useForgotPasswordMutation,
   useUpdatePasswordMutation,
   useChangePasswordMutation,

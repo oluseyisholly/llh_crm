@@ -42,13 +42,6 @@ export const authSlice = createSlice({
                 sessionToken: action.payload.meta.token
             };
         });
-        builder.addMatcher(authApi.endpoints.signUp.matchFulfilled, (_, action: any) => {
-            return {
-                ...initialState,
-                authData: action.payload.data,
-                sessionToken: action.payload.meta.token
-            };
-        });
     }
 });
 

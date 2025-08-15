@@ -1,12 +1,10 @@
-import { MutationTrigger } from '@reduxjs/toolkit/src/query/react/buildHooks';
+import { MutationTrigger } from '@reduxjs/toolkit/dist/query/react/buildHooks';
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 
 import {
     useChangePasswordMutation,
     useForgotPasswordMutation,
-    useSendVerificationMutation,
     useSignInMutation,
-    useSignUpMutation,
     useUpdatePasswordMutation,
     useUpdateUserMutation,
 } from '@llh/services/auth';
@@ -19,18 +17,13 @@ import { Dict } from '@llh/types/types';
 interface UseAuthReturnType {
     // mutations
     signIn: MutationTrigger<any>;
-    signUp: MutationTrigger<any>;
-    forgotPassword: MutationTrigger<any>;
-    sendVerification: MutationTrigger<any>;
-    updatePassword: MutationTrigger<any>;
+    forgotPassword: MutationTrigger<any>;    updatePassword: MutationTrigger<any>;
     changePassword: MutationTrigger<any>;
     updateUser: MutationTrigger<any>;
 
     // response
     signInResponse: Dict;
-    signUpResponse: Dict;
     forgotPasswordResponse: Dict;
-    sendVerificationResponse: Dict;
     updatePasswordResponse: Dict;
     changePasswordResponse: Dict;
     updateUserResponse: Dict;
@@ -44,9 +37,7 @@ interface UseAuthReturnType {
 export const useAuth = (): UseAuthReturnType => {
     const router = useRouter();
     const dispatch = useAppDispatch();
-    const [signUp, signUpResponse] = useSignUpMutation();
     const [signIn, signInResponse] = useSignInMutation();
-    const [sendVerification, sendVerificationResponse] = useSendVerificationMutation();
     const [forgotPassword, forgotPasswordResponse] = useForgotPasswordMutation();
     const [updatePassword, updatePasswordResponse] = useUpdatePasswordMutation();
     const [changePassword, changePasswordResponse] = useChangePasswordMutation();
@@ -62,18 +53,14 @@ export const useAuth = (): UseAuthReturnType => {
     const sessionToken: string | undefined = Cookies.get(AUTH_TOKEN_KEY);
 
     return {
-        signUp,
         signIn,
-        sendVerification,
         forgotPassword,
         updatePassword,
         changePassword,
         updateUser,
         
         // response
-        signUpResponse,
         signInResponse,
-        sendVerificationResponse,
         forgotPasswordResponse,
         updatePasswordResponse,
         changePasswordResponse,

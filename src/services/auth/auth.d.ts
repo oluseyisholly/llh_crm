@@ -1,5 +1,3 @@
-import { Meta } from '@shtcut/_shared/namespace';
-
 export interface OptionType {
     noErrorMessage?: boolean;
     noSuccessMessage?: boolean;
@@ -9,6 +7,8 @@ export interface OptionType {
 
 export interface AuthResponseType {
     meta: Record<'token', string>;
+    message: string,
+    status: boolean,
     data: Dict;
 }
 
@@ -21,22 +21,8 @@ export interface SignInRequestType {
     options?: OptionType;
 }
 
-export interface SignUpRequestType {
-    payload: {
-        firstName: string;
-        lastName: string;
-        email: string;
-        password: string;
-    };
-    options?: OptionType;
-}
 export interface VerifyEmailRequestType {
     payload: { email: string; verificationCode: string };
-    options?: OptionType;
-}
-
-export interface SendVerificationRequestType {
-    payload: { email: string; type: 'email' | 'sms' };
     options?: OptionType;
 }
 
