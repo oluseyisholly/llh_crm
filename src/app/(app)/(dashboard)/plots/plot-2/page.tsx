@@ -30,30 +30,49 @@ export default function Page() {
     // const [calendarOpen, setCalendarOpen] = useState(false);
     const [startDate, setStartDate] = useState<Date | undefined>();
     const [openCalendarIndex, setOpenCalendarIndex] = useState<number | null>(null);
+    // const [isPlot, setPlot] = useState(true);
 
     const inputValues = {
         district: '',
         phase: '',
         landuse: '',
         density: '',
-        preference: '',
+        landPreference: '',
         landSize: '',
         numberOfPlot: '',
         price: '',
         description: '',
-        qualities: ''
+        reclaimationDate: null,
+        completionDate: null,
+        startDate: null
+        // qualities: ''
     };
     const [formValue, setFormValue] = useState(inputValues);
-    const [isPlot, setPlot] = useState(true);
+    const handleDates = (date: Date | undefined, prop: string) => {
+        console.log({ prop });
+        console.log({ date });
+        const updatedValues = { ...formValue };
+        console.log({ updatedValues });
+        updatedValues[prop] = date && new Date(date).toISOString();
+        setFormValue(updatedValues);
+        setOpenCalendarIndex(null);
+    };
+
     const router = useRouter();
 
     const searchParams = useSearchParams();
     const defaultPhase = searchParams.get('phase') || '';
-    const defaultDistrict = searchParams.get('district') || '';
-    const defaultLandUse = searchParams.get('landuse') || '';
-    const defaultDensity = searchParams.get('density') || '';
-    const defaultPreference = searchParams.get('preference') || '';
-    const defaultSquaremeter = searchParams.get('square-meter') || '';
+    // const defaultDistrict = searchParams.get('district') || '';
+    // const defaultLandUse = searchParams.get('landuse') || '';
+    // const defaultDensity = searchParams.get('density') || '';
+    // const defaultPreference = searchParams.get('preference') || '';
+    // const defaultSquaremeter = searchParams.get('square-meter') || '';
+
+    const handleSubmit = () => {
+        console.log('Submitted values:', formValue);
+        // router.push('/plot');
+        // router.push('/plots/plot-3');
+    };
 
     // console.log(defaultDensity, defaultDistrict, defaultLandUse, defaultPreference, defaultSquaremeter, defaultPhase);
 
@@ -70,18 +89,18 @@ export default function Page() {
                     }}
                     className="grid gap-5 *:w-full *:max-w-[300px]  mt-5 grid-col-1 sm:grid-cols-2"
                 >
-                    <div hidden>
+                    {/* <div hidden>
                         <input type="text" name="phase" value={formValue.phase} onChange={() => {}} />
                         <input type="text" name="district" value={formValue.district} onChange={() => {}} />
                         <input type="text" name="land-use" value={formValue.landuse} onChange={() => {}} />
                         <input type="text" name="density" value={formValue.density} onChange={() => {}} />
                         <input type="text" name="preference" value={formValue.preference} onChange={() => {}} />
-                        {/* <input type="text" name="square-meter" value={formValue.sqauremeter} onChange={() => {}} /> */}
+                        <input type="text" name="square-meter" value={formValue.sqauremeter} onChange={() => {}} />
                         <input type="text" name="numberOfPlot" value={formValue.numberOfPlot} onChange={() => {}} />
                         <input type="text" name="pricePerPlot" value={formValue.price} onChange={() => {}} />
                         <input type="text" name="description" value={formValue.description} onChange={() => {}} />
-                        {/* <input type="text" name="square-meter" value={formValue.qualities} onChange={() => {}} /> */}
-                    </div>
+                        <input type="text" name="square-meter" value={formValue.qualities} onChange={() => {}} />
+                    </div> */}
 
                     <div className="flex flex-col w-full  gap-5">
                         {/* Phase */}
@@ -108,7 +127,7 @@ export default function Page() {
                                     />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    {modifiedPropertyOption[prop].map((value, index) => (
+                                    {modifiedPropertyOption[prop].map((value: string, index: number) => (
                                         <Fragment key={index}>
                                             <SelectItem value={`${value}`}>{value}</SelectItem>
                                         </Fragment>
@@ -142,7 +161,7 @@ export default function Page() {
                     <div className="flex flex-col w-full gap-5">
                         {/* Reclamation Start Date */}
                         {/* // Use an index to track which calendar is open */}
-                        {dates.map((date, i) => (
+                        {dates.map((property, i) => (
                             <div
                                 className="relative border rounded-sm border-black/10 cursor-pointer"
                                 onClick={() => setOpenCalendarIndex(i)} // Track which calendar was clicked
@@ -158,11 +177,17 @@ export default function Page() {
                                 <Calendar22
                                     showIcon={false}
                                     onValueChange={(selectedDate) => {
+                                        const inputField =
+                                            property === 'Reclaimation Start Date'
+                                                ? 'reclaimationDate'
+                                                : property === 'Completion'
+                                                ? 'completionDate'
+                                                : 'startDate';
                                         setStartDate(selectedDate); // Update your state
-                                        setOpenCalendarIndex(null); // Close after selection
+                                        handleDates(selectedDate, inputField); // Close after selection
                                     }}
                                     htmlFor=""
-                                    placeholder={date}
+                                    placeholder={property}
                                     className="py-[22px] justify-start border-none shadow-none"
                                     open={openCalendarIndex === i} // Only open the clicked calendar
                                     onOpenChange={(open) => {
@@ -199,9 +224,7 @@ export default function Page() {
 
             {/* continue button */}
             <button
-                onClick={() => {
-                    router.push('/plots/plot-3');
-                }}
+                onClick={handleSubmit}
                 className=" hover:opacity-80 cursor-pointer w-40 bg-Green_primary text-[18px] py-2 mt-20 rounded-[5px] text-white"
             >
                 Continue
@@ -210,5 +233,5 @@ export default function Page() {
     );
 }
 
-const dates: string[] = ['Reclaimation Start Date', 'Completion', 'Contruction Permissible from'];
+const dates: string[] = ['Reclaimation Start Date', 'Completion', 'Construction Permissible from'];
 const dropdowns: string[] = ['Phase', 'Districts', 'Density', 'Land Use', 'Land Preference', 'Land Size'];
