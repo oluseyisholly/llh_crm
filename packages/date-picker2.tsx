@@ -12,20 +12,28 @@ export function Calendar22({
     htmlFor,
     onValueChange,
     placeholder,
-    showIcon
+    showIcon,
+    open: externalOpen, // New prop
+    onOpenChange: externalOnOpenChange // New prop
 }: Readonly<{
     className: string;
     htmlFor: string;
     onValueChange?: (value: Date | undefined) => void;
     placeholder: string;
     showIcon: boolean;
+    open?: boolean; // New prop
+    onOpenChange?: (open: boolean) => void; // New prop
 }>) {
-    const [open, setOpen] = React.useState(false);
+    const [internalOpen, setInternalOpen] = React.useState(false);
     const [date, setDate] = React.useState<Date | undefined>(undefined);
+
+    // Use externalOpen if provided, otherwise use internal state
+    const isOpen = externalOpen !== undefined ? externalOpen : internalOpen;
+    const handleOpenChange = externalOnOpenChange || setInternalOpen;
 
     const handleSelect = (selectedDate: Date | undefined) => {
         setDate(selectedDate);
-        setOpen(false);
+        handleOpenChange(false);
         if (onValueChange) {
             onValueChange(selectedDate);
         }
@@ -34,12 +42,12 @@ export function Calendar22({
     return (
         <div className="flex flex-col">
             <Label htmlFor={htmlFor} className=""></Label>
-            <Popover open={open} onOpenChange={setOpen}>
+            <Popover open={isOpen} onOpenChange={handleOpenChange}>
                 <PopoverTrigger asChild>
                     <Button
                         variant="ghost"
                         id="date"
-                        className={`text-left font-normal w-30 py-5 border  border-[#EDEFF3] flex justify-between  ${className}`}
+                        className={`text-left font-normal w-30 py-5 border border-[#EDEFF3] flex justify-between ${className}`}
                     >
                         {date ? date.toLocaleDateString() : `${placeholder}`}
                         {showIcon && <ChevronDownIcon />}

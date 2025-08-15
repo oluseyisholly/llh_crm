@@ -25,6 +25,8 @@ export type PropertyOption = {
     density: string[];
     preference: string[];
     squaremeter: string[];
+    landPreference?: string[];
+    lanSize?: string[];
 };
 
 export const propertyOptions: PropertyOption = {
