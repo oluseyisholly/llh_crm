@@ -9,6 +9,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Form, FormControl, FormField, FormItem, FormMessage, Input } from '@packages/ui';
 import { AppButton, PasswordInput } from '@llh/components/_shared';
 import { Button } from '@packages/button';
+import { IconLoader2 } from '@tabler/icons-react';
 
 interface SignInFormProps extends HTMLAttributes<HTMLDivElement> {
     isLoading: boolean;
@@ -57,7 +58,9 @@ const SignInForm = (props: SignInFormProps) => {
                             </FormItem>
                         )}
                     />
-                    <Button className="h-12 ">Login</Button>
+                    <Button className="h-12 " disabled={isLoading}>
+                        {isLoading ? <IconLoader2 className="w-4 h-4 ml-2 animate-spin" /> : 'Login'}
+                    </Button>
                 </form>
             </Form>
         </section>

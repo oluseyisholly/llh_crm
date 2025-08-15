@@ -5,7 +5,7 @@ import { useState } from "react";
 import PropertyDetails from "@llh/components/general/property-details";
 import Transactions from "@llh/components/general/transactions";
 import Payment from "@llh/components/general/payment";
-import InvestorTable from "@llh/components/investor/investor-table";
+import InvestorTable from "@llh/components/investor/table/investor-table";
 import Offers from "@llh/components/general/offers";
 
 type View =

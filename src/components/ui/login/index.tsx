@@ -7,12 +7,20 @@ import { useAuth } from '@llh/hooks/auth';
 import { Dict } from '@packages/types';
 import { AppAlert } from '@llh/components/_shared';
 import { IconAlertCircle } from '@tabler/icons-react';
+import { get } from 'lodash';
 
 const LoginComponent = () => {
-    const { signIn, authData, signInResponse } = useAuth();
+    const { signIn, signInResponse } = useAuth();
     const { isSuccess: isLoginSuccess, isLoading: signInLoading, error: signInError, data } = signInResponse;
+
+    const errorMessage = get(
+        signInError,
+        ['data', 'meta', 'error', 'message'],
+        'An error occurred, please try again.'
+    );
+
+
     const handleSignInSubmit = (payload: Dict) => {
-        console.log('payload:::', payload);
         signIn({
             payload,
             options: { noSuccessMessage: true }
@@ -27,6 +35,10 @@ const LoginComponent = () => {
             icon={<IconAlertCircle />}
         />
     );
+
+    if (isLoginSuccess) {
+        
+    }
     return (
         <section className="flex items-center justify-center h-screen m">
             <div className="flex flex-col items-center justify-between h-full max-w-xl px-4 py-10">
@@ -37,8 +49,7 @@ const LoginComponent = () => {
                         Login into the admin account to manage land inventory, transactions, investors, and many more.
                     </p>
                     <div className="mt-2">
-                        <ErrorAlert message={'Login Error'} />
-                        {/* {signInError && errorMessage && <ErrorAlert message={errorMessage} />} */}
+                        {signInError && errorMessage && <ErrorAlert message={errorMessage} />}
                     </div>
                     <SignInForm
                         handleSignInSubmit={handleSignInSubmit}

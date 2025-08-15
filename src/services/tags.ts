@@ -1,5 +1,6 @@
 /* eslint-disable import/no-anonymous-default-export */
 export const loggedInUserTag = 'logged_in_user';
 export const roleTag = 'role-tag';
+export const investorTag = 'investor-tag';
 
-export default [loggedInUserTag, roleTag];
+export default [loggedInUserTag, roleTag, investorTag];

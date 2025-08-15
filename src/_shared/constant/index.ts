@@ -5,24 +5,24 @@ export const PATCH = 'PATCH';
 export const DELETE = 'DELETE';
 
 /** URL */
-export const AUTH_ADMIN = {
-    signInUrl: 'admins/login',
-    forgotPasswordUrl: 'admins/forgot-password',
-    resetPasswordUrl: 'admins/reset-password',
-    changePasswordUrl: 'admins/change-password',
-    roles: 'roles',
-    user: 'users/me'
-};
-
-export const INVESTOR = {
-    signInUrl: 'investors/login',
-};
-export const PLOT = {
-    signInUrl: 'investors/login',
+export const ADMIN_URLS = {
+    AUTH: {
+        signInUrl: 'admins/login',
+        forgotPasswordUrl: 'admins/forgot-password',
+        resetPasswordUrl: 'admins/reset-password',
+        changePasswordUrl: 'admins/change-password',
+        roles: 'roles',
+        user: 'users/me'
+    },
+    INVESTOR: {
+        index: 'investors'
+    },
+    PLOT: {
+        index: 'plots'
+    }
 };
 
 export const AUTH_TOKEN_KEY = process.env.NEXT_PUBLIC_STORAGE_KEY as string;
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL as string;
 export const NEXT_PUBLIC_URL = process.env.NEXT_PUBLIC_URL as string;
 export const API_KEY = process.env.NEXT_PUBLIC_API_KEY as string;
-
