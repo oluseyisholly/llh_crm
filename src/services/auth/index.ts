@@ -6,14 +6,16 @@ import {
   SignInRequestType,
   UpdatePasswordRequestType,
 } from "./auth";
-import { AUTH_ADMIN, POST, PUT } from "@llh/_shared/constant";
+import { ADMIN_URLS, POST, PUT } from "@llh/_shared/constant";
+
+const AUTH_URL = ADMIN_URLS.AUTH;
 
 export const authApi = api?.injectEndpoints({
   endpoints: (builder) => ({
     signIn: builder.mutation<AuthResponseType, SignInRequestType>({
       query: ({ payload }) => {
         return {
-          url: AUTH_ADMIN.signInUrl,
+          url: AUTH_URL.signInUrl,
           method: POST,
           body: payload,
         };
@@ -22,7 +24,7 @@ export const authApi = api?.injectEndpoints({
     updateUser: builder.mutation<AuthResponseType, any>({
       query: ({ payload }) => {
         return {
-          url: AUTH_ADMIN.user,
+          url: AUTH_URL.user,
           method: PUT,
           body: payload,
         };
@@ -35,7 +37,7 @@ export const authApi = api?.injectEndpoints({
     >({
       query: ({ payload }) => {
         return {
-          url: AUTH_ADMIN.forgotPasswordUrl,
+          url: AUTH_URL.forgotPasswordUrl,
           method: POST,
           body: payload,
         };
@@ -47,7 +49,7 @@ export const authApi = api?.injectEndpoints({
     >({
       query: ({ payload }) => {
         return {
-          url: AUTH_ADMIN.resetPasswordUrl,
+          url: AUTH_URL.resetPasswordUrl,
           method: POST,
           body: payload,
         };
@@ -59,7 +61,7 @@ export const authApi = api?.injectEndpoints({
     >({
       query: ({ payload }) => {
         return {
-          url: AUTH_ADMIN.changePasswordUrl,
+          url: AUTH_URL.changePasswordUrl,
           method: POST,
           body: payload,
         };

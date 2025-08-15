@@ -1,0 +1,69 @@
+import { api } from '@llh/_shared/api/app.api';
+import { ADMIN_URLS, DELETE, POST, PUT } from '@llh/_shared/constant';
+import { ApiResponse, QueryArgs } from '@llh/_shared/namespace';
+import { FetchArgs } from '@reduxjs/toolkit/query';
+import { investorTag } from '../tags';
+import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
+import { Dict } from '@packages/types';
+
+const INVESTOR_URL = ADMIN_URLS.INVESTOR;
+
+export const investorApi = api.injectEndpoints({
+    endpoints: (builder) => ({
+        findAllInvestors: builder.query<ApiResponse<any>, QueryArgs>({
+            query: (params: QueryArgs) =>
+                ({
+                    url: INVESTOR_URL.index,
+                    params
+                } as unknown as FetchArgs),
+            providesTags: [investorTag]
+        }),
+        getInvestor: builder.query<ApiResponse<InvestorNameSpace.Investor>, { id: string; population?: string }>({
+            query: ({ id, population }) => ({
+                url: `${INVESTOR_URL.index}/${id}`,
+                params: population ? { population } : {}
+            }),
+            providesTags: [investorTag]
+        }),
+
+        createInvestor: builder.mutation<ApiResponse<InvestorNameSpace.Investor>, InvestorNameSpace.InvestorRequest>({
+            query: ({ payload }) => {
+                return {
+                    url: INVESTOR_URL.index,
+                    method: POST,
+                    body: payload
+                };
+            },
+            invalidatesTags: [investorTag]
+        }),
+        updateInvestor: builder.mutation<ApiResponse<InvestorNameSpace.Investor>, InvestorNameSpace.InvestorRequest>({
+            query: ({ payload }) => {
+                return {
+                    url: `${INVESTOR_URL.index}/${payload?.id}`,
+                    method: PUT,
+                    body: payload
+                };
+            },
+            invalidatesTags: [investorTag]
+        }),
+        deleteInvestor: builder.mutation<Dict, InvestorNameSpace.InvestorRequest>({
+            query: ({ payload }) => {
+                return {
+                    url: `${INVESTOR_URL.index}/${payload?.id}`,
+                    method: DELETE
+                };
+            },
+            invalidatesTags: [investorTag]
+        })
+    })
+});
+
+export const {
+    useCreateInvestorMutation,
+    useFindAllInvestorsQuery,
+    useLazyFindAllInvestorsQuery,
+    useLazyGetInvestorQuery,
+    useUpdateInvestorMutation,
+    useDeleteInvestorMutation,
+    endpoints: { createInvestor, findAllInvestors, getInvestor, updateInvestor, deleteInvestor }
+} = investorApi;
