@@ -18,7 +18,10 @@ export const ADMIN_URLS = {
         index: 'investors'
     },
     PLOT: {
-        index: 'plots'
+        index: '/plots'
+    },
+    TRANSACTION: {
+        index: 'transactions'
     }
 };
 

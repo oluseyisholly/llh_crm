@@ -1,6 +1,6 @@
 import { api } from '@llh/_shared/api/app.api';
 import { ADMIN_URLS, DELETE, POST, PUT } from '@llh/_shared/constant';
-import { ApiResponse, QueryArgs } from '@llh/_shared/namespace';
+import { ApiSingleResponse, QueryArgs } from '@llh/_shared/namespace';
 import { FetchArgs } from '@reduxjs/toolkit/query';
 import { investorTag } from '../tags';
 import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
@@ -10,7 +10,7 @@ const INVESTOR_URL = ADMIN_URLS.INVESTOR;
 
 export const investorApi = api.injectEndpoints({
     endpoints: (builder) => ({
-        findAllInvestors: builder.query<ApiResponse<any>, QueryArgs>({
+        findAllInvestors: builder.query<ApiSingleResponse<any>, QueryArgs>({
             query: (params: QueryArgs) =>
                 ({
                     url: INVESTOR_URL.index,
@@ -18,7 +18,7 @@ export const investorApi = api.injectEndpoints({
                 } as unknown as FetchArgs),
             providesTags: [investorTag]
         }),
-        getInvestor: builder.query<ApiResponse<InvestorNameSpace.Investor>, { id: string; population?: string }>({
+        getInvestor: builder.query<ApiSingleResponse<InvestorNameSpace.Investor>, { id: string; population?: string }>({
             query: ({ id, population }) => ({
                 url: `${INVESTOR_URL.index}/${id}`,
                 params: population ? { population } : {}
@@ -26,7 +26,10 @@ export const investorApi = api.injectEndpoints({
             providesTags: [investorTag]
         }),
 
-        createInvestor: builder.mutation<ApiResponse<InvestorNameSpace.Investor>, InvestorNameSpace.InvestorRequest>({
+        createInvestor: builder.mutation<
+            ApiSingleResponse<InvestorNameSpace.Investor>,
+            InvestorNameSpace.InvestorRequest
+        >({
             query: ({ payload }) => {
                 return {
                     url: INVESTOR_URL.index,
@@ -36,7 +39,10 @@ export const investorApi = api.injectEndpoints({
             },
             invalidatesTags: [investorTag]
         }),
-        updateInvestor: builder.mutation<ApiResponse<InvestorNameSpace.Investor>, InvestorNameSpace.InvestorRequest>({
+        updateInvestor: builder.mutation<
+            ApiSingleResponse<InvestorNameSpace.Investor>,
+            InvestorNameSpace.InvestorRequest
+        >({
             query: ({ payload }) => {
                 return {
                     url: `${INVESTOR_URL.index}/${payload?.id}`,

@@ -1,10 +1,17 @@
+import { Api } from '@reduxjs/toolkit/query';
+import { InvestorNameSpace } from './investor';
+import { PlotNameSpace } from './plot';
+
 export interface AppObject {
-    id: string;
-    id: string;
+    id?: string;
     createdAt?: string | Date;
     updatedAt?: string | Date;
     deletedAt?: string | Date | null;
     isActive?: boolean;
+}
+export interface IPaymentTerms {
+    percentage: string;
+    term: string;
 }
 
 export interface Option {
@@ -36,13 +43,15 @@ export interface QueryArgs {
     filter?: Dict;
     all?: boolean;
     archived?: boolean;
+    plotId?: string;
+    status?: string;
 }
 
 export interface Meta {
     token?: string;
 }
 
-export interface ApiResponse<T> {
+export interface ApiSingleResponse<T> {
     meta?: Meta;
     data: T;
     status: boolean;
@@ -56,6 +65,22 @@ export interface ApiRequest {
 }
 
 export interface ApiPagination {
+    pageInfo: {
+        hasNextPage: boolean;
+        hasPreviousPage: boolean;
+        startCursor: string;
+        endCursor: string;
+    };
+    totalCount: number;
+}
+export interface ApiArrayResponse<T> {
+    meta?: Meta;
+    data: ApiArrayPagination<T>;
+    status: boolean;
+    message?: string;
+}
+export interface ApiArrayPagination<T> {
+    edges: T; //update this later
     pageInfo: {
         hasNextPage: boolean;
         hasPreviousPage: boolean;

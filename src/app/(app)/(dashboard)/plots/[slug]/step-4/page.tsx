@@ -1,21 +1,27 @@
 'use client';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../../../../../packages/select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../../../../../../packages/select';
 import Form from 'next/form';
 import Image from 'next/image';
 import { IoIosAdd } from 'react-icons/io';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import BackButton from '@llh/components/general/backbutton';
 import { Input } from '@packages/ui';
 import React, { useState } from 'react';
-
-interface IPaymentTerms {
-    percentage: string;
-    terms: string;
-}
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { useCreatePlotMutation, useUpdatePlotMutation } from '@llh/services/plot';
+import { resetForm } from '@llh/redux/slices/plot';
+import { IPaymentTerms } from '@llh/_shared/namespace';
 
 export default function Page() {
     const router = useRouter();
-    const [formValues, setFormValues] = useState<IPaymentTerms[]>([{ percentage: '', terms: '' }]);
+    const dispatch = useAppDispatch();
+    const [formValues, setFormValues] = useState<IPaymentTerms[]>([{ percentage: '', term: '' }]);
+    const { plot } = useAppSelector((state) => state);
+    const [updatePlot, { isLoading: isUpdating, isError: hasErrorUpdating }] = useUpdatePlotMutation();
+    const [createPlot, { isLoading: isCreating, isError: hasErrorCreating }] = useCreatePlotMutation();
+
+    const searchParams = useSearchParams();
+    const pid = searchParams.get('pid');
 
     const handleInputChange = (index: number, field: keyof IPaymentTerms, value: string) => {
         const updatedValues = [...formValues];
@@ -27,11 +33,34 @@ export default function Page() {
     };
 
     const handleAddTerm = () => {
-        setFormValues([...formValues, { percentage: '', terms: '' }]);
+        setFormValues([...formValues, { percentage: '', term: '' }]);
     };
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         console.log('Submitted values:', formValues);
+        const { formData } = plot;
+        const completeData = {
+            ...formData,
+            paymentTerms: formValues
+        };
+
+        try {
+            if (pid) {
+                completeData.id = pid; // If pid exists, add it to the data\
+                console.log('completeeeeee: ', completeData);
+                const data = { ...completeData, sizeSqm: Number(completeData.sizeSqm) };
+                await updatePlot({ ...data }).unwrap();
+            }
+            if (!pid) {
+                await createPlot({ ...completeData }).unwrap();
+            }
+            // console.log('res: ', res);
+            dispatch(resetForm());
+            router.push('/plots');
+            // console.log({ completeData });
+        } catch (error) {
+            console.error('Submission failed:', error);
+        }
         // router.push('/plot');
     };
 
@@ -75,7 +104,7 @@ export default function Page() {
                             <Image src={'/images/percentage-square.png'} alt="percentage" width={20} height={20} />
                         </div>
 
-                        <Select value={term.terms} onValueChange={(value) => handleInputChange(index, 'terms', value)}>
+                        <Select value={term.term} onValueChange={(value) => handleInputChange(index, 'term', value)}>
                             <SelectTrigger className="w-full !py-6 cursor-pointer !h-max max-w-[480px] sm:min-w-[250px] relative">
                                 <SelectValue placeholder="Select Terms" />
                             </SelectTrigger>

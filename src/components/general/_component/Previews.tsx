@@ -1,9 +1,10 @@
 import PDFPreview from './pdfPreview';
 import Image from 'next/image';
 import { FileText } from 'lucide-react';
+import { getFileExtension } from '@packages/utils/fileProcessor';
 
 interface IPreviews {
-    file: File[];
+    file: File[] | string[];
     handleFileUpload: (e: React.ChangeEvent<HTMLInputElement>, documentType?: string, index?: number) => void;
     removeFile: (index: number, documentType?: string) => void;
     documentType: string;
@@ -13,8 +14,11 @@ export default function Previews({ file, handleFileUpload, removeFile, documentT
         <div className="flex flex-wrap gap-10 rounded-[5px] overflow-x-scroll">
             {file &&
                 file.map((property, index) => {
-                    const src = URL.createObjectURL(property);
-                    const isPDF = property.type === 'application/pdf';
+                    const isFile = property instanceof File;
+                    console.log({ isFile, property });
+                    const src = isFile ? URL.createObjectURL(property) : property; // remote URL or blob
+                    const isPDF = isFile && property.type === 'application/pdf';
+                    const isCloudinaryPDF = ['.pdf', '.txt', '.xlsx'].includes(getFileExtension(property));
 
                     return (
                         <div key={index} className="border-2 shrink-0 rounded-[5px] relative">
@@ -26,22 +30,12 @@ export default function Previews({ file, handleFileUpload, removeFile, documentT
                                 onChange={(e) => handleFileUpload(e, documentType, index)}
                             />
 
-                            {isPDF ? (
+                            {isPDF || isCloudinaryPDF ? (
                                 <PDFPreview file={src} />
                             ) : (
-                                <div className="border-2 shrink-0 rounded-[5px] relative">
-                                    {/* <FileText className="w-10 h-10 text-gray-500" /> */}
-                                    <Image
-                                        src={src}
-                                        alt=""
-                                        width={40}
-                                        height={30}
-                                        className="w-50 h-40 rounded-[5px]"
-                                    />
-                                </div>
+                                <Image src={src} alt="" width={40} height={30} className="w-50 h-40 rounded-[5px]" />
                             )}
 
-                            {/* Edit and Delete buttons remain the same */}
                             <label htmlFor={`fileUpdate${index}`}>
                                 <div className="bg-white flex justify-center items-center w-9 h-9 rounded-full absolute bottom-3 right-15 cursor-pointer">
                                     <Image src={'/images/edit.png'} width={20} height={20} alt="edit" />

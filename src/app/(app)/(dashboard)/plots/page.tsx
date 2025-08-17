@@ -9,53 +9,119 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/card';
 import { Label } from '@packages/label';
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Dropdown from '@llh/components/general/_component/dropdown';
+import { useRouter } from 'next/navigation';
+import { useFindAllPlotsQuery, useLazyGetPlotByQueryQuery } from '@llh/services/plot';
+import { IconLoader2 } from '@tabler/icons-react';
+import { clearLastQueryResponse, setLastQueryResponse } from '@llh/redux/slices/plot';
+import { useAppDispatch } from '@llh/redux/store';
 
 type statProp = {
     id: string;
     title: string;
-    total: string;
+    total: string | number | undefined;
+};
+
+type PlotQueryParams = {
+    phase: string;
+    district: string;
+    landUse: string;
+    density: string;
+    landPreference: string;
+    sizeSqm: number;
 };
 
 export type PropertyOption = {
     phase: string[];
     district: string[];
-    landuse: string[];
+    landUse: string[];
     density: string[];
-    preference: string[];
-    squaremeter: string[];
-    landPreference?: string[];
+    // preference: string[];
+    sizeSqm: number[];
+    landPreference: string[];
     lanSize?: string[];
 };
 
 export const propertyOptions: PropertyOption = {
     phase: ['Phase 1', 'Phase 2', 'Phase 3'],
     district: ['Community Hub', 'Lagoon Views', 'Ikoyi Central', 'Towns Greens', 'Crystal Core', 'Marina Creek'],
-    landuse: ['Office', 'Restaurant'],
+    landUse: ['Office', 'Restaurant'],
     density: ['High', 'Low', 'Medium'],
-    preference: ['Standard'],
-    squaremeter: ['625sqm']
+    landPreference: ['Standard', 'Exclusive'],
+    sizeSqm: [620, 300, 200, 900]
 };
 
-const plotStat: statProp[] = [
-    { id: '1', title: 'Availablle Plots', total: '1200' },
-    { id: '2', title: 'Sold Part', total: '2560' },
-    { id: '3', title: 'Sold Full', total: '500' }
-];
-
 export default function Page() {
-    const defaultValue = {
-        district: '',
+    // Fetch plots data
+    const {
+        data: plotsData,
+        isLoading,
+        isError
+    } = useFindAllPlotsQuery({
+        status: 'available'
+        // limit: 10,
+        // page: 1
+    });
+
+    const [trigger, { data, isLoading: isPlotLoading, isError: isPlotError, isFetching: isPlotFetching }] =
+        useLazyGetPlotByQueryQuery();
+    useEffect(() => {
+        if (data) {
+            setPlot(true);
+        }
+    }, [plotsData]);
+
+    const dispatch = useAppDispatch();
+
+    const [filters, setFilters] = useState<PlotQueryParams>({
         phase: '',
-        landuse: '',
+        district: '',
+        landUse: '',
         density: '',
-        preference: '',
-        sqauremeter: ''
-    };
-    const [formValue, setFormValue] = useState(defaultValue);
+        landPreference: '',
+        sizeSqm: 0
+    });
+    useEffect(() => {
+        const ready =
+            filters.phase &&
+            filters.district &&
+            filters.landUse &&
+            filters.density &&
+            filters.landPreference &&
+            filters.sizeSqm > 0;
+
+        if (!ready) return;
+        console.log({ filters }, 'completed');
+
+        (async () => {
+            console.log('before........', isPlotLoading, isPlotError);
+            const result = await trigger(filters);
+            console.log('after........', isPlotLoading, isPlotError);
+            if (result.data) {
+                dispatch(setLastQueryResponse(result.data as any));
+            } else if (result.error) {
+                dispatch(clearLastQueryResponse());
+            }
+        })();
+    }, [filters, trigger, dispatch]);
+
+    // Prepare stats
+    const plotStat: statProp[] = [
+        { id: '1', title: 'Available Plots', total: isError ? 'N/A' : (plotsData?.data.totalCount as number) || 0 },
+        { id: '2', title: 'Sold Part', total: isError ? 'N/A' : 0 },
+        { id: '3', title: 'Sold Full', total: isError ? 'N/A' : 0 }
+    ];
+
+    // const [formValue, setFormValue] = useState(defaultValue);
     // show the plot property if plot is added otherWise none
-    const [isPlot, setPlot] = useState(true);
+    const [isPlot, setPlot] = useState(false);
+    const router = useRouter();
+
+    const handleCreatePlot = () => {
+        console.log('.......');
+        router.push('/plots/add/step-1');
+    };
 
     return (
         <div className="bg-Green_primary-100/10">
@@ -66,7 +132,6 @@ export default function Page() {
                     <Calendar22 showIcon={true} className="" htmlFor="" placeholder="Date" />
                 </div>
             </section>
-
             <section className="grid mt-6  grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {plotStat.map((stat) => {
                     return (
@@ -76,63 +141,101 @@ export default function Page() {
                                     <CardTitle className="text-sm">{stat.title}</CardTitle>
                                 </CardHeader>
                                 <CardContent>
-                                    <div className="text-2xl font-bold">{stat.total}</div>
+                                    <div className="text-2xl font-bold">
+                                        {isLoading ? (
+                                            <IconLoader2 className="mr-2 h-10 w-10 animate-spin" />
+                                        ) : (
+                                            stat.total
+                                        )}
+                                    </div>
                                 </CardContent>
                             </Card>
                         </div>
                     );
                 })}
             </section>
-
             {/* Select property info section */}
-
             <section>
                 {/* button  */}
                 <div className="w-full flex justify-end my-8">
                     <button
                         className=" bg-Green_primary h-[40px] px-5 text-white text-[16px] rounded-[8px] hover:opacity-80 cursor-pointer"
-                        form="add-new-plot"
-                        type="submit"
+                        // form="add-new-plot"
+                        onClick={handleCreatePlot}
                     >
                         Add New Plots
                     </button>
                 </div>
 
                 <Form id="add-new-plot" action="/plot/plot-2">
-                    <div hidden>
-                        <input type="text" name="phase" value={formValue.phase} onChange={() => {}} />
-                        <input type="text" name="district" value={formValue.district} onChange={() => {}} />
-                        <input type="text" name="land-use" value={formValue.landuse} onChange={() => {}} />
-                        <input type="text" name="density" value={formValue.density} onChange={() => {}} />
-                        <input type="text" name="preference" value={formValue.preference} onChange={() => {}} />
-                        <input type="text" name="square-meter" value={formValue.sqauremeter} onChange={() => {}} />
-                    </div>
-
                     <div className="grid gap-5 grid-cols-2 sm:flex sm:gap-1 sm:justify-start  sm:gap-x-4 gap-y-2 sm:flex-wrap">
-                        <Dropdown property={propertyOptions} />
+                        <Dropdown
+                            propertyKey="phase"
+                            options={propertyOptions.phase}
+                            filters={filters}
+                            onFiltersChange={setFilters}
+                        />
+                        <Dropdown
+                            propertyKey="district"
+                            options={propertyOptions.district}
+                            filters={filters}
+                            onFiltersChange={setFilters}
+                        />
+                        <Dropdown
+                            propertyKey="landUse"
+                            options={propertyOptions.landUse}
+                            filters={filters}
+                            onFiltersChange={setFilters}
+                        />
+                        <Dropdown
+                            propertyKey="density"
+                            options={propertyOptions.density}
+                            filters={filters}
+                            onFiltersChange={setFilters}
+                        />
+                        <Dropdown
+                            propertyKey="landPreference"
+                            options={propertyOptions.landPreference}
+                            filters={filters}
+                            onFiltersChange={setFilters}
+                        />
+                        <Dropdown
+                            propertyKey="sizeSqm"
+                            options={propertyOptions.sizeSqm} // numbers are fine; component stringifies
+                            filters={filters}
+                            onFiltersChange={setFilters}
+                        />
                     </div>
                 </Form>
             </section>
-
-            {/* no post */}
-            {!isPlot && (
-                <div className="w-full flex flex-col justify-center items-center mx-auto my-[100px]">
-                    <Image src={'/images/group-33.png'} alt="" width={100} height={100} />
-                    <p className="font-semibold text-[24px]">No Plots Yet</p>
-                    <p className="text-[16px] text-[rgba(41,45,50,1)] leading-9">
-                        Click the button below to start adding plots.
-                    </p>
-                    <button
-                        className=" bg-Green_primary h-[40px] px-5 mt-1 text-white text-[16px] rounded-[8px] cursor-pointer hover:opacity-80"
-                        form="add-new-plot"
-                        type="submit"
-                    >
-                        Add New Plots
-                    </button>
-                </div>
-            )}
-
-            {isPlot && <DisplayPlot src={'/images/property-big.png'} />}
+            <section className={`${isPlotFetching || isPlotLoading ? 'flex justify-center' : ''} border `}>
+                {/* no post */}
+                {isPlotFetching || isPlotLoading ? (
+                    <IconLoader2 className="mr-2 h-10 w-10 animate-spin" />
+                ) : !isPlotError &&
+                  filters.density &&
+                  filters.district &&
+                  filters.landUse &&
+                  filters.sizeSqm &&
+                  filters.landPreference &&
+                  filters.phase ? (
+                    <DisplayPlot src={'/images/property-big.png'} />
+                ) : (
+                    <div className="w-full flex flex-col justify-center items-center mx-auto my-[100px]">
+                        <Image src={'/images/group-33.png'} alt="" width={100} height={100} />
+                        <p className="font-semibold text-[24px]">No Plots Yet</p>
+                        <p className="text-[16px] text-[rgba(41,45,50,1)] leading-9">
+                            Click the button below to start adding plots.
+                        </p>
+                        <button
+                            className=" bg-Green_primary h-[40px] px-5 mt-1 text-white text-[16px] rounded-[8px] cursor-pointer hover:opacity-80"
+                            onClick={handleCreatePlot}
+                        >
+                            Add New Plots
+                        </button>
+                    </div>
+                )}
+            </section>
         </div>
     );
 }

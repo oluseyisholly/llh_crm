@@ -1,17 +1,22 @@
 'use client';
 
-import BackButton from '@llh/components/general/backbutton';
-import { useRouter } from 'next/navigation';
-import Image from 'next/image';
-import { useState } from 'react';
-import { FileText } from 'lucide-react';
-import PDFPreview from '@llh/components/general/_component/pdfPreview';
 import Previews from '@llh/components/general/_component/Previews';
+import BackButton from '@llh/components/general/backbutton';
+import { updateFormData } from '@llh/redux/slices/plot';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { deleteFiles, processFiles, uploadMany } from '@packages/utils/fileProcessor';
+import Image from 'next/image';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useState } from 'react';
 
 export default function Page() {
-    const [file, setFile] = useState<File[]>([]);
-    const [privateFile, setPrivateFile] = useState<File[]>([]);
+    const { plot } = useAppSelector((state) => state);
+    const [file, setFile] = useState<File[] | string[]>(plot.formData.publicDocuments || []);
+    const [privateFile, setPrivateFile] = useState<File[] | string[]>(plot.formData.offerDocuments || []);
     const router = useRouter();
+    const dispatch = useAppDispatch();
+    const searchParams = useSearchParams();
+    const pid = searchParams.get('pid');
 
     const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>, documentType?: string, index?: number) => {
         console.log({ file });
@@ -24,22 +29,54 @@ export default function Page() {
 
             const updateFn = documentType === 'public' ? setFile : setPrivateFile;
 
-            updateFn((prev) => {
+            updateFn((prev: any) => {
                 const updated = [...prev];
                 updated[index] = fileArray[0];
                 return updated;
             });
         } else {
             const updateFn = documentType === 'public' ? setFile : setPrivateFile;
-            updateFn((prev) => [...prev, ...fileArray]);
+            updateFn((prev: any) => [...prev, ...fileArray]);
         }
     };
 
     const removeFile = (index: number, documentType?: string) => {
-        const remainingFiles = file.filter((el) => el !== file[index]);
+        const remainingFiles = file.filter((el) => el !== file[index]) as File[];
         const updateFn = documentType === 'public' ? setFile : setPrivateFile;
 
         updateFn([...remainingFiles]);
+    };
+
+    const handleContinue = async () => {
+        const publicFinal = await processFiles({
+            currentFiles: file,
+            previousUrls: (plot.formData.publicDocuments as string[]) || [],
+            uploadMany, // assuming this is available in scope
+            onDelete: async (deletedUrls) => {
+                console.log('Deleted URLs:', deletedUrls);
+                return await deleteFiles(deletedUrls);
+            }
+        });
+
+        const privateFinal = await processFiles({
+            currentFiles: privateFile,
+            previousUrls: (plot.formData.offerDocuments as string[]) || [],
+            uploadMany,
+            onDelete: async (deletedUrls) => {
+                console.log('Deleted URLs:', deletedUrls);
+                return await deleteFiles(deletedUrls);
+            }
+        });
+
+        // Save to Redux
+        dispatch(
+            updateFormData({
+                publicDocuments: publicFinal,
+                offerDocuments: privateFinal
+            })
+        );
+
+        pid ? router.push(`/plots/update/step-4?pid=${pid}`) : router.push('/plots/add/step-4');
     };
 
     return (
@@ -48,7 +85,6 @@ export default function Page() {
             <div className="my-9">
                 <p className="text-[12px] font-semibold">3/ 4: Plot informations</p>
             </div>
-            {/* <input id="fileInput" hidden type="file" accept="pdf" multiple onChange={() => {}} /> */}
 
             {/* Public document container */}
             <p>Public documents</p>
@@ -108,9 +144,7 @@ export default function Page() {
             </div>
             <div>
                 <button
-                    onClick={() => {
-                        router.push('/plots/plot-5');
-                    }}
+                    onClick={handleContinue}
                     className="w-40 hover:opacity-80 cursor-pointer bg-Green_primary text-[18px] py-2 mt-20 rounded-[5px] text-white"
                 >
                     Continue

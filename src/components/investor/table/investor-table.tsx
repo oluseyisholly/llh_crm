@@ -1,7 +1,7 @@
 'use client';
 
 import { Dict } from '@packages/types';
-import { memo, useCallback, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { InvestorTableToolbar } from './investor-table-toolbar';
 import {
     ColumnFiltersState,
@@ -19,6 +19,7 @@ import {
 import { investorTableColumns } from './investor-table-columns';
 import { DataTable, DataTablePagination } from '@llh/components/_shared';
 import { Skeleton } from '@packages/ui';
+import { IconLoader2 } from '@tabler/icons-react';
 
 type investorType = {
     id: string;
@@ -133,6 +134,9 @@ export const InvestorTable = memo(function InvestorTable({
     const [sorting, setSorting] = useState<SortingState>([]);
     const [globalFilter, setGlobalFilter] = useState('');
 
+    useEffect(() => {
+        console.log('isLoading: ', isLoading);
+    });
     // Memoize the global filter function
     const globalFilterFn = useCallback((row: Row<Dict>, _columnId: string, filterValue: string) => {
         const search = filterValue.toLowerCase();
@@ -183,8 +187,13 @@ export const InvestorTable = memo(function InvestorTable({
                 <InvestorTableToolbar table={table} onAddInvestorClick={onAddInvestor} />
             </section>
 
-            <section aria-label="Investor data table">
-                {isLoading ? <Skeleton /> : <DataTable table={table} onClick={onViewInvestorDetails} />}
+            <section aria-label="Investor data table" className={`${isLoading ? 'flex justify-center' : ''}`}>
+                {isLoading ? (
+                    <IconLoader2 className="mr-2  h-10 w-10 animate-spin" />
+                ) : (
+                    <DataTable table={table} onClick={onViewInvestorDetails} />
+                )}
+                {/* {isLoading ? <Skeleton /> : <DataTable table={table} onClick={onViewInvestorDetails} />} */}
             </section>
 
             <section aria-label="Pagination">

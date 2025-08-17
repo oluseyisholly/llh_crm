@@ -13,35 +13,37 @@ export function Calendar22({
     onValueChange,
     placeholder,
     showIcon,
-    open: externalOpen, // New prop
-    onOpenChange: externalOnOpenChange // New prop
+    open: externalOpen,
+    onOpenChange: externalOnOpenChange,
+    value // ✅ new
 }: Readonly<{
     className: string;
     htmlFor: string;
     onValueChange?: (value: Date | undefined) => void;
     placeholder: string;
     showIcon: boolean;
-    open?: boolean; // New prop
-    onOpenChange?: (open: boolean) => void; // New prop
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    value?: Date | undefined; // ✅ new
 }>) {
     const [internalOpen, setInternalOpen] = React.useState(false);
-    const [date, setDate] = React.useState<Date | undefined>(undefined);
+    const [internalDate, setInternalDate] = React.useState<Date | undefined>(undefined);
 
-    // Use externalOpen if provided, otherwise use internal state
+    // Use controlled value if provided, else fall back to internal
+    const date = value !== undefined ? value : internalDate;
+
     const isOpen = externalOpen !== undefined ? externalOpen : internalOpen;
     const handleOpenChange = externalOnOpenChange || setInternalOpen;
 
     const handleSelect = (selectedDate: Date | undefined) => {
-        setDate(selectedDate);
+        setInternalDate(selectedDate); // keep internal updated too
         handleOpenChange(false);
-        if (onValueChange) {
-            onValueChange(selectedDate);
-        }
+        onValueChange?.(selectedDate);
     };
 
     return (
         <div className="flex flex-col">
-            <Label htmlFor={htmlFor} className=""></Label>
+            <Label htmlFor={htmlFor}></Label>
             <Popover open={isOpen} onOpenChange={handleOpenChange}>
                 <PopoverTrigger asChild>
                     <Button
@@ -49,7 +51,7 @@ export function Calendar22({
                         id="date"
                         className={`text-left font-normal w-30 py-5 border border-[#EDEFF3] flex justify-between ${className}`}
                     >
-                        {date ? date.toLocaleDateString() : `${placeholder}`}
+                        {date ? date.toLocaleDateString() : placeholder}
                         {showIcon && <ChevronDownIcon />}
                     </Button>
                 </PopoverTrigger>

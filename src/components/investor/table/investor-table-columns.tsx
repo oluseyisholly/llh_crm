@@ -10,7 +10,7 @@ export const investorTableColumns = (
     onViewDetails?: (investor) => void
 ): ColumnDef<Dict>[] => [
     {
-        accessorKey: 'name',
+        accessorKey: 'investorName',
         header: ({ column }) => <DataTableColumnHeader column={column} title="Investor name" />,
         enableSorting: true,
         cell: ({ row }) => {
@@ -26,9 +26,9 @@ export const investorTableColumns = (
                             onViewDetails?.(investor);
                         }
                     }}
-                    aria-label={`View details for ${row.getValue('name')}`}
+                    aria-label={`View details for ${row.getValue('investorName')}`}
                 >
-                    {row.getValue('name')}
+                    {row.getValue('investorName')}
                 </button>
             );
         },
@@ -43,31 +43,33 @@ export const investorTableColumns = (
             String(row.getValue(columnId)).toLowerCase().includes(filterValue.toLowerCase())
     },
     {
-        accessorKey: 'phone',
+        accessorKey: 'phoneNumber',
         header: ({ column }) => <DataTableColumnHeader column={column} title="Phone number" />,
         enableSorting: true
     },
     {
-        accessorKey: 'date',
+        accessorKey: 'createdAt',
         header: ({ column }) => <DataTableColumnHeader column={column} title="Date Added" />,
         enableSorting: true,
-        cell: ({ row }) => <div>{moment(row.getValue('date')).format('LLL')}</div>
+        cell: ({ row }) => <div>{moment(row.getValue('createdAt')).format('LLL')}</div>
     },
     {
-        accessorKey: 'agent',
+        accessorKey: 'agentName',
         header: ({ column }) => <DataTableColumnHeader column={column} title="Agent" />,
         enableSorting: true,
-        cell: ({ row }) => <div>{row.getValue('agent')}</div>
+        cell: ({ row }) => <div>{row.getValue('agentName')}</div>
     },
     {
-        accessorKey: 'status',
+        accessorKey: 'paymentStatus',
         header: ({ column }) => <DataTableColumnHeader column={column} title="Status" />,
         enableSorting: true,
         cell: ({ row }) => {
             return (
                 <div className="flex rounded-[50px] gap-1 px-2  py-[2px] justify-between items-center bg-[rgba(201,216,255,1)]">
                     <div className="w-[5px] h-[5px] rounded-full bg-[rgba(73,95,153,1)]"></div>
-                    <div className="text-[rgba(73,95,153,1)] text-[10px] leading-[20px]">{row.getValue('status')}</div>
+                    <div className="text-[rgba(73,95,153,1)] text-[10px] leading-[20px]">
+                        {row.getValue('paymentStatus')}
+                    </div>
                 </div>
             );
             //     const status = row.getValue('status');
