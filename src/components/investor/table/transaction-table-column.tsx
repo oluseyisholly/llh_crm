@@ -51,7 +51,7 @@ export const TransactionTableColumns = (
         accessorKey: 'amount',
         header: ({ column }) => <DataTableColumnHeader column={column} title="Amount" />,
         enableSorting: true,
-        cell: ({ row }) => <div>{moment(row.getValue('amount')).format('LLL')}</div>
+        cell: ({ row }) => <div>{row.getValue('amount')}</div>
     },
     {
         accessorKey: 'plotSize',

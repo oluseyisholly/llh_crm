@@ -34,14 +34,22 @@ const prettyLabel: Record<PropertyKey, string> = {
 type DropdownProps = {
     propertyKey: PropertyKey;
     options: Array<string | number>;
+    currentPlotData: string | number;
     filters: PlotQueryParams;
     onFiltersChange: (next: PlotQueryParams) => void; // typically parent setFilters
     disabled?: boolean;
 };
 
-export default function Dropdown({ propertyKey, options, filters, onFiltersChange, disabled }: DropdownProps) {
+export default function Dropdown({
+    propertyKey,
+    options,
+    filters,
+    onFiltersChange,
+    disabled,
+    currentPlotData
+}: DropdownProps) {
     const qKey = queryKeyMap[propertyKey];
-
+    // console.log({ currentPlotData });
     // Current value as string for shadcn <Select>
     const currentStr = useMemo(() => {
         const v = filters[qKey] as unknown as string | number;
@@ -55,7 +63,7 @@ export default function Dropdown({ propertyKey, options, filters, onFiltersChang
 
             <Select
                 disabled={disabled}
-                value={currentStr || undefined}
+                value={String(currentPlotData) || currentStr || undefined}
                 onValueChange={(value) => {
                     const nextVal = propertyKey === 'sizeSqm' ? Number(value) : value;
                     onFiltersChange({

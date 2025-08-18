@@ -15,7 +15,8 @@ import { useRouter } from 'next/navigation';
 import { useFindAllPlotsQuery, useLazyGetPlotByQueryQuery } from '@llh/services/plot';
 import { IconLoader2 } from '@tabler/icons-react';
 import { clearLastQueryResponse, setLastQueryResponse } from '@llh/redux/slices/plot';
-import { useAppDispatch } from '@llh/redux/store';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 
 type statProp = {
     id: string;
@@ -72,6 +73,8 @@ export default function Page() {
         }
     }, [plotsData]);
 
+    const currentPlotData = useAppSelector((state) => state.plot.lastResponse?.data) as PlotNameSpace.Plot;
+
     const dispatch = useAppDispatch();
 
     const [filters, setFilters] = useState<PlotQueryParams>({
@@ -82,6 +85,7 @@ export default function Page() {
         landPreference: '',
         sizeSqm: 0
     });
+
     useEffect(() => {
         const ready =
             filters.phase &&
@@ -91,13 +95,29 @@ export default function Page() {
             filters.landPreference &&
             filters.sizeSqm > 0;
 
-        if (!ready) return;
+        const plotData = {
+            phase: currentPlotData?.phase || '',
+            district: currentPlotData?.district || '',
+            landUse: currentPlotData?.landUse || '',
+            density: currentPlotData?.density || '',
+            landPreference: currentPlotData?.landPreference || '',
+            sizeSqm: currentPlotData?.sizeSqm as number
+        };
+
+        const hasAllValues = Object.values(plotData).every((value) => !!value);
+        console.log({ hasAllValues, ready });
+
+        if (!hasAllValues && !ready) return;
         console.log({ filters }, 'completed');
 
         (async () => {
-            console.log('before........', isPlotLoading, isPlotError);
-            const result = await trigger(filters);
-            console.log('after........', isPlotLoading, isPlotError);
+            const queryPayload = ready ? filters : plotData;
+            if (hasAllValues && !ready) {
+                setFilters(plotData);
+            }
+
+            const result = await trigger(queryPayload);
+
             if (result.data) {
                 dispatch(setLastQueryResponse(result.data as any));
             } else if (result.error) {
@@ -174,36 +194,44 @@ export default function Page() {
                             options={propertyOptions.phase}
                             filters={filters}
                             onFiltersChange={setFilters}
+                            currentPlotData={currentPlotData?.phase || ''}
                         />
                         <Dropdown
                             propertyKey="district"
                             options={propertyOptions.district}
                             filters={filters}
                             onFiltersChange={setFilters}
+                            currentPlotData={currentPlotData?.district || ''}
                         />
                         <Dropdown
                             propertyKey="landUse"
                             options={propertyOptions.landUse}
                             filters={filters}
                             onFiltersChange={setFilters}
+                            currentPlotData={currentPlotData?.landUse || ''}
                         />
                         <Dropdown
                             propertyKey="density"
                             options={propertyOptions.density}
                             filters={filters}
                             onFiltersChange={setFilters}
+                            currentPlotData={currentPlotData?.density || ''}
                         />
                         <Dropdown
                             propertyKey="landPreference"
                             options={propertyOptions.landPreference}
                             filters={filters}
                             onFiltersChange={setFilters}
+                            currentPlotData={currentPlotData?.landPreference || ''}
                         />
                         <Dropdown
                             propertyKey="sizeSqm"
                             options={propertyOptions.sizeSqm} // numbers are fine; component stringifies
                             filters={filters}
                             onFiltersChange={setFilters}
+                            currentPlotData={
+                                currentPlotData?.sizeSqm ? String(Math.floor(Number(currentPlotData.sizeSqm))) : ''
+                            }
                         />
                     </div>
                 </Form>

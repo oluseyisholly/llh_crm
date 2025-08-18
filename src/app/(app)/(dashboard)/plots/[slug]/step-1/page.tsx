@@ -25,7 +25,7 @@ const modifiedPropertyOption: ModifiedPropertyOption = {
     district: ['Community Hub', 'Lagoon Views', 'Ikoyi Central', 'Towns Greens', 'Crystal Core', 'Marina Creek'],
     landUse: ['Office', 'Restaurant'],
     density: ['High', 'Low', 'Medium'],
-    landPreference: ['Standard']
+    landPreference: ['Standard', 'Exclusive']
 };
 
 const dates: string[] = ['Reclaimation Start Date', 'Completion', 'Construction Permissible from'];
@@ -38,7 +38,7 @@ export default function Page() {
 
     const savedFormValues = useAppSelector((state) => state.plot.formData);
     const plotToBeUpdatedValues = useAppSelector((state) => state.plot.lastResponse?.data) as PlotNameSpace.Plot;
-
+    const currentPlotData = pid ? plotToBeUpdatedValues : savedFormValues;
     const [openCalendarIndex, setOpenCalendarIndex] = useState<number | null>(null);
 
     const [formValue, setFormValue] = useState<PlotNameSpace.Plot>({
@@ -61,7 +61,7 @@ export default function Page() {
         paymentTerms: []
     });
 
-    // 🟢 Always merge DB values + Redux values (Redux overrides)
+    //Always merge DB values + Redux values (Redux overrides)
     useEffect(() => {
         if (pid && plotToBeUpdatedValues) {
             setFormValue({ ...plotToBeUpdatedValues, ...savedFormValues });
@@ -86,7 +86,11 @@ export default function Page() {
 
     return (
         <div className="px-10">
-            <BackButton isArrow={true} title="Add New Plots" isBadge={false} />
+            <BackButton
+                isArrow={true}
+                title={pid ? `Update ${currentPlotData.phase}, ${currentPlotData.district} Plot` : 'Add New Plot'}
+                isBadge={false}
+            />
 
             <div className="mt-9">
                 <p className="text-[12px] font-semibold">1 / 4: Plot informations</p>
@@ -102,7 +106,7 @@ export default function Page() {
                         {Object.keys(modifiedPropertyOption).map((prop, i) => (
                             <Select
                                 key={i}
-                                value={formValue[prop]}
+                                value={formValue[prop] || currentPlotData[prop]}
                                 onValueChange={(value) => setFormValue({ ...formValue, [prop]: value })}
                             >
                                 <SelectTrigger className="w-full py-[23px]">
@@ -133,15 +137,16 @@ export default function Page() {
 
                         {/* land size */}
                         <Input
-                            value={formValue.sizeSqm ?? ''}
+                            value={formValue.sizeSqm || currentPlotData.sizeSqm || ''}
                             onChange={(e) => setFormValue({ ...formValue, sizeSqm: Number(e.target.value) })}
                             className="w-full py-[23px] placeholder:text-[#979da6]"
                             placeholder="Land Size in sqm"
+                            type="number"
                         />
 
                         {/* number of plots */}
                         <Input
-                            value={formValue.numberOfPlots ?? ''}
+                            value={formValue.numberOfPlots || currentPlotData.numberOfPlots || ''}
                             onChange={(e) =>
                                 setFormValue({
                                     ...formValue,
@@ -155,7 +160,7 @@ export default function Page() {
 
                         {/* price of plots */}
                         <Input
-                            value={formValue.pricePerPlot ?? ''}
+                            value={formValue.pricePerPlot || currentPlotData.pricePerPlot || ''}
                             onChange={(e) =>
                                 setFormValue({
                                     ...formValue,
@@ -164,6 +169,7 @@ export default function Page() {
                             }
                             className="w-full py-[23px] placeholder:text-[#979da6]"
                             placeholder="Price per Plot"
+                            type="number"
                         />
                     </div>
 
@@ -193,7 +199,13 @@ export default function Page() {
                                     <Calendar22
                                         showIcon={false}
                                         onValueChange={(selectedDate) => handleDates(selectedDate, field)}
-                                        value={formValue[field] ? new Date(formValue[field] as string) : undefined}
+                                        value={
+                                            formValue[field]
+                                                ? new Date(formValue[field] as string)
+                                                : currentPlotData[field]
+                                                ? new Date(currentPlotData[field] as string)
+                                                : undefined
+                                        }
                                         htmlFor=""
                                         placeholder={property}
                                         className="py-[22px] justify-start border-none shadow-none hover:!bg-transparent"
@@ -207,7 +219,7 @@ export default function Page() {
                         })}
 
                         <Textarea
-                            value={formValue.description}
+                            value={formValue.description || currentPlotData.description}
                             onChange={(e) => setFormValue({ ...formValue, description: e.target.value })}
                             className="resize-none h-[100px] sm:row-span-7 placeholder:text-[#979da6]"
                             placeholder="Description"
