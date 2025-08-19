@@ -14,6 +14,22 @@ export namespace InvestorNameSpace {
         meta: Dict | null;
     }
 
+    export interface InvestorKYC extends AppObject {
+        status: string;
+        bvn: string;
+        nin: string;
+        photo: string;
+        investor: string;
+        address: string;
+        documents: {
+            url: string;
+            name: string;
+            type: string;
+        };
+        nextOfKin: Dict | null;
+        meta: Dict | null;
+    }
+
     export interface InvestorRequest extends ApiRequest {
         payload?: {
             id?: string;

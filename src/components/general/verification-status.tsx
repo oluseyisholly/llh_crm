@@ -2,6 +2,7 @@ export type Verification =
   | "verified"
   | "unverified"
   | "Pending"
+  | 'pending'
   | "Received"
   | "Failed"
   | "Part-Paid";

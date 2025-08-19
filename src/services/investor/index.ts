@@ -2,11 +2,11 @@ import { api } from '@llh/_shared/api/app.api';
 import { ADMIN_URLS, DELETE, POST, PUT } from '@llh/_shared/constant';
 import { ApiResponse, QueryArgs } from '@llh/_shared/namespace';
 import { FetchArgs } from '@reduxjs/toolkit/query';
-import { investorTag } from '../tags';
+import { investorKYCTag, investorTag } from '../tags';
 import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
 import { Dict } from '@packages/types';
 
-const INVESTOR_URL = ADMIN_URLS.INVESTOR;
+const { INVESTOR: INVESTOR_URL, KYC: KYC_URL } = ADMIN_URLS;
 
 export const investorApi = api.injectEndpoints({
     endpoints: (builder) => ({
@@ -24,6 +24,13 @@ export const investorApi = api.injectEndpoints({
                 params: population ? { population } : {}
             }),
             providesTags: [investorTag]
+        }),
+        getInvestorKYC: builder.query<ApiResponse<InvestorNameSpace.InvestorKYC>, QueryArgs>({
+            query: ({ filter }) => ({
+                url: `${KYC_URL.index}`,
+                params: { ...filter }
+            }),
+            providesTags: [investorKYCTag]
         }),
 
         createInvestor: builder.mutation<ApiResponse<InvestorNameSpace.Investor>, InvestorNameSpace.InvestorRequest>({
@@ -63,7 +70,8 @@ export const {
     useFindAllInvestorsQuery,
     useLazyFindAllInvestorsQuery,
     useLazyGetInvestorQuery,
+    useLazyGetInvestorKYCQuery,
     useUpdateInvestorMutation,
     useDeleteInvestorMutation,
-    endpoints: { createInvestor, findAllInvestors, getInvestor, updateInvestor, deleteInvestor }
+    endpoints: { createInvestor, findAllInvestors, getInvestor, updateInvestor, deleteInvestor, getInvestorKYC }
 } = investorApi;

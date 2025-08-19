@@ -2,5 +2,6 @@
 export const loggedInUserTag = 'logged_in_user';
 export const roleTag = 'role-tag';
 export const investorTag = 'investor-tag';
+export const investorKYCTag = 'investor-kyc-tag';
 
 export default [loggedInUserTag, roleTag, investorTag];

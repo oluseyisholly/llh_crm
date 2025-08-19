@@ -30,7 +30,7 @@ export function InvestorTableToolbar<TData>({ table, onAddInvestorClick }: DataT
                     aria-label="Search users by name, email, or other attributes"
                 />
 
-                <div className="flex items-center w-full gap-2 sm:w-auto" role="group" aria-label="Filter controls">
+                <div className="flex items-center w-full gap-2 h-11 sm:w-auto" role="group" aria-label="Filter controls">
                     {investorFilters.map((filter: InvestorFilter) => {
                         const column = table.getColumn(filter.columnKey);
                         const value = column?.getFilterValue() as string;
@@ -41,14 +41,14 @@ export function InvestorTableToolbar<TData>({ table, onAddInvestorClick }: DataT
                                     <Button
                                         variant="outline"
                                         size="sm"
-                                        className="h-8 border-dashed"
+                                        className="w-[100px] border-dashed h-11"
                                         aria-label={
                                             value
                                                 ? `Filter by ${filter.label}: ${value}. Click to change.`
                                                 : `Filter by ${filter.label}`
                                         }
                                     >
-                                        <FunnelIcon className="w-3 h-3" aria-hidden="true" />
+                                        <FunnelIcon className="w-3 h-3 mr-2" aria-hidden="true" />
                                         {value ? `${filter.label}: ${value}` : filter.label}
                                     </Button>
                                 </DropdownMenuTrigger>
