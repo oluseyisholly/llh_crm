@@ -1,6 +1,6 @@
 /** @format */
 
-import { NavLink } from '@llh/types/types';
+import { NavLink, PropertyOption, StatProp } from '@llh/types/types';
 import { Home, Users, Map, Wallet, UserCheck, BarChart, FileText, Settings } from 'lucide-react';
 
 export const navigationOptions: NavLink[] = [
@@ -338,4 +338,21 @@ export const cities = [
     'Taraba',
     'Yobe',
     'Zamfara'
+];
+
+
+
+export const propertyOptions: PropertyOption = {
+    district: ['Community Hub', 'Lagoon Views', 'Ikoyi Central', 'Towns Greens', 'Crystal Core', 'Marina Creek'],
+    phase: ['Phase 1', 'Phase 2', 'Phase 3'],
+    landuse: ['Office', 'Restaurant'],
+    density: ['High', 'Low', 'Medium'],
+    preference: ['Standard'],
+    squaremeter: ['625sqm']
+};
+
+export const plotStat: StatProp[] = [
+    { id: '1', title: 'Available Plots', total: '1200' },
+    { id: '2', title: 'Sold Part', total: '2560' },
+    { id: '3', title: 'Sold Full', total: '500' }
 ];

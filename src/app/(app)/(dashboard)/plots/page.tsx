@@ -21,50 +21,7 @@ import {
 } from "@packages/card";
 import { Label } from "@packages/label";
 import { useState } from "react";
-
-type statProp = {
-  id: string;
-  title: string;
-  total: string;
-};
-
-type PropertyOption = {
-  district: [
-    "Community Hub",
-    "Lagoon Views",
-    "Ikoyi Central",
-    "Towns Greens",
-    "Crystal Core",
-    "Marina Creek"
-  ];
-  phase: ["Phase 1", "Phase 2", "Phase 3"];
-  landuse: ["Office", "Restaurant"];
-  density: ["High", "Low", "Medium"];
-  preference: ["Standard"];
-  squaremeter: ["625sqm"];
-};
-
-export const propertyOptions: PropertyOption = {
-  district: [
-    "Community Hub",
-    "Lagoon Views",
-    "Ikoyi Central",
-    "Towns Greens",
-    "Crystal Core",
-    "Marina Creek",
-  ],
-  phase: ["Phase 1", "Phase 2", "Phase 3"],
-  landuse: ["Office", "Restaurant"],
-  density: ["High", "Low", "Medium"],
-  preference: ["Standard"],
-  squaremeter: ["625sqm"],
-};
-
-const plotStat: statProp[] = [
-  { id: "1", title: "Available Plots", total: "1200" },
-  { id: "2", title: "Sold Part", total: "2560" },
-  { id: "3", title: "Sold Full", total: "500" },
-];
+import { plotStat, propertyOptions } from "@llh/_shared/mockdata";
 
 export default function Page() {
   const defaultValue = {
@@ -76,13 +33,13 @@ export default function Page() {
     sqauremeter: "",
   };
   const [formValue, setFormValue] = useState(defaultValue);
-  // show the plot property if plot is added otherWise none
+  
   const [isPlot, setPlot] = useState(true);
 
   return (
     <div className="bg-Green_primary-100/10">
-      <section className="flex justify-between items-center">
-        <h1 className="font-semibold text-2xl">Investors</h1>
+      <section className="flex items-center justify-between">
+        <h1 className="text-2xl font-semibold">Investors</h1>
         <div className="flex items-center gap-x-3">
           <SearchInput
             className="w-60"
@@ -90,14 +47,14 @@ export default function Page() {
             onChange={() => {}}
             value=""
           />
-          <Calendar22 showIcon={true} className="w-32 flex justify-between" htmlFor="" placeholder="Date" />
+          <Calendar22 showIcon={true} className="flex justify-between w-32" htmlFor="" placeholder="Date" />
         </div>
       </section>
 
-      <section className="grid mt-6  grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <section className="grid grid-cols-1 gap-4 mt-6 sm:grid-cols-2 lg:grid-cols-4">
         {plotStat.map((stat) => {
           return (
-            <div key={stat.id} className="rounded-xl border-gray-100">
+            <div key={stat.id} className="border-gray-100 rounded-xl">
               <Card className="">
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                   <CardTitle className="text-sm">{stat.title}</CardTitle>
@@ -111,11 +68,8 @@ export default function Page() {
         })}
       </section>
 
-      {/* Select property info section */}
-
       <section>
-        {/* button  */}
-        <div className="w-full flex justify-end my-8">
+        <div className="flex justify-end w-full my-8">
           <button
             className=" bg-Green_primary h-[40px] px-5 text-white text-[16px] rounded-[8px] hover:opacity-80 cursor-pointer"
             form="add-new-plot"
@@ -165,7 +119,7 @@ export default function Page() {
             />
           </div>
 
-          <div className="grid gap-5 grid-cols-2 sm:flex sm:gap-1 sm:justify-center  sm:gap-x-4 gap-y-2 sm:flex-wrap">
+          <div className="grid grid-cols-2 gap-5 sm:flex sm:gap-1 sm:justify-center sm:gap-x-4 gap-y-2 sm:flex-wrap">
             {/* PHASE */}
             <div className="grid gap-2">
               {" "}

@@ -1,9 +1,8 @@
 /** @format */
 "use client";
 import SearchInput from "@llh/components/search-input";
+import { DatePicker } from "@packages/date-picker";
 import React from "react";
-import { DatePicker } from "../../../../../packages/date-picker";
-import { InvestorsDashboard } from "@llh/app/(app)/(dashboard)/home/components/investor-table";
 
 const HomePage = () => {
   return (
@@ -20,7 +19,7 @@ const HomePage = () => {
           <DatePicker setDate={() => {}} placeholder="Date" />
         </div>
       </section>
-      <InvestorsDashboard />
+      <span>Home Page</span>
     </div>
   );
 };

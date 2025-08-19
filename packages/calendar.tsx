@@ -58,10 +58,10 @@ const Calendar = ({
         day_hidden: "invisible",
         ...classNames,
       }}
-      components={{
-        IconLeft: ({}) => <ChevronLeftIcon className="w-4 h-4" />,
-        IconRight: ({}) => <ChevronRightIcon className="w-4 h-4" />,
-      }}
+      // components={{
+      //   IconLeft: ({}) => <ChevronLeftIcon className="w-4 h-4" />,
+      //   IconRight: ({}) => <ChevronRightIcon className="w-4 h-4" />,
+      // }}
       {...props}
     />
   );
