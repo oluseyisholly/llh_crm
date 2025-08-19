@@ -5,7 +5,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useRouter } from 'next/navigation';
 import { GoArrowLeft } from 'react-icons/go';
 import Image from 'next/image';
-import { Input } from '@packages/ui';
 
 export default function Page() {
     const router = useRouter();
@@ -27,45 +26,7 @@ export default function Page() {
                     <Image src={'/images/user.png'} alt="user-picture" width={72} height={72} />
                     <p className="text-[rgba(0,128,128,1)] sm:text-[16px] font-semibold">Tap to change Photo</p>
                 </div>
-                <Form
-                    action=""
-                    id="edit-investors"
-                    className="grid gap-5 mt-10 *:w-[400px] *:h-[54px] *:cursor-pointer"
-                >
-                    <Input placeholder="First Name" />
-                    <Input placeholder="Last Name" />
-                    <Input placeholder="Email Address" />
-                    <Select>
-                        <SelectTrigger className="w-full py-[26px]">
-                            <SelectValue placeholder="City" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="City-1">City-1</SelectItem>
-                            <SelectItem value="City-2">City-2</SelectItem>
-                            <SelectItem value="City-3">City-3</SelectItem>
-                        </SelectContent>
-                    </Select>
-                    <Select>
-                        <SelectTrigger className="w-full py-[26px]">
-                            <SelectValue placeholder="Country" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="Country-1">Country-1</SelectItem>
-                            <SelectItem value="Country-2">Country-2</SelectItem>
-                            <SelectItem value="Country-3">Country-3</SelectItem>
-                        </SelectContent>
-                    </Select>
-                </Form>
-                <button
-                    form="edit-investor"
-                    onClick={() => {
-                        router.push('/investor');
-                    }}
-                    type="submit"
-                    className=" opacity-50 hover:scale-110  transition-all cursor-pointer w-40 bg-Green_primary text-[18px] h-[50px] mt-20 rounded-[8px] text-white"
-                >
-                    Save Changes
-                </button>
+               
             </section>
         </div>
     );

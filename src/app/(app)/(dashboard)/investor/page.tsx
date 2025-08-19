@@ -22,7 +22,7 @@ const Page = () => {
     const router = useRouter();
 
     const { findAllInvestorsLoading, findAllInvestorsResponse } = useInvestor({ callInvestors: true });
-    
+
     const investors = findAllInvestorsResponse?.data.edges?.map((investor: InvestorNameSpace.Investor) => ({
         name: `${investor.firstName} ${investor.lastName}`,
         phone: investor.phoneNumber,
@@ -33,8 +33,9 @@ const Page = () => {
         router.push('/investor/add');
     };
 
-    const handleOnViewInvestor = (investor) => {
+    const handleOnViewInvestor = (investor: InvestorNameSpace.Investor) => {
         console.log('investor-click:', investor);
+        router.push(`/investor/${investor.id}/profile`);
     };
 
     return (
@@ -57,6 +58,7 @@ const Page = () => {
                     })}
                 </div>
                 <InvestorTable
+                    className="mt-[40px]"
                     data={investors || []}
                     onAddInvestor={handleOnAddInvestor}
                     onViewInvestorDetails={handleOnViewInvestor}

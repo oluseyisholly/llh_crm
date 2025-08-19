@@ -18,7 +18,9 @@ import {
 } from '@tanstack/react-table';
 import { investorTableColumns } from './investor-table-columns';
 import { DataTable, DataTablePagination } from '@llh/components/_shared';
-import { Skeleton } from '@packages/ui';
+import { Input, Skeleton, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@packages/ui';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 type investorType = {
     id: string;
@@ -97,6 +99,7 @@ const investors: investorType[] = [
 ];
 
 interface InvestorTableProps {
+    className?: string;
     data: Dict[];
     onDeleteInvestor?: (investor) => void;
     onEditInvestor?: (investor) => void;
@@ -120,6 +123,7 @@ interface InvestorTableProps {
 }
 
 export const InvestorTable = memo(function InvestorTable({
+    className,
     data,
     onDeleteInvestor,
     onEditInvestor,
@@ -127,6 +131,8 @@ export const InvestorTable = memo(function InvestorTable({
     onViewInvestorDetails,
     isLoading
 }: InvestorTableProps) {
+    const router = useRouter();
+    const [isOpen, setOpen] = useState(false);
     const [rowSelection, setRowSelection] = useState({});
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
     const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -178,19 +184,24 @@ export const InvestorTable = memo(function InvestorTable({
     });
 
     return (
-        <div className="flex flex-col mt-[40px] gap-4">
-            <section aria-label="Investor table controls">
-                <InvestorTableToolbar table={table} onAddInvestorClick={onAddInvestor} />
-            </section>
+        <section className={`${className} font-inter`}>
+            <div className="w-full sm:max-w-[997px] border p-6 bg-white  rounded-[8px] shadow-investor">
+                <p className="text-2xl leading-[100%] font-semibold">Investors</p>
+                <div className="flex flex-col mt-[20px] gap-4">
+                    <section aria-label="Investor table controls">
+                        <InvestorTableToolbar table={table} onAddInvestorClick={onAddInvestor} />
+                    </section>
 
-            <section aria-label="Investor data table">
-                {isLoading ? <Skeleton /> : <DataTable table={table} onClick={onViewInvestorDetails} />}
-            </section>
+                    <section aria-label="Investor data table">
+                        {isLoading ? <Skeleton /> : <DataTable table={table} onClick={onViewInvestorDetails} />}
+                    </section>
 
-            <section aria-label="Pagination">
-                <DataTablePagination table={table} />
-            </section>
-        </div>
+                    <section aria-label="Pagination">
+                        <DataTablePagination table={table} />
+                    </section>
+                </div>
+            </div>
+        </section>
     );
 });
 

@@ -7,7 +7,7 @@ export type InvestorFilter = {
 export const investorFilters: InvestorFilter[] = [
     {
         columnKey: 'status',
-        label: 'Status',
+        label: 'Filter',
         options: [
             { label: 'Pending', value: 'pending' },
             { label: 'Paid fully', value: 'paid' },

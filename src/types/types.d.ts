@@ -9,3 +9,7 @@ export type NavLink = {
   href: string;
   icon: React.ReactNode;
 };
+
+type CountryOption = { label: string; value: string };
+type StateOption = { label: string; value: string };
+type CityOption = { label: string; value: string };
