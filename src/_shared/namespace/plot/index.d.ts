@@ -19,6 +19,7 @@ export namespace PlotNameSpace {
         publicDocuments: File[] | string[];
         offerDocuments: File[] | string[];
         paymentTerms: IPaymentTerms[];
+        investor?: T;
         // meta: Dict | null;
     }
 

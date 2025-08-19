@@ -16,11 +16,16 @@ import Image from 'next/image';
 import { useMemo, useState } from 'react';
 import TransactionTable from '../investor/table/transaction-table';
 import { useRouter } from 'next/navigation';
+import { Plots, properties } from '@llh/_shared/_utils/data';
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import BackButton from '../general/backbutton';
 
-type View = 'Property Details' | 'Transactions' | 'Payment' | 'Investors' | 'Offers';
+type View = 'Property Details' | 'Transactions' | 'Payment' | 'Investors';
 
-export default function DisplayPlot({ src }: { src: string }) {
-    const data = useAppSelector((state) => state.plot.lastResponse);
+export default function DisplayPlot({ id }: { id: string }) {
+    // const data = useAppSelector((state) => state.plot.lastResponse);
+    const subDistrictProps = Plots.find((property) => property.id === id) as PlotNameSpace.Plot;
+    const data = { data: { ...subDistrictProps } };
 
     // const {
     //     data: investorsData,
@@ -57,19 +62,33 @@ export default function DisplayPlot({ src }: { src: string }) {
 
     return (
         <div>
+            <div className="flex items-center space-x-4">
+                <BackButton
+                    isArrow={true}
+                    title={data?.data?.district}
+                    subTitle={`${data?.data?.landUse}, ${data?.data?.density}, ${data?.data?.landPreference}`}
+                    isBadge={false}
+                />
+            </div>
             <div className="mt-9 relative">
                 {/* edit plot button */}
-                <button
+                {/* <button
                     className=" bg-white h-[40px] px-5 text-[rgba(0,128,128,1)] text-[16px] rounded-[8px] hover:opacity-80 cursor-pointer absolute top-5 right-10"
                     type="submit"
                     onClick={handleEditPlot}
                 >
                     Edit Plots
-                </button>
-                <Image src={(data?.data?.images[0] as string) ?? src} alt="" width={1000} height={360} className="" />
+                </button> */}
+                <Image
+                    src={data?.data?.images[0] as string}
+                    alt=""
+                    width={1000}
+                    height={360}
+                    className="w-full h-[360px] rounded-lg"
+                />
             </div>
 
-            <section className="grid text-center sm:grid-cols-[repeat(5,1fr)] mt-4">
+            <section className="grid text-center sm:grid-cols-[repeat(4,1fr)] mt-10">
                 {/* PROPERTY DETAILS */}
                 <div
                     onClick={() => handleViewChange('Property Details')}
@@ -119,7 +138,7 @@ export default function DisplayPlot({ src }: { src: string }) {
                 </div>
 
                 {/* OFFERS */}
-                <div
+                {/* <div
                     onClick={() => handleViewChange('Offers')}
                     className={`${
                         isViewing === 'Offers'
@@ -128,7 +147,7 @@ export default function DisplayPlot({ src }: { src: string }) {
                     } pb-2 font-semibold cursor-pointer hover:opacity-70`}
                 >
                     Offers
-                </div>
+                </div> */}
             </section>
 
             {isViewing === 'Property Details' && <PropertyDetails data={data} />}
@@ -141,9 +160,9 @@ export default function DisplayPlot({ src }: { src: string }) {
                     isLoading={isLoading}
                 />
             )}
-            {isViewing === 'Offers' && <Offers />}
+            {/* {isViewing === 'Offers' && <Offers />} */}
         </div>
     );
 }
 
-const tabs: View[] = ['Property Details', 'Transactions', 'Payment', 'Investors', 'Offers'];
+const tabs: View[] = ['Property Details', 'Transactions', 'Payment', 'Investors'];

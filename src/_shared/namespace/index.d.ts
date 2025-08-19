@@ -54,7 +54,7 @@ export interface Meta {
 export interface ApiSingleResponse<T> {
     meta?: Meta;
     data: T;
-    status: boolean;
+    status?: boolean;
     message?: string;
 }
 

@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useState } from 'react';
 import { IoIosAdd } from 'react-icons/io';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { PropertyOption } from '../../page';
+import { PropertyOption } from '../../initial-plot-index-page/page';
 import Form from 'next/form';
 import Image from 'next/image';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
