@@ -1,8 +1,8 @@
 "use client";
 
-import BackButton from "@/components/general/backbutton";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import BackButton from "@llh/components/general/backbutton";
 
 export default function Page() {
   const router = useRouter()
@@ -22,10 +22,8 @@ export default function Page() {
         onChange={() => {}}
       />
 
-      {/* Public document container */}
       <p>Public documents</p>
-      <div className="flex gap-5 shrink-0 my-2 mb-5">
-        {/* upload landed property */}
+      <div className="flex gap-5 my-2 mb-5 shrink-0">
         <label htmlFor="fileInput">
           <div className="border-2 border-dashed border-Green_primary w-50 h-40 cursor-pointer flex flex-col justify-center items-center p-5 text-center rounded-[5px]">
             <Image
@@ -41,10 +39,8 @@ export default function Page() {
           </div>
         </label>
 
-        {/* landed property preview */}
       </div>
 
-      {/* private document container */}
       <p className="">Private documents</p>
       <div className="flex gap-5 shrink-0 ">
         {/* upload landed property */}
@@ -63,7 +59,6 @@ export default function Page() {
           </div>
         </label>
 
-        {/* landed property preview */}
       </div>
       <div>
         <button

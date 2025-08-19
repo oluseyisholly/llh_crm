@@ -20,7 +20,7 @@ export default function DisplayPlot({ src }: { src: string }) {
 
   return (
     <div>
-      <div className="mt-9 relative">
+      <div className="relative mt-9">
          {/* edit plot button */}
           <button
             className=" bg-white h-[40px] px-5 text-[rgba(0,128,128,1)] text-[16px] rounded-[8px] hover:opacity-80 cursor-pointer absolute top-5 right-10"
@@ -99,7 +99,7 @@ export default function DisplayPlot({ src }: { src: string }) {
       {isViewing === "Property Details" && <PropertyDetails />}
       {isViewing === "Payment" && <Payment />}
       {isViewing === "Transactions" && <Transactions />}
-      {isViewing === "Investors" && <InvestorTable />}
+      {/* {isViewing === "Investors" && <InvestorTable />} */}
       {isViewing === "Offers" && <Offers />}
     </div>
   );

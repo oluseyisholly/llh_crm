@@ -10,7 +10,7 @@ import Form from "next/form";
 import Image from "next/image";
 import { IoIosAdd } from "react-icons/io";
 import { useRouter } from "next/navigation";
-import BackButton from "@/components/general/backbutton";
+import BackButton from "@llh/components/general/backbutton";
 
 export default function Page() {
   const router = useRouter()

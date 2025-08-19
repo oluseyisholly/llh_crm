@@ -1,6 +1,6 @@
 'use client';
 
-import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { GoArrowLeft } from 'react-icons/go';
 import {
     AlertDialog,
@@ -13,24 +13,16 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger
 } from '@packages/alert-dialog';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import VerificationStatus from '@llh/components/general/verification-status';
 import { Button } from '@packages/button';
-import Tabs from '@llh/components/_shared/Tabs';
-import { useState } from 'react';
 import TabsNav from '@llh/components/_shared/TabsNav';
 
 export default function Profile() {
-    const pathname = usePathname();
     const profileName = 'Olu Martins';
     const status = 'verified';
     const router = useRouter();
 
     const { id } = useParams();
-
-    const searchParams = useSearchParams();
-    const queryTag = searchParams.get('tag') || 'profile';
 
     return (
         <div className="px-10">
