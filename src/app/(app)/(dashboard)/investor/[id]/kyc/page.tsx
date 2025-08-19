@@ -8,23 +8,8 @@ import { useParams, useRouter } from 'next/navigation';
 import VerificationStatus from '@llh/components/general/verification-status';
 import TabsNav from '@llh/components/_shared/TabsNav';
 import { useInvestor } from '@llh/hooks';
-import { get } from 'lodash';
-
-type kyc = {
-    status: 'unverified' | 'verified' | 'pending';
-    bvn: number;
-    nin: number;
-    photoUrl?: string;
-    firstDocument?: undefined;
-    secondDocument?: undefined;
-    nextOfKin: string;
-    address: string;
-    relation: string;
-};
 
 type VerificationStatus = 'Approve' | 'Pending' | 'Decline';
-
-// const verificationInfo: kyc = {};
 
 export default function Kyc() {
     const [verificationStatus, setVerification] = useState<VerificationStatus | string>('Approve');
@@ -59,7 +44,7 @@ export default function Kyc() {
                 </div>
                 
                 <TabsNav id={id as string} />
-                
+
                 <div className="grid grid-cols-1 gap-10 mt-3 sm:grid-cols-[1fr_auto]">
                     <section className="grid grid-cols-1 gap-10 sm:grid-cols-2">
                         <div className="*:text-[16px]">

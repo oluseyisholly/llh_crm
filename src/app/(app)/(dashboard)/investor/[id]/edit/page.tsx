@@ -1,7 +1,5 @@
 'use client';
 
-import Form from 'next/form';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
 import { useRouter } from 'next/navigation';
 import { GoArrowLeft } from 'react-icons/go';
 import Image from 'next/image';
