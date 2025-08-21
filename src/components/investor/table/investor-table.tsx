@@ -18,8 +18,7 @@ import {
 } from '@tanstack/react-table';
 import { investorTableColumns } from './investor-table-columns';
 import { DataTable, DataTablePagination } from '@llh/components/_shared';
-import { Input, Skeleton, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@packages/ui';
-import Image from 'next/image';
+import { Skeleton } from '@packages/ui';
 import { useRouter } from 'next/navigation';
 
 type investorType = {

@@ -1,7 +1,19 @@
 'use client';
 
 import React, { HTMLAttributes, useState } from 'react';
-import { Button, Form, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/ui';
+import {
+    Button,
+    Form,
+    FormControl,
+    FormField,
+    FormItem,
+    Input,
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue
+} from '@packages/ui';
 
 import { useCountryStateSelectors } from '@llh/components/_shared/containers/country-select/country';
 import { useForm } from 'react-hook-form';
@@ -10,23 +22,23 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import z from 'zod';
 import { Dict } from '@packages/types';
 import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
-import { useRouter } from 'next/navigation';
 
 interface CreateInvestorFormProps extends HTMLAttributes<HTMLDivElement> {
     isLoading: boolean;
     handleSubmit: (payload: Dict) => void;
-    type: 'cooperate' | 'individual';
+    type: string;
     investor?: InvestorNameSpace.Investor;
     error?: Dict;
 }
 
-const CreateInvestorForm = ({ handleSubmit, isLoading }: CreateInvestorFormProps) => {
-    const router = useRouter();
-    const [isEditingCountry, setIsEditingCountry] = useState(false);
+const CreateInvestorForm = ({ handleSubmit, isLoading, type, investor }: CreateInvestorFormProps) => {
     const [open, setOpen] = useState(false);
 
     const { countryOptions, stateOptions, selectedCountry, selectedState, setSelectedCountry, setSelectedState } =
-        useCountryStateSelectors({});
+        useCountryStateSelectors({
+            defaultCountry: investor?.country,
+            defaultState: investor?.city
+        });
 
     const onCountryChange = (value: string) => {
         const selected = countryOptions.find((option) => option.value === value) || null;
@@ -40,27 +52,101 @@ const CreateInvestorForm = ({ handleSubmit, isLoading }: CreateInvestorFormProps
 
     const handleCountryChange = (value: string) => {
         onCountryChange(value);
-        setIsEditingCountry(false);
     };
 
     const form = useForm<z.infer<typeof createInvestorFormValidationSchema>>({
         resolver: zodResolver(createInvestorFormValidationSchema),
         defaultValues: {
+            firstName: '',
+            lastName: '',
             email: '',
+            phoneNumber: '',
+            city: '',
+            country: '',
             password: ''
         }
     });
 
+    const handleFormSubmit = (values: z.infer<typeof createInvestorFormValidationSchema>) => {
+        handleSubmit(values);
+    };
+
     return (
         <Form {...form}>
             <form
-                id="edit-investors"
-                onSubmit={handleSubmit}
+                onSubmit={form.handleSubmit(handleFormSubmit)}
                 className="grid gap-5 mt-10 *:w-[400px] *:h-[54px] *:cursor-pointer"
             >
-                <Input name="firstName" placeholder="First Name" />
-                <Input name="lastName" placeholder="Last Name" />
-                <Input name="email" placeholder="Email Address" />
+                {type === 'corporate' && (
+                    <>
+                        <FormField
+                            control={form.control}
+                            name="companyName"
+                            render={({ field }) => (
+                                <FormItem className="w-full h-12">
+                                    <FormControl>
+                                        <Input placeholder="Company Name" className="h-12" {...field} />
+                                    </FormControl>
+                                </FormItem>
+                            )}
+                        />
+                        <FormField
+                            control={form.control}
+                            name="email"
+                            render={({ field }) => (
+                                <FormItem className="w-full h-12">
+                                    <FormControl>
+                                        <Input placeholder="RC Number" className="h-12" {...field} />
+                                    </FormControl>
+                                </FormItem>
+                            )}
+                        />
+                        <FormField
+                            control={form.control}
+                            name="email"
+                            render={({ field }) => (
+                                <FormItem className="w-full h-12">
+                                    <FormControl>
+                                        <Input placeholder="Company Address" className="h-12" {...field} />
+                                    </FormControl>
+                                </FormItem>
+                            )}
+                        />
+                    </>
+                )}
+                <FormField
+                    control={form.control}
+                    name="firstName"
+                    render={({ field }) => (
+                        <FormItem className="w-full h-12">
+                            <FormControl>
+                                <Input placeholder="First Name" className="h-12" {...field} />
+                            </FormControl>
+                        </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="lastName"
+                    render={({ field }) => (
+                        <FormItem className="w-full h-12">
+                            <FormControl>
+                                <Input placeholder="Last Name" className="h-12" {...field} />
+                            </FormControl>
+                        </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                        <FormItem className="w-full h-12">
+                            <FormControl>
+                                <Input placeholder="Email Address" type="email" className="h-12" {...field} />
+                            </FormControl>
+                        </FormItem>
+                    )}
+                />
                 <Select
                     value={selectedCountry?.value ?? ''}
                     onValueChange={handleCountryChange}
@@ -68,7 +154,7 @@ const CreateInvestorForm = ({ handleSubmit, isLoading }: CreateInvestorFormProps
                     onOpenChange={setOpen}
                 >
                     <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Country" className="text-sm" />
+                        <SelectValue placeholder="Select Country" className="text-sm" />
                     </SelectTrigger>
                     <SelectContent>
                         {countryOptions.map((country) => (
@@ -80,7 +166,7 @@ const CreateInvestorForm = ({ handleSubmit, isLoading }: CreateInvestorFormProps
                 </Select>
                 <Select value={selectedState?.value ?? ''} onValueChange={onStateChange}>
                     <SelectTrigger className="w-full">
-                        <SelectValue placeholder="State" className="placeholder:text-muted-foreground" />
+                        <SelectValue placeholder="Select State" className="placeholder:text-muted-foreground" />
                     </SelectTrigger>
                     <SelectContent>
                         {stateOptions.map((state) => (
@@ -92,10 +178,9 @@ const CreateInvestorForm = ({ handleSubmit, isLoading }: CreateInvestorFormProps
                 </Select>
 
                 <Button
-                    form="edit-investor"
                     disabled={isLoading}
                     type="submit"
-                    className=" opacity-50 hover:scale-110  transition-all cursor-pointer w-40 bg-Green_primary text-[18px] h-[50px] mt-20 rounded-[8px] text-white"
+                    className="opacity-50 cursor-pointer w-40 bg-Green_primary text-[18px] h-[50px] rounded-[8px] text-white"
                 >
                     Save Changes
                 </Button>
