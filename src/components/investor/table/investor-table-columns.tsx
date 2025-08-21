@@ -70,29 +70,6 @@ export const investorTableColumns = (
                     <div className="text-[rgba(73,95,153,1)] text-[10px] leading-[20px]">{row.getValue('status')}</div>
                 </div>
             );
-            //     const status = row.getValue('status');
-            //     if (status === 'partial') {
-            //         return (
-            //             <Badge className="w-[80px] h-[25px] flex items-center justify-center bg-[rgba(201,216,255,1))] text-[rgba(73,95,153,1)] rounded-full">
-            //                 <div className="w-2 h-2 rounded-full bg-[rgba(73,95,153,1)]"></div>
-            //                 <p>{row.getValue('status')}</p>
-            //             </Badge>
-            //         );
-            //     } else if (status === 'paid') {
-            //         return (
-            //             <Badge className="w-[80px] h-[25px] flex items-center justify-center bg-[rgba(228,243,225,1)] text-[rgba(70,137,57,1)] rounded-full">
-            //                 <div className="w-2 h-2 rounded-full bg-[rgba(70,137,57,1)]"></div>
-            //                 <p>{row.getValue('status')}</p>
-            //             </Badge>
-            //         );
-            //     } else {
-            //         return (
-            //             <Badge className="w-[80px] h-[25px] flex items-center justify-center bg-[rgba(255,240,219,1)] text-[rgba(153,90,6,1)] rounded-full">
-            //                 <div className="w-2 h-2 rounded-full bg-[rgba(153,90,6,1)]"></div>
-            //                 <p>{row.getValue('status')}</p>
-            //             </Badge>
-            //         );
-            //     }
         }
     }
 ];

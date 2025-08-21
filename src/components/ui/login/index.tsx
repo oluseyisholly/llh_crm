@@ -8,17 +8,14 @@ import { Dict } from '@packages/types';
 import { AppAlert } from '@llh/components/_shared';
 import { IconAlertCircle } from '@tabler/icons-react';
 import { get } from 'lodash';
+import { useRouter } from 'next/navigation';
 
 const LoginComponent = () => {
+    const router = useRouter();
     const { signIn, signInResponse } = useAuth();
     const { isSuccess: isLoginSuccess, isLoading: signInLoading, error: signInError, data } = signInResponse;
 
-    const errorMessage = get(
-        signInError,
-        ['data', 'meta', 'error', 'message'],
-        'An error occurred, please try again.'
-    );
-
+    const errorMessage = get(signInError, ['data', 'meta', 'error', 'message'], 'An error occurred, please try again.');
 
     const handleSignInSubmit = (payload: Dict) => {
         signIn({
@@ -37,7 +34,7 @@ const LoginComponent = () => {
     );
 
     if (isLoginSuccess) {
-        
+        router.push('/investor');
     }
     return (
         <section className="flex items-center justify-center h-screen m">
@@ -48,9 +45,7 @@ const LoginComponent = () => {
                     <p className="text-center md:w-[400px] text-[#5B5B5B] mx-auto">
                         Login into the admin account to manage land inventory, transactions, investors, and many more.
                     </p>
-                    <div className="mt-2">
-                        {signInError && errorMessage && <ErrorAlert message={errorMessage} />}
-                    </div>
+                    <div className="mt-2">{signInError && errorMessage && <ErrorAlert message={errorMessage} />}</div>
                     <SignInForm
                         handleSignInSubmit={handleSignInSubmit}
                         isLoading={signInLoading}
