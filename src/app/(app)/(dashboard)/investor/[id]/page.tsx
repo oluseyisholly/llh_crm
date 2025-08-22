@@ -1,77 +1,123 @@
 'use client';
 
-import Form from 'next/form';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
 import { useParams, useRouter } from 'next/navigation';
 import { GoArrowLeft } from 'react-icons/go';
-import Image from 'next/image';
-import { Button, Input } from '@packages/ui';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger
+} from '@packages/alert-dialog';
+import VerificationStatus from '@llh/components/general/verification-status';
+import { Button } from '@packages/button';
+import TabsNav from '@llh/components/_shared/TabsNav';
 
-export default function Page() {
+export default function Profile() {
+    const profileName = 'Olu Martins';
+    const status = 'verified';
     const router = useRouter();
 
-    const params = useParams();
-    const { id } = params;
-
-    console.log('id::', id);
+    const { id } = useParams();
 
     return (
-        <div className="">
-            <section className="max-w-[1153px] mx-auto min-h-[85px]  px-4 [@media(min-width:680px)]:pl-[45px] sm:pl-[78px]">
-                <div
-                    onClick={() => {
-                        router.push('/investor');
-                    }}
-                    className="h-[85px] flex items-center gap-4 sm:text-[20px] font-inter font-medium"
-                >
-                    <GoArrowLeft className="text-[20px] font-bold cursor-pointer" />
-                    <p className="font-semibold">Edit Investor Record</p>
-                </div>
+        <div className="px-10">
+            <div onClick={() => router.push('/investor')} className="flex items-center gap-5 cursor-pointer">
+                <GoArrowLeft className="text-[20px] font-bold" />
+                <p className="text-lg font-semibold">{profileName}</p>
+                <VerificationStatus status={status} />
+            </div>
 
-                <div onClick={() => {}} className="flex items-center gap-3 mt-10 cursor-pointer">
-                    <Image src={'/images/user.png'} alt="user-picture" width={72} height={72} />
-                    <p className="text-[rgba(0,128,128,1)] sm:text-[16px] font-semibold">Tap to change Photo</p>
+            {/* <div className="w-2/3 mt-7">
+                <Tabs
+                    selectedTabIndex={selectedTabIndex}
+                    onTabClick={(index) => handleTabClick(index, tabs[index].id)}
+                    tabs={tabs}
+                />
+            </div> */}
+
+            <section className="w-full mt-8"></section>
+            <TabsNav id={id as string} />
+
+            <div className="flex justify-between mt-5">
+                <section className="grid gap-5">
+                    <p className="font-semibold text-[20px]">Olu Martins</p>
+                    <div>
+                        <p>Email Address</p>
+                        <p>olumartins@gmail.com</p>
+                    </div>
+                    <div>
+                        <p>Phone Number</p>
+                        <p>+2348088049907</p>
+                    </div>
+                    <div>
+                        <p>City</p>
+                        <p>Nigeria</p>
+                    </div>
+                    <div>
+                        <p>Agent</p>
+                        <p>Joseph Ajayi</p>
+                    </div>
+                    <div>
+                        <p>Status</p>
+                        <VerificationStatus status={'verified'} />
+                    </div>
+                    <div>
+                        <p>Date Added</p>
+                        <p>Dec 3, 2022</p>
+                    </div>
+                    <div>
+                        <p>Last Interaction</p>
+                        <p>Dec 3, 2022</p>
+                    </div>
+                </section>
+                <section>
+                    <Button
+                        onClick={() => {
+                            router.push('/investor/edit');
+                        }}
+                        className=" px-3 py-2 cursor-pointer text-Green_primary border-2 border-Green_primary rounded-[5px] bg-white"
+                    >
+                        Edit Profile
+                    </Button>
+                </section>
+            </div>
+
+            <div className="flex gap-3 mt-10">
+                <div>
+                    <AlertDialog>
+                        <AlertDialogTrigger className="bg-white text-Red_primary border-2 hover:bg-Red_primary hover:text-white cursor-pointer border-Red_primary w-[150px] h-[40px] rounded-[8px]">
+                            Delete
+                        </AlertDialogTrigger>
+                        <AlertDialogTrigger className="ml-5 cursor-pointer hover:bg-black hover:text-white bg-white text-black border-2 border-black w-[160px] h-[40px] rounded-[8px]">
+                            Deactivate
+                        </AlertDialogTrigger>
+
+                        <AlertDialogContent className="px-10 rounded-[2px]">
+                            <AlertDialogHeader className="items-center border-red-700 ">
+                                <AlertDialogTitle className="text-center text-3xl w-[300px]">
+                                    Are you sure you want to delete this Investor record?
+                                </AlertDialogTitle>
+                                <AlertDialogDescription className="text-lg text-center">
+                                    You can’t undo this action.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter className="items-center">
+                                <AlertDialogAction onClick={() => {}} className="bg-Red_primary h-12 w-[150px]">
+                                    Delete
+                                </AlertDialogAction>
+                                <AlertDialogCancel onClick={() => {}} className="h-12 w-[150px]">
+                                    <div>Cancel</div>
+                                </AlertDialogCancel>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
                 </div>
-                <Form
-                    action=""
-                    id="edit-investors"
-                    className="grid gap-5 mt-10 *:w-[400px] *:h-[54px] *:cursor-pointer"
-                >
-                    <Input placeholder="First Name" />
-                    <Input placeholder="Last Name" />
-                    <Input placeholder="Email Address" />
-                    <Select>
-                        <SelectTrigger className="w-full py-[26px]">
-                            <SelectValue placeholder="City" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="City-1">City-1</SelectItem>
-                            <SelectItem value="City-2">City-2</SelectItem>
-                            <SelectItem value="City-3">City-3</SelectItem>
-                        </SelectContent>
-                    </Select>
-                    <Select>
-                        <SelectTrigger className="w-full py-[26px]">
-                            <SelectValue placeholder="Country" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="Country-1">Country-1</SelectItem>
-                            <SelectItem value="Country-2">Country-2</SelectItem>
-                            <SelectItem value="Country-3">Country-3</SelectItem>
-                        </SelectContent>
-                    </Select>
-                </Form>
-                <Button
-                    form="edit-investor"
-                    onClick={() => {
-                        router.push('/investor');
-                    }}
-                    type="submit"
-                    className=" opacity-50 hover:scale-110 transition-all cursor-pointer w-40 bg-Green_primary text-[18px] h-[50px] mt-5 rounded-[8px] text-white"
-                >
-                    Save Changes
-                </Button>
-            </section>
+            </div>
         </div>
     );
 }

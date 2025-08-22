@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { ChevronLeftIcon, ChevronRightIcon } from "@radix-ui/react-icons";
 import { DayPicker } from "react-day-picker";
 import { buttonVariants } from "./button";
 import { cn } from "@llh/_shared/_utils/cn";
@@ -57,10 +56,6 @@ const Calendar = ({
           "aria-selected:bg-accent aria-selected:text-accent-foreground",
         day_hidden: "invisible",
         ...classNames,
-      }}
-      components={{
-        IconLeft: ({}) => <ChevronLeftIcon className="w-4 h-4" />,
-        IconRight: ({}) => <ChevronRightIcon className="w-4 h-4" />,
       }}
       {...props}
     />

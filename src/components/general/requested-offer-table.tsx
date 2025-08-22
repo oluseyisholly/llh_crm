@@ -2,8 +2,8 @@
 
 import { useFormStatus } from 'react-dom';
 
-import { Button } from '../../../packages';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../packages/table';
+import { Button } from '../../../packages';
 
 type Offer = {
     id: string;
@@ -79,7 +79,7 @@ export default function RequestedOffer() {
     return (
         <Table>
             <TableHeader>
-                <TableRow className="bg-[rgba(248,255,255,1)] *:font-bold *:leading-7">
+                <TableRow className="bg-[rgba(248,255,255,1)] *:text-[14px] *:leading-7">
                     <TableHead className="">Date</TableHead>
                     <TableHead className="w-28">Time</TableHead>
                     <TableHead>Investor Name</TableHead>
@@ -93,17 +93,10 @@ export default function RequestedOffer() {
                         <TableCell className="font-medium w-[200px]">{offer.date}</TableCell>
                         <TableCell className="w-[200px] font-medium">{offer.time}</TableCell>
                         <TableCell className="font-medium">{offer.investor}</TableCell>
-                        <TableCell className="text-Green_primary ">{offer.plot}</TableCell>
-                        <TableCell className="text-right font-medium">
-                            <Button
-                                className={`${
-                                    offer.status === 'received'
-                                        ? 'text-[#acb4bf]  w-28 border-1 border-[#acb4bf] bg-white'
-                                        : 'text-[rgba(0,128,128,1)]  w-28 border-1 border-[rgba(0,128,128,1)] bg-white'
-                                }`}
-                                disabled={offer.status === 'received' ? true : false}
-                            >
-                                {offer.status === 'received' ? 'Pending' : 'Send Offer'}
+                        <TableCell className="text-Green_primary text-[18px]">{offer.plot}</TableCell>
+                        <TableCell className="font-medium text-right">
+                            <Button className="text-[rgba(0,128,128,1)]  w-28 border-1 border-[rgba(0,128,128,1)] bg-white">
+                                Send Offer
                             </Button>
                         </TableCell>
                     </TableRow>

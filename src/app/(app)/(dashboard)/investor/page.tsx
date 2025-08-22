@@ -33,8 +33,9 @@ const Page = () => {
         router.push('/investor/add');
     };
 
-    const handleOnViewInvestor = (investor) => {
+    const handleOnViewInvestor = (investor: InvestorNameSpace.Investor) => {
         console.log('investor-click:', investor);
+        router.push(`/investor/${investor.id}/profile`);
     };
 
     return (
@@ -57,6 +58,7 @@ const Page = () => {
                     })}
                 </div>
                 <InvestorTable
+                    className="mt-[40px]"
                     data={investors || []}
                     onAddInvestor={handleOnAddInvestor}
                     onViewInvestorDetails={handleOnViewInvestor}

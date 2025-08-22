@@ -12,14 +12,17 @@ import {
     useCreateInvestorMutation,
     useDeleteInvestorMutation,
     useLazyFindAllInvestorsQuery,
+    useLazyGetInvestorKYCQuery,
     useLazyGetInvestorQuery,
     useUpdateInvestorMutation
 } from '@llh/services/investor';
 import { selectFindAllWorkspaceData } from '@llh/redux/selectors/workspace';
+import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
 
 interface UseInvestorProps {
     key?: string;
     callInvestors?: boolean;
+    callInvestorKyc?: boolean;
     search?: string;
     filter?: Dict;
     switchInvestorId?: string;
@@ -42,10 +45,13 @@ interface UseInvestorReturnsType {
     findAllInvestorsLoading: boolean;
     getInvestorLoading: boolean;
     getInvestorData: any;
+
+    getInvestorKycLoading: boolean;
+    getInvestorKycData: ApiResponse<InvestorNameSpace.InvestorKYC> | undefined;
 }
 
 export const useInvestor = (props: UseInvestorProps): UseInvestorReturnsType => {
-    const { callInvestors = false, search, filter, id } = props;
+    const { callInvestors = false, callInvestorKyc = false, search, filter, id } = props;
 
     const { pagination, paginationActions } = usePagination();
     const [createInvestor, createInvestorResponse] = useCreateInvestorMutation();
@@ -54,6 +60,9 @@ export const useInvestor = (props: UseInvestorProps): UseInvestorReturnsType => 
     const [triggerInvestors, { isLoading: findAllInvestorsLoading }] = useLazyFindAllInvestorsQuery();
     const [getInvestorByIdTrigger, { data: getInvestorData, isLoading: getInvestorLoading }] =
         useLazyGetInvestorQuery();
+
+    const [getInvestorKycByIdTrigger, { data: getInvestorKycData, isLoading: getInvestorKycLoading }] =
+        useLazyGetInvestorKYCQuery();
 
     const params = useMemo(
         () => ({
@@ -79,7 +88,15 @@ export const useInvestor = (props: UseInvestorProps): UseInvestorReturnsType => 
                 ...filter
             });
         }
-    }, [filter, getInvestorByIdTrigger, id]);
+    }, [id]);
+
+    useEffect(() => {
+        if (id && callInvestorKyc) {
+            getInvestorKycByIdTrigger({
+                filter: { id: 'cb249cc3-f7a0-4ffc-b630-c18a1a99f5e3', ...filter }
+            });
+        }
+    }, [id, callInvestorKyc]);
 
     return {
         createInvestor,
@@ -96,6 +113,9 @@ export const useInvestor = (props: UseInvestorProps): UseInvestorReturnsType => 
         paginationActions,
         findAllInvestorsLoading,
         getInvestorLoading,
-        getInvestorData
+        getInvestorData,
+
+        getInvestorKycData,
+        getInvestorKycLoading
     };
 };

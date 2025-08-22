@@ -12,11 +12,11 @@ interface DataTableToolbarProps<TData> {
     onAddInvestorClick?: () => void;
 }
 
-export function InvestorTableToolbar<TData>({ table, onAddInvestorClick }: DataTableToolbarProps<TData>) {
+export function InvestorTableToolbar<TData>({ table }: DataTableToolbarProps<TData>) {
     const isFiltered = table.getState().columnFilters.length > 0;
-    const [isOpen, setOpen] = useState(false)
+    const [isOpen, setOpen] = useState(false);
 
-    const router = useRouter()
+    const router = useRouter();
 
     return (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -30,7 +30,11 @@ export function InvestorTableToolbar<TData>({ table, onAddInvestorClick }: DataT
                     aria-label="Search users by name, email, or other attributes"
                 />
 
-                <div className="flex items-center w-full gap-2 sm:w-auto" role="group" aria-label="Filter controls">
+                <div
+                    className="flex items-center w-full gap-2 h-11 sm:w-auto"
+                    role="group"
+                    aria-label="Filter controls"
+                >
                     {investorFilters.map((filter: InvestorFilter) => {
                         const column = table.getColumn(filter.columnKey);
                         const value = column?.getFilterValue() as string;
@@ -41,14 +45,14 @@ export function InvestorTableToolbar<TData>({ table, onAddInvestorClick }: DataT
                                     <Button
                                         variant="outline"
                                         size="sm"
-                                        className="h-8 border-dashed"
+                                        className="w-[100px] border-dashed h-11"
                                         aria-label={
                                             value
                                                 ? `Filter by ${filter.label}: ${value}. Click to change.`
                                                 : `Filter by ${filter.label}`
                                         }
                                     >
-                                        <FunnelIcon className="w-3 h-3" aria-hidden="true" />
+                                        <FunnelIcon className="w-3 h-3 mr-2" aria-hidden="true" />
                                         {value ? `${filter.label}: ${value}` : filter.label}
                                     </Button>
                                 </DropdownMenuTrigger>
@@ -92,13 +96,13 @@ export function InvestorTableToolbar<TData>({ table, onAddInvestorClick }: DataT
                     {isOpen && (
                         <div className=" absolute z-30 top-13 left-0 bg-white w-[180px] border-1 rounded-[8px] h-[110px] p-4 flex flex-col gap-3 shadow-dropdown">
                             <div
-                                onClick={() => router.push('/investor/add/individual')}
+                                onClick={() => router.push('/investor/create?type=individual')}
                                 className="text-[16px] font-semibold font-openSans text-[rgba(65,70,81,1)] px-2 py-1 rounded-[8px] border-[rgba(0,128,128,1)] cursor-pointer hover:ring-1 active:scale-90 transition-all"
                             >
                                 As an Individual
                             </div>
                             <div
-                                onClick={() => router.push('/investor/add/corporate')}
+                                onClick={() => router.push('/investor/create?type=corporate')}
                                 className="text-[16px] font-semibold font-openSans text-[rgba(65,70,81,1)] px-2 py-1 rounded-[8px] border-[rgba(0,128,128,1)] cursor-pointer hover:ring-1 active:scale-90 transition-all"
                             >
                                 As a Corporate

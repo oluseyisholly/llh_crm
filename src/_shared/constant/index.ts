@@ -17,6 +17,9 @@ export const ADMIN_URLS = {
     INVESTOR: {
         index: 'investors'
     },
+    KYC: {
+        index: 'kyc'
+    },
     PLOT: {
         index: '/plots'
     },
