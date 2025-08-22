@@ -2,11 +2,10 @@
 
 import { districts, properties } from '@llh/_shared/_utils/data';
 import TabNavigation from '@llh/components/general/_component/TabNavigation';
-import { District, Filters, Property, statProp } from '@llh/components/general/_component/types/property';
+import { Filters, statProp } from '@llh/components/general/_component/types/property';
 import InventoryView from '@llh/components/general/_component/views/InventoryView';
 import OffersView from '@llh/components/general/_component/views/OffersView';
 import PropertiesView from '@llh/components/general/_component/views/PropertiesView';
-import SubDistrictView from '@llh/components/general/_component/views/SubDistrictView';
 import { useFindAllPlotsQuery } from '@llh/services/plot';
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/card';
 import { IconLoader2 } from '@tabler/icons-react';
@@ -74,7 +73,7 @@ export default function PropertyManagementPage() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen">
             <div className="py-5 ps-10">
                 <p className="text-3xl font-semibold">Plots</p>
             </div>
