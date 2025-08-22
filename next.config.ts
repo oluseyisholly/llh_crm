@@ -8,9 +8,9 @@ import path from 'path';
 module.exports = {
     reactStrictMode: true,
     allowedDevOrigins: ['local-origin.dev', '*.local-origin.dev'],
-    experimental: {
-        missingSuspenseWithCSRBailout: false
-    },
+    // experimental: {
+    //     missingSuspenseWithCSRBailout: false
+    // },
     webpack: (config: any) => {
         config.resolve.alias = {
             ...config.resolve.alias,
