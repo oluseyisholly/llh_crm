@@ -42,7 +42,7 @@ export default function Kyc() {
                     <p className="font-semibold">{profileName}</p>
                     <VerificationStatus status={status} />
                 </div>
-                
+
                 <TabsNav id={id as string} />
 
                 <div className="grid grid-cols-1 gap-10 mt-3 sm:grid-cols-[1fr_auto]">

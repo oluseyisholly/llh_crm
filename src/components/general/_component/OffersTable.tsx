@@ -1,0 +1,343 @@
+'use client';
+import React, { useState } from 'react';
+import { Search, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Offer, OfferStatus, TableColumn, ActionButton } from './types/offers';
+import { useRouter } from 'next/navigation';
+
+interface OffersTableProps {
+    offers: Offer[];
+    activeTab: OfferStatus;
+    onTabChange: (tab: OfferStatus) => void;
+    onSearch: (query: string) => void;
+    itemsPerPage?: number;
+}
+
+export default function OffersTable({ offers, activeTab, onTabChange, onSearch, itemsPerPage = 10 }: OffersTableProps) {
+    const [currentPage, setCurrentPage] = useState(1);
+    const [searchQuery, setSearchQuery] = useState('');
+
+    // Tab configuration
+    const tabs: { key: OfferStatus; label: string }[] = [
+        { key: 'requests', label: 'Requests' },
+        { key: 'approval', label: 'Approval' },
+        { key: 'sent', label: 'Sent' },
+        { key: 'accepted', label: 'Accepted' }
+    ];
+
+    // Dynamic columns based on active tab
+    const getColumns = (): TableColumn[] => {
+        const baseColumns: TableColumn[] = [
+            { key: 'investorName', label: 'Investor Name', width: 'w-32' },
+            { key: 'districts', label: 'Districts', width: 'w-32' }
+        ];
+
+        const notAcceptedColumn = [
+            ...baseColumns,
+            { key: 'landUse', label: 'Land Use', width: 'w-24' },
+            { key: 'density', label: 'Density', width: 'w-24' },
+            { key: 'preference', label: 'Preference', width: 'w-28' },
+            { key: 'plots', label: 'Plots', width: 'w-20' },
+            { key: 'squareMetre', label: 'Square Metre', width: 'w-28' },
+            { key: 'actions', label: '', width: 'w-32' }
+        ];
+
+        switch (activeTab) {
+            case 'requests':
+                return notAcceptedColumn;
+            case 'approval':
+                return notAcceptedColumn;
+            case 'sent':
+                return notAcceptedColumn;
+            case 'accepted':
+                return [
+                    ...baseColumns,
+                    { key: 'plots', label: 'Plots', width: 'w-20' },
+                    { key: 'squareMetre', label: 'Square Metre', width: 'w-28' },
+                    { key: 'due', label: 'Due', width: 'w-48' },
+                    { key: 'actions', label: '', width: 'w-32' }
+                ];
+            default:
+                return baseColumns;
+        }
+    };
+
+    const router = useRouter();
+
+    const handleButtonAction = (offer: Offer, tab: string) => {
+        switch (tab) {
+            case 'request':
+                router.push(`/plots/create-offer/step-1`);
+                break;
+            case 'approval':
+                router.push(`/plots/create-offer/step-1?approval=1`);
+                break;
+            case 'sent':
+                console.log('View pending offer:', offer);
+                break;
+            case 'accepted':
+                console.log('Preview letter for:', offer);
+                break;
+            default:
+                break;
+        }
+    };
+
+    // Dynamic actions based on active tab
+    const getActions = (): ActionButton[] => {
+        switch (activeTab) {
+            case 'requests':
+                return [
+                    {
+                        label: 'Send Offer',
+                        variant: 'primary',
+                        onClick: (offer) => handleButtonAction(offer, 'request')
+                    }
+                ];
+            case 'approval':
+                return [
+                    {
+                        label: 'Approve',
+                        variant: 'success',
+                        onClick: (offer) => handleButtonAction(offer, 'approval')
+                    }
+                ];
+            case 'sent':
+                return [
+                    {
+                        label: 'Pending',
+                        variant: 'warning',
+                        onClick: (offer) => console.log('View pending offer:', offer)
+                    }
+                ];
+            case 'accepted':
+                return [
+                    {
+                        label: 'Preview Letter',
+                        variant: 'primary',
+                        onClick: (offer) => console.log('Preview letter for:', offer)
+                    }
+                ];
+            default:
+                return [];
+        }
+    };
+
+    // Get button styles
+    const getButtonStyles = (variant: ActionButton['variant']) => {
+        const baseStyles = 'px-3 py-1 rounded text-sm font-medium transition-colors';
+
+        switch (variant) {
+            case 'primary':
+                return `${baseStyles} text-blue-600 border border-blue-600 hover:bg-blue-50`;
+            case 'success':
+                return `${baseStyles} text-teal-600 border border-teal-600 hover:bg-teal-50`;
+            case 'warning':
+                return `${baseStyles} text-gray-600 border border-gray-300 hover:bg-gray-50`;
+            case 'secondary':
+                return `${baseStyles} text-gray-600 border border-gray-300 hover:bg-gray-50`;
+            default:
+                return baseStyles;
+        }
+    };
+
+    // Filter offers by active tab
+    const filteredOffers = offers.filter((offer) => offer.status === activeTab);
+
+    // Apply search filter
+    const searchFilteredOffers = filteredOffers.filter(
+        (offer) =>
+            offer.investorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            offer.districts.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            (offer.landUse && offer.landUse.toLowerCase().includes(searchQuery.toLowerCase()))
+    );
+
+    // Pagination
+    const totalPages = Math.ceil(searchFilteredOffers.length / itemsPerPage);
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const paginatedOffers = searchFilteredOffers.slice(startIndex, startIndex + itemsPerPage);
+
+    // Format due date
+    const formatDue = (offer: Offer) => {
+        if (!offer.daysToExpiration) return '';
+        return `${offer.daysToExpiration} days to offer expiration`;
+    };
+
+    // Render cell content
+    const renderCellContent = (offer: Offer, columnKey: string) => {
+        switch (columnKey) {
+            case 'investorName':
+                return offer.investorName;
+            case 'districts':
+                return offer.districts;
+            case 'landUse':
+                return offer.landUse || '';
+            case 'density':
+                return offer.density || '';
+            case 'preference':
+                return offer.preference || '';
+            case 'plots':
+                return offer.plots.toString();
+            case 'squareMetre':
+                return offer.squareMetre.toLocaleString();
+            case 'due':
+                return formatDue(offer);
+            case 'actions':
+                return (
+                    <div className="flex gap-2">
+                        {getActions().map((action, index) => (
+                            <button
+                                key={index}
+                                onClick={() => action.onClick(offer)}
+                                className={getButtonStyles(action.variant)}
+                            >
+                                {action.label}
+                            </button>
+                        ))}
+                    </div>
+                );
+            default:
+                return '';
+        }
+    };
+
+    const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+        setSearchQuery(value);
+        onSearch(value);
+        setCurrentPage(1); // Reset to first page when searching
+    };
+
+    const handlePageChange = (page: number) => {
+        setCurrentPage(page);
+    };
+
+    return (
+        <div className="bg-white">
+            {/* Header */}
+            <div className="flex justify-between items-center mb-6">
+                <h1 className="text-2xl font-bold text-gray-900">Offers</h1>
+
+                {/* Search */}
+                <div className="relative">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
+                    <input
+                        type="text"
+                        placeholder="Search"
+                        value={searchQuery}
+                        onChange={handleSearchChange}
+                        className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-80"
+                    />
+                </div>
+            </div>
+
+            {/* Tabs */}
+            <div className="border-b border-gray-200 mb-6">
+                <div className="flex space-x-8">
+                    {tabs.map((tab) => (
+                        <button
+                            key={tab.key}
+                            onClick={() => {
+                                onTabChange(tab.key);
+                                setCurrentPage(1);
+                            }}
+                            className={`py-3 px-1 border-b-2 font-medium text-sm transition-colors ${
+                                activeTab === tab.key
+                                    ? 'border-teal-500 text-teal-600'
+                                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                            }`}
+                        >
+                            {tab.label}
+                        </button>
+                    ))}
+                </div>
+            </div>
+
+            {/* Table */}
+            <div className="overflow-hidden border border-gray-200 rounded-lg">
+                <table className="min-w-full divide-y divide-gray-200">
+                    {/* Header */}
+                    <thead className="bg-gray-50">
+                        <tr>
+                            {getColumns().map((column) => (
+                                <th
+                                    key={column.key}
+                                    className={`px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider ${
+                                        column.width || ''
+                                    }`}
+                                >
+                                    {column.label}
+                                </th>
+                            ))}
+                        </tr>
+                    </thead>
+
+                    {/* Body */}
+                    <tbody className="bg-white divide-y divide-gray-200">
+                        {paginatedOffers.map((offer) => (
+                            <tr key={offer.id} className="hover:bg-gray-50">
+                                {getColumns().map((column) => (
+                                    <td key={column.key} className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                        {renderCellContent(offer, column.key)}
+                                    </td>
+                                ))}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+
+            {/* Results Info and Pagination */}
+            <div className="flex justify-between items-center mt-6">
+                <div className="text-sm text-gray-600">
+                    Showing {startIndex + 1} of {searchFilteredOffers.length} result
+                    {searchFilteredOffers.length !== 1 ? 's' : ''}
+                </div>
+
+                {/* Pagination */}
+                <div className="flex items-center space-x-2">
+                    <button
+                        onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
+                        disabled={currentPage === 1}
+                        className="p-2 rounded-md border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+                    >
+                        <ChevronLeft size={16} />
+                    </button>
+
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                        <button
+                            key={page}
+                            onClick={() => handlePageChange(page)}
+                            className={`px-3 py-2 rounded-md text-sm ${
+                                currentPage === page
+                                    ? 'bg-teal-500 text-white'
+                                    : 'border border-gray-300 hover:bg-gray-50'
+                            }`}
+                        >
+                            {page}
+                        </button>
+                    ))}
+
+                    <select
+                        value={currentPage}
+                        onChange={(e) => handlePageChange(parseInt(e.target.value))}
+                        className="px-2 py-1 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    >
+                        {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                            <option key={page} value={page}>
+                                {page}
+                            </option>
+                        ))}
+                    </select>
+
+                    <button
+                        onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
+                        disabled={currentPage === totalPages}
+                        className="p-2 rounded-md border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+                    >
+                        <ChevronRight size={16} />
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+}

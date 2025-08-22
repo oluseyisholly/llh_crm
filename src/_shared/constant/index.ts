@@ -21,7 +21,10 @@ export const ADMIN_URLS = {
         index: 'kyc'
     },
     PLOT: {
-        index: 'plots'
+        index: '/plots'
+    },
+    TRANSACTION: {
+        index: 'transactions'
     }
 };
 

@@ -1,275 +1,109 @@
-"use client";
-import SearchInput from "@llh/components/search-input";
-import { Calendar22 } from "../../../../../packages/date-picker2";
-import Image from "next/image";
-import DisplayPlot from "@llh/components/plot/displayPlot";
-import Form from "next/form";
+'use client';
 
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@packages/select";
+import { districts, properties } from '@llh/_shared/_utils/data';
+import TabNavigation from '@llh/components/general/_component/TabNavigation';
+import { Filters, statProp } from '@llh/components/general/_component/types/property';
+import InventoryView from '@llh/components/general/_component/views/InventoryView';
+import OffersView from '@llh/components/general/_component/views/OffersView';
+import PropertiesView from '@llh/components/general/_component/views/PropertiesView';
+import { useFindAllPlotsQuery } from '@llh/services/plot';
+import { Card, CardContent, CardHeader, CardTitle } from '@packages/card';
+import { IconLoader2 } from '@tabler/icons-react';
+import { useState } from 'react';
 
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@packages/card";
-import { Label } from "@packages/label";
-import { useState } from "react";
-import { plotStat, propertyOptions } from "@llh/_shared/mockdata";
+export default function PropertyManagementPage() {
+    const {
+        data: plotsData,
+        isLoading,
+        isError
+    } = useFindAllPlotsQuery({
+        status: 'available'
+        // limit: 10,
+        // page: 1
+    });
 
-export default function Page() {
-  const defaultValue = {
-    district: "",
-    phase: "",
-    landuse: "",
-    density: "",
-    preference: "",
-    sqauremeter: "",
-  };
-  const [formValue, setFormValue] = useState(defaultValue);
-  
-  const [isPlot, setPlot] = useState(true);
+    const plotStat: statProp[] = [
+        {
+            id: '1',
+            title: 'Total Square Meters',
+            total: isError ? 715000 : (plotsData?.data.totalCount as number) || 715000
+        },
+        { id: '2', title: 'Available Square Meters', total: isError ? 625000 : 625000 },
+        { id: '3', title: 'Sold Plots', total: isError ? 100 : 100 }
+    ];
 
-  return (
-    <div className="bg-Green_primary-100/10">
-      <section className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Investors</h1>
-        <div className="flex items-center gap-x-3">
-          <SearchInput
-            className="w-60"
-            placeholder=""
-            onChange={() => {}}
-            value=""
-          />
-          <Calendar22 showIcon={true} className="flex justify-between w-32" htmlFor="" placeholder="Date" />
+    const [activeTab, setActiveTab] = useState('Inventory');
+    const [currentPage, setCurrentPage] = useState(1);
+    const [filters, setFilters] = useState<Filters>({
+        phase: '',
+        district: '',
+        landUse: '',
+        density: '',
+        preference: ''
+    });
+
+    const itemsPerPage = 6;
+
+    const handleFilterChange = (key: keyof Filters, value: string) => {
+        setFilters((prev) => ({ ...prev, [key]: value }));
+        setCurrentPage(1); // Reset to first page when filters change
+    };
+
+    const renderActiveView = () => {
+        switch (activeTab) {
+            case 'Inventory':
+                return <InventoryView districts={districts} filters={filters} onFilterChange={handleFilterChange} />;
+            case 'Properties':
+                return (
+                    <PropertiesView
+                        properties={properties}
+                        filters={filters}
+                        currentPage={currentPage}
+                        itemsPerPage={itemsPerPage}
+                        onFilterChange={handleFilterChange}
+                        onPageChange={setCurrentPage}
+                    />
+                );
+
+            case 'Offers':
+                return <OffersView />;
+            default:
+                return null;
+        }
+    };
+
+    return (
+        <div className="min-h-screen">
+            <div className="py-5 ps-10">
+                <p className="text-3xl font-semibold">Plots</p>
+            </div>
+            <section className="grid mt-4  grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {plotStat.map((stat) => {
+                    return (
+                        <div key={stat.id} className="rounded-xl border-gray-100">
+                            <Card className="rounded-xl  dark:border-white/5 bg-card text-card-foreground border-1 border-[#EDEFF3] transition-all duration-300 ease-in-out transform-gpu hover:scale-95">
+                                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                    <CardTitle className="text-2xl">{stat.title}</CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-4xl font-bold">
+                                        {isLoading ? (
+                                            <IconLoader2 className="mr-2 h-10 w-10 animate-spin" />
+                                        ) : (
+                                            stat.total?.toLocaleString()
+                                        )}
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </div>
+                    );
+                })}
+            </section>
+            <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                {activeTab !== 'SubDistrict' && <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />}
+
+                {renderActiveView()}
+            </div>
         </div>
-      </section>
-
-      <section className="grid grid-cols-1 gap-4 mt-6 sm:grid-cols-2 lg:grid-cols-4">
-        {plotStat.map((stat) => {
-          return (
-            <div key={stat.id} className="border-gray-100 rounded-xl">
-              <Card className="">
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                  <CardTitle className="text-sm">{stat.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">{stat.total}</div>
-                </CardContent>
-              </Card>
-            </div>
-          );
-        })}
-      </section>
-
-      <section>
-        <div className="flex justify-end w-full my-8">
-          <button
-            className=" bg-Green_primary h-[40px] px-5 text-white text-[16px] rounded-[8px] hover:opacity-80 cursor-pointer"
-            form="add-new-plot"
-            type="submit"
-          >
-            Add New Plots
-          </button>
-        </div>
-
-        <Form id="add-new-plot" action="/plot/plot-2">
-          <div hidden>
-            <input
-              type="text"
-              name="phase"
-              value={formValue.phase}
-              onChange={() => {}}
-            />
-            <input
-              type="text"
-              name="district"
-              value={formValue.district}
-              onChange={() => {}}
-            />
-            <input
-              type="text"
-              name="land-use"
-              value={formValue.landuse}
-              onChange={() => {}}
-            />
-            <input
-              type="text"
-              name="density"
-              value={formValue.density}
-              onChange={() => {}}
-            />
-            <input
-              type="text"
-              name="preference"
-              value={formValue.preference}
-              onChange={() => {}}
-            />
-            <input
-              type="text"
-              name="square-meter"
-              value={formValue.sqauremeter}
-              onChange={() => {}}
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-5 sm:flex sm:gap-1 sm:justify-center sm:gap-x-4 gap-y-2 sm:flex-wrap">
-            {/* PHASE */}
-            <div className="grid gap-2">
-              {" "}
-              <Label className="text-[rgba(65,70,81,1)]">Phase</Label>
-              <Select
-                onValueChange={(value) => {
-                  setFormValue({ ...formValue, phase: value });
-                }}
-              >
-                <SelectTrigger className="w-[153px]">
-                  <SelectValue placeholder="Phase 1" />
-                </SelectTrigger>
-                <SelectContent className="">
-                  {propertyOptions.phase.map((data, index) => (
-                    <SelectItem key={index} value={data}>
-                      {data}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/*  DISTRICT*/}
-            <div className="grid gap-2">
-              <Label className="text-[rgba(65,70,81,1)]">District</Label>
-
-              <Select
-                onValueChange={(value) =>
-                  setFormValue({ ...formValue, district: value })
-                }
-              >
-                <SelectTrigger className="w-[153px]">
-                  <SelectValue placeholder="District" />
-                </SelectTrigger>
-                <SelectContent>
-                  {propertyOptions.landuse.map((data, index) => (
-                    <SelectItem key={index} value={data}>
-                      {data}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* LAND USE */}
-            <div className="grid gap-2">
-              <Label className="text-[rgba(65,70,81,1)]">Land Use</Label>{" "}
-              <Select
-                onValueChange={(value) =>
-                  setFormValue({ ...formValue, landuse: value })
-                }
-              >
-                <SelectTrigger className="w-[153px]">
-                  <SelectValue placeholder="Landuse" />
-                </SelectTrigger>
-                <SelectContent>
-                  {propertyOptions.district.map((data, index) => (
-                    <SelectItem key={index} value={data}>
-                      {data}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* DENSITY */}
-            <div className="grid gap-2">
-              <Label className="text-[rgba(65,70,81,1)]">Density</Label>
-              <Select
-                onValueChange={(value) =>
-                  setFormValue({ ...formValue, density: value })
-                }
-              >
-                <SelectTrigger className="w-[153px]">
-                  <SelectValue placeholder="Density" />
-                </SelectTrigger>
-                <SelectContent>
-                  {propertyOptions.density.map((data, index) => (
-                    <SelectItem key={index} value={data}>
-                      {data}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* PREFERENCE */}
-            <div className="grid gap-2">
-              <Label className="text-[rgba(65,70,81,1)]">Preference</Label>{" "}
-              <Select
-                onValueChange={(value) =>
-                  setFormValue({ ...formValue, preference: value })
-                }
-              >
-                <SelectTrigger className="w-[153px]">
-                  <SelectValue placeholder="Preference" />
-                </SelectTrigger>
-                <SelectContent>
-                  {propertyOptions.preference.map((data, index) => (
-                    <SelectItem key={index} value={data}>
-                      {data}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* SQAURE-METER */}
-            <div className="grid gap-2">
-              <Label className="text-[rgba(65,70,81,1)]">Square meter</Label>{" "}
-              <Select
-                onValueChange={(value) =>
-                  setFormValue({ ...formValue, sqauremeter: value })
-                }
-              >
-                <SelectTrigger className="w-[153px]">
-                  <SelectValue placeholder="Square meter" />
-                </SelectTrigger>
-                <SelectContent>
-                  {propertyOptions.squaremeter.map((data, index) => (
-                    <SelectItem key={index} value={data}>
-                      {data}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        </Form>
-      </section>
-
-      {/* no post */}
-      {!isPlot && (
-        <div className="w-full flex flex-col justify-center items-center mx-auto my-[100px]">
-          <Image src={"/images/group-33.png"} alt="" width={100} height={100} />
-          <p className="font-semibold text-[24px]">No Plots Yet</p>
-          <p className="text-[16px] text-[rgba(41,45,50,1)] leading-9">
-            Click the button below to start adding plots.
-          </p>
-          <button
-            className=" bg-Green_primary h-[40px] px-5 mt-1 text-white text-[16px] rounded-[8px] cursor-pointer hover:opacity-80"
-            form="add-new-plot"
-            type="submit"
-          >
-            Add New Plots
-          </button>
-        </div>
-      )}
-
-      {isPlot && <DisplayPlot src={"/images/property-big.png"} />}
-    </div>
-  );
+    );
 }
