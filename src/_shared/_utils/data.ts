@@ -1,7 +1,8 @@
 /** @format */
 
-import { District, Property } from '@llh/components/general/_component/types/property';
+import { District, IOfferDocumentData, Property } from '@llh/components/general/_component/types/property';
 import { PlotNameSpace } from '../namespace/plot';
+import { Offer } from '@llh/components/general/_component/types/offers';
 
 export const properties: Property[] = [
     {
@@ -249,3 +250,94 @@ export const Plots: PlotNameSpace.Plot[] = [
         }
     }
 ];
+
+export const mockOffers: Offer[] = [
+    {
+        id: '1',
+        investorName: 'Olu Martins',
+        districts: 'Lagoon Views',
+        landUse: 'Office',
+        density: 'High',
+        preference: 'Standard',
+        plots: 2,
+        squareMetre: 1250,
+        daysToExpiration: 14,
+        status: 'accepted'
+    },
+    {
+        id: '2',
+        investorName: 'Olu Martins',
+        districts: 'Marina Creek',
+        landUse: 'Office',
+        density: 'Medium',
+        preference: 'Standard',
+        plots: 3,
+        squareMetre: 1875,
+        daysToExpiration: 7,
+        status: 'accepted'
+    },
+    {
+        id: '3',
+        investorName: 'Olu Martins',
+        districts: 'Lagoon Views',
+        landUse: 'Office',
+        density: 'High',
+        preference: 'Standard',
+        plots: 2,
+        squareMetre: 1250,
+        status: 'approval'
+    },
+    {
+        id: '4',
+        investorName: 'Olu Martins',
+        districts: 'Marina Creek',
+        landUse: 'Office',
+        density: 'Medium',
+        preference: 'Park View',
+        plots: 3,
+        squareMetre: 1875,
+        status: 'sent'
+    },
+    {
+        id: '5',
+        investorName: 'Olu Martins',
+        districts: 'Crystal Core',
+        landUse: 'Office',
+        density: 'Low',
+        preference: 'Townhouses',
+        plots: 4,
+        squareMetre: 2500,
+        status: 'requests'
+    }
+];
+
+export const OfferDocumentData: IOfferDocumentData = {
+    // Sample data - replace with actual form data
+    clientName: 'John Doe',
+    clientEmail: 'john.doe@email.com',
+    clientPhone: '+234 801 234 5678',
+    clientAddress: '123 Victoria Island, Lagos State',
+    plots: [
+        { landSize: '625sqm', quantity: 2 },
+        { landSize: '1000sqm', quantity: 1 }
+    ],
+    discount: 5,
+    totals: {
+        totalSqm: 2250,
+        landPrice: 4275000,
+        fees: 213750,
+        discountAmount: 213750,
+        discountAmountInWords: 'Two Hundred Thirteen Thousand Seven Hundred Fifty Naira',
+        totalPrice: 4275000,
+        perSquareMeter: 2240003,
+        totalPriceInWords: 'Four Million Two Hundred Seventy-Five Thousand Naira'
+    },
+    offerNumber: 'OFF-2024-001',
+    date: new Date().toLocaleDateString('en-GB'),
+    validUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toLocaleDateString('en-GB'),
+    density: 'High',
+    landUse: 'Residential',
+    // location: 'Victoria Island, Lagos',
+    gender: 'male',
+    landPreference: 'Standard'
+};

@@ -65,18 +65,7 @@ export default function PropertyManagementPage() {
                         onPageChange={setCurrentPage}
                     />
                 );
-            // case 'SubDistrict':
-            //     return selectedDistrict ? (
-            //         <SubDistrictView
-            //             selectedDistrict={selectedDistrict}
-            //             properties={properties}
-            //             filters={filters}
-            //             currentPage={currentPage}
-            //             itemsPerPage={itemsPerPage}
-            //             onBack={handleBackToInventory}
-            //             onFilterChange={handleFilterChange}
-            //         />
-            //     ) : null;
+
             case 'Offers':
                 return <OffersView />;
             default:

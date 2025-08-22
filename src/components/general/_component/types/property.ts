@@ -31,15 +31,67 @@ export type Filters = {
     preference: string;
 };
 
+export interface SubDistrictViewProps {
+    // selectedDistrict: District;
+    properties: Property[];
+    itemsPerPage?: number;
+    slug: string;
+}
+
+export interface ILandCost {
+    id: string | number;
+    landSize: string;
+    plotQty: string | number;
+}
+
 export type statProp = {
     id: string;
     title: string;
     total: string | number | undefined;
 };
 
-export interface SubDistrictViewProps {
-    // selectedDistrict: District;
-    properties: Property[];
-    itemsPerPage?: number;
-    slug: string;
+type PlotQueryParams = {
+    phase: string;
+    district: string;
+    landUse: string;
+    density: string;
+    landPreference: string;
+    sizeSqm: number;
+};
+
+export type PropertyOption = {
+    phase: string[];
+    district: string[];
+    landUse: string[];
+    density: string[];
+    // preference: string[];
+    sizeSqm: number[];
+    landPreference: string[];
+    lanSize?: string[];
+};
+
+export interface IOfferDocumentData {
+    clientName: string;
+    clientEmail: string;
+    clientPhone: string;
+    clientAddress: string;
+    plots: { landSize: string; quantity: number }[];
+    discount: number;
+    totals: {
+        totalSqm: number;
+        landPrice: number;
+        fees: number;
+        discountAmount: number;
+        discountAmountInWords: string;
+        totalPrice: number;
+        perSquareMeter: number;
+        totalPriceInWords: string;
+    };
+    offerNumber: string;
+    date: string;
+    validUntil: string;
+    density: string;
+    landUse: string;
+    landPreference: string;
+    gender: string;
 }
