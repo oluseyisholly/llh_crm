@@ -29,7 +29,8 @@ export function InvestorTableToolbar<TData>({ table }: DataTableToolbarProps<TDa
                     className="h-11 w-full sm:w-[150px] lg:w-[250px]"
                     aria-label="Search users by name, email, or other attributes"
                 />
-
+            </div>
+            <div className="flex gap-4 flex-wrap">
                 <div
                     className="flex items-center w-full gap-2 h-11 sm:w-auto"
                     role="group"
@@ -84,8 +85,11 @@ export function InvestorTableToolbar<TData>({ table }: DataTableToolbarProps<TDa
                         </Button>
                     )}
                 </div>
-            </div>
-            <div>
+                <div className="relative group">
+                    <button className="h-10 sm:h-12 sm:w-[172px] w-[135px] [@media(min-width:680px)]:w-[150px] [@media(min-width:680px)]:h-11 bg-[#f2f4f4] cursor-pointer transition-all text-black text-[14px] [@media(min-width:680px)]:text-[16px] sm:text-[18px] font-medium   rounded-[8px] flex items-center justify-center border-[rgba(0,128,128,1)] border-[1px]">
+                        <span>Export</span>
+                    </button>
+                </div>
                 <div className="relative group">
                     <button
                         onClick={() => setOpen(!isOpen)}

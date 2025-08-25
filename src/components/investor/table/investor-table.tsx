@@ -131,8 +131,6 @@ export const InvestorTable = memo(function InvestorTable({
     onViewInvestorDetails,
     isLoading
 }: InvestorTableProps) {
-    const router = useRouter();
-    const [isOpen, setOpen] = useState(false);
     const [rowSelection, setRowSelection] = useState({});
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
     const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);

@@ -7,6 +7,7 @@ import Link from 'next/link';
 import VerificationStatus from '@llh/components/general/verification-status';
 import TabsNav from '@llh/components/_shared/TabsNav';
 import InvestorStatus from '@llh/components/investor/investor-status';
+import { useInvestor } from '@llh/hooks';
 
 type property = {
     id: number;
@@ -110,10 +111,9 @@ const navlinks: navlinktype[] = [
 
 export default function Properties() {
     const router = useRouter();
-    const status = 'verified';
-    const profileName = 'Olu Martins';
 
     const { id } = useParams();
+    const { getInvestorData } = useInvestor({ id: id as string });
 
     return (
         <div className="">
@@ -125,8 +125,8 @@ export default function Properties() {
                     className=" cursor-pointer  h-[85px] flex items-center gap-4 sm:text-[20px] font-inter font-medium"
                 >
                     <GoArrowLeft className="text-[20px] font-bold" />
-                    <p className="font-semibold">{profileName}</p>
-                    <VerificationStatus status={status} />
+                    <p className="font-semibold">{getInvestorData?.data?.firstName} {getInvestorData?.data?.lastName}</p>
+                    <VerificationStatus status={getInvestorData?.data?.status} />
                 </div>
 
                 <TabsNav id={id as string} />

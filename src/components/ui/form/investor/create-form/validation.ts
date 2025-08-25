@@ -7,7 +7,7 @@ const lastName = z.string().min(1, 'Last name field is required');
 const phoneNumber = z.string().min(1, 'Phone number field is required');
 const city = z.string().min(1, 'City field is required');
 const country = z.string().min(1, 'Country field is required');
-const companyName = z.string().min(1, 'Country field is required');
+const companyName = z.string().optional();
 
 export const createInvestorValues = {
     firstName: '',

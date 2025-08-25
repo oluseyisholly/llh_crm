@@ -1,27 +1,13 @@
 'use client';
 
 import React, { HTMLAttributes, useState } from 'react';
-import {
-    Button,
-    Form,
-    FormControl,
-    FormField,
-    FormItem,
-    Input,
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue
-} from '@packages/ui';
+import { Button, Input, Select, SelectItem, SelectTrigger, SelectValue } from '@packages/ui';
 
 import { useCountryStateSelectors } from '@llh/components/_shared/containers/country-select/country';
-import { useForm } from 'react-hook-form';
-import { createInvestorFormValidationSchema } from './validation';
-import { zodResolver } from '@hookform/resolvers/zod';
-import z from 'zod';
 import { Dict } from '@packages/types';
 import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
+import Form from 'next/form';
+import { SelectContent } from '@packages/select';
 
 interface CreateInvestorFormProps extends HTMLAttributes<HTMLDivElement> {
     isLoading: boolean;
@@ -54,100 +40,71 @@ const CreateInvestorForm = ({ handleSubmit, isLoading, type, investor }: CreateI
         onCountryChange(value);
     };
 
-    const form = useForm<z.infer<typeof createInvestorFormValidationSchema>>({
-        resolver: zodResolver(createInvestorFormValidationSchema),
-        defaultValues: {
-            firstName: '',
-            lastName: '',
-            email: '',
-            phoneNumber: '',
-            city: '',
-            country: '',
-            password: ''
+    const handleFormSubmit = (formData: FormData) => {
+        const firstName = formData.get('firstName') as string;
+        const lastName = formData.get('lastName') as string;
+        const email = formData.get('email') as string;
+        const phoneNumber = formData.get('phoneNumber') as string;
+        const password = formData.get('password') as string;
+        const country = selectedCountry?.label;
+        const city = selectedState?.label;
+        const data = {
+            firstName,
+            lastName,
+            email,
+            phoneNumber,
+            password,
+            country,
+            city,
         }
-    });
-
-    const handleFormSubmit = (values: z.infer<typeof createInvestorFormValidationSchema>) => {
-        handleSubmit(values);
+        console.log(data);
+        handleSubmit(data);
     };
 
     return (
-        <Form {...form}>
-            <form
-                onSubmit={form.handleSubmit(handleFormSubmit)}
-                className="grid gap-5 mt-10 *:w-[400px] *:h-[54px] *:cursor-pointer"
-            >
-                {type === 'corporate' && (
-                    <>
-                        <FormField
-                            control={form.control}
-                            name="companyName"
-                            render={({ field }) => (
-                                <FormItem className="w-full h-12">
-                                    <FormControl>
-                                        <Input placeholder="Company Name" className="h-12" {...field} />
-                                    </FormControl>
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="email"
-                            render={({ field }) => (
-                                <FormItem className="w-full h-12">
-                                    <FormControl>
-                                        <Input placeholder="RC Number" className="h-12" {...field} />
-                                    </FormControl>
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="email"
-                            render={({ field }) => (
-                                <FormItem className="w-full h-12">
-                                    <FormControl>
-                                        <Input placeholder="Company Address" className="h-12" {...field} />
-                                    </FormControl>
-                                </FormItem>
-                            )}
-                        />
-                    </>
-                )}
-                <FormField
-                    control={form.control}
-                    name="firstName"
-                    render={({ field }) => (
-                        <FormItem className="w-full h-12">
-                            <FormControl>
-                                <Input placeholder="First Name" className="h-12" {...field} />
-                            </FormControl>
-                        </FormItem>
-                    )}
-                />
-                <FormField
-                    control={form.control}
-                    name="lastName"
-                    render={({ field }) => (
-                        <FormItem className="w-full h-12">
-                            <FormControl>
-                                <Input placeholder="Last Name" className="h-12" {...field} />
-                            </FormControl>
-                        </FormItem>
-                    )}
-                />
-                <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                        <FormItem className="w-full h-12">
-                            <FormControl>
-                                <Input placeholder="Email Address" type="email" className="h-12" {...field} />
-                            </FormControl>
-                        </FormItem>
-                    )}
-                />
-                <Select
+        <Form action={handleFormSubmit} className="grid gap-5 mt-10 *:w-[400px] *:h-[54px]">
+            {/* {type === 'corporate' && (
+                <>
+                    <FormField
+                        control={form.control}
+                        name="companyName"
+                        render={({ field }) => (
+                            <FormItem className="w-full h-12">
+                                <FormControl>
+                                    <Input placeholder="Company Name" className="h-12" {...field} />
+                                </FormControl>
+                            </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                            <FormItem className="w-full h-12">
+                                <FormControl>
+                                    <Input placeholder="RC Number" className="h-12" {...field} />
+                                </FormControl>
+                            </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                            <FormItem className="w-full h-12">
+                                <FormControl>
+                                    <Input placeholder="Company Address" className="h-12" {...field} />
+                                </FormControl>
+                            </FormItem>
+                        )}
+                    />
+                </>
+            )} */}
+            <Input name="firstName" type="text" className="space-y-2 w-full" placeholder="First Name" />
+            <Input type="text" name="lastName" className="space-y-2 w-full" placeholder="Last Name" />
+            <Input name="email" type="email" className="space-y-2 w-full" placeholder="Email Address" />
+
+            <Select
                     value={selectedCountry?.value ?? ''}
                     onValueChange={handleCountryChange}
                     open={open}
@@ -177,14 +134,16 @@ const CreateInvestorForm = ({ handleSubmit, isLoading, type, investor }: CreateI
                     </SelectContent>
                 </Select>
 
-                <Button
-                    disabled={isLoading}
-                    type="submit"
-                    className="opacity-50 cursor-pointer w-40 bg-Green_primary text-[18px] h-[50px] rounded-[8px] text-white"
-                >
-                    Save Changes
-                </Button>
-            </form>
+            <Input name="phoneNumber" type="text" className="space-y-2 w-full" placeholder="Phone Number" />
+
+            <Input name="password" type="password" className="space-y-2 w-full" placeholder="*********" />
+
+            <Button
+                type="submit"
+                className="cursor-pointer w-40 bg-Green_primary text-[18px] h-[50px] rounded-[8px] text-white"
+            >
+                {isLoading ? 'Saving...' : 'Save Changes'}
+            </Button>
         </Form>
     );
 };

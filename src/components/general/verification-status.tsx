@@ -39,8 +39,7 @@ export default function VerificationStatus({
   }
   return (
     <div className="flex rounded-full px-3 gap-2 justify-center w-fit  items-center bg-[rgba(204,230,230,1)]">
-      <div className="w-2 h-2 rounded-full bg-blue-500]"></div>
-      <div className="text-[rgba(0,102,102,1)] text-[12px]">{status}</div>
+      <div className="text-[rgba(0,102,102,1)] text-[12px] capitalize text-center p-1">{status}</div>
     </div>
   );
 }

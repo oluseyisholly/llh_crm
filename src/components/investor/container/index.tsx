@@ -14,13 +14,16 @@ const CreateInvestorFormContainer = () => {
 
     const { createInvestor, createInvestorResponse } = useInvestor({});
 
-    const { isLoading, data } = createInvestorResponse;
+    const { isLoading } = createInvestorResponse;
 
-    const handleSubmit = (data) => {
+    const handleSubmit = (values) => {
+        console.log(values)
         createInvestor({
-            payload: data,
+            payload: values,
             options: { noSuccessMessage: true, successMessage: 'Investor created successfully' }
-        });
+        }).then(() => {
+            router.push('/investor')
+        })
     };
 
     return (

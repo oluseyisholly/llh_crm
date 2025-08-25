@@ -60,15 +60,15 @@ export const investorTableColumns = (
         cell: ({ row }) => <div>{row.getValue('agentName')}</div>
     },
     {
-        accessorKey: 'paymentStatus',
+        accessorKey: 'status',
         header: ({ column }) => <DataTableColumnHeader column={column} title="Status" />,
         enableSorting: true,
         cell: ({ row }) => {
             return (
-                <div className="flex rounded-[50px] gap-1 px-2  py-[2px] justify-between items-center bg-[rgba(201,216,255,1)]">
+                <div className="flex rounded-[50px] gap-2 px-2  py-[2px] items-center bg-[rgba(201,216,255,1)]">
                     <div className="w-[5px] h-[5px] rounded-full bg-[rgba(73,95,153,1)]"></div>
                     <div className="text-[rgba(73,95,153,1)] text-[10px] leading-[20px]">
-                        {row.getValue('paymentStatus')}
+                        {row.getValue('status')}
                     </div>
                 </div>
             );
