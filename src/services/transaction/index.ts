@@ -1,10 +1,9 @@
 import { api } from '@llh/_shared/api/app.api';
-import { ADMIN_URLS, DELETE, GET, POST, PUT } from '@llh/_shared/constant';
-import { ApiArrayResponse, ApiSingleResponse, QueryArgs } from '@llh/_shared/namespace';
+import { ADMIN_URLS } from '@llh/_shared/constant';
+import { ApiArrayResponse, QueryArgs } from '@llh/_shared/namespace';
 import { FetchArgs } from '@reduxjs/toolkit/query';
 import { plotTag } from '../tags';
 import { TransactionNameSpace } from '@llh/_shared/namespace/transaction';
-import { Dict } from '@packages/types';
 
 const TRANSACTION_URL = ADMIN_URLS.TRANSACTION;
 

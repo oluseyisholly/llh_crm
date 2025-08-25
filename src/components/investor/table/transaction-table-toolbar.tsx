@@ -4,19 +4,14 @@ import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMe
 import { Table } from '@tanstack/react-table';
 import { FunnelIcon, X } from 'lucide-react';
 import { transactionFilters, type InvestorFilter } from './investor-filters';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 
 interface DataTableToolbarProps<TData> {
     table: Table<TData>;
     onAddTransactionClick?: () => void;
 }
 
-export function TransactionTableToolbar<TData>({ table, onAddTransactionClick }: DataTableToolbarProps<TData>) {
+export function TransactionTableToolbar<TData>({ table }: DataTableToolbarProps<TData>) {
     const isFiltered = table.getState().columnFilters.length > 0;
-    const [isOpen, setOpen] = useState(false);
-
-    const router = useRouter();
 
     return (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

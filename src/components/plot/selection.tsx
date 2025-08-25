@@ -1,5 +1,5 @@
 "use client";
-import { useState, Fragment } from "react";
+import { Fragment } from "react";
 
 import {
   Select,
@@ -9,14 +9,6 @@ import {
   SelectValue,
 } from "../../../packages/select";
 
-type FormInput = {
-  phase: string;
-  district: string;
-  landUse: string;
-  density: string;
-  preference: string;
-  squaremeter: string;
-};
 
 type AddPlot = {
   phase: string[];
@@ -37,8 +29,6 @@ const selectionList: AddPlot = {
 };
 
 export default function Selection() {
-  const [formInput, setForm] = useState<FormInput | null>(null);
-
   const handleSelectValueChange = () => {};
 
   return (

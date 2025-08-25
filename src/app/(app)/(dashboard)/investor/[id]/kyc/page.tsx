@@ -19,11 +19,11 @@ export default function Kyc() {
     const router = useRouter();
     const { id } = useParams();
 
-    const { getInvestorKycData, getInvestorKycLoading: isKycLoading } = useInvestor({
+    const { getInvestorKycData } = useInvestor({
         id: id as string,
         callInvestorKyc: true
     });
-    const { getInvestorData, getInvestorLoading } = useInvestor({ id: id as string });
+    const { getInvestorData } = useInvestor({ id: id as string });
     const { data } = getInvestorKycData || {};
     const [verificationStatus, setVerification] = useState<VerificationStatus | string>(data?.status);
 

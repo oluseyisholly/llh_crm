@@ -1,5 +1,5 @@
 // slices/plotForm.ts
-import { ApiArrayResponse, ApiSingleResponse } from '@llh/_shared/namespace';
+import { ApiSingleResponse } from '@llh/_shared/namespace';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 

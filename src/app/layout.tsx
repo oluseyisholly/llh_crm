@@ -1,11 +1,9 @@
 'use client';
 
-import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { Provider } from 'react-redux';
-import { PersistGate } from 'redux-persist/integration/react';
-import { persistor, store } from '@llh/redux/store';
+import { store } from '@llh/redux/store';
 
 const geistSans = Geist({
     variable: '--font-geist-sans',

@@ -1,7 +1,5 @@
 'use client';
 
-import { useFormStatus } from 'react-dom';
-
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../packages/table';
 import { Button } from '../../../packages';
 
@@ -74,7 +72,6 @@ const offers: Offer[] = [
 ];
 
 export default function RequestedOffer() {
-    const { pending } = useFormStatus();
 
     return (
         <Table>

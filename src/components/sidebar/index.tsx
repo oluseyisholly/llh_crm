@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useMediaQuery } from 'react-responsive';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -20,7 +19,7 @@ type Props = {
 };
 
 const SideBarScreen = ({ isOpen, isTab, setIsOpen }: Props) => {
-    const [hoveredTab, setHoveredTab] = useState<string | null>(null);
+    const [, setHoveredTab] = useState<string | null>(null);
     const [activeTab, setActiveTab] = useState<string>('1');
     const isMd = useMediaQuery({ minWidth: 768, maxWidth: 1023 });
 

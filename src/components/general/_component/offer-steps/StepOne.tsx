@@ -1,7 +1,6 @@
 'use client';
 
-import { Fragment, useEffect, useState } from 'react';
-import { IoIosAdd } from 'react-icons/io';
+import { Fragment, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { PropertyOption } from '../types/property';
 import Form from 'next/form';
@@ -12,8 +11,7 @@ import BackButton from '@llh/components/general/backbutton';
 import { Calendar22 } from '@packages/date-picker2';
 import { Textarea } from '@packages/textarea';
 import { Input } from '@packages/input';
-import { useAppDispatch, useAppSelector } from '@llh/redux/store';
-import { updateFormData } from '@llh/redux/slices/plot';
+import { useAppSelector } from '@llh/redux/store';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 
 export type ModifiedPropertyOption = Omit<PropertyOption, 'sizeSqm'> & {
@@ -31,7 +29,6 @@ const modifiedPropertyOption: ModifiedPropertyOption = {
 const dates: string[] = ['Reclaimation Start Date', 'Completion', 'Construction Permissible from'];
 
 export default function StepOne() {
-    const dispatch = useAppDispatch();
     const router = useRouter();
     const searchParams = useSearchParams();
     const pid = searchParams.get('pid');

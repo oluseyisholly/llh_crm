@@ -25,7 +25,7 @@ export default function Profile() {
 
     const { id } = useParams();
 
-    const { getInvestorData, getInvestorLoading } = useInvestor({ id: id as string });
+    const { getInvestorData } = useInvestor({ id: id as string });
 
     return (
         <div className="">

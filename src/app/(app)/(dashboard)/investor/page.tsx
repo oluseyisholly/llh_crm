@@ -15,7 +15,7 @@ const Page = () => {
     const router = useRouter();
 
     const { findAllInvestorsLoading, findAllInvestorsResponse } = useInvestor({ callInvestors: true });
-    const { getInvestorCount, getInvestorCountLoading } = useInvestor({ callInvestorCount: true });
+    const { getInvestorCount } = useInvestor({ callInvestorCount: true });
 
     const investors = findAllInvestorsResponse?.data.edges?.map((investor: InvestorNameSpace.Investor) => ({
         investorName: `${investor.firstName} ${investor.lastName}`,

@@ -47,7 +47,6 @@ export default function Transactions({ data }: PlotData) {
     const {
         data: transactionsData,
         isLoading,
-        isError
     } = useFindAllTransactionsQuery({
         plotId: data?.data?.id
     });

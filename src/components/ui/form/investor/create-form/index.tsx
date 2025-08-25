@@ -20,6 +20,7 @@ interface CreateInvestorFormProps extends HTMLAttributes<HTMLDivElement> {
 const CreateInvestorForm = ({ handleSubmit, isLoading, type, investor }: CreateInvestorFormProps) => {
     const [open, setOpen] = useState(false);
 
+    console.log({type});
     const { countryOptions, stateOptions, selectedCountry, selectedState, setSelectedCountry, setSelectedState } =
         useCountryStateSelectors({
             defaultCountry: investor?.country,

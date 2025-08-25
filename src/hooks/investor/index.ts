@@ -100,7 +100,7 @@ export const useInvestor = (props: UseInvestorProps): UseInvestorReturnsType => 
                 ...filter
             });
         }
-    }, [id]);
+    }, [id, getInvestorByIdTrigger, filter]);
 
     useEffect(() => {
         if (id && callInvestorKyc) {
@@ -108,13 +108,13 @@ export const useInvestor = (props: UseInvestorProps): UseInvestorReturnsType => 
                 filter: { id, ...filter }
             });
         }
-    }, [id, callInvestorKyc]);
+    }, [id, callInvestorKyc, getInvestorKycByIdTrigger, filter]);
 
     useEffect(() => {
         if (callInvestorCount) {
             triggerInvestorCount({})
         }
-    }, [callInvestorCount])
+    }, [callInvestorCount, triggerInvestorCount])
 
     return {
         createInvestor,

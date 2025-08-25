@@ -57,7 +57,11 @@ export default function PlotStepTwo() {
         // Save to Redux
         dispatch(updateFormData({ images: finalUrls }));
 
-        pid ? router.push(`/plots/update/step-3?pid=${pid}`) : router.push('/plots/add/step-3');
+        if (pid) {
+            router.push(`/plots/update/step-3?pid=${pid}`)
+        } else {
+            router.push('/plots/add/step-3');
+        }
         console.log('Final URLs:', finalUrls);
     };
 

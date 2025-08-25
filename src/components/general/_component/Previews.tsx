@@ -1,6 +1,5 @@
 import PDFPreview from './pdfPreview';
 import Image from 'next/image';
-import { FileText } from 'lucide-react';
 import { getFileExtension } from '@packages/utils/fileProcessor';
 
 interface IPreviews {

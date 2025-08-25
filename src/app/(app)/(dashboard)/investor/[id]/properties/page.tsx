@@ -97,17 +97,12 @@ const properties: property[] = [
     }
 ];
 
-type navlinktype = {
-    name: string;
-    path: string;
-};
-
-const navlinks: navlinktype[] = [
-    { name: 'Properties', path: '/investor/properties' },
-    { name: 'Profile', path: '/investor/profile' },
-    { name: 'KYC', path: '/investor/kyc' },
-    { name: 'Transactions', path: '/investor/transactions' }
-];
+// const navlinks: navlinktype[] = [
+//     { name: 'Properties', path: '/investor/properties' },
+//     { name: 'Profile', path: '/investor/profile' },
+//     { name: 'KYC', path: '/investor/kyc' },
+//     { name: 'Transactions', path: '/investor/transactions' }
+// ];
 
 export default function Properties() {
     const router = useRouter();

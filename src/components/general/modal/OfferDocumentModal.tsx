@@ -16,15 +16,15 @@ export default function OfferDocumentModal({ isOpen, onClose, onEdit, onSend, of
 
     if (!isOpen) return null;
 
-    const formatPrice = (price) => {
-        return new Intl.NumberFormat('en-NG', {
-            style: 'currency',
-            currency: 'NGN',
-            minimumFractionDigits: 0
-        })
-            .format(price)
-            .replace('NGN', 'N');
-    };
+    // const formatPrice = (price) => {
+    //     return new Intl.NumberFormat('en-NG', {
+    //         style: 'currency',
+    //         currency: 'NGN',
+    //         minimumFractionDigits: 0
+    //     })
+    //         .format(price)
+    //         .replace('NGN', 'N');
+    // };
 
     const handlePreview = async () => {
         if (typeof window !== 'undefined' && documentRef.current) {
@@ -129,7 +129,7 @@ export default function OfferDocumentModal({ isOpen, onClose, onEdit, onSend, of
         // Simulate PDF generation and sending
         setTimeout(() => {
             setIsGeneratingPDF(false);
-            onSend && onSend(offerData);
+            if (onSend) onSend(offerData);
             alert('Offer document has been sent successfully!');
             onClose();
         }, 2000);
