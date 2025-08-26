@@ -4,7 +4,6 @@
 import Navbar from "@llh/components/navbar";
 import SideBarScreen from "@llh/components/sidebar";
 import useWindowSize from "@llh/hooks/useWindow";
-import { usePathname } from "next/navigation";
 import React, { useState } from "react";
 
 const GeneralLayout = ({ children }: { children: React.ReactNode }) => {

@@ -1,13 +1,9 @@
 'use client';
 
-import Offers from '@llh/components/general/offers';
 import Payment from '@llh/components/general/payment';
 import PropertyDetails from '@llh/components/general/property-details';
 import InvestorTable from '@llh/components/investor/table/investor-table';
-import { useAppSelector } from '@llh/redux/store';
 import {
-    useFindAllInvestorsByPlotIdQuery,
-    useFindAllTransactionsQuery,
     useLazyFindAllInvestorsByPlotIdQuery,
     useLazyFindAllTransactionsQuery
 } from '@llh/services';
@@ -15,8 +11,7 @@ import { formatTransactions, TransactionRow } from '@packages/utils/tableDataTra
 import Image from 'next/image';
 import { useMemo, useState } from 'react';
 import TransactionTable from '../investor/table/transaction-table';
-import { useRouter } from 'next/navigation';
-import { Plots, properties } from '@llh/_shared/_utils/data';
+import { Plots } from '@llh/_shared/_utils/data';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import BackButton from '../general/backbutton';
 
@@ -34,15 +29,14 @@ export default function DisplayPlot({ id }: { id: string }) {
     // } = useFindAllInvestorsByPlotIdQuery({
     //     plotId: data?.data?.id as string
     // });
-    const [push, { data: investorsData, isLoading, isError }] = useLazyFindAllInvestorsByPlotIdQuery();
+    const [push, { data: investorsData, isLoading }] = useLazyFindAllInvestorsByPlotIdQuery();
 
-    const [trigger, { data: transactionsData, isLoading: isLoadingTransactions, isError: isErrorTransactions }] =
+    const [trigger, { data: transactionsData, isLoading: isLoadingTransactions }] =
         useLazyFindAllTransactionsQuery();
 
     const transactions = useMemo<TransactionRow[]>(() => {
         return transactionsData ? formatTransactions(transactionsData) : [];
     }, [transactionsData]);
-    const router = useRouter();
 
     // const { data, isLoading, isError } = useGetPlotByQueryQuery(lastResponse ? lastResponse : skipToken);
     const [isViewing, setViewing] = useState<View>('Property Details');
@@ -56,9 +50,9 @@ export default function DisplayPlot({ id }: { id: string }) {
             trigger({ plotId: data?.data?.id as string });
         }
     };
-    const handleEditPlot = () => {
-        router.push(`/plots/update/step-1?pid=${data?.data?.id}`);
-    };
+    // const handleEditPlot = () => {
+    //     router.push(`/plots/update/step-1?pid=${data?.data?.id}`);
+    // };
 
     return (
         <div>
@@ -165,4 +159,4 @@ export default function DisplayPlot({ id }: { id: string }) {
     );
 }
 
-const tabs: View[] = ['Property Details', 'Transactions', 'Payment', 'Investors'];
+export const tabs: View[] = ['Property Details', 'Transactions', 'Payment', 'Investors'];

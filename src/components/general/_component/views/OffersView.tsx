@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import OffersTable from '../OffersTable';
-import { Offer, OfferStatus } from '../types/offers';
+import { OfferStatus } from '../types/offers';
 import { mockOffers } from '@llh/_shared/_utils/data';
 
 // Mock data

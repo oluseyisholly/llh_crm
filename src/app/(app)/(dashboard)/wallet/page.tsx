@@ -47,7 +47,7 @@ export default function Page() {
           );
         })}
       </div>
-      <Transactions />
+      <Transactions data={[] as any} />
     </div>
   );
 }

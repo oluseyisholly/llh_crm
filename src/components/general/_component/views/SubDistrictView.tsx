@@ -1,9 +1,8 @@
 'use client';
-import { ChevronLeft } from 'lucide-react';
+
 import FilterDropdown from '../FilterDropdown';
 import SubDistrictCard from '../cards/subDistrictCard';
-import { District, Filters, Property, SubDistrictViewProps } from '../types/property';
-import { useRouter } from 'next/router';
+import { Filters, SubDistrictViewProps } from '../types/property';
 import BackButton from '../../backbutton';
 import { useState } from 'react';
 

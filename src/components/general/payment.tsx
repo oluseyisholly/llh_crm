@@ -2,7 +2,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '../../../packages/card
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../packages/table';
 
-import { RadioGroup, RadioGroupItem } from '../../../packages/radio-group';
 
 type paymentTerm = {
     id: string;

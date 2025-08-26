@@ -39,7 +39,7 @@ module.exports = {
         return [
             {
                 source: '/',
-                destination: '/landing',
+                destination: '/auth/login',
                 permanent: true
             },
             {

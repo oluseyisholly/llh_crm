@@ -25,14 +25,35 @@ export const investorApi = api.injectEndpoints({
             }),
             providesTags: [investorTag]
         }),
-        getInvestorKYC: builder.query<ApiResponse<InvestorNameSpace.InvestorKYC>, QueryArgs>({
+        getInvestorCount: builder.query<ApiSingleResponse<any>, QueryArgs>({
+            query: (params: QueryArgs) =>
+                ({
+                    url: `${INVESTOR_URL.index}/counts`,
+                    params
+                } as unknown as FetchArgs),
+            providesTags: [investorTag]
+        }),
+        getInvestorKYC: builder.query<ApiSingleResponse<InvestorNameSpace.InvestorKYC>, QueryArgs>({
             query: ({ filter }) => ({
                 url: `${KYC_URL.index}`,
                 params: { ...filter }
             }),
             providesTags: [investorKYCTag]
         }),
-
+        createOrUpdateKYC: builder.mutation<
+            ApiSingleResponse<InvestorNameSpace.InvestorKYC>,
+            InvestorNameSpace.InvestorKycRequest
+        >({
+            query: ({ payload }) => {
+                return {
+                    url: KYC_URL.index,
+                    method: POST,
+                    body: payload,
+                    params: { id: payload?.id }
+                };
+            },
+            invalidatesTags: [investorTag]
+        }),
         createInvestor: builder.mutation<
             ApiSingleResponse<InvestorNameSpace.Investor>,
             InvestorNameSpace.InvestorRequest
@@ -79,5 +100,16 @@ export const {
     useLazyGetInvestorKYCQuery,
     useUpdateInvestorMutation,
     useDeleteInvestorMutation,
-    endpoints: { createInvestor, findAllInvestors, getInvestor, updateInvestor, deleteInvestor, getInvestorKYC }
+    useLazyGetInvestorCountQuery,
+    useCreateOrUpdateKYCMutation,
+    endpoints: {
+        createInvestor,
+        findAllInvestors,
+        getInvestor,
+        updateInvestor,
+        deleteInvestor,
+        getInvestorKYC,
+        getInvestorCount,
+        createOrUpdateKYC
+    }
 } = investorApi;

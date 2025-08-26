@@ -50,7 +50,7 @@ export type statProp = {
     total: string | number | undefined;
 };
 
-type PlotQueryParams = {
+export type PlotQueryParams = {
     phase: string;
     district: string;
     landUse: string;

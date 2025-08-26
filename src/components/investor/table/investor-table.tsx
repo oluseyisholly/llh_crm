@@ -18,9 +18,8 @@ import {
 } from '@tanstack/react-table';
 import { investorTableColumns } from './investor-table-columns';
 import { DataTable, DataTablePagination } from '@llh/components/_shared';
-import { Skeleton } from '@packages/ui';
 import { IconLoader2 } from '@tabler/icons-react';
-import { useRouter } from 'next/navigation';
+
 
 type investorType = {
     id: string;
@@ -32,7 +31,7 @@ type investorType = {
     status: 'Paid-Fully' | 'Paid-Part' | 'Default';
 };
 
-const investors: investorType[] = [
+export const investors: investorType[] = [
     {
         id: '1',
         name: 'Olu Martins',
@@ -131,8 +130,6 @@ export const InvestorTable = memo(function InvestorTable({
     onViewInvestorDetails,
     isLoading
 }: InvestorTableProps) {
-    const router = useRouter();
-    const [isOpen, setOpen] = useState(false);
     const [rowSelection, setRowSelection] = useState({});
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
     const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);

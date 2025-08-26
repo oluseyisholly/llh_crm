@@ -13,7 +13,7 @@ import { useRouter } from 'next/navigation';
 const LoginComponent = () => {
     const router = useRouter();
     const { signIn, signInResponse } = useAuth();
-    const { isSuccess: isLoginSuccess, isLoading: signInLoading, error: signInError, data } = signInResponse;
+    const { isLoading: signInLoading, error: signInError } = signInResponse;
 
     const errorMessage = get(signInError, ['data', 'meta', 'error', 'message'], 'An error occurred, please try again.');
 
@@ -21,7 +21,7 @@ const LoginComponent = () => {
         signIn({
             payload,
             options: { noSuccessMessage: true }
-        });
+        }).then(() => router.push('/investor'))
     };
 
     const ErrorAlert = ({ message }: { message: string }) => (
@@ -33,9 +33,6 @@ const LoginComponent = () => {
         />
     );
 
-    if (isLoginSuccess) {
-        router.push('/investor');
-    }
     return (
         <section className="flex items-center justify-center h-screen m">
             <div className="flex flex-col items-center justify-between h-full max-w-xl px-4 py-10">

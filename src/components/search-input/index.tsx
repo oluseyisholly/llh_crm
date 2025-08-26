@@ -17,7 +17,6 @@ interface SearchInputProps {
 const SearchInput = ({
     placeholder,
     className,
-    value,
     onChange,
     iconClassName,
     type,

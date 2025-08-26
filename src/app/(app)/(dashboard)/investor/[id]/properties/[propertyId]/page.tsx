@@ -3,19 +3,9 @@ import Image from 'next/image';
 import { GoArrowLeft } from 'react-icons/go';
 import { useState } from 'react';
 import Link from 'next/link';
-import PropertyDetails from '@llh/components/general/property-details';
-import Payment from '@llh/components/plot/payment';
 import { useSearchParams } from 'next/navigation';
-import Transactions from '@llh/components/general/transactions';
 
 type Viewing = 'Property' | 'Payment' | 'Transactions';
-type PropertyInfo = {
-    district: string;
-    density: string;
-    landUse: string;
-    preference: string;
-    squareMeter: string;
-};
 
 export default function Page() {
     const [isViewing, setViewing] = useState<Viewing>('Property');

@@ -95,7 +95,7 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
 
             {/* Plot Selection */}
             <div className="space-y-4 mb-6 w-full max-w-[800px]">
-                {plots.map((plot, index) => (
+                {plots.map((plot) => (
                     <div key={plot.id} className="grid grid-cols-2 gap-4">
                         {/* Land Size Dropdown */}
                         <div className="relative">

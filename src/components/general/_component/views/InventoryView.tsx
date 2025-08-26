@@ -1,5 +1,6 @@
 'use client';
-import React, { useState } from 'react';
+
+import React from 'react';
 import { District, Filters } from '../types/property';
 import DistrictCard from '../cards/DistrictCard';
 import { useRouter } from 'next/navigation';
