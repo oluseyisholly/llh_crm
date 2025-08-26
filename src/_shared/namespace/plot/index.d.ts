@@ -34,4 +34,6 @@ export namespace PlotNameSpace {
             landPreference: string;
         };
     }
+
+    export interface District extends AppObject {}
 }

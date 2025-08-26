@@ -10,6 +10,31 @@ const PLOT_URL = ADMIN_URLS.PLOT;
 
 export const plotApi = api.injectEndpoints({
     endpoints: (builder) => ({
+        getTotals: builder.query<ApiSingleResponse<Dict>, QueryArgs>({
+            query: (params: QueryArgs) =>
+                ({
+                    url: `${PLOT_URL.index}/all`,
+                    params
+                } as unknown as FetchArgs),
+            providesTags: [plotTag]
+        }),
+        getAllDistricts: builder.query<ApiArrayResponse<PlotNameSpace.District[]>, QueryArgs>({
+            query: (params: QueryArgs) =>
+                ({
+                    url: `${PLOT_URL.district}/all`,
+                    params
+                } as unknown as FetchArgs),
+            providesTags: [plotTag]
+        }),
+        getSingleDistrict: builder.query<Dict, PlotNameSpace.PlotRequest>({
+            query: ({ payload }) => {
+                return {
+                    url: `${PLOT_URL.district}/${payload?.id}`,
+                    method: GET
+                };
+            },
+            providesTags: [plotTag]
+        }),
         findAllPlots: builder.query<ApiArrayResponse<PlotNameSpace.Plot[]>, QueryArgs>({
             query: (params: QueryArgs) =>
                 ({
