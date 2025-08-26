@@ -1,5 +1,5 @@
 import { api } from '@llh/_shared/api/app.api';
-import { ADMIN_URLS, DELETE, POST, PUT } from '@llh/_shared/constant';
+import { ADMIN_URLS, DELETE, PATCH, POST, PUT } from '@llh/_shared/constant';
 import { ApiSingleResponse, QueryArgs } from '@llh/_shared/namespace';
 import { FetchArgs } from '@reduxjs/toolkit/query';
 import { investorKYCTag, investorTag } from '../tags';
@@ -80,10 +80,24 @@ export const investorApi = api.injectEndpoints({
             },
             invalidatesTags: [investorTag]
         }),
-        deleteInvestor: builder.mutation<Dict, InvestorNameSpace.InvestorRequest>({
+        deactivateInvestor: builder.mutation<
+            ApiSingleResponse<InvestorNameSpace.Investor>,
+            InvestorNameSpace.InvestorRequest
+        >({
             query: ({ payload }) => {
                 return {
-                    url: `${INVESTOR_URL.index}/${payload?.id}`,
+                    url: `${INVESTOR_URL.index}/change-status?id=${payload?.id}`,
+                    method: PATCH,
+                    body: payload
+                };
+            },
+            invalidatesTags: [investorTag]
+        }),
+        deleteInvestor: builder.mutation<Dict, InvestorNameSpace.InvestorRequest>({
+            query: (id) => {
+                console.log({ id }, "IN MUTATION")
+                return {
+                    url: `${INVESTOR_URL.index}/${id}`,
                     method: DELETE
                 };
             },
@@ -102,6 +116,7 @@ export const {
     useDeleteInvestorMutation,
     useLazyGetInvestorCountQuery,
     useCreateOrUpdateKYCMutation,
+    useDeactivateInvestorMutation,
     endpoints: {
         createInvestor,
         findAllInvestors,
@@ -110,6 +125,7 @@ export const {
         deleteInvestor,
         getInvestorKYC,
         getInvestorCount,
-        createOrUpdateKYC
+        createOrUpdateKYC,
+        deactivateInvestor
     }
 } = investorApi;

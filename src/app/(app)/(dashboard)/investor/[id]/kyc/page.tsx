@@ -52,7 +52,7 @@ export default function Kyc() {
                     <p className="font-semibold">
                         {getInvestorData?.data?.firstName} {getInvestorData?.data?.lastName}
                     </p>
-                    <VerificationStatus status={getInvestorData?.data?.status} />
+                    <VerificationStatus status={getInvestorData?.data?.status || "pending"} />
                 </div>
 
                 <TabsNav id={id as string} />
@@ -65,8 +65,18 @@ export default function Kyc() {
                         </div>
 
                         <div className="*:text-[16px]">
+                            <p>Next of Kin Name</p>
+                            <p>{data?.nextOfKin?.name || 'Not available'}</p>
+                        </div>
+
+                        <div className="*:text-[16px]">
                             <p>BVN</p>
                             <p>{data?.bvn ? `********${data?.bvn?.slice(-4)}` : 'Not added yet'}</p>
+                        </div>
+
+                        <div className="*:text-[16px]">
+                            <p>Next of Kin Relationship</p>
+                            <p>{data?.nextOfKin?.relationship || 'Not available'}</p>
                         </div>
 
                         <div className="*:text-[16px]">
@@ -75,8 +85,18 @@ export default function Kyc() {
                         </div>
 
                         <div className="*:text-[16px]">
+                            <p>Next of Kin Address</p>
+                            <p>{data?.nextOfKin?.address || 'Not available'}</p>
+                        </div>
+
+                        <div className="*:text-[16px]">
                             <p>Photo</p>
                             <p className="text-Green_primary">view</p>
+                        </div>
+
+                        <div className="*:text-[16px]">
+                            <p>Employer&lsquo;s Name</p>
+                            <p>{data?.employer?.name || 'Not available'}</p>
                         </div>
 
                         <div className="*:text-[16px]">
@@ -86,24 +106,19 @@ export default function Kyc() {
                         </div>
 
                         <div className="*:text-[16px]">
+                            <p>Employer&lsquo;s Address</p>
+                            <p>{data?.employer?.address || 'Not available'}</p>
+                        </div>
+
+                        <div className="*:text-[16px]">
                             <p>Proof of Address</p>
                             <p>Utility bill</p>
                             <p className="text-Green_primary">View</p>
                         </div>
 
                         <div className="*:text-[16px]">
-                            <p>Next of Kin Name</p>
-                            <p>{data?.nextOfKin?.name || 'Not available'}</p>
-                        </div>
-
-                        <div className="*:text-[16px]">
-                            <p>Next of Kin Relationship</p>
-                            <p>{data?.nextOfKin?.relationship || 'Not available'}</p>
-                        </div>
-
-                        <div className="*:text-[16px]">
-                            <p>Next of Kin Address</p>
-                            <p>{data?.nextOfKin?.address || 'Not available'}</p>
+                            <p>Employer&lsquo;s Phone Number</p>
+                            <p>{data?.employer?.phoneNumber || 'Not available'}</p>
                         </div>
                     </section>
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { Logo } from '@llh/components/logo';
-import React from 'react';
+import React, { useState } from 'react';
 import SignInForm from '../form/sign-in-form';
 import { useAuth } from '@llh/hooks/auth';
 import { Dict } from '@packages/types';
@@ -10,8 +10,11 @@ import { IconAlertCircle } from '@tabler/icons-react';
 import { get } from 'lodash';
 import { useRouter } from 'next/navigation';
 
+
 const LoginComponent = () => {
     const router = useRouter();
+    const [error, setError] = useState('');
+
     const { signIn, signInResponse } = useAuth();
     const { isLoading: signInLoading, error: signInError } = signInResponse;
 
@@ -21,7 +24,13 @@ const LoginComponent = () => {
         signIn({
             payload,
             options: { noSuccessMessage: true }
-        }).then(() => router.push('/investor'))
+        }).then(({ data }: any) => {
+            if (data?.data) {
+                router.push('/investor');
+            } else {
+                setError('Email/Password is incorrect');
+            }
+        });
     };
 
     const ErrorAlert = ({ message }: { message: string }) => (
@@ -42,7 +51,9 @@ const LoginComponent = () => {
                     <p className="text-center md:w-[400px] text-[#5B5B5B] mx-auto">
                         Login into the admin account to manage land inventory, transactions, investors, and many more.
                     </p>
-                    <div className="mt-2">{signInError && errorMessage && <ErrorAlert message={errorMessage} />}</div>
+                    <div className="mt-2">
+                        {error || (signInError && errorMessage && <ErrorAlert message={error || errorMessage} />)}
+                    </div>
                     <SignInForm
                         handleSignInSubmit={handleSignInSubmit}
                         isLoading={signInLoading}

@@ -11,6 +11,7 @@ import { useAppSelector } from '@llh/redux/store';
 import {
     useCreateInvestorMutation,
     useCreateOrUpdateKYCMutation,
+    useDeactivateInvestorMutation,
     useDeleteInvestorMutation,
     useLazyFindAllInvestorsQuery,
     useLazyGetInvestorCountQuery,
@@ -57,6 +58,9 @@ interface UseInvestorReturnsType {
     triggerInvestorCount: any;
     getInvestorCountLoading: boolean;
     getInvestorCount: ApiSingleResponse<{ total: number; active: number; inactive: number }> | undefined;
+
+    deactivateInvestor: MutationTrigger<any>;
+    deactivateInvestorResponse: Dict
 }
 
 export const useInvestor = (props: UseInvestorProps): UseInvestorReturnsType => {
@@ -66,6 +70,7 @@ export const useInvestor = (props: UseInvestorProps): UseInvestorReturnsType => 
     const [createInvestor, createInvestorResponse] = useCreateInvestorMutation();
     const [createOrUpdateKYC, createOrUpdateKYCResponse] = useCreateOrUpdateKYCMutation();
     const [updateInvestor, updateInvestorResponse] = useUpdateInvestorMutation();
+    const [deactivateInvestor, deactivateInvestorResponse] = useDeactivateInvestorMutation();
     const [deleteInvestor, deleteInvestorResponse] = useDeleteInvestorMutation();
     const [triggerInvestors, { isLoading: findAllInvestorsLoading }] = useLazyFindAllInvestorsQuery();
     const [getInvestorByIdTrigger, { data: getInvestorData, isLoading: getInvestorLoading }] =
@@ -140,6 +145,9 @@ export const useInvestor = (props: UseInvestorProps): UseInvestorReturnsType => 
         createOrUpdateKYCResponse,
         getInvestorCount,
         getInvestorCountLoading,
-        triggerInvestorCount
+        triggerInvestorCount,
+
+        deactivateInvestor,
+        deactivateInvestorResponse
     };
 };

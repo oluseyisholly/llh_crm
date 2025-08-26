@@ -26,6 +26,11 @@ export namespace InvestorNameSpace {
             name: string;
             type: string;
         };
+        employer: {
+            name: string;
+            address: string;
+            phoneNumber: string
+        };
         nextOfKin: Dict | null;
         meta: Dict | null;
     }

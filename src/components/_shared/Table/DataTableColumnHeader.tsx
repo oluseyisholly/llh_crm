@@ -33,7 +33,7 @@ export function DataTableColumnHeader<TData, TValue>({
             : `Sort ${title}`;
 
     return (
-        <div className={cn('flex items-center gap-2', className)}>
+        <div className={cn('flex gap-2', className)}>
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                     <Button
@@ -43,7 +43,7 @@ export function DataTableColumnHeader<TData, TValue>({
                         aria-label={sortLabel}
                         aria-describedby={`${title.toLowerCase()}-sort-description`}
                     >
-                        <span>{title}</span>
+                        <span className='text-left'>{title}</span>
                         {column.getIsSorted() === 'desc' ? (
                             <ArrowDown className="w-4 h-4 ml-2" aria-hidden="true" />
                         ) : (

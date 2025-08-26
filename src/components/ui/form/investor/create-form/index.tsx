@@ -20,7 +20,6 @@ interface CreateInvestorFormProps extends HTMLAttributes<HTMLDivElement> {
 const CreateInvestorForm = ({ handleSubmit, isLoading, type, investor }: CreateInvestorFormProps) => {
     const [open, setOpen] = useState(false);
 
-    console.log({type});
     const { countryOptions, stateOptions, selectedCountry, selectedState, setSelectedCountry, setSelectedState } =
         useCountryStateSelectors({
             defaultCountry: investor?.country,
@@ -47,6 +46,11 @@ const CreateInvestorForm = ({ handleSubmit, isLoading, type, investor }: CreateI
         const email = formData.get('email') as string;
         const phoneNumber = formData.get('phoneNumber') as string;
         const password = formData.get('password') as string;
+
+        const companyName = formData.get('companyName') as string;
+        const rcNumber = formData.get('rcNumber') as string;
+        const companyAddress = formData.get('companyAddress') as string;
+
         const country = selectedCountry?.label;
         const city = selectedState?.label;
         const data = {
@@ -57,6 +61,12 @@ const CreateInvestorForm = ({ handleSubmit, isLoading, type, investor }: CreateI
             password,
             country,
             city,
+            company: {
+                name: companyName,
+                rcNumber,
+                email,
+                address: companyAddress
+            }
         }
         console.log(data);
         handleSubmit(data);
@@ -64,46 +74,16 @@ const CreateInvestorForm = ({ handleSubmit, isLoading, type, investor }: CreateI
 
     return (
         <Form action={handleFormSubmit} className="grid gap-5 mt-10 *:w-[400px] *:h-[54px]">
-            {/* {type === 'corporate' && (
-                <>
-                    <FormField
-                        control={form.control}
-                        name="companyName"
-                        render={({ field }) => (
-                            <FormItem className="w-full h-12">
-                                <FormControl>
-                                    <Input placeholder="Company Name" className="h-12" {...field} />
-                                </FormControl>
-                            </FormItem>
-                        )}
-                    />
-                    <FormField
-                        control={form.control}
-                        name="email"
-                        render={({ field }) => (
-                            <FormItem className="w-full h-12">
-                                <FormControl>
-                                    <Input placeholder="RC Number" className="h-12" {...field} />
-                                </FormControl>
-                            </FormItem>
-                        )}
-                    />
-                    <FormField
-                        control={form.control}
-                        name="email"
-                        render={({ field }) => (
-                            <FormItem className="w-full h-12">
-                                <FormControl>
-                                    <Input placeholder="Company Address" className="h-12" {...field} />
-                                </FormControl>
-                            </FormItem>
-                        )}
-                    />
-                </>
-            )} */}
-            <Input name="firstName" type="text" className="space-y-2 w-full" placeholder="First Name" />
+            {type === 'corporate' && (
+              <>
+            <Input name="companyName" type="text" className="space-y-2 w-full" placeholder="Company Name" />
+            <Input name="rcNumber" type="text" className="space-y-2 w-full" placeholder="RC Number" />
+              </> 
+            )}
+            <Input type="text" name="firstName" className="space-y-2 w-full" placeholder="First Name" />
             <Input type="text" name="lastName" className="space-y-2 w-full" placeholder="Last Name" />
             <Input name="email" type="email" className="space-y-2 w-full" placeholder="Email Address" />
+            <Input name="companyAddress" type="string" className="space-y-2 w-full" placeholder="Company Address" />
 
             <Select
                     value={selectedCountry?.value ?? ''}
@@ -143,7 +123,7 @@ const CreateInvestorForm = ({ handleSubmit, isLoading, type, investor }: CreateI
                 type="submit"
                 className="cursor-pointer w-40 bg-Green_primary text-[18px] h-[50px] rounded-[8px] text-white"
             >
-                {isLoading ? 'Saving...' : 'Save Changes'}
+                {isLoading ? 'Saving...' : 'Add Investor'}
             </Button>
         </Form>
     );
