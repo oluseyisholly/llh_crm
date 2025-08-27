@@ -43,7 +43,7 @@ export const navigationOptions: NavLink[] = [
     {
         id: '7',
         title: 'Audit Logs',
-        href: `/Reports`,
+        href: `/audit-logs`,
         icon: <FileText size={20} />
     },
     {
