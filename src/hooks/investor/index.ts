@@ -5,7 +5,7 @@ import { usePagination } from '../usePagination';
 import { useEffect, useMemo } from 'react';
 
 import { Dict } from '@packages/types';
-import { ApiSingleResponse } from '@llh/_shared/namespace';
+import { ApiResponse } from '@llh/_shared/namespace';
 import { UsePaginationActions, UsePaginationState } from '@llh/types/pagination';
 import { useAppSelector } from '@llh/redux/store';
 import {
@@ -35,7 +35,7 @@ interface UseInvestorReturnsType {
     updateInvestor: MutationTrigger<any>;
     triggerInvestors: any;
 
-    findAllInvestorsResponse: ApiSingleResponse<any> | undefined;
+    findAllInvestorsResponse: ApiResponse<any> | undefined;
     createInvestorResponse: Dict;
     updateInvestorResponse: Dict;
     deleteInvestorResponse: Dict;

@@ -10,6 +10,46 @@ export const formatDate = (isoDate: string): string => {
     return formattedDate;
 };
 
+export function formatDateTime(inputDate, relativeThresholdHours = 24) {
+    // Convert input to Date object
+    const date = new Date(inputDate) as any;
+    const now = new Date() as any;
+
+    // Validate input date
+    if (isNaN(date.getTime())) {
+        return 'Invalid Date';
+    }
+
+    // Calculate time difference in milliseconds
+    const diffMs = now - date;
+    const diffSeconds = Math.floor(diffMs / 1000);
+    const diffMinutes = Math.floor(diffSeconds / 60);
+    const diffHours = Math.floor(diffMinutes / 60);
+    const diffDays = Math.floor(diffHours / 24);
+
+    // If within the relative threshold (e.g., 24 hours), return relative time
+    if (diffHours < relativeThresholdHours) {
+        if (diffMinutes < 1) {
+            return `${diffSeconds}s ago`;
+        } else if (diffMinutes < 60) {
+            return `${diffMinutes}m ago`;
+        } else {
+            return `${diffHours}hr${diffHours === 1 ? '' : 's'} ago`;
+        }
+    }
+
+    // Otherwise, return formatted date-time (e.g., "11/12/2024 2:32am")
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+    const day = String(date.getDate()).padStart(2, '0');
+    const year = date.getFullYear();
+    let hours = date.getHours();
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    const ampm = hours >= 12 ? 'pm' : 'am';
+    hours = hours % 12 || 12; // Convert to 12-hour format
+
+    return `${month}/${day}/${year} ${hours}:${minutes}${ampm}`;
+}
+
 export const formatCurrency = (amount: number): string => {
     return new Intl.NumberFormat('en-NG', {
         style: 'currency',

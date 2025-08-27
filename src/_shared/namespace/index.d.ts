@@ -36,6 +36,7 @@ export interface QueryArgs {
     id?: string;
     page?: number;
     perPage?: number;
+    limit?: number;
     population?: Array<string> | string;
     user?: string;
     workspace?: string;
@@ -45,6 +46,8 @@ export interface QueryArgs {
     archived?: boolean;
     plotId?: string;
     status?: string;
+    next?: string 
+    prev?: string 
 }
 
 export interface Meta {
