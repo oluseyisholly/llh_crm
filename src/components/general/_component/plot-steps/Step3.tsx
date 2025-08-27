@@ -76,7 +76,11 @@ export default function PlotStepThree() {
             })
         );
 
-        pid ? router.push(`/plots/update/step-4?pid=${pid}`) : router.push('/plots/add/step-4');
+        if (pid) {
+            router.push(`/plots/update/step-4?pid=${pid}`)
+        } else {
+            router.push('/plots/add/step-4');
+        }
     };
 
     return (

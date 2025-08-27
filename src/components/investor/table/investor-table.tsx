@@ -1,7 +1,7 @@
 'use client';
 
 import { Dict } from '@packages/types';
-import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
 import { InvestorTableToolbar } from './investor-table-toolbar';
 import {
     ColumnFiltersState,
@@ -18,85 +18,7 @@ import {
 } from '@tanstack/react-table';
 import { investorTableColumns } from './investor-table-columns';
 import { DataTable, DataTablePagination } from '@llh/components/_shared';
-import { Skeleton } from '@packages/ui';
 import { IconLoader2 } from '@tabler/icons-react';
-import { useRouter } from 'next/navigation';
-
-type investorType = {
-    id: string;
-    name: string;
-    email: string;
-    phone: string;
-    date: string;
-    agent: string;
-    status: 'Paid-Fully' | 'Paid-Part' | 'Default';
-};
-
-const investors: investorType[] = [
-    {
-        id: '1',
-        name: 'Olu Martins',
-        email: 'olumartins@gmail.com',
-        phone: '+2348088049907',
-        date: 'Jan 11, 2050',
-        agent: 'Joseph Ajayi',
-        status: 'Paid-Fully'
-    },
-    {
-        id: '2',
-        name: 'Olu Martins',
-        email: 'olumartins@gmail.com',
-        phone: '+2348088049907',
-        date: 'Jan 11, 2050',
-        agent: 'Joseph Ajayi',
-        status: 'Paid-Part'
-    },
-    {
-        id: '3',
-        name: 'Olu Martins',
-        email: 'olumartins@gmail.com',
-        phone: '+2348088049907',
-        date: 'Jan 11, 2050',
-        agent: 'Joseph Ajayi',
-        status: 'Paid-Fully'
-    },
-    {
-        id: '4',
-        name: 'Olu Martins',
-        email: 'olumartins@gmail.com',
-        phone: '+2348088049907',
-        date: 'Jan 11, 2050',
-        agent: 'Joseph Ajayi',
-        status: 'Default'
-    },
-    {
-        id: '5',
-        name: 'Olu Martins',
-        email: 'olumartins@gmail.com',
-        phone: '+2348088049907',
-        date: 'Jan 11, 2050',
-        agent: 'Joseph Ajayi',
-        status: 'Paid-Fully'
-    },
-    {
-        id: '6',
-        name: 'Olu Martins',
-        email: 'olumartins@gmail.com',
-        phone: '+2348088049907',
-        date: 'Jan 11, 2050',
-        agent: 'Joseph Ajayi',
-        status: 'Default'
-    },
-    {
-        id: '7',
-        name: 'Olu Martins',
-        email: 'olumartins@gmail.com',
-        phone: '+2348088049907',
-        date: 'Jan 11, 2050',
-        agent: 'Joseph Ajayi',
-        status: 'Paid-Fully'
-    }
-];
 
 interface InvestorTableProps {
     className?: string;
@@ -131,17 +53,13 @@ export const InvestorTable = memo(function InvestorTable({
     onViewInvestorDetails,
     isLoading
 }: InvestorTableProps) {
-    const router = useRouter();
-    const [isOpen, setOpen] = useState(false);
     const [rowSelection, setRowSelection] = useState({});
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
     const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
     const [sorting, setSorting] = useState<SortingState>([]);
     const [globalFilter, setGlobalFilter] = useState('');
 
-    useEffect(() => {
-        console.log('isLoading: ', isLoading);
-    });
+
     // Memoize the global filter function
     const globalFilterFn = useCallback((row: Row<Dict>, _columnId: string, filterValue: string) => {
         const search = filterValue.toLowerCase();
@@ -189,7 +107,7 @@ export const InvestorTable = memo(function InvestorTable({
     return (
         <section className={`${className} font-inter`}>
             <div className="w-full sm:max-w-[997px] border p-6 bg-white  rounded-[8px] shadow-investor">
-                <p className="text-2xl leading-[100%] font-semibold">Investors</p>
+                <p className="text-2xl leading-[100%] font-[600]">Investors</p>
                 <div className="flex flex-col mt-[20px] gap-4">
                     <section aria-label="Investor table controls">
                         <InvestorTableToolbar table={table} onAddInvestorClick={onAddInvestor} />

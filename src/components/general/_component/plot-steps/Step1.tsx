@@ -1,7 +1,6 @@
 'use client';
 
 import { Fragment, useEffect, useState } from 'react';
-import { IoIosAdd } from 'react-icons/io';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { PropertyOption } from '../types/property';
 import Form from 'next/form';
@@ -81,7 +80,11 @@ export default function PlotStepOne() {
     const handleSubmit = () => {
         console.log({ formValue });
         dispatch(updateFormData(formValue));
-        pid ? router.push(`/plots/update/step-2?pid=${pid}`) : router.push('/plots/add/step-2');
+        if(pid) {
+            router.push(`/plots/update/step-2?pid=${pid}`)
+        } else {
+            router.push('/plots/add/step-2')
+        }
     };
 
     return (

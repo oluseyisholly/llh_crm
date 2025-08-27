@@ -5,13 +5,16 @@ import { usePagination } from '../usePagination';
 import { useEffect, useMemo } from 'react';
 
 import { Dict } from '@packages/types';
-import { ApiResponse } from '@llh/_shared/namespace';
+import { ApiSingleResponse } from '@llh/_shared/namespace';
 import { UsePaginationActions, UsePaginationState } from '@llh/types/pagination';
 import { useAppSelector } from '@llh/redux/store';
 import {
     useCreateInvestorMutation,
+    useCreateOrUpdateKYCMutation,
+    useDeactivateInvestorMutation,
     useDeleteInvestorMutation,
     useLazyFindAllInvestorsQuery,
+    useLazyGetInvestorCountQuery,
     useLazyGetInvestorKYCQuery,
     useLazyGetInvestorQuery,
     useUpdateInvestorMutation
@@ -23,6 +26,7 @@ interface UseInvestorProps {
     key?: string;
     callInvestors?: boolean;
     callInvestorKyc?: boolean;
+    callInvestorCount?: boolean;
     search?: string;
     filter?: Dict;
     switchInvestorId?: string;
@@ -35,8 +39,8 @@ interface UseInvestorReturnsType {
     updateInvestor: MutationTrigger<any>;
     triggerInvestors: any;
 
-    findAllInvestorsResponse: ApiResponse<any> | undefined;
-    createInvestorResponse: Dict;
+    findAllInvestorsResponse: ApiSingleResponse<any> | undefined;
+    createOrUpdateKYCResponse: Dict;
     updateInvestorResponse: Dict;
     deleteInvestorResponse: Dict;
 
@@ -47,15 +51,26 @@ interface UseInvestorReturnsType {
     getInvestorData: any;
 
     getInvestorKycLoading: boolean;
-    getInvestorKycData: ApiResponse<InvestorNameSpace.InvestorKYC> | undefined;
+    getInvestorKycData: ApiSingleResponse<InvestorNameSpace.InvestorKYC> | undefined;
+
+    createOrUpdateKYC: MutationTrigger<any>;
+    createInvestorResponse: Dict;
+    triggerInvestorCount: any;
+    getInvestorCountLoading: boolean;
+    getInvestorCount: ApiSingleResponse<{ total: number; active: number; inactive: number }> | undefined;
+
+    deactivateInvestor: MutationTrigger<any>;
+    deactivateInvestorResponse: Dict
 }
 
 export const useInvestor = (props: UseInvestorProps): UseInvestorReturnsType => {
-    const { callInvestors = false, callInvestorKyc = false, search, filter, id } = props;
+    const { callInvestors = false, callInvestorKyc = false, search, filter, id, callInvestorCount = false } = props;
 
     const { pagination, paginationActions } = usePagination();
     const [createInvestor, createInvestorResponse] = useCreateInvestorMutation();
+    const [createOrUpdateKYC, createOrUpdateKYCResponse] = useCreateOrUpdateKYCMutation();
     const [updateInvestor, updateInvestorResponse] = useUpdateInvestorMutation();
+    const [deactivateInvestor, deactivateInvestorResponse] = useDeactivateInvestorMutation();
     const [deleteInvestor, deleteInvestorResponse] = useDeleteInvestorMutation();
     const [triggerInvestors, { isLoading: findAllInvestorsLoading }] = useLazyFindAllInvestorsQuery();
     const [getInvestorByIdTrigger, { data: getInvestorData, isLoading: getInvestorLoading }] =
@@ -63,6 +78,8 @@ export const useInvestor = (props: UseInvestorProps): UseInvestorReturnsType => 
 
     const [getInvestorKycByIdTrigger, { data: getInvestorKycData, isLoading: getInvestorKycLoading }] =
         useLazyGetInvestorKYCQuery();
+
+    const [triggerInvestorCount, { data: getInvestorCount, isLoading: getInvestorCountLoading }] = useLazyGetInvestorCountQuery();
 
     const params = useMemo(
         () => ({
@@ -88,15 +105,21 @@ export const useInvestor = (props: UseInvestorProps): UseInvestorReturnsType => 
                 ...filter
             });
         }
-    }, [id]);
+    }, [id, getInvestorByIdTrigger, filter]);
 
     useEffect(() => {
         if (id && callInvestorKyc) {
             getInvestorKycByIdTrigger({
-                filter: { id: 'cb249cc3-f7a0-4ffc-b630-c18a1a99f5e3', ...filter }
+                filter: { id, ...filter }
             });
         }
-    }, [id, callInvestorKyc]);
+    }, [id, callInvestorKyc, getInvestorKycByIdTrigger, filter]);
+
+    useEffect(() => {
+        if (callInvestorCount) {
+            triggerInvestorCount({})
+        }
+    }, [callInvestorCount, triggerInvestorCount])
 
     return {
         createInvestor,
@@ -116,6 +139,15 @@ export const useInvestor = (props: UseInvestorProps): UseInvestorReturnsType => 
         getInvestorData,
 
         getInvestorKycData,
-        getInvestorKycLoading
+        getInvestorKycLoading,
+
+        createOrUpdateKYC,
+        createOrUpdateKYCResponse,
+        getInvestorCount,
+        getInvestorCountLoading,
+        triggerInvestorCount,
+
+        deactivateInvestor,
+        deactivateInvestorResponse
     };
 };

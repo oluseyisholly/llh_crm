@@ -47,7 +47,6 @@ export default function Transactions({ data }: PlotData) {
     const {
         data: transactionsData,
         isLoading,
-        isError
     } = useFindAllTransactionsQuery({
         plotId: data?.data?.id
     });
@@ -79,8 +78,8 @@ export default function Transactions({ data }: PlotData) {
                                     <TableHead>Districts</TableHead>
                                     <TableHead className="">Amount</TableHead>
                                     <TableHead className="">Plots</TableHead>
-                                    <TableHead>Date</TableHead>
                                     <TableHead>Status</TableHead>
+                                    <TableHead>Date</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>

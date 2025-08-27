@@ -1,30 +1,18 @@
 'use client';
+
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
 import Form from 'next/form';
 import Image from 'next/image';
 import { IoIosAdd } from 'react-icons/io';
-import { useRouter, useSearchParams } from 'next/navigation';
 import BackButton from '@llh/components/general/backbutton';
 import { Input } from '@packages/ui';
 import React, { useState } from 'react';
-import { useAppDispatch, useAppSelector } from '@llh/redux/store';
-import { useCreatePlotMutation, useUpdatePlotMutation } from '@llh/services/plot';
-import { resetForm } from '@llh/redux/slices/plot';
 import { IPaymentTerms } from '@llh/_shared/namespace';
-import { ChevronDown } from 'lucide-react';
 import OfferDocumentModal from '../../modal/OfferDocumentModal';
 import { OfferDocumentData } from '@llh/_shared/_utils/data';
 
-export default function OfferStepThree({ approval }: { approval: string | undefined }) {
-    const router = useRouter();
-    const dispatch = useAppDispatch();
+export default function OfferStepThree({ approval }: { approval: string | undefined }) {    
     const [formValues, setFormValues] = useState<IPaymentTerms[]>([{ percentage: '', term: '' }]);
-    const { plot } = useAppSelector((state) => state);
-    const [updatePlot, { isLoading: isUpdating, isError: hasErrorUpdating }] = useUpdatePlotMutation();
-    const [createPlot, { isLoading: isCreating, isError: hasErrorCreating }] = useCreatePlotMutation();
-
-    const searchParams = useSearchParams();
-    const pid = searchParams.get('pid');
 
     const handleInputChange = (index: number, field: keyof IPaymentTerms, value: string) => {
         const updatedValues = [...formValues];

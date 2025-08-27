@@ -2,7 +2,6 @@
 
 import { Dict } from '@packages/types';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
-import { InvestorTableToolbar } from './investor-table-toolbar';
 import {
     ColumnFiltersState,
     getCoreRowModel,
@@ -18,19 +17,9 @@ import {
 } from '@tanstack/react-table';
 import { TransactionTableColumns } from './transaction-table-column';
 import { DataTable, DataTablePagination } from '@llh/components/_shared';
-import { Skeleton } from '@packages/ui';
 import { TransactionTableToolbar } from './transaction-table-toolbar';
 import { IconLoader2 } from '@tabler/icons-react';
 
-type investorType = {
-    id: string;
-    name: string;
-    email: string;
-    phone: string;
-    date: string;
-    agent: string;
-    status: 'Paid-Fully' | 'Paid-Part' | 'Default';
-};
 
 interface TransactionTableProps {
     data: Dict[];

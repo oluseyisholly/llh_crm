@@ -2,10 +2,7 @@ import { Badge } from '@packages/badge';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../../packages/card';
 
 import { FaCheck } from 'react-icons/fa6';
-import { useAppSelector } from '@llh/redux/store';
-import { useGetPlotByQueryQuery, useLazyGetPlotByQueryQuery } from '@llh/services/plot';
-import { skipToken } from '@reduxjs/toolkit/query';
-import { ApiArrayResponse, ApiSingleResponse } from '@llh/_shared/namespace';
+import { ApiSingleResponse } from '@llh/_shared/namespace';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { formatDate } from '@packages/utils/dateFormater';
 type detailsType = {

@@ -1,6 +1,3 @@
-import { Api } from '@reduxjs/toolkit/query';
-import { InvestorNameSpace } from './investor';
-import { PlotNameSpace } from './plot';
 
 export interface AppObject {
     id?: string;

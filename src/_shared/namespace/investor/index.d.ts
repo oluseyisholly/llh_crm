@@ -15,7 +15,7 @@ export namespace InvestorNameSpace {
     }
 
     export interface InvestorKYC extends AppObject {
-        status: string;
+        status: any;
         bvn: string;
         nin: string;
         photo: string;
@@ -25,6 +25,11 @@ export namespace InvestorNameSpace {
             url: string;
             name: string;
             type: string;
+        };
+        employer: {
+            name: string;
+            address: string;
+            phoneNumber: string
         };
         nextOfKin: Dict | null;
         meta: Dict | null;
@@ -41,5 +46,8 @@ export namespace InvestorNameSpace {
             country: string;
             password: string;
         };
+    }
+     export interface InvestorKycRequest extends ApiRequest {
+        payload?: InvestorKYC
     }
 }

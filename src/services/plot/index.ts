@@ -1,5 +1,5 @@
 import { api } from '@llh/_shared/api/app.api';
-import { ADMIN_URLS, DELETE, GET, PATCH, POST, PUT } from '@llh/_shared/constant';
+import { ADMIN_URLS, DELETE, GET, PATCH, POST } from '@llh/_shared/constant';
 import { ApiArrayResponse, ApiSingleResponse, QueryArgs } from '@llh/_shared/namespace';
 import { FetchArgs } from '@reduxjs/toolkit/query';
 import { plotTag } from '../tags';

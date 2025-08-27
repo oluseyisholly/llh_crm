@@ -37,7 +37,7 @@ export const useCountryStateSelectors = ({
             const defaultCountryObj = formattedCountries.find((c) => c.value === defaultCountry) || null;
             setSelectedCountry(defaultCountryObj);
         }
-    }, []);
+    }, [defaultCountry, countryData]);
 
     useEffect(() => {
         if (selectedCountry) {
@@ -58,7 +58,7 @@ export const useCountryStateSelectors = ({
             setStateOptions([]);
             setSelectedState(null);
         }
-    }, [selectedCountry]);
+    }, [selectedCountry, defaultState]);
 
     useEffect(() => {
         if (selectedState && selectedCountry) {
@@ -79,7 +79,7 @@ export const useCountryStateSelectors = ({
             setCityOptions([]);
             setSelectedCity(null);
         }
-    }, [selectedState, selectedCountry]);
+    }, [selectedState, selectedCountry, defaultCity]);
 
     const handleCountryChange = (value: string) => {
         const selectedOption = countryOptions.find((option) => option.value === value) || null;

@@ -1,15 +1,17 @@
 'use client';
 import Transactions from '@llh/components/general/transactions';
 import { GoArrowLeft } from 'react-icons/go';
-import VerificationStatus, { Verification } from '@llh/components/general/verification-status';
+import VerificationStatus from '@llh/components/general/verification-status';
 import { useRouter, useParams } from 'next/navigation';
 import TabsNav from '@llh/components/_shared/TabsNav';
-
+import { useInvestor } from '@llh/hooks';
 
 export default function Page() {
     const router = useRouter();
 
     const { id } = useParams();
+
+    const { getInvestorData } = useInvestor({ id: id as string });
 
     return (
         <div className="">
@@ -21,14 +23,16 @@ export default function Page() {
                     className="cursor-pointer h-[85px] flex items-center gap-4 sm:text-[20px] font-inter font-medium"
                 >
                     <GoArrowLeft className="text-[20px] font-bold" />
-                    <div className="text-lg font-semibold">Olu martins</div>
-                    <VerificationStatus status={'Part-Paid' as Verification} />
+                    <div className="text-lg font-semibold">
+                        {getInvestorData?.data?.firstName} {getInvestorData?.data?.lastName}
+                    </div>
+                    <VerificationStatus status={getInvestorData?.data?.status || "pending"} />
                 </div>
 
                 <TabsNav id={id as string} />
 
                 <div className="mt-[26px]">
-                    <Transactions />
+                    <Transactions data={[] as any} />
                 </div>
             </section>
         </div>

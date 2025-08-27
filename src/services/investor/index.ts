@@ -1,5 +1,5 @@
 import { api } from '@llh/_shared/api/app.api';
-import { ADMIN_URLS, DELETE, POST, PUT } from '@llh/_shared/constant';
+import { ADMIN_URLS, DELETE, PATCH, POST, PUT } from '@llh/_shared/constant';
 import { ApiSingleResponse, QueryArgs } from '@llh/_shared/namespace';
 import { FetchArgs } from '@reduxjs/toolkit/query';
 import { investorKYCTag, investorTag } from '../tags';
@@ -25,14 +25,35 @@ export const investorApi = api.injectEndpoints({
             }),
             providesTags: [investorTag]
         }),
-        getInvestorKYC: builder.query<ApiResponse<InvestorNameSpace.InvestorKYC>, QueryArgs>({
+        getInvestorCount: builder.query<ApiSingleResponse<any>, QueryArgs>({
+            query: (params: QueryArgs) =>
+                ({
+                    url: `${INVESTOR_URL.index}/counts`,
+                    params
+                } as unknown as FetchArgs),
+            providesTags: [investorTag]
+        }),
+        getInvestorKYC: builder.query<ApiSingleResponse<InvestorNameSpace.InvestorKYC>, QueryArgs>({
             query: ({ filter }) => ({
                 url: `${KYC_URL.index}`,
                 params: { ...filter }
             }),
             providesTags: [investorKYCTag]
         }),
-
+        createOrUpdateKYC: builder.mutation<
+            ApiSingleResponse<InvestorNameSpace.InvestorKYC>,
+            InvestorNameSpace.InvestorKycRequest
+        >({
+            query: ({ payload }) => {
+                return {
+                    url: KYC_URL.index,
+                    method: POST,
+                    body: payload,
+                    params: { id: payload?.id }
+                };
+            },
+            invalidatesTags: [investorTag]
+        }),
         createInvestor: builder.mutation<
             ApiSingleResponse<InvestorNameSpace.Investor>,
             InvestorNameSpace.InvestorRequest
@@ -59,10 +80,24 @@ export const investorApi = api.injectEndpoints({
             },
             invalidatesTags: [investorTag]
         }),
-        deleteInvestor: builder.mutation<Dict, InvestorNameSpace.InvestorRequest>({
+        deactivateInvestor: builder.mutation<
+            ApiSingleResponse<InvestorNameSpace.Investor>,
+            InvestorNameSpace.InvestorRequest
+        >({
             query: ({ payload }) => {
                 return {
-                    url: `${INVESTOR_URL.index}/${payload?.id}`,
+                    url: `${INVESTOR_URL.index}/change-status?id=${payload?.id}`,
+                    method: PATCH,
+                    body: payload
+                };
+            },
+            invalidatesTags: [investorTag]
+        }),
+        deleteInvestor: builder.mutation<Dict, InvestorNameSpace.InvestorRequest>({
+            query: (id) => {
+                console.log({ id }, "IN MUTATION")
+                return {
+                    url: `${INVESTOR_URL.index}/${id}`,
                     method: DELETE
                 };
             },
@@ -79,5 +114,18 @@ export const {
     useLazyGetInvestorKYCQuery,
     useUpdateInvestorMutation,
     useDeleteInvestorMutation,
-    endpoints: { createInvestor, findAllInvestors, getInvestor, updateInvestor, deleteInvestor, getInvestorKYC }
+    useLazyGetInvestorCountQuery,
+    useCreateOrUpdateKYCMutation,
+    useDeactivateInvestorMutation,
+    endpoints: {
+        createInvestor,
+        findAllInvestors,
+        getInvestor,
+        updateInvestor,
+        deleteInvestor,
+        getInvestorKYC,
+        getInvestorCount,
+        createOrUpdateKYC,
+        deactivateInvestor
+    }
 } = investorApi;

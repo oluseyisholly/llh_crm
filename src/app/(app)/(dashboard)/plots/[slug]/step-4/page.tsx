@@ -17,8 +17,8 @@ export default function Page() {
     const dispatch = useAppDispatch();
     const [formValues, setFormValues] = useState<IPaymentTerms[]>([{ percentage: '', term: '' }]);
     const { plot } = useAppSelector((state) => state);
-    const [updatePlot, { isLoading: isUpdating, isError: hasErrorUpdating }] = useUpdatePlotMutation();
-    const [createPlot, { isLoading: isCreating, isError: hasErrorCreating }] = useCreatePlotMutation();
+    const [updatePlot] = useUpdatePlotMutation();
+    const [createPlot] = useCreatePlotMutation();
 
     const searchParams = useSearchParams();
     const pid = searchParams.get('pid');

@@ -34,6 +34,7 @@ export const AuthToken = (token: string | undefined): AuthTokenReturnsProps => {
                 expiresAt: new Date(sessionTimeExp * 1000)
             };
         } catch (e) {
+            console.log(e);
             return defaultState;
         }
     }
@@ -87,6 +88,7 @@ export const isValidURL = (url: string) => {
         new URL(url);
         return true;
     } catch (e) {
+        console.log(e)
         return false;
     }
 };

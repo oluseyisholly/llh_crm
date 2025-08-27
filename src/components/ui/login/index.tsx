@@ -1,7 +1,7 @@
 'use client';
 
 import { Logo } from '@llh/components/logo';
-import React from 'react';
+import React, { useState } from 'react';
 import SignInForm from '../form/sign-in-form';
 import { useAuth } from '@llh/hooks/auth';
 import { Dict } from '@packages/types';
@@ -10,10 +10,13 @@ import { IconAlertCircle } from '@tabler/icons-react';
 import { get } from 'lodash';
 import { useRouter } from 'next/navigation';
 
+
 const LoginComponent = () => {
     const router = useRouter();
+    const [error, setError] = useState('');
+
     const { signIn, signInResponse } = useAuth();
-    const { isSuccess: isLoginSuccess, isLoading: signInLoading, error: signInError, data } = signInResponse;
+    const { isLoading: signInLoading, error: signInError } = signInResponse;
 
     const errorMessage = get(signInError, ['data', 'meta', 'error', 'message'], 'An error occurred, please try again.');
 
@@ -21,6 +24,12 @@ const LoginComponent = () => {
         signIn({
             payload,
             options: { noSuccessMessage: true }
+        }).then(({ data }: any) => {
+            if (data?.data) {
+                router.push('/investor');
+            } else {
+                setError('Email/Password is incorrect');
+            }
         });
     };
 
@@ -33,9 +42,6 @@ const LoginComponent = () => {
         />
     );
 
-    if (isLoginSuccess) {
-        router.push('/investor');
-    }
     return (
         <section className="flex items-center justify-center h-screen m">
             <div className="flex flex-col items-center justify-between h-full max-w-xl px-4 py-10">
@@ -45,7 +51,9 @@ const LoginComponent = () => {
                     <p className="text-center md:w-[400px] text-[#5B5B5B] mx-auto">
                         Login into the admin account to manage land inventory, transactions, investors, and many more.
                     </p>
-                    <div className="mt-2">{signInError && errorMessage && <ErrorAlert message={errorMessage} />}</div>
+                    <div className="mt-2">
+                        {error || (signInError && errorMessage && <ErrorAlert message={error || errorMessage} />)}
+                    </div>
                     <SignInForm
                         handleSignInSubmit={handleSignInSubmit}
                         isLoading={signInLoading}

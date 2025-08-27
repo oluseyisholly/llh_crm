@@ -65,4 +65,4 @@ export default function Offers() {
     );
 }
 
-const tabs: View[] = ['Requests', 'Accepted'];
+export const tabs: View[] = ['Requests', 'Accepted'];
