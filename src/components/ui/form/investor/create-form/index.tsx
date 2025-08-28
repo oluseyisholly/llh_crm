@@ -8,17 +8,29 @@ import { Dict } from '@packages/types';
 import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
 import Form from 'next/form';
 import { SelectContent } from '@packages/select';
+import { toast } from 'sonner';
+import { useMutation } from 'react-query';
+import { createInvestor } from '@llh/queries/investor';
+import { useRouter } from 'next/navigation';
 
 interface CreateInvestorFormProps extends HTMLAttributes<HTMLDivElement> {
-    isLoading: boolean;
-    handleSubmit: (payload: Dict) => void;
     type: string;
     investor?: InvestorNameSpace.Investor;
     error?: Dict;
 }
 
-const CreateInvestorForm = ({ handleSubmit, isLoading, type, investor }: CreateInvestorFormProps) => {
+const CreateInvestorForm = ({ type, investor }: CreateInvestorFormProps) => {
+    const router = useRouter();
     const [open, setOpen] = useState(false);
+
+    const mutation = useMutation(createInvestor, {
+            onSuccess: () => {
+                router.push('/investor')
+            },
+            onError: (e: Error) => {
+                toast.error(e.message)
+            }
+        })
 
     const { countryOptions, stateOptions, selectedCountry, selectedState, setSelectedCountry, setSelectedState } =
         useCountryStateSelectors({
@@ -45,7 +57,6 @@ const CreateInvestorForm = ({ handleSubmit, isLoading, type, investor }: CreateI
         const lastName = formData.get('lastName') as string;
         const email = formData.get('email') as string;
         const phoneNumber = formData.get('phoneNumber') as string;
-        const password = formData.get('password') as string;
 
         const companyName = formData.get('companyName') as string;
         const rcNumber = formData.get('rcNumber') as string;
@@ -58,18 +69,19 @@ const CreateInvestorForm = ({ handleSubmit, isLoading, type, investor }: CreateI
             lastName,
             email,
             phoneNumber,
-            password,
             country,
             city,
-            company: {
-                name: companyName,
-                rcNumber,
-                email,
-                address: companyAddress
-            }
+            password: '123456789',
+            ...(companyName && type === "corporate" && {
+                company: {
+                    name: companyName,
+                    rcNumber,
+                    email,
+                    address: companyAddress
+                }
+            })
         }
-        console.log(data);
-        handleSubmit(data);
+        mutation.mutate(data);
     };
 
     return (
@@ -83,7 +95,9 @@ const CreateInvestorForm = ({ handleSubmit, isLoading, type, investor }: CreateI
             <Input type="text" name="firstName" className="space-y-2 w-full" placeholder="First Name" />
             <Input type="text" name="lastName" className="space-y-2 w-full" placeholder="Last Name" />
             <Input name="email" type="email" className="space-y-2 w-full" placeholder="Email Address" />
+            {type === 'corporate' && (
             <Input name="companyAddress" type="string" className="space-y-2 w-full" placeholder="Company Address" />
+            )}
 
             <Select
                     value={selectedCountry?.value ?? ''}
@@ -117,13 +131,11 @@ const CreateInvestorForm = ({ handleSubmit, isLoading, type, investor }: CreateI
 
             <Input name="phoneNumber" type="text" className="space-y-2 w-full" placeholder="Phone Number" />
 
-            <Input name="password" type="password" className="space-y-2 w-full" placeholder="*********" />
-
             <Button
                 type="submit"
-                className="cursor-pointer w-40 bg-Green_primary text-[18px] h-[50px] rounded-[8px] text-white"
+                className={`cursor-pointer w-40 bg-Green_primary text-[18px] h-[50px] rounded-[8px] text-white ${mutation.isLoading ? "opacity-50 animate-pulse" : ''}`}
             >
-                {isLoading ? 'Saving...' : 'Add Investor'}
+                {mutation.isLoading ? 'Saving...' : 'Add Investor'}
             </Button>
         </Form>
     );

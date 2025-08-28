@@ -1,7 +1,7 @@
 'use client';
 
 import CreateInvestorForm from '@llh/components/ui/form/investor/create-form';
-import { useGetAllSearchParams, useInvestor } from '@llh/hooks';
+import { useGetAllSearchParams } from '@llh/hooks';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -11,21 +11,6 @@ const CreateInvestorFormContainer = () => {
     const router = useRouter();
     const [isUpload, setUpload] = useState(false);
     const params = useGetAllSearchParams();
-
-    const { createInvestor, createInvestorResponse } = useInvestor({});
-
-    const { isLoading } = createInvestorResponse;
-
-    const handleSubmit = (values) => {
-        createInvestor({
-            payload: values,
-            options: { noSuccessMessage: true, successMessage: 'Investor created successfully' }
-        }).then(({ data }: any) => {
-            if (data) {
-                router.push('/investor')
-            }
-        })
-    };
 
     return (
         <div className="">
@@ -51,7 +36,7 @@ const CreateInvestorFormContainer = () => {
                         <p className="text-[rgba(0,128,128,1)] sm:text-[16px] font-semibold">Tap to change photo</p>
                     </div>
                 )}
-                <CreateInvestorForm handleSubmit={handleSubmit} isLoading={isLoading} type={params.type} />
+                <CreateInvestorForm type={params.type} />
             </section>
         </div>
     );

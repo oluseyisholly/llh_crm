@@ -18,13 +18,16 @@ import TabsNav from '@llh/components/_shared/TabsNav';
 import { useInvestor } from '@llh/hooks';
 import Image from 'next/image';
 import { cn } from '@llh/_shared/_utils/cn';
+import { useQuery } from 'react-query';
+import { getInvestor } from '@llh/queries/investor';
 
 export default function Profile() {
     const router = useRouter();
 
     const { id } = useParams();
 
-    const { getInvestorData, deleteInvestor } = useInvestor({ id: id as string });
+    const { deleteInvestor } = useInvestor({ id: id as string });
+    const { data } = useQuery(['investor', id], () => getInvestor(id as string));
     const { deactivateInvestor } = useInvestor({});
 
     const onDelete = () => {
@@ -35,7 +38,6 @@ export default function Profile() {
 
     const onDeactivate = () => {
         deactivateInvestor({ payload: { id, status: 'deactivated' } }).then(({ data }: any) => {
-            console.log(data, "deacTIVATE")
             if (data) router.push('/investor');
         });
     };
@@ -49,24 +51,35 @@ export default function Profile() {
                 >
                     <GoArrowLeft className="text-[20px] font-bold" />
                     <p className="font-semibold">
-                        {getInvestorData?.data?.firstName} {getInvestorData?.data?.lastName}
+                        {data?.firstName} {data?.lastName}
                     </p>
-                    <VerificationStatus status={getInvestorData?.data?.status || 'pending'} />
+                    <VerificationStatus status={data?.status || 'pending'} />
                 </div>
                 <TabsNav id={id as string} />
                 <div className="flex justify-between mt-5">
                     <section className="grid gap-5">
                         <div className="grid gap-4">
-                            <Image src={'/images/profile-picture.png'} alt="profile-pic" width={72} height={72} />
-                            <p className="font-semibold text-[20px] ">
-                                {getInvestorData?.data?.firstName} {getInvestorData?.data?.lastName}
+                            <div className="w-[80px] h-[80px] flex justify-center items-center rounded-full border-[1px] border-black">
+                                {data?.meta?.profileImage ? (
+                                    <Image src={data?.meta?.profileImage} alt="profile-pic" width={72} height={72} />
+                                ) : (
+                                    <p className="text-center text-3xl font-bold">
+                                        {data?.firstName?.charAt(0)}
+                                        {data?.lastName?.charAt(0)}
+                                    </p>
+                                )}
+                            </div>
+                            <p className="font-semibold text-[20px]">
+                                {data?.firstName} {data?.lastName}
                             </p>
                         </div>
                     </section>
                     <section>
                         <Button
                             onClick={() => {
-                                router.push('/investor/edit');
+                                router.push(
+                                    `/investor/${id}/edit?type=${data?.meta?.company ? 'corporate' : 'individual'}`
+                                );
                             }}
                             className=" px-3 py-2 cursor-pointer text-Green_primary border-2 border-Green_primary rounded-[5px] bg-white"
                         >
@@ -78,32 +91,30 @@ export default function Profile() {
                     <section className="grid gap-[16px]">
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Email Address</p>
-                            <p className="text-[20px] font-medium leading-[28px]">{getInvestorData?.data?.email}</p>
+                            <p className="text-[20px] font-medium leading-[28px]">{data?.email}</p>
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Phone Number</p>
-                            <p className="text-[20px] font-medium leading-[28px]">
-                                {getInvestorData?.data?.phoneNumber}
-                            </p>
+                            <p className="text-[20px] font-medium leading-[28px]">{data?.phoneNumber}</p>
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">City</p>
-                            <p className="text-[20px] font-medium leading-[28px]">{getInvestorData?.data?.city}</p>
+                            <p className="text-[20px] font-medium leading-[28px]">{data?.city}</p>
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Country</p>
-                            <p className="text-[20px] font-medium leading-[28px]">{getInvestorData?.data?.country}</p>
+                            <p className="text-[20px] font-medium leading-[28px]">{data?.country}</p>
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Investor Type</p>
                             <p className="text-[20px] font-medium leading-[28px]">
-                                {getInvestorData?.data?.meta?.company ? 'Corporate' : 'Individual'}
+                                {data?.meta?.company ? 'Corporate' : 'Individual'}
                             </p>
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Status</p>
                             <p className=" text-center p-2">
-                                <VerificationStatus status={getInvestorData?.data?.status || 'pending'} />
+                                <VerificationStatus status={data?.status || 'pending'} />
                             </p>
                         </div>
                     </section>
@@ -112,31 +123,37 @@ export default function Profile() {
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Agent</p>
                             <p className="text-[20px] font-medium leading-[28px]">
-                                {getInvestorData?.data?.agentName || 'Not Assigned'}
+                                {data?.agentName || 'Not Assigned'}
                             </p>
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Bank Name</p>
-                            <p className="text-[20px] font-medium leading-[28px]">Wema Bank</p>
+                            <p className="text-[20px] font-medium leading-[28px]">
+                                {data?.meta?.bankName || 'Not Assigned'}
+                            </p>
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Bank Account Name</p>
-                            <p className="text-[20px] font-medium leading-[28px]">Olu Martins</p>
+                            <p className="text-[20px] font-medium leading-[28px]">
+                                {data?.meta?.accountName || 'Not Assigned'}
+                            </p>
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Bank Account Number</p>
-                            <p className="text-[20px] font-medium leading-[28px]">0243658709</p>
+                            <p className="text-[20px] font-medium leading-[28px]">
+                                {data?.meta?.accountNumber || 'Not Assigned'}
+                            </p>
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Date Added</p>
                             <p className="text-[20px] font-medium leading-[28px]">
-                                {new Date(getInvestorData?.data?.createdAt).toLocaleDateString()}
+                                {new Date(data?.createdAt).toLocaleDateString()}
                             </p>
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Last Interaction</p>
                             <p className="text-[20px] font-medium leading-[28px]">
-                                {new Date(getInvestorData?.data?.lastInteractionDate).toLocaleDateString()}
+                                {new Date(data?.lastInteractionDate).toLocaleDateString()}
                             </p>
                         </div>
                     </section>
