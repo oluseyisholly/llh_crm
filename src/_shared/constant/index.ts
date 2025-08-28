@@ -28,6 +28,9 @@ export const ADMIN_URLS = {
     },
     TRANSACTION: {
         index: 'transactions'
+    },
+    AUDITLOGS: {
+        index: 'audit-trails'
     }
 };
 

@@ -26,7 +26,7 @@ export default function Page() {
                     <div className="text-lg font-semibold">
                         {getInvestorData?.data?.firstName} {getInvestorData?.data?.lastName}
                     </div>
-                    <VerificationStatus status={getInvestorData?.data?.status} />
+                    <VerificationStatus status={getInvestorData?.data?.status || "pending"} />
                 </div>
 
                 <TabsNav id={id as string} />

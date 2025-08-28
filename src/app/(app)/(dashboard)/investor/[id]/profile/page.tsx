@@ -4,7 +4,6 @@ import { useParams, useRouter } from 'next/navigation';
 import { GoArrowLeft } from 'react-icons/go';
 import {
     AlertDialog,
-    AlertDialogAction,
     AlertDialogCancel,
     AlertDialogContent,
     AlertDialogDescription,
@@ -14,18 +13,32 @@ import {
     AlertDialogTrigger
 } from '@packages/alert-dialog';
 import VerificationStatus from '@llh/components/general/verification-status';
-import { Button } from '@packages/button';
+import { Button, buttonVariants } from '@packages/button';
 import TabsNav from '@llh/components/_shared/TabsNav';
 import { useInvestor } from '@llh/hooks';
 import Image from 'next/image';
-
+import { cn } from '@llh/_shared/_utils/cn';
 
 export default function Profile() {
     const router = useRouter();
 
     const { id } = useParams();
 
-    const { getInvestorData } = useInvestor({ id: id as string });
+    const { getInvestorData, deleteInvestor } = useInvestor({ id: id as string });
+    const { deactivateInvestor } = useInvestor({});
+
+    const onDelete = () => {
+        deleteInvestor(id).then(({ data }: any) => {
+            if (data) router.push('/investor');
+        });
+    };
+
+    const onDeactivate = () => {
+        deactivateInvestor({ payload: { id, status: 'deactivated' } }).then(({ data }: any) => {
+            console.log(data, "deacTIVATE")
+            if (data) router.push('/investor');
+        });
+    };
 
     return (
         <div className="">
@@ -35,15 +48,19 @@ export default function Profile() {
                     className=" cursor-pointer h-[85px] flex items-center gap-4 sm:text-[20px] font-inter font-medium"
                 >
                     <GoArrowLeft className="text-[20px] font-bold" />
-                    <p className="font-semibold">{getInvestorData?.data?.firstName} {getInvestorData?.data?.lastName}</p>
-                    <VerificationStatus status={getInvestorData?.data?.status} />
+                    <p className="font-semibold">
+                        {getInvestorData?.data?.firstName} {getInvestorData?.data?.lastName}
+                    </p>
+                    <VerificationStatus status={getInvestorData?.data?.status || 'pending'} />
                 </div>
                 <TabsNav id={id as string} />
                 <div className="flex justify-between mt-5">
                     <section className="grid gap-5">
                         <div className="grid gap-4">
                             <Image src={'/images/profile-picture.png'} alt="profile-pic" width={72} height={72} />
-                            <p className="font-semibold text-[20px] ">{getInvestorData?.data?.firstName} {getInvestorData?.data?.lastName}</p>
+                            <p className="font-semibold text-[20px] ">
+                                {getInvestorData?.data?.firstName} {getInvestorData?.data?.lastName}
+                            </p>
                         </div>
                     </section>
                     <section>
@@ -65,7 +82,9 @@ export default function Profile() {
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Phone Number</p>
-                            <p className="text-[20px] font-medium leading-[28px]">{getInvestorData?.data?.phoneNumber}</p>
+                            <p className="text-[20px] font-medium leading-[28px]">
+                                {getInvestorData?.data?.phoneNumber}
+                            </p>
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">City</p>
@@ -77,12 +96,14 @@ export default function Profile() {
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Investor Type</p>
-                            <p className="text-[20px] font-medium leading-[28px]">{getInvestorData?.data?.meta?.company ? "Corporate" : "Individual"}</p>
+                            <p className="text-[20px] font-medium leading-[28px]">
+                                {getInvestorData?.data?.meta?.company ? 'Corporate' : 'Individual'}
+                            </p>
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Status</p>
-                            <p className=' text-center p-2'>
-                                <VerificationStatus status={getInvestorData?.data?.status} />
+                            <p className=" text-center p-2">
+                                <VerificationStatus status={getInvestorData?.data?.status || 'pending'} />
                             </p>
                         </div>
                     </section>
@@ -90,7 +111,9 @@ export default function Profile() {
                     <section className="grid gap-[16px]">
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Agent</p>
-                            <p className="text-[20px] font-medium leading-[28px]">{getInvestorData?.data?.agentName}</p>
+                            <p className="text-[20px] font-medium leading-[28px]">
+                                {getInvestorData?.data?.agentName || 'Not Assigned'}
+                            </p>
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Bank Name</p>
@@ -106,11 +129,15 @@ export default function Profile() {
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Date Added</p>
-                            <p className="text-[20px] font-medium leading-[28px]">{new Date(getInvestorData?.data?.createdAt).toLocaleDateString()}</p>
+                            <p className="text-[20px] font-medium leading-[28px]">
+                                {new Date(getInvestorData?.data?.createdAt).toLocaleDateString()}
+                            </p>
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Last Interaction</p>
-                            <p className="text-[20px] font-medium leading-[28px]">{new Date(getInvestorData?.data?.lastInteractionDate).toLocaleDateString()}</p>
+                            <p className="text-[20px] font-medium leading-[28px]">
+                                {new Date(getInvestorData?.data?.lastInteractionDate).toLocaleDateString()}
+                            </p>
                         </div>
                     </section>
                 </div>
@@ -120,9 +147,6 @@ export default function Profile() {
                         <AlertDialog>
                             <AlertDialogTrigger className="bg-white text-Red_primary border-2 hover:bg-Red_primary hover:text-white cursor-pointer border-Red_primary w-[150px] h-[40px] rounded-[8px]">
                                 Delete
-                            </AlertDialogTrigger>
-                            <AlertDialogTrigger className="ml-5 cursor-pointer hover:bg-black hover:text-white bg-white text-black border-2 border-black w-[160px] h-[40px] rounded-[8px]">
-                                Deactivate
                             </AlertDialogTrigger>
 
                             <AlertDialogContent className="px-10 rounded-[2px]">
@@ -135,9 +159,40 @@ export default function Profile() {
                                     </AlertDialogDescription>
                                 </AlertDialogHeader>
                                 <AlertDialogFooter className="items-center">
-                                    <AlertDialogAction onClick={() => {}} className="bg-Red_primary h-12 w-[150px]">
+                                    <div
+                                        onClick={onDelete}
+                                        className={cn(buttonVariants(), 'bg-Red_primary h-12 w-[150px]')}
+                                    >
                                         Delete
-                                    </AlertDialogAction>
+                                    </div>
+                                    <AlertDialogCancel onClick={() => {}} className="h-12 w-[150px]">
+                                        <div>Cancel</div>
+                                    </AlertDialogCancel>
+                                </AlertDialogFooter>
+                            </AlertDialogContent>
+                        </AlertDialog>
+
+                        <AlertDialog>
+                            <AlertDialogTrigger className="ml-5 cursor-pointer hover:bg-black hover:text-white bg-white text-black border-2 border-black w-[160px] h-[40px] rounded-[8px]">
+                                Deactivate
+                            </AlertDialogTrigger>
+
+                            <AlertDialogContent className="px-10 rounded-[2px]">
+                                <AlertDialogHeader className="items-center border-red-700 ">
+                                    <AlertDialogTitle className="text-center text-3xl w-[300px]">
+                                        Are you sure you want to deactivate this Investor record?
+                                    </AlertDialogTitle>
+                                    <AlertDialogDescription className="text-lg text-center">
+                                        You can’t undo this action.
+                                    </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter className="items-center">
+                                    <div
+                                        onClick={onDeactivate}
+                                        className={cn(buttonVariants(), 'bg-Red_primary h-12 w-[150px]')}
+                                    >
+                                        Deactivate
+                                    </div>
                                     <AlertDialogCancel onClick={() => {}} className="h-12 w-[150px]">
                                         <div>Cancel</div>
                                     </AlertDialogCancel>

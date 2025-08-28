@@ -10,7 +10,7 @@ export const investorTableColumns = (
 ): ColumnDef<Dict>[] => [
     {
         accessorKey: 'investorName',
-        header: ({ column }) => <DataTableColumnHeader column={column} title="Investor name" />,
+        header: ({ column }) => <DataTableColumnHeader column={column} title="Investor Name" />,
         enableSorting: true,
         cell: ({ row }) => {
             const investor = row.original;
@@ -36,14 +36,14 @@ export const investorTableColumns = (
     },
     {
         accessorKey: 'email',
-        header: ({ column }) => <DataTableColumnHeader column={column} title="Email address" />,
+        header: ({ column }) => <DataTableColumnHeader column={column} title="Email Address" className='text-left' />,
         enableSorting: true,
         filterFn: (row, columnId, filterValue) =>
             String(row.getValue(columnId)).toLowerCase().includes(filterValue.toLowerCase())
     },
     {
         accessorKey: 'phoneNumber',
-        header: ({ column }) => <DataTableColumnHeader column={column} title="Phone number" />,
+        header: ({ column }) => <DataTableColumnHeader column={column} title="Phone Number" />,
         enableSorting: true
     },
     {

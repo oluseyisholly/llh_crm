@@ -78,8 +78,8 @@ export default function Transactions({ data }: PlotData) {
                                     <TableHead>Districts</TableHead>
                                     <TableHead className="">Amount</TableHead>
                                     <TableHead className="">Plots</TableHead>
-                                    <TableHead>Date</TableHead>
                                     <TableHead>Status</TableHead>
+                                    <TableHead>Date</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
