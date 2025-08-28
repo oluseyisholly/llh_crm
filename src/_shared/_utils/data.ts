@@ -313,10 +313,10 @@ export const mockOffers: Offer[] = [
 
 export const OfferDocumentData: IOfferDocumentData = {
     // Sample data - replace with actual form data
-    clientName: 'John Doe',
-    clientEmail: 'john.doe@email.com',
-    clientPhone: '+234 801 234 5678',
-    clientAddress: '123 Victoria Island, Lagos State',
+    investorName: 'John Doe',
+    investorEmail: 'john.doe@email.com',
+    phone: '+234 801 234 5678',
+    address: '123 Victoria Island, Lagos State',
     plots: [
         { landSize: '625sqm', quantity: 2 },
         { landSize: '1000sqm', quantity: 1 }

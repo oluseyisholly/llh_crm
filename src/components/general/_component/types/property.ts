@@ -73,10 +73,10 @@ export type PropertyOption = {
 };
 
 export interface IOfferDocumentData {
-    clientName: string;
-    clientEmail: string;
-    clientPhone: string;
-    clientAddress: string;
+    investorName: string;
+    investorEmail: string;
+    phone: string;
+    address: string;
     plots: { landSize: string; quantity: number }[];
     discount: number;
     totals: {

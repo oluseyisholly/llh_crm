@@ -16,16 +16,6 @@ export default function OfferDocumentModal({ isOpen, onClose, onEdit, onSend, of
 
     if (!isOpen) return null;
 
-    // const formatPrice = (price) => {
-    //     return new Intl.NumberFormat('en-NG', {
-    //         style: 'currency',
-    //         currency: 'NGN',
-    //         minimumFractionDigits: 0
-    //     })
-    //         .format(price)
-    //         .replace('NGN', 'N');
-    // };
-
     const handlePreview = async () => {
         if (typeof window !== 'undefined' && documentRef.current) {
             // Create a new window for printing/PDF preview
@@ -130,6 +120,9 @@ export default function OfferDocumentModal({ isOpen, onClose, onEdit, onSend, of
         setTimeout(() => {
             setIsGeneratingPDF(false);
             if (onSend) onSend(offerData);
+
+            //send email to the investor telling him to go check out the form on their dashboard
+
             alert('Offer document has been sent successfully!');
             onClose();
         }, 2000);
@@ -169,8 +162,8 @@ export default function OfferDocumentModal({ isOpen, onClose, onEdit, onSend, of
                             </div>
 
                             <div className="text-sm space-y-1">
-                                <div className="text-red-600">{offerData.clientName}</div>
-                                <div className="text-red-600">{offerData.clientAddress}</div>
+                                <div className="text-red-600">{offerData.investorName}</div>
+                                <div className="text-red-600">{offerData.address}</div>
                             </div>
 
                             <div className="mt-6 mb-4">

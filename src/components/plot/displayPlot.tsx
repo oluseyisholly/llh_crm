@@ -20,16 +20,7 @@ type View = 'Property Details' | 'Transactions' | 'Payment' | 'Investors';
 export default function DisplayPlot({ id }: { id: string }) {
     console.log({ id });
     const data = useAppSelector((state) => state.plot.lastResponse);
-    // const subDistrictProps = Plots.find((property) => property.id === id) as PlotNameSpace.Plot;
-    // const data = { data: { ...subDistrictProps } };
 
-    // const {
-    //     data: investorsData,
-    //     isLoading,
-    //     isError
-    // } = useFindAllInvestorsByPlotIdQuery({
-    //     plotId: data?.data?.id as string
-    // });
     const [push, { data: investorsData, isLoading }] = useLazyFindAllInvestorsByPlotIdQuery();
 
     const [trigger, { data: transactionsData, isLoading: isLoadingTransactions }] =
@@ -51,9 +42,6 @@ export default function DisplayPlot({ id }: { id: string }) {
             trigger({ subDistrictId: data?.id as string });
         }
     };
-    // const handleEditPlot = () => {
-    //     router.push(`/plots/update/step-1?pid=${data?.data?.id}`);
-    // };
 
     return (
         <div>
@@ -66,14 +54,6 @@ export default function DisplayPlot({ id }: { id: string }) {
                 />
             </div>
             <div className="mt-9 relative">
-                {/* edit plot button */}
-                {/* <button
-                    className=" bg-white h-[40px] px-5 text-[rgba(0,128,128,1)] text-[16px] rounded-[8px] hover:opacity-80 cursor-pointer absolute top-5 right-10"
-                    type="submit"
-                    onClick={handleEditPlot}
-                >
-                    Edit Plots
-                </button> */}
                 <Image
                     src={data?.images[0] as string}
                     alt=""
@@ -144,7 +124,6 @@ export default function DisplayPlot({ id }: { id: string }) {
                     isLoading={isLoading}
                 />
             )}
-            {/* {isViewing === 'Offers' && <Offers />} */}
         </div>
     );
 }

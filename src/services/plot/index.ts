@@ -105,11 +105,13 @@ export const plotApi = api.injectEndpoints({
 
         //PLOTS
         getAllPlots: builder.query<ApiArrayResponse<PlotNameSpace.IAllPurchasedPlot[]>, plotQueryArgs>({
-            query: (params: plotQueryArgs) =>
-                ({
+            query: (params: plotQueryArgs) => {
+                console.log('parrrraammmmmmmmm');
+                return {
                     url: `${PLOT_URL.index}/all`,
                     params
-                } as unknown as FetchArgs),
+                } as unknown as FetchArgs;
+            },
             providesTags: [plotTag]
         }),
         getSinglePlot: builder.query<ApiSingleResponse<PlotNameSpace.IPurchasedPlot>, plotQueryArgs>({
@@ -178,6 +180,7 @@ export const {
     useGetAllInvestorsOffersQuery,
     useLazyGetAllSubDistrictsQuery,
     useLazyGetAllPlotsQuery,
+    useGetAllPlotsQuery,
     useGetSinglePlotQuery,
     useGetSingleDistrictQuery,
     useLazyGetSingleDistrictQuery,

@@ -40,10 +40,6 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
             : [{ percentage: '', term: '', id: Date.now() + Math.random() }];
     });
 
-    // useEffect(() => {
-    //     console.log({ formValues });
-    // });
-
     const handleInputChange = (id: number, field: keyof IPaymentTerms, value: string) => {
         setFormValues((prevValues) => prevValues.map((term) => (term.id === id ? { ...term, [field]: value } : term)));
     };
@@ -72,10 +68,10 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
     const handleEdit = () => {
         setShowModal(false);
         // Navigate back to offer steps
-        console.log('Navigating back to edit offer...');
+        router.push(`/plots/create-offer/step-1?approval=1`);
     };
 
-    // Create a type guard to check if a key belongs to OfferCreationType
+    // Create a type guard to check if a key belongs to IOffer type
     const isOfferUpdateKey = (key: string): key is keyof OfferNameSpace.IOffer => {
         const offerCreationKeys: (keyof OfferNameSpace.IOffer)[] = [
             'id',
@@ -119,11 +115,9 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
 
         return result as OfferNameSpace.IOffer;
     };
-    const router = useRouter();
-    const [sendOrApproveOffer] = useSendOrApproveOfferMutation();
-    const handleSend = async () => {
-        const paymentTermsForBackend = getPaymentTermsForBackend();
 
+    const submitOffer = async () => {
+        const paymentTermsForBackend = getPaymentTermsForBackend();
         // Merge the data
         const mergedData =
             approval === '1'
@@ -158,6 +152,12 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
             });
         }
     };
+
+    const router = useRouter();
+    const [sendOrApproveOffer] = useSendOrApproveOfferMutation();
+    const handleSend = async () => {
+        await submitOffer();
+    };
     const [showModal, setShowModal] = useState(false);
 
     const handleSubmit = () => {
@@ -175,7 +175,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
             };
             dispatch(updateOffer(updatedOfferData));
         }
-        setShowModal(true);
+        approval ? setShowModal(true) : submitOffer();
     };
 
     return (
