@@ -1,13 +1,19 @@
 'use client';
-import React, { useState } from 'react';
+import { OfferNameSpace } from '@llh/_shared/namespace/offer';
+import { useGetAllInvestorsOffersQuery } from '@llh/services';
+import { formatOffers } from '@packages/utils/tableDataTransformer';
+import { useMemo, useState } from 'react';
 import OffersTable from '../OffersTable';
-import { OfferStatus } from '../types/offers';
-import { mockOffers } from '@llh/_shared/_utils/data';
+import { Offer } from '../types/offers';
 
 // Mock data
 
 export default function OffersView() {
-    const [activeTab, setActiveTab] = useState<OfferStatus>('requests');
+    const [activeTab, setActiveTab] = useState<OfferNameSpace.OfferStatus>('request');
+    const { data, isLoading, isError, isFetching } = useGetAllInvestorsOffersQuery({});
+    const offers = useMemo<Offer[]>(() => {
+        return data ? formatOffers(data) : [];
+    }, [data]);
 
     const handleSearch = (query: string) => {
         console.log('Search query:', query);
@@ -16,7 +22,9 @@ export default function OffersView() {
     return (
         <div className="p-6">
             <OffersTable
-                offers={mockOffers}
+                offers={offers}
+                isLoading={isLoading}
+                isError={isError}
                 activeTab={activeTab}
                 onTabChange={setActiveTab}
                 onSearch={handleSearch}

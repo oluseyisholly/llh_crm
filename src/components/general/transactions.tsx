@@ -44,10 +44,7 @@ type PlotData = {
 };
 export default function Transactions({ data }: PlotData) {
     const router = useRouter();
-    const {
-        data: transactionsData,
-        isLoading,
-    } = useFindAllTransactionsQuery({
+    const { data: transactionsData, isLoading } = useFindAllTransactionsQuery({
         plotId: data?.data?.id
     });
 

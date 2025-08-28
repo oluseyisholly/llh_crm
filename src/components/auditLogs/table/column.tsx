@@ -1,6 +1,5 @@
 import { DataTableColumnHeader } from '@llh/components/_shared';
 import { Dict } from '@packages/types';
-import { Badge } from '@packages/ui';
 import { ColumnDef } from '@tanstack/react-table';
 import moment from 'moment';
 

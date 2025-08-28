@@ -1,16 +1,70 @@
-export type OfferStatus = 'requests' | 'approval' | 'sent' | 'accepted';
+import { IPaymentTerms } from '@llh/_shared/namespace';
+import { OfferNameSpace } from '@llh/_shared/namespace/offer';
+import { ILandCost } from './property';
 
 export type Offer = {
-    id: string;
-    investorName: string;
-    districts: string;
-    landUse?: string;
+    id?: string;
     density?: string;
-    preference?: string;
-    plots: number;
-    squareMetre: number;
-    daysToExpiration?: number;
-    status: OfferStatus;
+    district?: string;
+    landUse?: string;
+    landPreference?: string;
+    pricePerSqm?: number;
+    reclaimationStartDate?: string;
+    completionDate?: string;
+    constructionStartDate?: string;
+    description?: string;
+    images?: string[];
+    publicDocument?: string;
+    paymentTerms?: IPaymentTerms[];
+    status?: OfferNameSpace.OfferStatus;
+    totalPurchasedPrice?: number;
+    discountAdded?: number;
+    investorName?: string;
+    plots?: number;
+    totalSizeSqm?: number;
+    // daysToExpiration?: string;
+    subDistrictId?: string;
+    phase?: string;
+    dueDate?: string;
+    offerDate?: string;
+    offerDocument?: string;
+    sqmState?: string;
+
+    plotDetails?: ILandCost[];
+};
+
+export type OfferCreationType = {
+    id?: string;
+    density?: string;
+    district?: string;
+    landUse?: string;
+    landPreference?: string;
+    pricePerSqm?: number;
+    reclaimationStartDate?: string;
+    completionDate?: string;
+    constructionStartDate?: string;
+    description?: string;
+    images?: string[];
+    publicDocument?: string;
+    paymentTerms?: IPaymentTerms[];
+    status?: OfferNameSpace.OfferStatus;
+    totalPurchasedPrice?: number;
+    discountAdded?: number;
+    investorName?: string;
+    plots?: number;
+    totalSizeSqm?: number;
+    investorId?: string;
+    numberOfPlots?: number;
+    hasMadePayment?: boolean;
+    // daysToExpiration?: string;
+    subDistrictId?: string;
+    phase?: string;
+    dueDate?: string;
+    offerDate?: string;
+    offerDocument?: string;
+    sqmState?: string;
+
+    plotDetails?: ILandCost[];
 };
 
 export type TableColumn = {

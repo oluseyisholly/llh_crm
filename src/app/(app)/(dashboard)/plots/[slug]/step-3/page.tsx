@@ -1,18 +1,21 @@
-// import OfferStepThree from '@llh/components/general/_component/offer-steps/StepThree';
+import OfferStepThree from '@llh/components/general/_component/offer-steps/StepThree';
 
-// export default async function Page({ searchParams }: { searchParams: { [key: string]: string | undefined } }) {
-//     const approval = (await searchParams).approval;
-//     console.log({ approval });
-//     return <OfferStepThree approval={approval} />;
-// }
-import React from 'react'
+export default async function Page({ searchParams }: { searchParams: Promise<{ [key: string]: string | undefined }> }) {
+    // Await the searchParams promise first
+    const params = await searchParams;
+    const approval = params.approval;
 
-const page = () => {
-  return (
-    <div>
-      
-    </div>
-  )
+    console.log({ approval });
+    return <OfferStepThree approval={approval} />;
 }
+// import React from 'react'
 
-export default page
+// const page = () => {
+//   return (
+//     <div>
+
+//     </div>
+//   )
+// }
+
+// export default page

@@ -1,7 +1,5 @@
 'use client';
-import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { has } from 'lodash';
 
 interface PaginationProps {
     currentPage: number;
@@ -34,9 +32,9 @@ export default function Pagination2({
         }
     };
 
-    const handleSelectPage = (page: number) => {
-        onPageChange({ page, limit });
-    };
+    // const handleSelectPage = (page: number) => {
+    //     onPageChange({ page, limit });
+    // };
 
     // Generate page numbers for display (limited range for simplicity)
     const pageRange = 5; // Show 5 pages around current page
