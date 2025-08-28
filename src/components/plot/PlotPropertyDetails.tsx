@@ -61,8 +61,12 @@ export default function PlotProperty({ id }: { id: string }) {
             <div className="flex items-center space-x-4">
                 <BackButton
                     isArrow={true}
-                    title={plot?.offer?.district || ''}
-                    subTitle={`${plot?.offer?.landUse}, ${plot?.offer?.density}, ${plot?.offer?.landPreference}`}
+                    title={isLoadingPlot ? '' : (plot?.offer?.district as string)}
+                    subTitle={
+                        isLoadingPlot
+                            ? ''
+                            : `${plot?.offer?.landUse}, ${plot?.offer?.density}, ${plot?.offer?.landPreference}`
+                    }
                     isBadge={false}
                 />
             </div>
