@@ -1,28 +1,36 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown, Plus } from 'lucide-react';
+import { ChevronDown, Plus, Trash2 } from 'lucide-react';
 import { ILandCost } from '../types/property';
 import BackButton from '../../backbutton';
 import { useRouter } from 'next/navigation';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { updateOffer } from '@llh/redux/slices/plot';
 
 export default function OfferStepTwo({ approval }: { approval: string | undefined }) {
     const router = useRouter();
-    const [plots, setPlots] = useState<ILandCost[]>([
-        { id: 1, landSize: '625sqm', plotQty: 2 },
-        { id: 2, landSize: '1000sqm', plotQty: 1 }
-    ]);
-
+    const offerData = useAppSelector((state) => state.plot.offerResponse);
+    const subData = useAppSelector((state) => state.plot.lastResponse);
     const [discount, setDiscount] = useState(0);
+    const dispatch = useAppDispatch();
 
-    // Price per sqm (you can adjust this based on your pricing)
-    const pricePerSqm = 1900;
+    // console.log('steppppppppppp: ', offerData);
+    type plotDetailsWithId = { numberOfPlots: number | undefined; sqmType: string } & { id: number };
+    // Initialize plots with unique IDs
+    const [plots, setPlots] = useState<plotDetailsWithId[]>(
+        (offerData?.plotDetails || []).map((plot) => ({
+            ...plot,
+            id: Date.now() + Math.random() // Ensure each plot has a unique ID
+        }))
+    );
+
     const feeRate = 0.05; // 5% fees
 
     const landSizeOptions = [
         { value: '', label: 'Land Size' },
         { value: '625sqm', label: '625sqm' },
-        { value: '1000sqm', label: '1000sqm' },
+        { value: '1250sqm', label: '1250sqm' },
         { value: '1500sqm', label: '1500sqm' },
         { value: '2000sqm', label: '2000sqm' }
     ];
@@ -31,25 +39,32 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
         setPlots([
             ...plots,
             {
-                id: Date.now(), // Use timestamp for unique id
-                landSize: '',
-                plotQty: ''
+                id: Date.now() + Math.random(), // Unique ID using timestamp + random
+                numberOfPlots: undefined,
+                sqmType: ''
             }
         ]);
     };
 
-    const updatePlot = (id, field, value) => {
+    // Fixed update function to use the correct field names
+    const updatePlot = (id: number, field: string, value: any) => {
         setPlots(plots.map((plot) => (plot.id === id ? { ...plot, [field]: value } : plot)));
+    };
+
+    // Function to remove a plot
+    const removePlot = (id: number) => {
+        if (plots.length <= 1) return; // Don't remove the last plot
+        setPlots(plots.filter((plot) => plot.id !== id));
     };
 
     const calculateTotals = () => {
         const totalSqm = plots.reduce((sum, plot) => {
-            if (!plot.landSize || !plot.plotQty) return sum;
-            const sqm = parseInt(plot.landSize.replace('sqm', ''));
-            return sum + sqm * parseInt(plot.plotQty as string);
+            if (!plot.sqmType || !plot.numberOfPlots) return sum;
+            const sqm = parseInt(plot.sqmType.replace('sqm', ''));
+            return sum + sqm * plot.numberOfPlots;
         }, 0);
 
-        const landPrice = totalSqm * pricePerSqm;
+        const landPrice = totalSqm * ((offerData?.pricePerSqm as number) || (subData?.pricePerSqm as number));
         const fees = landPrice * feeRate;
         const discountAmount = landPrice * (discount / 100);
         const totalPrice = landPrice + fees - discountAmount;
@@ -65,7 +80,7 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
 
     const totals = calculateTotals();
 
-    const formatPrice = (price) => {
+    const formatPrice = (price: number) => {
         return new Intl.NumberFormat('en-NG', {
             style: 'currency',
             currency: 'NGN',
@@ -75,9 +90,16 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
             .replace('NGN', 'N');
     };
 
+    const getPlotDetailsWithoutId = (): { numberOfPlots: number | undefined; sqmType: string }[] => {
+        return plots.map(({ id, ...rest }) => rest);
+    };
+
     const handleSubmit = () => {
-        console.log({ totals });
-        // dispatch(updateFormData(formValue));
+        // console.log({ totals });
+        const plotDetails = getPlotDetailsWithoutId();
+        dispatch(
+            updateOffer({ plotDetails: plotDetails, discountAdded: discount, totalPurchasedPrice: totals.totalPrice })
+        );
         const url = approval ? `/plots/create-offer/step-2?approval=1` : `/plots/create-offer/step-3`;
         router.push(url);
     };
@@ -95,13 +117,13 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
 
             {/* Plot Selection */}
             <div className="space-y-4 mb-6 w-full max-w-[800px]">
-                {plots.map((plot) => (
-                    <div key={plot.id} className="grid grid-cols-2 gap-4">
+                {plots.map((plot, i) => (
+                    <div key={plot.id} className="grid grid-cols-3 gap-4 items-center">
                         {/* Land Size Dropdown */}
-                        <div className="relative">
+                        <div className="relative col-span-1">
                             <select
-                                value={plot.landSize}
-                                onChange={(e) => updatePlot(plot.id, 'landSize', e.target.value)}
+                                value={plot.sqmType}
+                                onChange={(e) => updatePlot(plot.id as number, 'sqmType', e.target.value)}
                                 className="w-full h-14 px-4 pt-6 pb-2 border border-gray-300 rounded-md bg-white appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent peer"
                             >
                                 {landSizeOptions.map((option) => (
@@ -112,7 +134,7 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
                             </select>
                             <label
                                 className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                                    plot.landSize
+                                    plot.sqmType
                                         ? 'top-2 text-xs text-gray-600'
                                         : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
                                 }`}
@@ -123,25 +145,40 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
                         </div>
 
                         {/* Plot Quantity */}
-                        <div className="relative">
+                        <div className="relative col-span-1">
                             <input
                                 type="number"
                                 min="1"
-                                value={plot.plotQty}
-                                onChange={(e) => updatePlot(plot.id, 'plotQty', e.target.value)}
+                                value={plot.numberOfPlots as number}
+                                onChange={(e) =>
+                                    updatePlot(plot.id as number, 'numberOfPlots', parseInt(e.target.value) || 0)
+                                }
                                 className="w-full h-14 px-4 pt-6 pb-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent peer"
                                 placeholder=""
                             />
                             <label
                                 className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                                    plot.plotQty
+                                    plot.numberOfPlots
                                         ? 'top-2 text-xs text-gray-600'
                                         : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
                                 }`}
                             >
-                                Plot plotQty
+                                Number of Plots
                             </label>
                         </div>
+
+                        {/* Delete Button (only show if more than one plot exists) */}
+                        {plots.length > 1 && (
+                            <div className="col-span-1 flex justify-center">
+                                <button
+                                    onClick={() => removePlot(plot.id as number)}
+                                    className="text-red-500 hover:text-red-700 p-2 rounded-full hover:bg-red-100 transition-colors"
+                                    title="Remove plot"
+                                >
+                                    <Trash2 className="h-5 w-5" />
+                                </button>
+                            </div>
+                        )}
                     </div>
                 ))}
 
@@ -155,6 +192,7 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
                 </button>
             </div>
 
+            {/* Rest of the component remains the same */}
             {/* Discount Field */}
             <div className="border-t border-b">
                 <div className="relative my-10 w-full max-w-[400px]">

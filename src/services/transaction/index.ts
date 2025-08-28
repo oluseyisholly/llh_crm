@@ -1,6 +1,6 @@
 import { api } from '@llh/_shared/api/app.api';
 import { ADMIN_URLS } from '@llh/_shared/constant';
-import { ApiArrayResponse, QueryArgs } from '@llh/_shared/namespace';
+import { ApiArrayResponse, plotQueryArgs, QueryArgs } from '@llh/_shared/namespace';
 import { FetchArgs } from '@reduxjs/toolkit/query';
 import { plotTag } from '../tags';
 import { TransactionNameSpace } from '@llh/_shared/namespace/transaction';
@@ -26,55 +26,18 @@ export const transactionApi = api.injectEndpoints({
                 params
             }),
             providesTags: [plotTag]
+        }),
+        getSingleSubDistrictTransactions: builder.query<
+            ApiArrayResponse<TransactionNameSpace.TransactionResponse[]>,
+            plotQueryArgs
+        >({
+            query: (params: plotQueryArgs) =>
+                ({
+                    url: `${TRANSACTION_URL.index}`,
+                    params
+                } as unknown as FetchArgs),
+            providesTags: [plotTag]
         })
-        // getPlotByQuery: builder.query<
-        //     ApiResponse<PlotNameSpace.PlotRequest['payload']>,
-        //     {
-        //         phase: string;
-        //         district: string;
-        //         landUse: string;
-        //         density: string;
-        //         sizeSqm: number;
-        //         landPreference: string;
-        //     }
-        // >({
-        //     query: (params) => ({
-        //         url: `${TRANSACTION_URL.index}/single`,
-        //         method: GET,
-        //         params: params
-        //     }),
-        //     providesTags: [plotTag]
-        // }),
-
-        // createPlot: builder.mutation<ApiPlotResponse<PlotNameSpace.Plot>, PlotNameSpace.PlotRequest>({
-        //     query: ({ payload }) => {
-        //         return {
-        //             url: TRANSACTION_URL.index,
-        //             method: POST,
-        //             body: payload
-        //         };
-        //     },
-        //     invalidatesTags: [plotTag]
-        // }),
-        // updatePlot: builder.mutation<ApiPlotResponse<PlotNameSpace.Plot>, PlotNameSpace.PlotRequest>({
-        //     query: ({ payload }) => {
-        //         return {
-        //             url: `${TRANSACTION_URL.index}/${payload?.id}`,
-        //             method: PUT,
-        //             body: payload
-        //         };
-        //     },
-        //     invalidatesTags: [plotTag]
-        // }),
-        // deletePlot: builder.mutation<Dict, PlotNameSpace.PlotRequest>({
-        //     query: ({ payload }) => {
-        //         return {
-        //             url: `${TRANSACTION_URL.index}/${payload?.id}`,
-        //             method: DELETE
-        //         };
-        //     },
-        //     invalidatesTags: [plotTag]
-        // })
     })
 });
 
@@ -83,6 +46,7 @@ export const {
     useLazyFindAllTransactionsQuery,
     useLazyFindAllInvestorsByPlotIdQuery,
     useFindAllInvestorsByPlotIdQuery,
+    useLazyGetSingleSubDistrictTransactionsQuery,
 
-    endpoints: { findAllTransactions, findAllInvestorsByPlotId }
+    endpoints: { findAllTransactions, findAllInvestorsByPlotId, getSingleSubDistrictTransactions }
 } = transactionApi;

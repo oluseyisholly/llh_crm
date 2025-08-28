@@ -9,6 +9,12 @@ export const TransactionTableColumns = (
     onViewDetails?: (transaction) => void
 ): ColumnDef<Dict>[] => [
     {
+        accessorKey: 'createdAt',
+        header: ({ column }) => <DataTableColumnHeader column={column} title="Date" />,
+        enableSorting: true,
+        cell: ({ row }) => <div>{moment(row.getValue('createdAt')).format('LLL')}</div>
+    },
+    {
         accessorKey: 'trxId',
         header: ({ column }) => <DataTableColumnHeader column={column} title="Transaction ID" />,
         enableSorting: true,
@@ -36,10 +42,16 @@ export const TransactionTableColumns = (
     },
     {
         accessorKey: 'investorName',
-        header: ({ column }) => <DataTableColumnHeader column={column} title="Investor name" />,
+        header: ({ column }) => <DataTableColumnHeader column={column} title="Investor Name" />,
         enableSorting: true,
         filterFn: (row, columnId, filterValue) =>
             String(row.getValue(columnId)).toLowerCase().includes(filterValue.toLowerCase())
+    },
+    {
+        accessorKey: 'accNo',
+        header: ({ column }) => <DataTableColumnHeader column={column} title="Account Number" />,
+        enableSorting: true,
+        cell: ({ row }) => <div>{row.getValue('accNo')}</div>
     },
     {
         accessorKey: 'district',
@@ -51,12 +63,6 @@ export const TransactionTableColumns = (
         header: ({ column }) => <DataTableColumnHeader column={column} title="Amount" />,
         enableSorting: true,
         cell: ({ row }) => <div>{row.getValue('amount')}</div>
-    },
-    {
-        accessorKey: 'plotSize',
-        header: ({ column }) => <DataTableColumnHeader column={column} title="Plots" />,
-        enableSorting: true,
-        cell: ({ row }) => <div>{row.getValue('plotSize')}</div>
     },
     {
         accessorKey: 'status',
@@ -93,11 +99,5 @@ export const TransactionTableColumns = (
             //         );
             //     }
         }
-    },
-    {
-        accessorKey: 'createdAt',
-        header: ({ column }) => <DataTableColumnHeader column={column} title="Date Added" />,
-        enableSorting: true,
-        cell: ({ row }) => <div>{moment(row.getValue('createdAt')).format('LLL')}</div>
     }
 ];

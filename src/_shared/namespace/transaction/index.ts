@@ -13,9 +13,21 @@ export namespace TransactionNameSpace {
         type: string | null;
         agentName: string;
     }
+
+    export interface ICreateTransaction extends AppObject {
+        trxId: string;
+        subDistrictId: string;
+        investorId: string;
+        amount: number;
+        trxStatus: string; //received, pending, failed
+        paymentMethod: string;
+        paymentStatus: string; //fully-paid, partially-paid
+        hasFullyPaid: boolean;
+        meta?: Record<string, any>;
+    }
     export interface TransactionResponse extends AppObject {
         id: string;
-        plotId: string;
+        subDistrictId: string;
         trxId: string;
         investorId: string;
         amount: string;
@@ -23,20 +35,14 @@ export namespace TransactionNameSpace {
         paymentMethod: string;
         paymentStatus: string;
         hasfullyPaid: boolean;
-        paidPercentages: number[];
-        plotSize: number; // new add to model
         meta: Dict | null;
         investor: {
             id: string;
             firstName: string;
             lastName: string;
         };
-        plot: {
+        subDistrict: {
             id: string;
-            landUse: string;
-            landPreference: string;
-            density: string;
-            sizeSqm: string;
             district: string; //new
         };
     }

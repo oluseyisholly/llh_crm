@@ -1,3 +1,5 @@
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+
 export type District = {
     id: string;
     name: string;
@@ -25,7 +27,7 @@ export type Property = {
 
 export type Filters = {
     phase: string;
-    district: string;
+    district?: string;
     landUse: string;
     density: string;
     preference: string;
@@ -33,15 +35,15 @@ export type Filters = {
 
 export interface SubDistrictViewProps {
     // selectedDistrict: District;
-    properties: Property[];
+    properties?: PlotNameSpace.ISubDistrict[];
     itemsPerPage?: number;
     slug: string;
 }
 
 export interface ILandCost {
-    id: string | number;
-    landSize: string;
-    plotQty: string | number;
+    id?: string | number;
+    numberOfPlots: number | undefined;
+    sqmType: string;
 }
 
 export type statProp = {

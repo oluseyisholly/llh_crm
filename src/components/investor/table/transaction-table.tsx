@@ -20,7 +20,6 @@ import { DataTable, DataTablePagination } from '@llh/components/_shared';
 import { TransactionTableToolbar } from './transaction-table-toolbar';
 import { IconLoader2 } from '@tabler/icons-react';
 
-
 interface TransactionTableProps {
     data: Dict[];
     onDeleteTransaction?: (transaction) => void;
@@ -64,7 +63,7 @@ export const TransactionTable = memo(function TransactionTable({
     // Memoize the global filter function
     const globalFilterFn = useCallback((row: Row<Dict>, _columnId: string, filterValue: string) => {
         const search = filterValue.toLowerCase();
-        return ['trxId', 'investorName', 'district', 'amount', 'plotSize'].some((key) => {
+        return ['investorName', 'trxId', 'accNo', 'district', 'amount'].some((key) => {
             const value = row.getValue(key);
             return typeof value === 'string' && value.toLowerCase().includes(search);
         });

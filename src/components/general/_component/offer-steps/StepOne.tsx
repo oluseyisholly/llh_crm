@@ -11,31 +11,33 @@ import BackButton from '@llh/components/general/backbutton';
 import { Calendar22 } from '@packages/date-picker2';
 import { Textarea } from '@packages/textarea';
 import { Input } from '@packages/input';
-import { useAppSelector } from '@llh/redux/store';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { OfferNameSpace } from '@llh/_shared/namespace/offer';
+import { Offer } from '../types/offers';
+import { updateLastResponse, updateOffer } from '@llh/redux/slices/plot';
 
 export type ModifiedPropertyOption = Omit<PropertyOption, 'sizeSqm'> & {
     landPreference: string[];
-};
-
-const modifiedPropertyOption: ModifiedPropertyOption = {
-    phase: ['Phase 1', 'Phase 2', 'Phase 3'],
-    district: ['Community Hub', 'Lagoon Views', 'Ikoyi Central', 'Towns Greens', 'Crystal Core', 'Marina Creek'],
-    landUse: ['Office', 'Restaurant'],
-    density: ['High', 'Low', 'Medium'],
-    landPreference: ['Standard', 'Exclusive']
 };
 
 const dates: string[] = ['Reclaimation Start Date', 'Completion', 'Construction Permissible from'];
 
 export default function StepOne() {
     const router = useRouter();
-    const searchParams = useSearchParams();
-    const pid = searchParams.get('pid');
 
-    const savedFormValues = useAppSelector((state) => state.plot.formData);
-    const plotToBeUpdatedValues = useAppSelector((state) => state.plot.lastResponse?.data) as PlotNameSpace.Plot;
-    const currentPlotData = pid ? plotToBeUpdatedValues : savedFormValues;
+    const dispatch = useAppDispatch();
+    const offerData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
+
+    const modifiedPropertyOption: ModifiedPropertyOption = {
+        phase: ['Phase 1', 'Phase 2', 'Phase 3'],
+        district: ['Community Hub', 'Lagoon Views', 'Ikoyi Central', 'Towns Greens', 'Crystal Core', 'Marina Creek'],
+        landUse: ['Office', 'Restaurant'],
+        density: ['High', 'Low', 'Medium'],
+        landPreference: ['Standard', 'Exclusive']
+    };
+    // console.log({ offerData });
+
     const [openCalendarIndex, setOpenCalendarIndex] = useState<number | null>(null);
 
     const [formValue, setFormValue] = useState<{
@@ -44,32 +46,23 @@ export default function StepOne() {
         landUse: string;
         density: string;
         landPreference: string;
-        pricePerSqm: string | number;
-        reclaimationStartDate: null;
-        completionDate: null;
-        constructionStartDate: null;
-        description: string;
+        pricePerSqm: number | undefined;
+        reclaimationStartDate: string | undefined;
+        completionDate: string | undefined;
+        constructionStartDate: string | undefined;
+        description: string | undefined;
     }>({
-        district: '',
-        phase: '',
-        landUse: '',
-        density: '',
-        landPreference: '',
-        pricePerSqm: '',
-        reclaimationStartDate: null,
-        completionDate: null,
-        constructionStartDate: null,
-        description: ''
+        district: offerData?.district || '',
+        phase: offerData?.districtData?.phase || '',
+        landUse: offerData?.landUse || '',
+        density: offerData?.density || '',
+        landPreference: offerData?.landPreference || '',
+        pricePerSqm: offerData?.pricePerSqm,
+        reclaimationStartDate: offerData?.reclaimationStartDate,
+        completionDate: offerData?.completionDate,
+        constructionStartDate: offerData?.constructionStartDate,
+        description: offerData?.description
     });
-
-    //Always merge DB values + Redux values (Redux overrides)
-    // useEffect(() => {
-    //     if (pid && plotToBeUpdatedValues) {
-    //         setFormValue({ ...plotToBeUpdatedValues, ...savedFormValues });
-    //     } else if (savedFormValues) {
-    //         setFormValue(savedFormValues);
-    //     }
-    // }, [pid, plotToBeUpdatedValues, savedFormValues]);
 
     const handleDates = (date: Date | undefined, prop: string) => {
         setFormValue((prev) => ({
@@ -80,8 +73,8 @@ export default function StepOne() {
     };
 
     const handleSubmit = () => {
-        console.log({ formValue });
-        // dispatch(updateFormData(formValue));
+        // console.log({ formValue });
+        dispatch(updateLastResponse(formValue as any));
         router.push(`/plots/create-offer/step-2`);
     };
 
@@ -103,7 +96,7 @@ export default function StepOne() {
                         {Object.keys(modifiedPropertyOption).map((prop, i) => (
                             <Select
                                 key={i}
-                                value={formValue[prop] || currentPlotData[prop]}
+                                value={formValue[prop]}
                                 onValueChange={(value) => setFormValue({ ...formValue, [prop]: value })}
                             >
                                 <SelectTrigger className="w-full py-[23px]">
@@ -176,9 +169,9 @@ export default function StepOne() {
                                         value={
                                             formValue[field]
                                                 ? new Date(formValue[field] as string)
-                                                : currentPlotData[field]
-                                                ? new Date(currentPlotData[field] as string)
-                                                : undefined
+                                                : // : currentPlotData[field]
+                                                  // ? new Date(currentPlotData[field] as string)
+                                                  undefined
                                         }
                                         htmlFor=""
                                         placeholder={property}

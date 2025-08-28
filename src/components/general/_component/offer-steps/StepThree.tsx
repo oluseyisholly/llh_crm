@@ -6,25 +6,66 @@ import Image from 'next/image';
 import { IoIosAdd } from 'react-icons/io';
 import BackButton from '@llh/components/general/backbutton';
 import { Input } from '@packages/ui';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { IPaymentTerms } from '@llh/_shared/namespace';
 import OfferDocumentModal from '../../modal/OfferDocumentModal';
 import { OfferDocumentData } from '@llh/_shared/_utils/data';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { Offer, OfferCreationType } from '../types/offers';
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { Trash2 } from 'lucide-react';
+import { clearLastQueryResponse, clearOfferResponse, updateLastResponse, updateOffer } from '@llh/redux/slices/plot';
+import { useSendOrApproveOfferMutation } from '@llh/services';
+import { OfferNameSpace } from '@llh/_shared/namespace/offer';
+import { useRouter } from 'next/navigation';
+import { toast } from '@packages/use-toast';
 
-export default function OfferStepThree({ approval }: { approval: string | undefined }) {    
-    const [formValues, setFormValues] = useState<IPaymentTerms[]>([{ percentage: '', term: '' }]);
+export default function OfferStepThree({ approval }: { approval: string | undefined }) {
+    const offerData = useAppSelector((state) => state.plot.offerResponse) as Offer;
+    const subDistrictData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
+    const dispatch = useAppDispatch();
+    // Create a type for internal use that includes ID
+    type PaymentTermWithId = IPaymentTerms & { id: number };
 
-    const handleInputChange = (index: number, field: keyof IPaymentTerms, value: string) => {
-        const updatedValues = [...formValues];
-        updatedValues[index] = {
-            ...updatedValues[index],
-            [field]: value
-        };
-        setFormValues(updatedValues);
+    // Initialize form values based on approval status
+    const [formValues, setFormValues] = useState<PaymentTermWithId[]>(() => {
+        // Use offerData paymentTerms if approval is "1", otherwise use subDistrictData paymentTerms
+        const initialTerms = approval === '1' ? offerData?.paymentTerms || [] : subDistrictData?.paymentTerms || [];
+
+        // If no terms exist, start with one empty term
+        // Add IDs to each term for internal tracking
+        return initialTerms.length > 0
+            ? initialTerms.map((term) => ({ ...term, id: Date.now() + Math.random() }))
+            : [{ percentage: '', term: '', id: Date.now() + Math.random() }];
+    });
+
+    // useEffect(() => {
+    //     console.log({ formValues });
+    // });
+
+    const handleInputChange = (id: number, field: keyof IPaymentTerms, value: string) => {
+        setFormValues((prevValues) => prevValues.map((term) => (term.id === id ? { ...term, [field]: value } : term)));
     };
 
     const handleAddTerm = () => {
-        setFormValues([...formValues, { percentage: '', term: '' }]);
+        setFormValues([
+            ...formValues,
+            {
+                percentage: '',
+                term: '',
+                id: Date.now() + Math.random()
+            }
+        ]);
+    };
+
+    const handleRemoveTerm = (id: number) => {
+        if (formValues.length <= 1) return; // Don't remove the last term
+        setFormValues(formValues.filter((term) => term.id !== id));
+    };
+
+    // Function to get the data without IDs for submission to backend
+    const getPaymentTermsForBackend = (): IPaymentTerms[] => {
+        return formValues.map(({ id, ...rest }) => rest);
     };
 
     const handleEdit = () => {
@@ -33,13 +74,106 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         console.log('Navigating back to edit offer...');
     };
 
-    const handleSend = (offerData) => {
-        console.log('Sending offer:', offerData);
-        // Implement actual PDF generation and sending logic here
+    // Create a type guard to check if a key belongs to OfferCreationType
+    const isOfferUpdateKey = (key: string): key is keyof OfferNameSpace.IOffer => {
+        const offerCreationKeys: (keyof OfferNameSpace.IOffer)[] = [
+            'id',
+            'density',
+            'district',
+            'landUse',
+            'landPreference',
+            'pricePerSqm',
+            'reclaimationStartDate',
+            'completionDate',
+            'constructionStartDate',
+            'description',
+            'images',
+            'publicDocument',
+            'paymentTerms',
+            'status',
+            'numberOfPlots',
+            'totalSizeSqm',
+            'totalPurchasedPrice',
+            'discountAdded',
+            'totalSizeSqm',
+            'phase',
+            'dueDate',
+            'offerDate',
+            'offerDocument',
+            'sqmState',
+            'plotDetails'
+        ];
+        return offerCreationKeys.includes(key as keyof OfferNameSpace.IOffer);
+    };
+
+    // Function to extract only OfferCreationType fields from an object
+    const extractOfferCreationFields = (obj: any): OfferNameSpace.IOffer => {
+        const result: Partial<OfferNameSpace.IOffer> = {};
+
+        Object.keys(obj).forEach((key) => {
+            if (isOfferUpdateKey(key) && obj[key] !== undefined) {
+                result[key] = obj[key];
+            }
+        });
+
+        return result as OfferNameSpace.IOffer;
+    };
+    const router = useRouter();
+    const [sendOrApproveOffer] = useSendOrApproveOfferMutation();
+    const handleSend = async () => {
+        const paymentTermsForBackend = getPaymentTermsForBackend();
+
+        // Merge the data
+        const mergedData =
+            approval === '1'
+                ? { ...subDistrictData, ...offerData, paymentTerms: paymentTermsForBackend, id: offerData.id }
+                : {
+                      ...offerData,
+                      ...subDistrictData,
+                      paymentTerms: paymentTermsForBackend,
+                      id: offerData.id,
+                      pricePerSqm: subDistrictData?.pricePerSqm
+                  };
+
+        // Extract only the fields that belong to OfferCreationType
+        const offerCreationData = extractOfferCreationFields(mergedData);
+        // console.log('Sending data:', offerCreationData);
+        try {
+            await sendOrApproveOffer({ ...offerCreationData, status: approval === '1' ? 'approved' : 'approval' });
+            dispatch(clearOfferResponse());
+            dispatch(clearLastQueryResponse());
+            toast({
+                variant: 'default',
+                title: 'successfully sent for approval',
+                description: 'testing description'
+            });
+            router.push('/plots');
+        } catch (error) {
+            console.log({ error });
+            toast({
+                variant: 'destructive',
+                title: 'testing Title',
+                description: 'testing description'
+            });
+        }
     };
     const [showModal, setShowModal] = useState(false);
 
     const handleSubmit = () => {
+        const paymentTerms = getPaymentTermsForBackend();
+        if (approval === '1') {
+            const updatedSubDistrictData: PlotNameSpace.ISubDistrict = {
+                ...subDistrictData,
+                paymentTerms
+            };
+            dispatch(updateLastResponse(updatedSubDistrictData));
+        } else {
+            const updatedOfferData: Offer = {
+                ...offerData,
+                paymentTerms
+            };
+            dispatch(updateOffer(updatedOfferData));
+        }
         setShowModal(true);
     };
 
@@ -57,15 +191,15 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
             <Form action={() => {}}>
                 {formValues.map((term, index) => (
                     <div
-                        key={index}
-                        className="grid grid-col-1 sm:grid-cols-[200px_1fr] gap-3 sm:gap-5 sm:pr-30 mb-7 sm:mb-5 "
+                        key={term.id}
+                        className="grid grid-cols-1 sm:grid-cols-[200px_1fr_auto] gap-3 sm:gap-5 sm:pr-30 mb-7 sm:mb-5 items-center"
                     >
-                        <div className=" w-full  py-4 border rounded-md flex items-center px-4 justify-between">
+                        <div className="w-full py-4 border rounded-md flex items-center px-4 justify-between">
                             <div className="relative w-full">
                                 <Input
                                     value={term.percentage}
-                                    onChange={(e) => handleInputChange(index, 'percentage', e.target.value)}
-                                    name={`percentage-${index}`}
+                                    onChange={(e) => handleInputChange(term.id, 'percentage', e.target.value)}
+                                    name={`percentage-${term.id}`}
                                     className="peer ps-4 placeholder-transparent w-full border-none shadow-none text-base max-w-[100px] focus:outline-none bg-transparent pt-2"
                                     placeholder=""
                                 />
@@ -78,12 +212,11 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                                 >
                                     Percentage
                                 </label>
-                                {/* <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" /> */}
                             </div>
                             <Image src={'/images/percentage-square.png'} alt="percentage" width={20} height={20} />
                         </div>
 
-                        <Select value={term.term} onValueChange={(value) => handleInputChange(index, 'term', value)}>
+                        <Select value={term.term} onValueChange={(value) => handleInputChange(term.id, 'term', value)}>
                             <SelectTrigger className="w-full !py-6 cursor-pointer !h-max max-w-[480px] sm:min-w-[250px] relative">
                                 <SelectValue placeholder="Select Terms" />
                             </SelectTrigger>
@@ -95,15 +228,18 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                                 ))}
                             </SelectContent>
                         </Select>
-                        {/* <label
-                            className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                                term.percentage
-                                    ? 'top-[-8px] text-xs text-gray-400'
-                                    : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-[-2px] peer-focus:text-xs peer-focus:text-gray-400'
-                            }`}
-                        >
-                            Percentage
-                        </label> */}
+
+                        {/* Delete button for extra terms */}
+                        {formValues.length > 1 && (
+                            <button
+                                type="button"
+                                onClick={() => handleRemoveTerm(term.id)}
+                                className="text-red-500 hover:text-red-700 p-2 rounded-full hover:bg-red-100 transition-colors self-center"
+                                title="Remove term"
+                            >
+                                <Trash2 className="h-5 w-5" />
+                            </button>
+                        )}
                     </div>
                 ))}
 
@@ -140,10 +276,20 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         </div>
     );
 }
-
 const terms: string[] = [
-    'Initial Deposit',
-    '6 months from reclamation start date',
-    '12 months from reclamation start date',
-    '18 months from reclamation start date'
+    'Initial deposit',
+    '1 months from reclaimation start date',
+    '2 months from reclaimation start date',
+    '3 months from reclaimation start date',
+    '4 months from reclaimation start date',
+    '5 months from reclaimation start date',
+    '6 months from reclaimation start date',
+    '7 months from reclaimation start date',
+    '8 months from reclaimation start date',
+    '9 months from reclaimation start date',
+    '10 months from reclaimation start date',
+    '11 months from reclaimation start date',
+    '12 months from reclaimation start date',
+    '18 months from reclaimation start date',
+    'on handover of land'
 ];

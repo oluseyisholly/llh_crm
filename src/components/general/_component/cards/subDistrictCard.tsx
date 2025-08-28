@@ -5,15 +5,22 @@ import Image from 'next/image';
 import StatusBadge from '../StatusBadge';
 import { Property } from '../types/property';
 import { useRouter } from 'next/navigation';
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { setLastQueryResponse } from '@llh/redux/slices/plot';
 
 interface SubDistrictCardProps {
-    property: Property;
+    property: PlotNameSpace.ISubDistrict;
     slug: string;
 }
 
 export default function SubDistrictCard({ property, slug }: SubDistrictCardProps) {
     const router = useRouter();
+    const dispatch = useAppDispatch();
+    // const { lastResponse} = useAppSelector((state)=> state.plot)
+    console.log({ property });
     const handleToSinglePlotDetails = () => {
+        dispatch(setLastQueryResponse(property));
         router.push(`/plots/${slug.split(' ').join('-')}/${property.id}`);
     };
     return (
@@ -22,14 +29,19 @@ export default function SubDistrictCard({ property, slug }: SubDistrictCardProps
             onClick={handleToSinglePlotDetails}
         >
             <div className="relative  w-full max-w-[190px]">
-                <Image src={property.image} alt={`${property.landUse} property`} fill className="object-cover" />
+                <Image
+                    src={'/images/property-big.png'}
+                    alt={`${property.landUse} property`}
+                    fill
+                    className="object-cover"
+                />
             </div>
 
             <div className="p-6 w-full  border">
                 {/* Title and Status */}
                 <div className="flex justify-between flex-col gap-1.5 items-start mb-3">
                     <h3 className="font-bold text-base text-gray-900">
-                        {property.landUse}, {property.density}, {property.preference}
+                        {property.landUse}, {property.density}, {property.landPreference}
                     </h3>
                     <StatusBadge status={property.status} />
                 </div>

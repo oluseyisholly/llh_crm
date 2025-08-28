@@ -5,11 +5,15 @@ import SubDistrictCard from '../cards/subDistrictCard';
 import { Filters, SubDistrictViewProps } from '../types/property';
 import BackButton from '../../backbutton';
 import { useState } from 'react';
+import { useAppSelector } from '@llh/redux/store';
+import { useGetAllSubDistrictsQuery } from '@llh/services/plot';
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 
 export default function SubDistrictView({ properties, slug }: SubDistrictViewProps) {
     console.log({ slug });
+    console.log({ properties });
     const getFilteredProperties = () => {
-        let filtered = properties.filter((p) => p.district === slug);
+        let filtered = properties?.filter((p) => p.district === slug) as PlotNameSpace.ISubDistrict[];
 
         if (filters.landUse) {
             filtered = filtered.filter((p) => p.landUse === filters.landUse);
@@ -18,7 +22,7 @@ export default function SubDistrictView({ properties, slug }: SubDistrictViewPro
             filtered = filtered.filter((p) => p.density === filters.density);
         }
         if (filters.preference) {
-            filtered = filtered.filter((p) => p.preference === filters.preference);
+            filtered = filtered.filter((p) => p.landPreference === filters.preference);
         }
 
         return filtered;
@@ -38,6 +42,7 @@ export default function SubDistrictView({ properties, slug }: SubDistrictViewPro
         setCurrentPage(1); // Reset to first page when filters change
     };
     const filteredProperties = getFilteredProperties();
+    console.log({ filteredProperties });
     const startIndex = (currentPage - 1) * itemsPerPage;
     const paginatedProperties = filteredProperties.slice(startIndex, startIndex + itemsPerPage);
 

@@ -4,13 +4,15 @@ import { Property, Filters } from '../types/property';
 import FilterDropdown from '../FilterDropdown';
 import PropertyCard from '../cards/PropertyCard';
 import Pagination from '../Pagination';
+import { useAppSelector } from '@llh/redux/store';
+import { useGetAllSubDistrictsQuery } from '@llh/services';
 
 interface PropertiesViewProps {
     properties: Property[];
     filters: Filters;
     currentPage: number;
     itemsPerPage: number;
-    onFilterChange: (key: keyof Filters, value: string) => void;
+    onFilterChange: (key: keyof Filters, value: string, tab: string) => void;
     onPageChange: (page: number) => void;
 }
 
@@ -54,31 +56,31 @@ export default function PropertiesView({
                     value={filters.phase}
                     options={['Phase 1', 'Phase 2', 'Phase 3']}
                     placeholder="All"
-                    onChange={(value) => onFilterChange('phase', value)}
+                    onChange={(value) => onFilterChange('phase', value, 'Properties')}
                 />
                 <FilterDropdown
-                    value={filters.district}
+                    value={filters.district as string}
                     options={['Ikoyi Central', 'Community Hub', 'Town Greens', 'Marina Creek']}
                     placeholder="All"
-                    onChange={(value) => onFilterChange('district', value)}
+                    onChange={(value) => onFilterChange('district', value, 'Properties')}
                 />
                 <FilterDropdown
                     value={filters.landUse}
                     options={['Office', 'Residential', 'Hotel', 'Retail', 'Townhouses']}
                     placeholder="All"
-                    onChange={(value) => onFilterChange('landUse', value)}
+                    onChange={(value) => onFilterChange('landUse', value, 'Properties')}
                 />
                 <FilterDropdown
                     value={filters.density}
                     options={['High', 'Medium', 'Low']}
                     placeholder="All"
-                    onChange={(value) => onFilterChange('density', value)}
+                    onChange={(value) => onFilterChange('density', value, 'Properties')}
                 />
                 <FilterDropdown
                     value={filters.preference}
                     options={['Standard', 'Lagoon View', 'Park View', 'Waterfront']}
                     placeholder="All"
-                    onChange={(value) => onFilterChange('preference', value)}
+                    onChange={(value) => onFilterChange('preference', value, 'Properties')}
                 />
             </div>
 

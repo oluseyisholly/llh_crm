@@ -1,24 +1,44 @@
 'use client';
 import React, { useState } from 'react';
 import { Search, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Offer, OfferStatus, TableColumn, ActionButton } from './types/offers';
+import { Offer, TableColumn, ActionButton } from './types/offers';
 import { useRouter } from 'next/navigation';
+import { IconLoader2 } from '@tabler/icons-react';
+import { tr } from 'date-fns/locale';
+import { OfferNameSpace } from '@llh/_shared/namespace/offer';
+import { useAppDispatch } from '@llh/redux/store';
+import { setLastQueryResponse, setOfferResponse } from '@llh/redux/slices/plot';
+import { useLazyGetSingleSubdistrictQuery } from '@llh/services';
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { formatDueDate } from '@packages/utils/dateFormater';
 
 interface OffersTableProps {
     offers: Offer[];
-    activeTab: OfferStatus;
-    onTabChange: (tab: OfferStatus) => void;
+    isLoading: boolean;
+    isError: boolean;
+    activeTab: OfferNameSpace.OfferStatus;
+    onTabChange: (tab: OfferNameSpace.OfferStatus) => void;
     onSearch: (query: string) => void;
     itemsPerPage?: number;
 }
 
-export default function OffersTable({ offers, activeTab, onTabChange, onSearch, itemsPerPage = 10 }: OffersTableProps) {
+export default function OffersTable({
+    offers,
+    isLoading,
+    isError,
+    activeTab,
+    onTabChange,
+    onSearch,
+    itemsPerPage = 10
+}: OffersTableProps) {
     const [currentPage, setCurrentPage] = useState(1);
     const [searchQuery, setSearchQuery] = useState('');
 
+    const dispatch = useAppDispatch();
+
     // Tab configuration
-    const tabs: { key: OfferStatus; label: string }[] = [
-        { key: 'requests', label: 'Requests' },
+    const tabs: { key: OfferNameSpace.OfferStatus; label: string }[] = [
+        { key: 'request', label: 'Requests' },
         { key: 'approval', label: 'Approval' },
         { key: 'sent', label: 'Sent' },
         { key: 'accepted', label: 'Accepted' }
@@ -42,7 +62,7 @@ export default function OffersTable({ offers, activeTab, onTabChange, onSearch, 
         ];
 
         switch (activeTab) {
-            case 'requests':
+            case 'request':
                 return notAcceptedColumn;
             case 'approval':
                 return notAcceptedColumn;
@@ -61,14 +81,25 @@ export default function OffersTable({ offers, activeTab, onTabChange, onSearch, 
         }
     };
 
+    const [fetchSubDistrict, { isLoading: isLoadingSubDistrict, isError: isErrorSubDistrict }] =
+        useLazyGetSingleSubdistrictQuery();
+
     const router = useRouter();
 
-    const handleButtonAction = (offer: Offer, tab: string) => {
+    const handleButtonAction = async (offer: Offer, tab: string) => {
+        const subDistrictData = await fetchSubDistrict({ id: offer?.subDistrictId });
         switch (tab) {
             case 'request':
+                console.log('sub: ', offer?.subDistrictId);
+                // console.log('data fetched: ', sub?.data?.data);
+                dispatch(setOfferResponse(offer));
+                dispatch(setLastQueryResponse(subDistrictData?.data?.data as PlotNameSpace.ISubDistrict));
                 router.push(`/plots/create-offer/step-1`);
                 break;
             case 'approval':
+                dispatch(setLastQueryResponse(subDistrictData?.data?.data as PlotNameSpace.ISubDistrict));
+                dispatch(setOfferResponse(offer));
+                console.log('app: ', offer);
                 router.push(`/plots/create-offer/step-1?approval=1`);
                 break;
             case 'sent':
@@ -85,7 +116,7 @@ export default function OffersTable({ offers, activeTab, onTabChange, onSearch, 
     // Dynamic actions based on active tab
     const getActions = (): ActionButton[] => {
         switch (activeTab) {
-            case 'requests':
+            case 'request':
                 return [
                     {
                         label: 'Send Offer',
@@ -146,8 +177,9 @@ export default function OffersTable({ offers, activeTab, onTabChange, onSearch, 
     // Apply search filter
     const searchFilteredOffers = filteredOffers.filter(
         (offer) =>
-            offer.investorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            offer.districts.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            // const investorName = `${offer.investor?.firstName} ${offer.investor?.lastName}`
+            (offer.investorName && offer.investorName.toLowerCase().includes(searchQuery.toLowerCase())) ||
+            (offer.district && offer.district.toLowerCase().includes(searchQuery.toLowerCase())) ||
             (offer.landUse && offer.landUse.toLowerCase().includes(searchQuery.toLowerCase()))
     );
 
@@ -155,11 +187,11 @@ export default function OffersTable({ offers, activeTab, onTabChange, onSearch, 
     const totalPages = Math.ceil(searchFilteredOffers.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
     const paginatedOffers = searchFilteredOffers.slice(startIndex, startIndex + itemsPerPage);
-
+    console.log({ offers });
     // Format due date
     const formatDue = (offer: Offer) => {
-        if (!offer.daysToExpiration) return '';
-        return `${offer.daysToExpiration} days to offer expiration`;
+        if (!offer.dueDate) return '';
+        return formatDueDate(offer);
     };
 
     // Render cell content
@@ -168,17 +200,17 @@ export default function OffersTable({ offers, activeTab, onTabChange, onSearch, 
             case 'investorName':
                 return offer.investorName;
             case 'districts':
-                return offer.districts;
+                return offer.district;
             case 'landUse':
                 return offer.landUse || '';
             case 'density':
                 return offer.density || '';
             case 'preference':
-                return offer.preference || '';
+                return offer.landPreference || '';
             case 'plots':
-                return offer.plots.toString();
+                return offer?.plots;
             case 'squareMetre':
-                return offer.squareMetre.toLocaleString();
+                return Number(offer.totalSizeSqm).toLocaleString();
             case 'due':
                 return formatDue(offer);
             case 'actions':
@@ -273,15 +305,35 @@ export default function OffersTable({ offers, activeTab, onTabChange, onSearch, 
 
                     {/* Body */}
                     <tbody className="bg-white divide-y divide-gray-200">
-                        {paginatedOffers.map((offer) => (
-                            <tr key={offer.id} className="hover:bg-gray-50">
-                                {getColumns().map((column) => (
-                                    <td key={column.key} className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                        {renderCellContent(offer, column.key)}
-                                    </td>
-                                ))}
+                        {isLoading ? (
+                            <tr>
+                                <td colSpan={getColumns().length} className="px-6 py-4 text-center">
+                                    <IconLoader2 className="mx-auto h-10 w-10 animate-spin text-gray-500" />
+                                </td>
                             </tr>
-                        ))}
+                        ) : paginatedOffers.length > 0 ? (
+                            paginatedOffers.map((offer) => (
+                                <tr key={offer.id} className="hover:bg-gray-50">
+                                    {getColumns().map((column) => (
+                                        <td
+                                            key={column.key}
+                                            className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                        >
+                                            {renderCellContent(offer, column.key)}
+                                        </td>
+                                    ))}
+                                </tr>
+                            ))
+                        ) : (
+                            <tr>
+                                <td
+                                    colSpan={getColumns().length}
+                                    className="px-6 py-4 text-center text-sm text-gray-500"
+                                >
+                                    No request...
+                                </td>
+                            </tr>
+                        )}
                     </tbody>
                 </table>
             </div>

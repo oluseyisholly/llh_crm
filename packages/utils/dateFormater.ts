@@ -1,3 +1,5 @@
+import { Offer } from '@llh/components/general/_component/types/offers';
+import { differenceInCalendarDays } from 'date-fns'; // optional helper lib
 export const formatDate = (isoDate: string): string => {
     const date = new Date(isoDate);
 
@@ -15,4 +17,20 @@ export const formatCurrency = (amount: number): string => {
         style: 'currency',
         currency: 'NGN'
     }).format(amount);
+};
+
+export const formatDueDate = (offer: Offer) => {
+    if (!offer.dueDate) return '';
+
+    const dueDate = new Date(offer.dueDate);
+    const today = new Date();
+
+    // Calculate remaining days (difference in whole days)
+    const remainingDays = differenceInCalendarDays(dueDate, today);
+
+    if (remainingDays < 0) {
+        return 'EXPIRED';
+    }
+
+    return `${remainingDays} day${remainingDays !== 1 ? 's' : ''} to offer expiration`;
 };
