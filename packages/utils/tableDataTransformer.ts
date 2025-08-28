@@ -43,7 +43,8 @@ export const formatOffers = (apiData: ApiArrayResponse<OfferNameSpace.IOffer[]>)
         subDistrictId: offer.subDistrictId,
         plotDetails: offer.plotDetails,
         offerDate: offer.offerDate,
-        pricePerSqm: offer.pricePerSqm
+        pricePerSqm: offer.pricePerSqm,
+        paymentTerms: offer.paymentTerms
         // dueDate: offer.dueDate,
     }));
 };

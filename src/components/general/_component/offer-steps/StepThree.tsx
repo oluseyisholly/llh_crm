@@ -22,6 +22,7 @@ import { Offer } from '../types/offers';
 
 export default function OfferStepThree({ approval }: { approval: string | undefined }) {
     const offerData = useAppSelector((state) => state.plot.offerResponse) as Offer;
+    console.log({ offerData });
     const subDistrictData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
     const dispatch = useAppDispatch();
     // Create a type for internal use that includes ID
