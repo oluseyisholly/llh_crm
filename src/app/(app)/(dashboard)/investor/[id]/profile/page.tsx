@@ -59,9 +59,9 @@ export default function Profile() {
                 <div className="flex justify-between mt-5">
                     <section className="grid gap-5">
                         <div className="grid gap-4">
-                            <div className="w-[80px] h-[80px] flex justify-center items-center rounded-full border-[1px] border-black">
+                            <div className="w-[120px] h-[120px] flex justify-center items-center rounded-full border-[1px] border-black">
                                 {data?.meta?.profileImage ? (
-                                    <Image src={data?.meta?.profileImage} alt="profile-pic" width={72} height={72} />
+                                    <Image src={data?.meta?.profileImage} alt="profile-pic" className='w-[120px] h-[120px] rounded-full' width={72} height={72} />
                                 ) : (
                                     <p className="text-center text-3xl font-bold">
                                         {data?.firstName?.charAt(0)}

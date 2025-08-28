@@ -19,9 +19,10 @@ interface EditInvestorFormProps extends HTMLAttributes<HTMLDivElement> {
     investor?: InvestorNameSpace.Investor;
     error?: Dict;
     data: IInvestor | null;
+    image: string;
 }
 
-const EditInvestorForm = ({ type, investor, data }: EditInvestorFormProps) => {
+const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps) => {
     const router = useRouter();
     const [open, setOpen] = useState(false);
 
@@ -73,6 +74,7 @@ const EditInvestorForm = ({ type, investor, data }: EditInvestorFormProps) => {
             email,
             phoneNumber,
             country,
+            ...(image && { profileImage: image }),
             city,
             ...(companyName &&
                 type === 'corporate' && {

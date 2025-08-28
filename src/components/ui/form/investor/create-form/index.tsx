@@ -17,9 +17,10 @@ interface CreateInvestorFormProps extends HTMLAttributes<HTMLDivElement> {
     type: string;
     investor?: InvestorNameSpace.Investor;
     error?: Dict;
+    image: string;
 }
 
-const CreateInvestorForm = ({ type, investor }: CreateInvestorFormProps) => {
+const CreateInvestorForm = ({ type, investor, image }: CreateInvestorFormProps) => {
     const router = useRouter();
     const [open, setOpen] = useState(false);
 
@@ -71,6 +72,7 @@ const CreateInvestorForm = ({ type, investor }: CreateInvestorFormProps) => {
             phoneNumber,
             country,
             city,
+            profileImage: image,
             password: '123456789',
             ...(companyName && type === "corporate" && {
                 company: {
