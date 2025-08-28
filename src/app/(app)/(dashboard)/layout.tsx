@@ -22,7 +22,7 @@ const GeneralLayout = ({ children }: { children: React.ReactNode }) => {
             <div className={`${mdScreen ? 'w-full' : isOpen ? 'ml-[15rem]' : 'ml-[4rem]'} w-full`}>
                 <Navbar isOpen={isOpen} mdScreen={mdScreen} />
 
-                <div className={`max-w-screen-custom mx-auto px-4  pb-10 overflow-y-auto  h-screen  pt-20 `}>
+                <div className={`max-w-screen-custom mx-auto px-4  pb-10 overflow-y-auto  h-screen pt-20 bg-[#FAFFFF]`}>
                     {children}
                 </div>
             </div>
