@@ -28,3 +28,39 @@ export type PropertyOption = {
     preference: string[];
     squaremeter: string[];
 };
+
+interface DefaultAttributes {
+    id?: string
+    deletedAt?: string
+    createdAt?: string
+    updatedAt?: string
+}
+
+interface IInvestor extends DefaultAttributes {
+    firstName: string
+    lastName: string
+    email: string
+    phoneNumber: string
+    password: string
+    isActive: boolean
+    city: string
+    country: string
+    agent: string
+    status: string
+    lastInteractionDate: Date
+    meta: Record<string, any>
+}
+
+interface IPurchasedPlot extends DefaultAttributes {
+    offerId: string
+    status: string // paid-fully, paid-half
+    landSerialNo: string
+    pricePerSqm: number
+    dateSold: string
+    discountAdded: number
+    totalPurchasePrice: number
+    investorId: string
+    offer?: Partial<IOffer>
+    investor?: Partial<IInvestor>
+    image: string
+}

@@ -26,8 +26,11 @@ export default function AuditLogsTable({ data }: AuditLogsTableProps) {
                         >
                             <TableCell>{formatDateTime(audit?.createdAt as string)} </TableCell>
 
-                            <TableCell> {`${audit?.meta?.firstName} ${audit?.meta?.lastName}`}</TableCell>
-                            <TableCell> {`${audit?.meta?.email}`}</TableCell>
+                            <TableCell>
+                                {' '}
+                                {audit?.admin?.firstName ? `${audit?.admin?.firstName} ${audit?.admin?.lastName}` : 'N/A'}
+                            </TableCell>
+                            <TableCell> {audit?.admin?.email ? `${audit?.admin?.email}` : 'N/A'}</TableCell>
 
                             <TableCell className="font-medium">{audit.activity}</TableCell>
                         </TableRow>
