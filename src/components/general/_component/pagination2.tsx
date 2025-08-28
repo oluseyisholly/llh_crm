@@ -24,7 +24,7 @@ export default function Pagination2({
     hasPrevPage = false,
     isLoading = false
 }: PaginationProps) {
-    const totalPages = Math.ceil(totalItems / limit);
+    const totalPages = Math.ceil(totalItems / limit) || 0;
 
     const handlePageChange = (cursor: string | null, direction: 'next' | 'prev') => {
         if (cursor) {
@@ -32,9 +32,9 @@ export default function Pagination2({
         }
     };
 
-    const handleSelectPage = (page: number) => {
-        onPageChange({ page, limit });
-    };
+    // const handleSelectPage = (page: number) => {
+    //     onPageChange({ page, limit });
+    // };
 
     // Generate page numbers for display (limited range for simplicity)
     const pageRange = 5; // Show 5 pages around current page
@@ -44,7 +44,9 @@ export default function Pagination2({
 
     return (
         <div className="flex justify-between items-center ">
-            <p className="text-[14px] text-[#6A758A]">{`showing ${currentPage} of ${totalPages} result`}</p>
+            <p className="text-[14px] text-[#6A758A]">{`showing ${currentPage} of ${totalPages} page${
+                totalPages > 1 ? 's' : ''
+            }`}</p>
 
             <div className="flex items-center space-x-2">
                 <button
@@ -84,7 +86,7 @@ export default function Pagination2({
                     disabled={isLoading || !hasNextPage}
                     className="p-2 rounded-md border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
                 >
-                    <ChevronRight size={16} />
+                    <ChevronRight size={16}/>
                 </button>
             </div>
         </div>
