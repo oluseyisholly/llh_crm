@@ -29,9 +29,9 @@ export default function AuditLogsTable({ data }: AuditLogsTableProps) {
 
                             <TableCell>
                                 {' '}
-                                {audit?.meta?.firstName ? `${audit?.meta?.firstName} ${audit?.meta?.lastName}` : 'N/A'}
+                                {audit?.admin?.firstName ? `${audit?.admin?.firstName} ${audit?.admin?.lastName}` : 'N/A'}
                             </TableCell>
-                            <TableCell> {audit?.meta?.email ? `${audit?.meta?.email}` : 'N/A'}</TableCell>
+                            <TableCell> {audit?.admin?.email ? `${audit?.admin?.email}` : 'N/A'}</TableCell>
 
                             <TableCell className="font-medium">{audit.activity}</TableCell>
                         </TableRow>

@@ -5,6 +5,6 @@ export type AuditLogsTableProps = {
 export type AuditLogTypes = {
     id: string;
     createdAt: string;
-    meta: any;
+    admin: any;
     activity: string;
 };
