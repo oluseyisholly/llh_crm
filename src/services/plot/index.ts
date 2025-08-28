@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-empty-object-type */
 import { api } from '@llh/_shared/api/app.api';
 import { ADMIN_URLS, GET, POST, PUT } from '@llh/_shared/constant';
 import { ApiArrayResponse, ApiSingleResponse, plotQueryArgs } from '@llh/_shared/namespace';

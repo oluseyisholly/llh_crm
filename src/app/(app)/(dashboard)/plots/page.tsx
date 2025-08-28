@@ -1,17 +1,12 @@
 'use client';
 
-import { districts, properties } from '@llh/_shared/_utils/data';
+import { properties } from '@llh/_shared/_utils/data';
 import TabNavigation from '@llh/components/general/_component/TabNavigation';
 import { Filters, statProp } from '@llh/components/general/_component/types/property';
 import InventoryView from '@llh/components/general/_component/views/InventoryView';
 import OffersView from '@llh/components/general/_component/views/OffersView';
 import PropertiesView from '@llh/components/general/_component/views/PropertiesView';
-import {
-    useGetAllDistrictsQuery,
-    useGetAllSubDistrictsQuery,
-    useGetTotalsQuery,
-    useLazyGetAllPlotsQuery
-} from '@llh/services/plot';
+import { useGetTotalsQuery } from '@llh/services/plot';
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/card';
 import { IconLoader2 } from '@tabler/icons-react';
 import { useState } from 'react';

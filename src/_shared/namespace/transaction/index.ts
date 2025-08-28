@@ -27,6 +27,10 @@ export namespace TransactionNameSpace {
     }
     export interface TransactionResponse extends AppObject {
         id: string;
+        plot?: {
+            district: string;
+        };
+        plotSize?: number;
         subDistrictId: string;
         trxId: string;
         investorId: string;

@@ -1,3 +1,9 @@
+const page = () => {
+    return <div></div>;
+};
+
+export default page;
+
 // 'use client';
 // import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../../../../../../packages/select';
 // import Form from 'next/form';
