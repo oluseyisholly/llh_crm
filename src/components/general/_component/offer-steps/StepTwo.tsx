@@ -1,12 +1,11 @@
 'use client';
 
-import { useState } from 'react';
-import { ChevronDown, Plus, Trash2 } from 'lucide-react';
-import { ILandCost } from '../types/property';
-import BackButton from '../../backbutton';
-import { useRouter } from 'next/navigation';
-import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { updateOffer } from '@llh/redux/slices/plot';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { ChevronDown, Plus, Trash2 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import BackButton from '../../backbutton';
 
 export default function OfferStepTwo({ approval }: { approval: string | undefined }) {
     const router = useRouter();

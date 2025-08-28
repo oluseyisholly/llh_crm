@@ -1,16 +1,15 @@
 'use client';
-import React, { useState } from 'react';
-import { Search, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Offer, TableColumn, ActionButton } from './types/offers';
-import { useRouter } from 'next/navigation';
-import { IconLoader2 } from '@tabler/icons-react';
-import { tr } from 'date-fns/locale';
 import { OfferNameSpace } from '@llh/_shared/namespace/offer';
-import { useAppDispatch } from '@llh/redux/store';
-import { setLastQueryResponse, setOfferResponse } from '@llh/redux/slices/plot';
-import { useLazyGetSingleSubdistrictQuery } from '@llh/services';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { setLastQueryResponse, setOfferResponse } from '@llh/redux/slices/plot';
+import { useAppDispatch } from '@llh/redux/store';
+import { useLazyGetSingleSubdistrictQuery } from '@llh/services';
 import { formatDueDate } from '@packages/utils/dateFormater';
+import { IconLoader2 } from '@tabler/icons-react';
+import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import React, { useState } from 'react';
+import { ActionButton, Offer, TableColumn } from './types/offers';
 
 interface OffersTableProps {
     offers: Offer[];

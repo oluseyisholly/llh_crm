@@ -1,11 +1,8 @@
 'use client';
-import React from 'react';
-import { Property, Filters } from '../types/property';
-import FilterDropdown from '../FilterDropdown';
 import PropertyCard from '../cards/PropertyCard';
+import FilterDropdown from '../FilterDropdown';
 import Pagination from '../Pagination';
-import { useAppSelector } from '@llh/redux/store';
-import { useGetAllSubDistrictsQuery } from '@llh/services';
+import { Filters, Property } from '../types/property';
 
 interface PropertiesViewProps {
     properties: Property[];

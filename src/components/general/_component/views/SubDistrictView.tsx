@@ -1,13 +1,11 @@
 'use client';
 
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { useState } from 'react';
+import BackButton from '../../backbutton';
 import FilterDropdown from '../FilterDropdown';
 import SubDistrictCard from '../cards/subDistrictCard';
 import { Filters, SubDistrictViewProps } from '../types/property';
-import BackButton from '../../backbutton';
-import { useState } from 'react';
-import { useAppSelector } from '@llh/redux/store';
-import { useGetAllSubDistrictsQuery } from '@llh/services/plot';
-import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 
 export default function SubDistrictView({ properties, slug }: SubDistrictViewProps) {
     console.log({ slug });

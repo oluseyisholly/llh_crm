@@ -1,4 +1,4 @@
-import { ApiRequest, AppObject, IPaymentTerms } from '../index';
+import { AppObject, IPaymentTerms } from '../index';
 
 export namespace PlotNameSpace {
     export interface Plot extends AppObject {

@@ -1,10 +1,10 @@
 import { api } from '@llh/_shared/api/app.api';
 import { ADMIN_URLS, GET, POST, PUT } from '@llh/_shared/constant';
-import { ApiArrayResponse, ApiSingleResponse, plotQueryArgs, QueryArgs } from '@llh/_shared/namespace';
+import { ApiArrayResponse, ApiSingleResponse, plotQueryArgs } from '@llh/_shared/namespace';
+import { OfferNameSpace } from '@llh/_shared/namespace/offer';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { FetchArgs } from '@reduxjs/toolkit/query';
 import { plotTag } from '../tags';
-import { OfferNameSpace } from '@llh/_shared/namespace/offer';
 
 const PLOT_URL = ADMIN_URLS.PLOT;
 

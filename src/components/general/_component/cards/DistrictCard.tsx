@@ -1,8 +1,6 @@
 'use client';
-import React from 'react';
-import Image from 'next/image';
-import { District } from '../types/property';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import Image from 'next/image';
 
 interface DistrictCardProps {
     district: PlotNameSpace.IDistrict;

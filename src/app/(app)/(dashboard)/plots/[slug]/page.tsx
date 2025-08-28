@@ -3,7 +3,6 @@
 import SubDistrictView from '@llh/components/general/_component/views/SubDistrictView';
 import { useAppSelector } from '@llh/redux/store';
 import { useGetAllSubDistrictsQuery } from '@llh/services/plot';
-import { is } from 'date-fns/locale';
 import { useParams } from 'next/navigation';
 
 export default function SubDistrictPage() {

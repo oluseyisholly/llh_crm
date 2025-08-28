@@ -1,15 +1,13 @@
 'use client';
 
-import React from 'react';
-import { District, Filters } from '../types/property';
-import DistrictCard from '../cards/DistrictCard';
-import { useRouter } from 'next/navigation';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { setIDs } from '@llh/redux/slices/plot';
+import { useAppDispatch } from '@llh/redux/store';
 import { useGetAllDistrictsQuery } from '@llh/services/plot';
 import { IconLoader2 } from '@tabler/icons-react';
-import { useAppDispatch, useAppSelector } from '@llh/redux/store';
-import { useSelector } from 'react-redux';
-import { setIDs } from '@llh/redux/slices/plot';
+import { useRouter } from 'next/navigation';
+import DistrictCard from '../cards/DistrictCard';
+import { Filters } from '../types/property';
 
 interface InventoryViewProps {
     filters: Filters;

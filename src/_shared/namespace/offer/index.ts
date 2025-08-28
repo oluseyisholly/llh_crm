@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-namespace */
-import { Dict } from '@packages/types';
 import { AppObject, IPaymentTerms } from '..';
 import { PlotNameSpace } from '../plot';
 

@@ -1,24 +1,24 @@
 'use client';
 
+import { OfferDocumentData } from '@llh/_shared/_utils/data';
+import { IPaymentTerms } from '@llh/_shared/namespace';
+import { OfferNameSpace } from '@llh/_shared/namespace/offer';
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import BackButton from '@llh/components/general/backbutton';
+import { clearLastQueryResponse, clearOfferResponse, updateLastResponse, updateOffer } from '@llh/redux/slices/plot';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { useSendOrApproveOfferMutation } from '@llh/services';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
+import { Input } from '@packages/ui';
+import { toast } from '@packages/use-toast';
+import { Trash2 } from 'lucide-react';
 import Form from 'next/form';
 import Image from 'next/image';
-import { IoIosAdd } from 'react-icons/io';
-import BackButton from '@llh/components/general/backbutton';
-import { Input } from '@packages/ui';
-import React, { useEffect, useState } from 'react';
-import { IPaymentTerms } from '@llh/_shared/namespace';
-import OfferDocumentModal from '../../modal/OfferDocumentModal';
-import { OfferDocumentData } from '@llh/_shared/_utils/data';
-import { useAppDispatch, useAppSelector } from '@llh/redux/store';
-import { Offer, OfferCreationType } from '../types/offers';
-import { PlotNameSpace } from '@llh/_shared/namespace/plot';
-import { Trash2 } from 'lucide-react';
-import { clearLastQueryResponse, clearOfferResponse, updateLastResponse, updateOffer } from '@llh/redux/slices/plot';
-import { useSendOrApproveOfferMutation } from '@llh/services';
-import { OfferNameSpace } from '@llh/_shared/namespace/offer';
 import { useRouter } from 'next/navigation';
-import { toast } from '@packages/use-toast';
+import { useState } from 'react';
+import { IoIosAdd } from 'react-icons/io';
+import OfferDocumentModal from '../../modal/OfferDocumentModal';
+import { Offer } from '../types/offers';
 
 export default function OfferStepThree({ approval }: { approval: string | undefined }) {
     const offerData = useAppSelector((state) => state.plot.offerResponse) as Offer;

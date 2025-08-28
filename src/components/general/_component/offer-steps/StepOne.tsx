@@ -1,21 +1,19 @@
 'use client';
 
-import { Fragment, useState } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
-import { PropertyOption } from '../types/property';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
 import Form from 'next/form';
 import Image from 'next/image';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
+import { useRouter } from 'next/navigation';
+import { Fragment, useState } from 'react';
+import { PropertyOption } from '../types/property';
 
-import BackButton from '@llh/components/general/backbutton';
-import { Calendar22 } from '@packages/date-picker2';
-import { Textarea } from '@packages/textarea';
-import { Input } from '@packages/input';
-import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
-import { OfferNameSpace } from '@llh/_shared/namespace/offer';
-import { Offer } from '../types/offers';
-import { updateLastResponse, updateOffer } from '@llh/redux/slices/plot';
+import BackButton from '@llh/components/general/backbutton';
+import { updateLastResponse } from '@llh/redux/slices/plot';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { Calendar22 } from '@packages/date-picker2';
+import { Input } from '@packages/input';
+import { Textarea } from '@packages/textarea';
 
 export type ModifiedPropertyOption = Omit<PropertyOption, 'sizeSqm'> & {
     landPreference: string[];

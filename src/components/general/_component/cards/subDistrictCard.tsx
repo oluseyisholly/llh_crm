@@ -1,13 +1,11 @@
 // components/SubDistrictCard.tsx
 'use client';
-import React from 'react';
-import Image from 'next/image';
-import StatusBadge from '../StatusBadge';
-import { Property } from '../types/property';
-import { useRouter } from 'next/navigation';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
-import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { setLastQueryResponse } from '@llh/redux/slices/plot';
+import { useAppDispatch } from '@llh/redux/store';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import StatusBadge from '../StatusBadge';
 
 interface SubDistrictCardProps {
     property: PlotNameSpace.ISubDistrict;

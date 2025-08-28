@@ -1,11 +1,10 @@
 'use client';
-import React, { useMemo, useState } from 'react';
-import OffersTable from '../OffersTable';
-import { Offer } from '../types/offers';
-import { mockOffers } from '@llh/_shared/_utils/data';
+import { OfferNameSpace } from '@llh/_shared/namespace/offer';
 import { useGetAllInvestorsOffersQuery } from '@llh/services';
 import { formatOffers } from '@packages/utils/tableDataTransformer';
-import { OfferNameSpace } from '@llh/_shared/namespace/offer';
+import { useMemo, useState } from 'react';
+import OffersTable from '../OffersTable';
+import { Offer } from '../types/offers';
 
 // Mock data
 

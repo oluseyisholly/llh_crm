@@ -1,7 +1,5 @@
 'use client';
-import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { has } from 'lodash';
 
 interface PaginationProps {
     currentPage: number;
@@ -27,7 +25,6 @@ export default function Pagination2({
     isLoading = false
 }: PaginationProps) {
     const totalPages = Math.ceil(totalItems / limit);
-
 
     const handlePageChange = (cursor: string | null, direction: 'next' | 'prev') => {
         if (cursor) {

@@ -1,8 +1,6 @@
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@packages/card';
 import { formatDate } from '@packages/utils/dateFormater';
-import { Badge } from 'lucide-react';
-import { FaCheck } from 'react-icons/fa6';
 
 export default function PlotProperties({ data }: { data: PlotNameSpace.IPurchasedPlot }) {
     return (
@@ -14,15 +12,6 @@ export default function PlotProperties({ data }: { data: PlotNameSpace.IPurchase
                         <CardDescription className="text-[14px] leading-6 text-light-text">
                             {`${data?.offer?.landUse}, ${data?.offer?.density}, ${data?.offer?.landPreference}`}
                         </CardDescription>
-                        {/* <p className="text-[14px] leading-6 text-light-text !mt-8 font-bold">Qualities</p> */}
-                        {/* <ul className="mt-3">
-                            {qualities.map((quality, index) => (
-                                <li key={index} className="flex items-center gap-3 mt-2">
-                                    <FaCheck className="border  h-4 w-4 text-white bg-green-500 text-[8px] rounded-full" />
-                                    <p className="text-[14px] leading-6">{quality}</p>
-                                </li>
-                            ))}
-                        </ul> */}
                     </section>
                     {/*  */}
                     <section className="">
@@ -31,14 +20,7 @@ export default function PlotProperties({ data }: { data: PlotNameSpace.IPurchase
                                 <p className="text-[14px] leading-6 text-light-text">Total Plots</p>
                                 <p className="text-[16px] leading-6 font-semibold">{data?.offer?.numberOfPlots}</p>
                             </li>
-                            {/* <li>
-                                <p className="text-[14px] leading-6 text-light-text">Available Plots</p>
-                                <p className="text-[16px] leading-6 font-semibold">{data?.numberOfPlots}</p>
-                            </li>
-                            <li>
-                                <p className="text-[14px] leading-6 text-light-text">Price per Plot</p>
-                                <p className="text-[16px] leading-6 font-semibold">N{data?.pricePerPlot}</p>
-                            </li> */}
+
                             <li>
                                 <p className="text-[14px] leading-6 text-light-text">Sold Plots</p>
                                 <p className="text-[16px] leading-6 font-semibold">{data?.offer?.totalSizeSqm}</p>
@@ -49,19 +31,6 @@ export default function PlotProperties({ data }: { data: PlotNameSpace.IPurchase
                                     {formatDate(data?.offer?.reclaimationStartDate as string)}
                                 </p>
                             </li>
-                            {/* <li>
-                                <p className="text-[14px] leading-6 text-light-text">Status</p>
-                                <Badge className="w-[50px] h-[20px] flex items-center justify-center bg-[#A9E6C9] text-[rgba(70,137,57,1)] rounded-full">
-                                    <p className="text-[8px]">{data?.offer?.status}</p>
-                                </Badge>
-                            </li> */}
-                            {/* {data?.publicDocument.map((doc: string | File, index: number) => ( */}
-                            {/* <li>
-                                    <p className="text-[14px] leading-6 text-light-text">Document</p>
-                                    <a href={data?.offer?.publicDocument as string} className="text-[#008080] font-bold">
-                                        View Document
-                                    </a>
-                                </li> */}
 
                             <li>
                                 <p className="text-[14px] leading-6 text-light-text">Completion</p>
