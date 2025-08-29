@@ -6,7 +6,7 @@ import ViewTransactions from '@llh/components/wallet/viewTransactions';
 
 export default function Page() {
     return (
-        <div>
+        <div className='px-[78px]'>
             <ViewTransactions/>
         </div>
     );
