@@ -79,6 +79,13 @@ export interface ApiArrayResponse<T> {
     status: boolean;
     message?: string;
 }
+
+export interface ApiResponse<T> {
+    meta?: Meta;
+    data: T;
+    status: boolean;
+    message?: string;
+}
 export interface ApiArrayPagination<T> {
     edges: T; //update this later
     pageInfo: {
