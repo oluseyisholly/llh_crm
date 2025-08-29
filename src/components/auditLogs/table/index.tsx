@@ -1,6 +1,5 @@
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@packages/table';
-import { Badge } from '@packages/ui';
-import { formatDate, formatDateTime } from '@packages/utils/dateFormater';
+import { formatDateTime } from '@packages/utils/dateFormater';
 import { AuditLogsTableProps } from './types';
 
 export default function AuditLogsTable({ data }: AuditLogsTableProps) {

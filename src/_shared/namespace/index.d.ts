@@ -1,4 +1,3 @@
-
 export interface AppObject {
     id?: string;
     createdAt?: string | Date;
@@ -9,6 +8,7 @@ export interface AppObject {
 export interface IPaymentTerms {
     percentage: string;
     term: string;
+    isPaid?: boolean;
 }
 
 export interface Option {
@@ -45,6 +45,18 @@ export interface QueryArgs {
     status?: string;
     next?: string 
     prev?: string 
+}
+
+export interface plotQueryArgs {
+    id?: string;
+    district?: string;
+    landUse?: string;
+    density?: string;
+    phase?: string;
+    landPreference?: string;
+    investorId?: string;
+    subDistrictId?: string;
+    districtId?: string;
 }
 
 export interface Meta {

@@ -44,10 +44,7 @@ type PlotData = {
 };
 export default function Transactions({ data }: PlotData) {
     const router = useRouter();
-    const {
-        data: transactionsData,
-        isLoading,
-    } = useFindAllTransactionsQuery({
+    const { data: transactionsData, isLoading } = useFindAllTransactionsQuery({
         plotId: data?.data?.id
     });
 
@@ -73,13 +70,13 @@ export default function Transactions({ data }: PlotData) {
                             <TableCaption></TableCaption>
                             <TableHeader>
                                 <TableRow className="bg-[rgba(248,255,255,1)]  *:leading-7">
+                                    <TableHead>Date</TableHead>
                                     <TableHead className="">Transaction ID</TableHead>
                                     <TableHead>Investor Name</TableHead>
+                                    <TableHead>Account Number</TableHead>
                                     <TableHead>Districts</TableHead>
                                     <TableHead className="">Amount</TableHead>
-                                    <TableHead className="">Plots</TableHead>
                                     <TableHead>Status</TableHead>
-                                    <TableHead>Date</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -91,36 +88,36 @@ export default function Transactions({ data }: PlotData) {
                                         key={tran.id}
                                         className=" *:py-3 cursor-pointer"
                                     >
+                                        <TableCell>{formatDate(tran?.createdAt as string)} </TableCell>
                                         <TableCell>{tran.id}</TableCell>
                                         <TableCell>
                                             {' '}
                                             {`${tran?.investor?.firstName} ${tran?.investor?.lastName}`}
                                         </TableCell>
+                                        <TableCell>{tran?.meta?.accountNumber}</TableCell>
                                         <TableCell className="">{tran?.plot?.district}</TableCell>
                                         <TableCell className="font-medium">{tran?.amount}</TableCell>
-                                        <TableCell>{tran?.plotSize}</TableCell>
-                                        <TableCell>{formatDate(tran?.createdAt as string)} </TableCell>
                                         <TableCell className="font-medium">
                                             {/* received */}
-                                            {tran?.trxStatus === 'Received' && (
+                                            {tran?.trxStatus === 'received' && (
                                                 <Badge className="w-[80px] h-[25px] flex items-center justify-center bg-[rgba(228,243,225,1)] text-[rgba(70,137,57,1)] rounded-full">
                                                     <div className="w-2 h-2 rounded-full bg-[rgba(70,137,57,1)]"></div>
-                                                    <p>{tran?.trxStatus}</p>
+                                                    <p className='capitalize'>{tran?.trxStatus}</p>
                                                 </Badge>
                                             )}
                                             {/* pending */}
-                                            {tran?.trxStatus === 'Pending' && (
+                                            {tran?.trxStatus === 'pending' && (
                                                 <Badge className="w-[80px] h-[25px] flex items-center justify-center bg-[rgba(255,240,219,1)] text-[rgba(153,90,6,1)] rounded-full">
                                                     <div className="w-2 h-2 rounded-full bg-[rgba(153,90,6,1)]"></div>
-                                                    <p>{tran?.trxStatus}</p>
+                                                    <p className='capitalize'>{tran?.trxStatus}</p>
                                                 </Badge>
                                             )}
 
                                             {/* failed */}
-                                            {tran?.trxStatus === 'Failed' && (
+                                            {tran?.trxStatus === 'failed' && (
                                                 <Badge className="w-[80px] h-[25px] flex items-center justify-center bg-[rgba(255,225,230,1)] text-[rgba(214,47,75,1)] rounded-full">
                                                     <div className="w-2 h-2 rounded-full bg-[rgba(214,47,75,1)]"></div>
-                                                    <p>{tran?.trxStatus}</p>
+                                                    <p className='capitalize'>{tran?.trxStatus}</p>
                                                 </Badge>
                                             )}
                                         </TableCell>

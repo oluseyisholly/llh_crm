@@ -1,13 +1,13 @@
 'use client';
 
 import SearchInput from '@llh/components/search-input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@packages/ui';
-import AuditLogsTable from './table';
-import Filter from '../general/fliter';
 import { useGetAuditLogs } from '@llh/hooks/auditLogs/api';
+import { Card, CardContent, CardDescription, CardHeader } from '@packages/ui';
+import Filter from '../general/fliter';
+import AuditLogsTable from './table';
 // import Pagination from '../general/_component/Pagination';
-import Pagination2 from '../general/_component/pagination2';
 import CustomLoader from '../general/_component/Loader';
+import Pagination2 from '../general/_component/pagination2';
 
 export default function AuditLogsCardedTable() {
     const { data, currentPage, search, handleSearch, limit, handlePageChange, isLoading } = useGetAuditLogs();

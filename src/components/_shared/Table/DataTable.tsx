@@ -7,7 +7,7 @@ interface DataTableProps<TData> {
     onClick?: (investor) => void;
 }
 
-export function DataTable<TData>({ table, onClick  }: DataTableProps<TData>) {
+export function DataTable<TData>({ table, onClick }: DataTableProps<TData>) {
     return (
         <div
             className="bg-white border rounded-md shadow-sm"
@@ -21,7 +21,7 @@ export function DataTable<TData>({ table, onClick  }: DataTableProps<TData>) {
                         <TableRow key={headerGroup.id}>
                             {headerGroup.headers.map((header) => {
                                 return (
-                                    <TableHead key={header.id}>
+                                    <TableHead key={header.id} className="">
                                         {flexRender(header.column.columnDef.header, header.getContext())}
                                     </TableHead>
                                 );
@@ -32,9 +32,9 @@ export function DataTable<TData>({ table, onClick  }: DataTableProps<TData>) {
                 <TableBody>
                     {table.getRowModel().rows?.length ? (
                         table.getRowModel().rows.map((row) => (
-                            <TableRow key={row.id} className='cursor-pointer' onClick={() => onClick?.(row.original)}>
+                            <TableRow key={row.id} className="cursor-pointer" onClick={() => onClick?.(row.original)}>
                                 {row.getVisibleCells().map((cell) => (
-                                    <TableCell key={cell.id} className="text-sm cursor-pointer text-muted-foreground">
+                                    <TableCell key={cell.id} className="text-base cursor-pointer text-muted-foreground">
                                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                     </TableCell>
                                 ))}

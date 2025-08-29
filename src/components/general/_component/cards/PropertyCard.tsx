@@ -1,20 +1,31 @@
 'use client';
-import React from 'react';
-import Image from 'next/image';
-import { Property } from '../types/property';
-import StatusBadge from '../StatusBadge';
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { formatCurrency } from '@packages/utils/dateFormater';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import StatusBadge from '../StatusBadge';
 
 interface PropertyCardProps {
-    property: Property;
+    property: PlotNameSpace.IAllPurchasedPlot;
 }
 
 export default function PropertyCard({ property }: PropertyCardProps) {
+    const router = useRouter();
+    // const dispatch = useAppDispatch();
+    // const { lastResponse} = useAppSelector((state)=> state.plot)
+    console.log({ property });
+    const handleToSinglePlotDetails = () => {
+        // dispatch(setLastQueryResponse(property));
+        router.push(`/plots/Property/${property.plotId}`);
+    };
     return (
-        <div className="flex bg-white rounded-2xl shadow-sm border gap-4 max-w-lg">
+        <div
+            onClick={handleToSinglePlotDetails}
+            className="flex bg-white rounded-2xl shadow-sm border gap-4 max-w-lg cursor-pointer"
+        >
             {/* Image */}
             <div className="relative w-40  flex-shrink-0 rounded-bl-xl overflow-hidden">
-                <Image src={property.image} alt={property.landUse} fill className="object-cover" />
+                <Image src={'/images/property-big.png'} alt={property.landUse} fill className="object-cover" />
             </div>
 
             {/* Content */}
@@ -29,8 +40,8 @@ export default function PropertyCard({ property }: PropertyCardProps) {
                             </p>
                         </div>
                         <div className="text-right">
-                            <p className="font-medium text-xs">{property.soldPlots} plots</p>
-                            <p className="font-semibold">{property.availableSqm.toLocaleString()}sqm</p>
+                            <p className="font-medium text-xs">{property.plotSize} plots</p>
+                            <p className="font-semibold">{property.sizeSqm.toLocaleString()}sqm</p>
                         </div>
                     </div>
 
@@ -55,7 +66,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
                     </div>
                     <div className="text-right">
                         <p className="text-gray-500">Investor</p>
-                        <p className="font-semibold">{property.investor}</p>
+                        <p className="font-semibold">{property.investorName}</p>
                     </div>
                 </div>
             </div>

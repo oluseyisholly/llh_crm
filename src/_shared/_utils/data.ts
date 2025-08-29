@@ -252,71 +252,71 @@ export const Plots: PlotNameSpace.Plot[] = [
 ];
 
 export const mockOffers: Offer[] = [
-    {
-        id: '1',
-        investorName: 'Olu Martins',
-        districts: 'Lagoon Views',
-        landUse: 'Office',
-        density: 'High',
-        preference: 'Standard',
-        plots: 2,
-        squareMetre: 1250,
-        daysToExpiration: 14,
-        status: 'accepted'
-    },
-    {
-        id: '2',
-        investorName: 'Olu Martins',
-        districts: 'Marina Creek',
-        landUse: 'Office',
-        density: 'Medium',
-        preference: 'Standard',
-        plots: 3,
-        squareMetre: 1875,
-        daysToExpiration: 7,
-        status: 'accepted'
-    },
-    {
-        id: '3',
-        investorName: 'Olu Martins',
-        districts: 'Lagoon Views',
-        landUse: 'Office',
-        density: 'High',
-        preference: 'Standard',
-        plots: 2,
-        squareMetre: 1250,
-        status: 'approval'
-    },
-    {
-        id: '4',
-        investorName: 'Olu Martins',
-        districts: 'Marina Creek',
-        landUse: 'Office',
-        density: 'Medium',
-        preference: 'Park View',
-        plots: 3,
-        squareMetre: 1875,
-        status: 'sent'
-    },
-    {
-        id: '5',
-        investorName: 'Olu Martins',
-        districts: 'Crystal Core',
-        landUse: 'Office',
-        density: 'Low',
-        preference: 'Townhouses',
-        plots: 4,
-        squareMetre: 2500,
-        status: 'requests'
-    }
+    // {
+    //     id: '1',
+    //     investorName: 'Olu Martins',
+    //     districts: 'Lagoon Views',
+    //     landUse: 'Office',
+    //     density: 'High',
+    //     preference: 'Standard',
+    //     plots: 2,
+    //     squareMetre: 1250,
+    //     daysToExpiration: 14,
+    //     status: 'accepted'
+    // },
+    // {
+    //     id: '2',
+    //     investorName: 'Olu Martins',
+    //     districts: 'Marina Creek',
+    //     landUse: 'Office',
+    //     density: 'Medium',
+    //     preference: 'Standard',
+    //     plots: 3,
+    //     squareMetre: 1875,
+    //     daysToExpiration: 7,
+    //     status: 'accepted'
+    // },
+    // {
+    //     id: '3',
+    //     investorName: 'Olu Martins',
+    //     districts: 'Lagoon Views',
+    //     landUse: 'Office',
+    //     density: 'High',
+    //     preference: 'Standard',
+    //     plots: 2,
+    //     squareMetre: 1250,
+    //     status: 'approval'
+    // },
+    // {
+    //     id: '4',
+    //     investorName: 'Olu Martins',
+    //     districts: 'Marina Creek',
+    //     landUse: 'Office',
+    //     density: 'Medium',
+    //     preference: 'Park View',
+    //     plots: 3,
+    //     squareMetre: 1875,
+    //     status: 'sent'
+    // },
+    // {
+    //     id: '5',
+    //     investorName: 'Olu Martins',
+    //     districts: 'Crystal Core',
+    //     landUse: 'Office',
+    //     density: 'Low',
+    //     preference: 'Townhouses',
+    //     plots: 4,
+    //     squareMetre: 2500,
+    //     status: 'requests'
+    // }
 ];
 
 export const OfferDocumentData: IOfferDocumentData = {
     // Sample data - replace with actual form data
-    clientName: 'John Doe',
-    clientEmail: 'john.doe@email.com',
-    clientPhone: '+234 801 234 5678',
-    clientAddress: '123 Victoria Island, Lagos State',
+    investorName: 'John Doe',
+    investorEmail: 'john.doe@email.com',
+    phone: '+234 801 234 5678',
+    address: '123 Victoria Island, Lagos State',
     plots: [
         { landSize: '625sqm', quantity: 2 },
         { landSize: '1000sqm', quantity: 1 }

@@ -7,108 +7,21 @@ import Link from 'next/link';
 import VerificationStatus from '@llh/components/general/verification-status';
 import TabsNav from '@llh/components/_shared/TabsNav';
 import InvestorStatus from '@llh/components/investor/investor-status';
-import { useInvestor } from '@llh/hooks';
+import { getInvestor } from '@llh/queries/investor';
+import { useQuery } from 'react-query';
+import { fetchPlot } from '@llh/queries/plot';
+import { IPurchasedPlot } from '@llh/types/types';
 
-type property = {
-    id: number;
-    image: string;
-    mainAddress: string;
-    subAddress: string;
-    plot: string;
-    size: string;
-    status: 'Paid-Part' | 'Default' | 'Paid Fully';
-    dueDate: string;
-    startDate: string;
-    outstanding: string;
-};
 
-const properties: property[] = [
-    {
-        id: 1,
-        image: '/images/property.png',
-        mainAddress: 'Ikoyi Central',
-        subAddress: 'Office, High, Standard',
-        plot: '2 plots',
-        size: '625sqm',
-        status: 'Paid-Part',
-        dueDate: '03/12/25',
-        startDate: '03/12/25',
-        outstanding: '₦1,900,00'
-    },
-    {
-        id: 2,
-        image: '/images/property.png',
-        mainAddress: 'Ikoyi Central',
-        subAddress: 'Office, High, Standard',
-        plot: '2 plots',
-        size: '625sqm',
-        status: 'Paid Fully',
-        dueDate: '03/12/25',
-        startDate: '03/12/25',
-        outstanding: '₦1,900,00'
-    },
-    {
-        id: 3,
-        image: '/images/property.png',
-        mainAddress: 'Ikoyi Central',
-        subAddress: 'Office, High, Standard',
-        plot: '2 plots',
-        size: '625sqm',
-        status: 'Default',
-        dueDate: '03/12/25',
-        startDate: '03/12/25',
-        outstanding: '₦1,900,00'
-    },
-    {
-        id: 4,
-        image: '/images/property.png',
-        mainAddress: 'Ikoyi Central',
-        subAddress: 'Office, High, Standard',
-        plot: '2 plots',
-        size: '625sqm',
-        status: 'Paid-Part',
-        dueDate: '03/12/25',
-        startDate: '03/12/25',
-        outstanding: '₦1,900,00'
-    },
-    {
-        id: 5,
-        image: '/images/property.png',
-        mainAddress: 'Ikoyi Central',
-        subAddress: 'Office, High, Standard',
-        plot: '2 plots',
-        size: '625sqm',
-        status: 'Paid-Part',
-        dueDate: '03/12/25',
-        startDate: '03/12/25',
-        outstanding: '₦1,900,00'
-    },
-    {
-        id: 6,
-        image: '/images/property.png',
-        mainAddress: 'Ikoyi Central',
-        subAddress: 'Office, High, Standard',
-        plot: '2 plots',
-        size: '625sqm',
-        status: 'Default',
-        dueDate: '03/12/25',
-        startDate: '03/12/25',
-        outstanding: '₦1,900,00'
-    }
-];
-
-// const navlinks: navlinktype[] = [
-//     { name: 'Properties', path: '/investor/properties' },
-//     { name: 'Profile', path: '/investor/profile' },
-//     { name: 'KYC', path: '/investor/kyc' },
-//     { name: 'Transactions', path: '/investor/transactions' }
-// ];
 
 export default function Properties() {
     const router = useRouter();
 
     const { id } = useParams();
-    const { getInvestorData } = useInvestor({ id: id as string });
+    const { data } = useQuery(['investor', id], () => getInvestor(id as string))
+    const { data: plotData } = useQuery<IPurchasedPlot[]>(['investor-plots', id], () => fetchPlot(id as string))
+
+    console.log(plotData)
 
     return (
         <div className="">
@@ -120,14 +33,14 @@ export default function Properties() {
                     className=" cursor-pointer  h-[85px] flex items-center gap-4 sm:text-[20px] font-inter font-medium"
                 >
                     <GoArrowLeft className="text-[20px] font-bold" />
-                    <p className="font-semibold">{getInvestorData?.data?.firstName} {getInvestorData?.data?.lastName}</p>
-                    <VerificationStatus status={getInvestorData?.data?.status} />
+                    <p className="font-semibold">{data?.firstName} {data?.lastName}</p>
+                    <VerificationStatus status={data?.status || "pending"} />
                 </div>
 
                 <TabsNav id={id as string} />
 
                 <div className="grid gap-10 mt-5 sm:grid-cols-2">
-                    {properties.map((property) => (
+                    {([]).map((property: any) => (
                         <Link href={`/investor/properties/${property.id}`} key={property.id}>
                             <div className="flex bg-white rounded-[5px] max-w-[490px]  ">
                                 <Image src={property.image} width={200} height={194} alt="" />

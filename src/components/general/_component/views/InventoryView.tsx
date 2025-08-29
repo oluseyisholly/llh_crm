@@ -1,29 +1,44 @@
 'use client';
 
-import React from 'react';
-import { District, Filters } from '../types/property';
-import DistrictCard from '../cards/DistrictCard';
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { setIDs } from '@llh/redux/slices/plot';
+import { useAppDispatch } from '@llh/redux/store';
+import { useGetAllDistrictsQuery } from '@llh/services/plot';
+import { IconLoader2 } from '@tabler/icons-react';
 import { useRouter } from 'next/navigation';
+import DistrictCard from '../cards/DistrictCard';
+import { Filters } from '../types/property';
 
 interface InventoryViewProps {
-    districts: District[];
     filters: Filters;
-    onFilterChange: (key: keyof Filters, value: string) => void;
-    selectedDistrict?: District | null;
+    onFilterChange: (key: keyof Filters, value: string, tab: string) => void;
 }
 
-export default function InventoryView({ districts, filters, onFilterChange }: InventoryViewProps) {
+export default function InventoryView({ filters, onFilterChange }: InventoryViewProps) {
+    const dispatch = useAppDispatch();
+    const {
+        data: districtData,
+        isLoading: isLoadingDistricts,
+        isError: isErrorDistricts,
+        isFetching: isFetchDistricts
+    } = useGetAllDistrictsQuery({
+        phase: filters.phase || 'Phase 1'
+    });
+
     const router = useRouter();
-    const onDistrictClick = (district: District) => {
+
+    const onDistrictClick = (district: PlotNameSpace.IDistrict) => {
+        dispatch(setIDs({ districtId: district.id }));
         router.push(`/plots/${district.name.split(' ').join('-')}`);
     };
+
     return (
         <div className="space-y-6">
             <div className="flex justify-between items-center">
                 <h2 className="text-2xl font-bold text-gray-900">Districts</h2>
                 <select
                     value={filters.phase}
-                    onChange={(e) => onFilterChange('phase', e.target.value)}
+                    onChange={(e) => onFilterChange('phase', e.target.value, 'Inventory')}
                     className="px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
                 >
                     <option value="">Phase 1</option>
@@ -33,10 +48,22 @@ export default function InventoryView({ districts, filters, onFilterChange }: In
                 </select>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {districts.map((district) => (
-                    <DistrictCard key={district.id} district={district} onClick={() => onDistrictClick(district)} />
-                ))}
+            <div className="">
+                <div className="text-4xl font-bold w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {isLoadingDistricts || isFetchDistricts ? (
+                        <IconLoader2 className="mr-2 h-10 w-10 animate-spin" />
+                    ) : isErrorDistricts ? (
+                        <div>Error loading districts</div>
+                    ) : (
+                        districtData?.data?.edges?.map((district) => (
+                            <DistrictCard
+                                key={district.id}
+                                district={district}
+                                onClick={() => onDistrictClick(district)}
+                            />
+                        ))
+                    )}
+                </div>
             </div>
         </div>
     );

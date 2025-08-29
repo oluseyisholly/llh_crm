@@ -1,7 +1,7 @@
 import { DataTableColumnHeader } from '@llh/components/_shared';
 import { Dict } from '@packages/types';
 import { ColumnDef } from '@tanstack/react-table';
-import moment from 'moment';
+
 
 export const investorTableColumns = (
     onDelete?: (investor) => void,
@@ -47,10 +47,10 @@ export const investorTableColumns = (
         enableSorting: true
     },
     {
-        accessorKey: 'createdAt',
-        header: ({ column }) => <DataTableColumnHeader column={column} title="Date Added" />,
+        accessorKey: 'meta.accountNumber',
+        header: ({ column }) => <DataTableColumnHeader column={column} title="Account Number" />,
         enableSorting: true,
-        cell: ({ row }) => <div>{moment(row.getValue('createdAt')).format('LLL')}</div>
+        cell: ({ row }) => <div>{row.getValue('meta.accountNumber')}</div>
     },
     {
         accessorKey: 'agentName',
