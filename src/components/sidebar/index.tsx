@@ -11,6 +11,8 @@ import { Label } from '@radix-ui/react-dropdown-menu';
 import { Logo } from '../logo';
 import { navigationOptions } from '@llh/_shared/mockdata';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../../../packages/tooltip';
+import Image from 'next/image';
+import { useAuth } from '@llh/hooks';
 
 type Props = {
     setIsOpen: any;
@@ -20,7 +22,7 @@ type Props = {
 
 const SideBarScreen = ({ isOpen, isTab, setIsOpen }: Props) => {
     const [, setHoveredTab] = useState<string | null>(null);
-    const [activeTab, setActiveTab] = useState<string>('1');
+    const [activeTab, setActiveTab] = useState<string>('2');
     const isMd = useMediaQuery({ minWidth: 768, maxWidth: 1023 });
 
     const Sidebar_animation = isTab
@@ -76,6 +78,8 @@ const SideBarScreen = ({ isOpen, isTab, setIsOpen }: Props) => {
         setActiveTab(tabId);
     };
 
+    const { handleLogout } = useAuth()
+
     return (
         <motion.div
             initial={{ x: isTab ? -250 : 0 }}
@@ -84,7 +88,13 @@ const SideBarScreen = ({ isOpen, isTab, setIsOpen }: Props) => {
             className="fixed left-0 z-50 flex flex-col justify-between h-full bg-white border-r border-r-gray-100 w-60"
         >
             <ul className={`flex flex-col ${isOpen ? 'px-4' : 'px-3 items-center '} mt-[14px] gap-1 w-full `}>
-                <div className="mb-8">{isOpen ? <Logo width={150} height={150} /> : <div>CM</div>}</div>
+                <div className="mb-8">
+                    {isOpen ? (
+                        <h2 className="font-semibold text-[40px] text-[#008080]">PRISM</h2>
+                    ) : (
+                        <h2 className="font-semibold text-[20px] text-[#008080]">PRISM</h2>
+                    )}
+                </div>
                 {navigationOptions.map((data) => (
                     <li key={data.id} className="w-full" onClick={() => handleTabClick(data.id)}>
                         <Link href={data?.href} passHref>
@@ -121,6 +131,22 @@ const SideBarScreen = ({ isOpen, isTab, setIsOpen }: Props) => {
                     </li>
                 ))}
             </ul>
+            <div className="flex flex-col ml-5 mt-28">
+                <div className='flex gap-3 cursor-pointer' onClick={handleLogout}>
+                    <Image
+                        src={'/images/logout.png'}
+                        width={30}
+                        height={30}
+                        alt=" Logo"
+                        // className={`w-[172px] h-[32px]`}
+                    />
+                    <p>Logout</p>
+                </div>
+
+                <div className='mt-7 flex justify-center items-center'>
+                <Logo width={100} height={100} />
+                </div>
+            </div>
             {!isMd && (
                 <div
                     onClick={() => setIsOpen(!isOpen)}

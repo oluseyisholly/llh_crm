@@ -47,7 +47,8 @@ export const useAuth = (): UseAuthReturnType => {
 
     const handleLogout = () => {
         dispatch(logout());
-        router.push('/auth/login');
+        localStorage.clear()
+        router.push('/');
     };
 
     const sessionToken: string | undefined = Cookies.get(AUTH_TOKEN_KEY);

@@ -21,6 +21,8 @@ const Page = () => {
         investorName: `${investor.firstName} ${investor.lastName}`,
         phone: investor.phoneNumber,
         date: investor.createdAt,
+        accountNumber: investor?.meta?.accountNumber,
+        agentName: investor?.meta?.agentName,
         ...investor,
         status: investor.status || 'Null'
     }));

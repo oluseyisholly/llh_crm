@@ -60,7 +60,7 @@ export default function Kyc() {
                 <div className="grid grid-cols-1 gap-10 mt-3 sm:grid-cols-[1fr_auto]">
                     <section className="grid grid-cols-1 gap-10 sm:grid-cols-2">
                         <div className="*:text-[16px]">
-                            <p>Status</p>
+                            <p>KYC Status</p>
                             <VerificationStatus status={data?.status || 'unverified'} />
                         </div>
 
@@ -126,11 +126,11 @@ export default function Kyc() {
                     <section>
                         <Form action={handleSubmit}>
                             <Label>Status</Label>
-                            <Select onValueChange={handleChange}>
+                            <Select onValueChange={handleChange} defaultValue={data?.status || "pending"}>
                                 <SelectTrigger className="w-[200px] border-1 cursor-pointer p-5 rounded-[8px]">
                                     <SelectValue placeholder="" />
                                 </SelectTrigger>
-                                <SelectContent>
+                                <SelectContent defaultValue={data?.status || "pending"}>
                                     <SelectItem value="approved">Approve</SelectItem>
                                     <SelectItem value="decline">Decline</SelectItem>
                                     <SelectItem value="pending">Pending</SelectItem>

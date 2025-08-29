@@ -25,13 +25,13 @@ const CreateInvestorForm = ({ type, investor, image }: CreateInvestorFormProps) 
     const [open, setOpen] = useState(false);
 
     const mutation = useMutation(createInvestor, {
-            onSuccess: () => {
-                router.push('/investor')
-            },
-            onError: (e: Error) => {
-                toast.error(e.message)
-            }
-        })
+        onSuccess: () => {
+            router.push('/investor');
+        },
+        onError: (e: Error) => {
+            toast.error(e.message);
+        }
+    });
 
     const { countryOptions, stateOptions, selectedCountry, selectedState, setSelectedCountry, setSelectedState } =
         useCountryStateSelectors({
@@ -74,68 +74,72 @@ const CreateInvestorForm = ({ type, investor, image }: CreateInvestorFormProps) 
             city,
             profileImage: image,
             password: '123456789',
-            ...(companyName && type === "corporate" && {
-                company: {
-                    name: companyName,
-                    rcNumber,
-                    email,
-                    address: companyAddress
-                }
-            })
-        }
+            ...(companyName &&
+                type === 'corporate' && {
+                    company: {
+                        name: companyName,
+                        rcNumber,
+                        email,
+                        address: companyAddress
+                    }
+                })
+        };
         mutation.mutate(data);
     };
 
     return (
         <Form action={handleFormSubmit} className="grid gap-5 mt-10 *:w-[400px] *:h-[54px]">
             {type === 'corporate' && (
-              <>
-            <Input name="companyName" type="text" className="space-y-2 w-full" placeholder="Company Name" />
-            <Input name="rcNumber" type="text" className="space-y-2 w-full" placeholder="RC Number" />
-              </> 
+                <>
+                    <Input  name="companyName" type="text" className="space-y-2 w-full" placeholder="Company Name" />
+                    <Input name="rcNumber" type="text" className="space-y-2 w-full" placeholder="RC Number" />
+                </>
             )}
-            <Input type="text" name="firstName" className="space-y-2 w-full" placeholder="First Name" />
+            <Input aria-label='firstName' type="text" name="firstName" className="space-y-2 w-full" placeholder="First Name" />
             <Input type="text" name="lastName" className="space-y-2 w-full" placeholder="Last Name" />
             <Input name="email" type="email" className="space-y-2 w-full" placeholder="Email Address" />
             {type === 'corporate' && (
-            <Input name="companyAddress" type="string" className="space-y-2 w-full" placeholder="Company Address" />
+                <Input name="companyAddress" type="string" className="space-y-2 w-full" placeholder="Company Address" />
             )}
 
             <Select
-                    value={selectedCountry?.value ?? ''}
-                    onValueChange={handleCountryChange}
-                    open={open}
-                    onOpenChange={setOpen}
-                >
-                    <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select Country" className="text-sm" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        {countryOptions.map((country) => (
-                            <SelectItem key={country.value} value={country.value}>
-                                {country.label}
-                            </SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
-                <Select value={selectedState?.value ?? ''} onValueChange={onStateChange}>
-                    <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select State" className="placeholder:text-muted-foreground" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        {stateOptions.map((state) => (
-                            <SelectItem key={state.value} value={state.value}>
-                                {state.label}
-                            </SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
+                value={selectedCountry?.value ?? ''}
+                onValueChange={handleCountryChange}
+                open={open}
+                onOpenChange={setOpen}
+            >
+                <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select Country" className="text-sm" />
+                </SelectTrigger>
+                <SelectContent>
+                    {countryOptions.map((country) => (
+                        <SelectItem key={country.value} value={country.value}>
+                            {country.label}
+                        </SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+            
+            <Select value={selectedState?.value ?? ''} onValueChange={onStateChange}>
+                <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select State" className="placeholder:text-muted-foreground" />
+                </SelectTrigger>
+                <SelectContent>
+                    {stateOptions.map((state) => (
+                        <SelectItem key={state.value} value={state.value}>
+                            {state.label}
+                        </SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
 
             <Input name="phoneNumber" type="text" className="space-y-2 w-full" placeholder="Phone Number" />
 
             <Button
                 type="submit"
-                className={`cursor-pointer w-40 bg-Green_primary text-[18px] h-[50px] rounded-[8px] text-white ${mutation.isLoading ? "opacity-50 animate-pulse" : ''}`}
+                className={`cursor-pointer w-40 bg-Green_primary text-[18px] h-[50px] rounded-[8px] text-white ${
+                    mutation.isLoading ? 'opacity-50 animate-pulse' : ''
+                }`}
             >
                 {mutation.isLoading ? 'Saving...' : 'Add Investor'}
             </Button>

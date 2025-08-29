@@ -7,7 +7,7 @@ import { useAuth } from '@llh/hooks/auth';
 import { Dict } from '@packages/types';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-
+import Image from 'next/image';
 
 const LoginComponent = () => {
     const router = useRouter();
@@ -35,17 +35,30 @@ const LoginComponent = () => {
     };
 
     return (
-        <section className="flex items-center justify-center h-screen m">
-            <div className="flex flex-col items-center justify-between h-full max-w-xl px-4 py-10">
-                <Logo height={120} width={100} />
-                <div className="flex md:w-[500px] mx-auto flex-col flex-1 justify-center gap-6 w-full items-center h-full">
-                    <h1 className="text-4xl font-semibold ">Login</h1>
-                    <p className="text-center md:w-[400px] text-[#5B5B5B] mx-auto">
-                        Login into the admin account to manage land inventory, transactions, investors, and many more.
-                    </p>
-                    <SignInForm handleSignInSubmit={handleSignInSubmit} isLoading={signInLoading} />
+        <section className="flex items-center flex-col justify-center h-screen m">
+                    <Logo height={120} width={100} />
+            
+                <div className="flex flex-col items-center justify-between h-full max-w-xl px-4 py-10">
+                    <div className="flex md:w-[500px] mx-auto flex-col flex-1 justify-center gap-6 w-full items-center h-full">
+                        <h1 className="text-4xl font-semibold ">Login</h1>
+                        <p className="text-center md:w-[400px] text-[#5B5B5B] mx-auto">
+                            Login into the admin account to manage land inventory, transactions, investors, and many
+                            more.
+                        </p>
+                        <SignInForm handleSignInSubmit={handleSignInSubmit} isLoading={signInLoading} />
+                    </div>
                 </div>
-            </div>
+
+            
+                <div className='flex justify-center items-center bottom-0 mb-10'>
+                    <Image
+                        src={'/images/footer-logo.png'}
+                        width={150}
+                        height={100}
+                        alt=" Logo"
+                        className={`w-[172px] h-[32px]`}
+                    />
+                </div>
         </section>
     );
 };

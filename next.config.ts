@@ -38,11 +38,6 @@ module.exports = {
     redirects: async () => {
         return [
             {
-                source: '/',
-                destination: '/auth/login',
-                permanent: true
-            },
-            {
                 source: '/app',
                 destination: '/app/dashboard',
                 permanent: true
