@@ -1,4 +1,5 @@
 import { AppObject, IPaymentTerms } from '../index';
+import { OfferNameSpace } from '../offer';
 
 export namespace PlotNameSpace {
     export interface Plot extends AppObject {
@@ -104,15 +105,16 @@ export namespace PlotNameSpace {
         discountAdded: number;
         totalPurchasePrice: number;
         investorId: string;
-        offer?: Partial<IOffer>;
+        offer?: Partial<OfferNameSpace.IOffer>;
         investor?: Partial<IInvestor>;
     }
     export interface IAllPurchasedPlot extends AppObject {
         plotId: string;
         status: string; // paid-fully, paid-half
-        nextPaymentDue: Date;
+        nextPaymentDue: string;
         outstanding: number;
         district: string;
+        density: string;
         landUse: string;
         preference: string;
         plotSize: number;

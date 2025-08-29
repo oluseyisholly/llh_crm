@@ -8,15 +8,3 @@ export default async function Page({ searchParams }) {
 
     return approval && approval === '1' ? <OfferStepTwo approval={approval} /> : <OfferStepOne />;
 }
-
-// import React from 'react'
-
-// const Page = () => {
-//   return (
-//     <div>
-
-//     </div>
-//   )
-// }
-
-// export default Page

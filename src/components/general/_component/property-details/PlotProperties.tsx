@@ -22,7 +22,7 @@ export default function PlotProperties({ data }: { data: PlotNameSpace.IPurchase
                             </li>
 
                             <li>
-                                <p className="text-[14px] leading-6 text-light-text">Sold Plots</p>
+                                <p className="text-[14px] leading-6 text-light-text">Total Sqm</p>
                                 <p className="text-[16px] leading-6 font-semibold">{data?.offer?.totalSizeSqm}</p>
                             </li>
                             <li>
