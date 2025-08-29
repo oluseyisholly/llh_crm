@@ -94,6 +94,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
             {type === 'corporate' && (
                 <>
                     <Input
+                    label='Company Name' 
                         name="companyName"
                         type="text"
                         className="space-y-2 w-full"
@@ -101,6 +102,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
                         defaultValue={data?.meta?.company?.name}
                     />
                     <Input
+                    label='RC Number' 
                         name="rcNumber"
                         type="text"
                         className="space-y-2 w-full"
@@ -111,6 +113,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
             )}
             <Input
                 type="text"
+                label='First Name' 
                 name="firstName"
                 className="space-y-2 w-full"
                 placeholder="First Name"
@@ -118,6 +121,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
             />
             <Input
                 type="text"
+                label='Last Name'
                 name="lastName"
                 className="space-y-2 w-full"
                 placeholder="Last Name"
@@ -126,6 +130,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
             <Input
                 name="email"
                 type="email"
+                label='Email Address'
                 className="space-y-2 w-full"
                 placeholder="Email Address"
                 defaultValue={data?.email}
@@ -133,6 +138,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
             {type === 'corporate' && (
                 <Input
                     name="companyAddress"
+                    label='Company Address'
                     type="string"
                     className="space-y-2 w-full"
                     placeholder="Company Address"
@@ -150,7 +156,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
                 <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select Country" className="text-sm" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent defaultValue={data?.country}>
                     {countryOptions.map((country) => (
                         <SelectItem key={country.value} value={country.value}>
                             {country.label}
@@ -162,7 +168,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
                 <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select State" className="placeholder:text-muted-foreground" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent defaultValue={data?.city}>
                     {stateOptions.map((state) => (
                         <SelectItem key={state.value} value={state.value}>
                             {state.label}
@@ -173,6 +179,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
 
             <Input
                 name="phoneNumber"
+                label='Phone Number'
                 type="text"
                 className="space-y-2 w-full"
                 placeholder="Phone Number"

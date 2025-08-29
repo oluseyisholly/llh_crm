@@ -91,15 +91,15 @@ const CreateInvestorForm = ({ type, investor, image }: CreateInvestorFormProps) 
         <Form action={handleFormSubmit} className="grid gap-5 mt-10 *:w-[400px] *:h-[54px]">
             {type === 'corporate' && (
                 <>
-                    <Input  name="companyName" type="text" className="space-y-2 w-full" placeholder="Company Name" />
-                    <Input name="rcNumber" type="text" className="space-y-2 w-full" placeholder="RC Number" />
+                    <Input label="Company Name" name="companyName" type="text" className="space-y-2 w-full" />
+                    <Input label="RC Number" name="rcNumber" type="text" className="space-y-2 w-full" />
                 </>
             )}
-            <Input aria-label='firstName' type="text" name="firstName" className="space-y-2 w-full" placeholder="First Name" />
-            <Input type="text" name="lastName" className="space-y-2 w-full" placeholder="Last Name" />
-            <Input name="email" type="email" className="space-y-2 w-full" placeholder="Email Address" />
+            <Input label="First Name" type="text" name="firstName" className="space-y-2 w-full" />
+            <Input label="Last Name" type="text" name="lastName" className="space-y-2 w-full" />
+            <Input label="Email Address" name="email" type="email" className="space-y-2 w-full" />
             {type === 'corporate' && (
-                <Input name="companyAddress" type="string" className="space-y-2 w-full" placeholder="Company Address" />
+                <Input label="Company Address" name="companyAddress" type="string" className="space-y-2 w-full" />
             )}
 
             <Select
@@ -119,7 +119,7 @@ const CreateInvestorForm = ({ type, investor, image }: CreateInvestorFormProps) 
                     ))}
                 </SelectContent>
             </Select>
-            
+
             <Select value={selectedState?.value ?? ''} onValueChange={onStateChange}>
                 <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select State" className="placeholder:text-muted-foreground" />
@@ -133,7 +133,7 @@ const CreateInvestorForm = ({ type, investor, image }: CreateInvestorFormProps) 
                 </SelectContent>
             </Select>
 
-            <Input name="phoneNumber" type="text" className="space-y-2 w-full" placeholder="Phone Number" />
+            <Input label="Phone Number" name="phoneNumber" type="text" className="space-y-2 w-full" />
 
             <Button
                 type="submit"
