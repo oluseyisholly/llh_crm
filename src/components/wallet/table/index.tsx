@@ -47,11 +47,11 @@ export default function transactionLogsTable({ data }: TransactionTableProps) {
                             <TableCell>
                                 {`${transaction?.investor?.firstName} ${transaction?.investor?.lastName}`}
                             </TableCell>
-                            <TableCell className="font-medium">{(transaction?.meta as any)?.accountNumber || 'NA'}</TableCell>
+                            <TableCell>{(transaction?.meta as any)?.accountNumber || 'NA'}</TableCell>
 
-                            <TableCell className="font-medium">{transaction?.subDistrict?.district}</TableCell>
-                            <TableCell className="font-medium">{formartToNaira(transaction.amount)}</TableCell>
-                            <TableCell className="font-medium">{<StatusBar variant={'recieved'} />}</TableCell>
+                            <TableCell>{transaction?.subDistrict?.district}</TableCell>
+                            <TableCell>{formartToNaira(transaction.amount)}</TableCell>
+                            <TableCell>{<StatusBar variant={'recieved'} />}</TableCell>
                         </TableRow>
                     ))}
                 </TableBody>
