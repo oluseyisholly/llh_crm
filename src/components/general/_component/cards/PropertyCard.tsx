@@ -41,7 +41,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
                         </div>
                         <div className="text-right">
                             <p className="font-medium text-xs">{property.plotSize} plots</p>
-                            <p className="font-semibold">{property.sizeSqm.toLocaleString()}sqm</p>
+                            <p className="font-semibold">{property?.sizeSqm?.toLocaleString()}sqm</p>
                         </div>
                     </div>
 
