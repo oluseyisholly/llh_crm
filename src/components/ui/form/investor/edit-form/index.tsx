@@ -1,18 +1,17 @@
 'use client';
 
-import React, { HTMLAttributes, useState } from 'react';
-import { Button, Input, Select, SelectItem, SelectTrigger, SelectValue } from '@packages/ui';
+import React, { HTMLAttributes } from 'react';
+import { Button, Input } from '@packages/ui';
 
 import { useCountryStateSelectors } from '@llh/components/_shared/containers/country-select/country';
 import { Dict } from '@packages/types';
 import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
-import Form from 'next/form';
-import { SelectContent } from '@packages/select';
 import { toast } from 'sonner';
 import { useMutation } from 'react-query';
 import { updateInvestor } from '@llh/queries/investor';
 import { useRouter } from 'next/navigation';
 import { IInvestor } from '@llh/types/types';
+import { LLHSelect } from '@packages/ui/select-new';
 
 interface EditInvestorFormProps extends HTMLAttributes<HTMLDivElement> {
     type: string;
@@ -24,7 +23,6 @@ interface EditInvestorFormProps extends HTMLAttributes<HTMLDivElement> {
 
 const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps) => {
     const router = useRouter();
-    const [open, setOpen] = useState(false);
 
     const mutation = useMutation(updateInvestor, {
         onSuccess: () => {
@@ -35,27 +33,24 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
         }
     });
 
-    const { countryOptions, stateOptions, selectedCountry, selectedState, setSelectedCountry, setSelectedState } =
-        useCountryStateSelectors({
-            defaultCountry: investor?.country,
-            defaultState: investor?.city
-        });
+    const { countryOptions, stateOptions, setSelectedCountry } = useCountryStateSelectors({
+        defaultCountry: investor?.country,
+        defaultState: investor?.city
+    });
 
     const onCountryChange = (value: string) => {
         const selected = countryOptions.find((option) => option.value === value) || null;
         setSelectedCountry(selected);
     };
 
-    const onStateChange = (value: string) => {
-        const selected = stateOptions.find((option) => option.value === value) || null;
-        setSelectedState(selected);
-    };
-
     const handleCountryChange = (value: string) => {
-        onCountryChange(value);
+        const prop = countryOptions.find((country) => country.label === value);
+        onCountryChange(prop?.value || '');
     };
 
-    const handleFormSubmit = (formData: FormData) => {
+    const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
         const firstName = formData.get('firstName') as string;
         const lastName = formData.get('lastName') as string;
         const email = formData.get('email') as string;
@@ -63,19 +58,19 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
 
         const companyName = formData.get('companyName') as string;
         const rcNumber = formData.get('rcNumber') as string;
+        const country = formData.get('country') as string;
+        const city = formData.get('state') as string;
         const companyAddress = formData.get('companyAddress') as string;
 
-        const country = selectedCountry?.label;
-        const city = selectedState?.label;
-        const values = {
-            id: data?.id,
+        const data = {
             firstName,
             lastName,
             email,
             phoneNumber,
             country,
-            ...(image && { profileImage: image }),
             city,
+            profileImage: image,
+            password: '123456789',
             ...(companyName &&
                 type === 'corporate' && {
                     company: {
@@ -86,15 +81,15 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
                     }
                 })
         };
-        mutation.mutate(values);
+        mutation.mutate(data);
     };
 
     return (
-        <Form action={handleFormSubmit} className="grid gap-5 mt-10 *:w-[400px] *:h-[54px]">
+        <form onSubmit={handleFormSubmit} className="grid gap-5 mt-10 *:w-[400px] *:h-[54px]">
             {type === 'corporate' && (
                 <>
                     <Input
-                    label='Company Name' 
+                        label="Company Name"
                         name="companyName"
                         type="text"
                         className="space-y-2 w-full"
@@ -102,7 +97,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
                         defaultValue={data?.meta?.company?.name}
                     />
                     <Input
-                    label='RC Number' 
+                        label="RC Number"
                         name="rcNumber"
                         type="text"
                         className="space-y-2 w-full"
@@ -113,7 +108,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
             )}
             <Input
                 type="text"
-                label='First Name' 
+                label="First Name"
                 name="firstName"
                 className="space-y-2 w-full"
                 placeholder="First Name"
@@ -121,7 +116,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
             />
             <Input
                 type="text"
-                label='Last Name'
+                label="Last Name"
                 name="lastName"
                 className="space-y-2 w-full"
                 placeholder="Last Name"
@@ -130,7 +125,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
             <Input
                 name="email"
                 type="email"
-                label='Email Address'
+                label="Email Address"
                 className="space-y-2 w-full"
                 placeholder="Email Address"
                 defaultValue={data?.email}
@@ -138,7 +133,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
             {type === 'corporate' && (
                 <Input
                     name="companyAddress"
-                    label='Company Address'
+                    label="Company Address"
                     type="string"
                     className="space-y-2 w-full"
                     placeholder="Company Address"
@@ -146,40 +141,24 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
                 />
             )}
 
-            <Select
-                value={selectedCountry?.value ?? ''}
-                onValueChange={handleCountryChange}
-                open={open}
-                onOpenChange={setOpen}
+            <LLHSelect
+                label="Country"
+                name="country"
+                onChange={(e) => handleCountryChange(e.target.value)}
                 defaultValue={data?.country}
-            >
-                <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select Country" className="text-sm" />
-                </SelectTrigger>
-                <SelectContent defaultValue={data?.country}>
-                    {countryOptions.map((country) => (
-                        <SelectItem key={country.value} value={country.value}>
-                            {country.label}
-                        </SelectItem>
-                    ))}
-                </SelectContent>
-            </Select>
-            <Select value={selectedState?.value ?? ''} onValueChange={onStateChange} defaultValue={data?.city}>
-                <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select State" className="placeholder:text-muted-foreground" />
-                </SelectTrigger>
-                <SelectContent defaultValue={data?.city}>
-                    {stateOptions.map((state) => (
-                        <SelectItem key={state.value} value={state.value}>
-                            {state.label}
-                        </SelectItem>
-                    ))}
-                </SelectContent>
-            </Select>
+                options={countryOptions.map((country) => ({ label: country.label, value: country.label }))}
+            />
+
+            <LLHSelect
+                label="State"
+                name="state"
+                defaultValue={data?.city}
+                options={stateOptions.map((state) => ({ label: state.label, value: state.label }))}
+            />
 
             <Input
                 name="phoneNumber"
-                label='Phone Number'
+                label="Phone Number"
                 type="text"
                 className="space-y-2 w-full"
                 placeholder="Phone Number"
@@ -194,7 +173,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
             >
                 {mutation.isLoading ? 'Saving...' : 'Edit Investor'}
             </Button>
-        </Form>
+        </form>
     );
 };
 
