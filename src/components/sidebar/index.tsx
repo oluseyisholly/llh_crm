@@ -85,7 +85,8 @@ const SideBarScreen = ({ isOpen, isTab, setIsOpen }: Props) => {
             initial={{ x: isTab ? -250 : 0 }}
             variants={Sidebar_animation}
             animate={isOpen ? 'open' : 'closed'}
-            className="fixed left-0 z-50 flex flex-col justify-between h-full bg-white border-r border-r-gray-100 w-60"
+            // className='fixed z-50 border-r border-r-gray-100 w-60 flex flex-col justify-between'
+            className="fixed left-0 z-50 flex flex-col justify-between h-full bg-white w-60"
         >
             <ul className={`flex flex-col ${isOpen ? 'px-4' : 'px-3 items-center '} mt-[14px] gap-1 w-full `}>
                 <div className="mb-8">

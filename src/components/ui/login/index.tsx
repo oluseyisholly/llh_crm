@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import { Logo } from '@llh/components/logo';
@@ -7,7 +8,7 @@ import { useAuth } from '@llh/hooks/auth';
 import { Dict } from '@packages/types';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import Image from 'next/image';
+
 
 const LoginComponent = () => {
     const router = useRouter();
@@ -26,7 +27,8 @@ const LoginComponent = () => {
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ token: data?.meta?.token })
                 });
-                localStorage.setItem('llh-tk', data?.meta?.token); // This should be remove later and ensure all query relies on http cookies
+                // This should be remove later and ensure all query relies on http cookies
+                localStorage.setItem('llh-tk', data?.meta?.token); 
                 router.push('/investor');
             } else {
                 toast.error('Email/Password is incorrect');
@@ -50,13 +52,15 @@ const LoginComponent = () => {
                 </div>
 
             
-                <div className='flex justify-center items-center bottom-0 mb-10'>
-                    <Image
-                        src={'/images/footer-logo.png'}
-                        width={150}
-                        height={100}
+                <div className={`flex justify-center items-center bottom-0 mb-10`}
+                // style={{ backgroundImage: `url('/images/footer-logo.png')` }}
+                >
+                    <img
+                        src={'/images/prism-footer.svg'}
+                        // width={150}
+                        // height={100}
                         alt=" Logo"
-                        className={`w-[172px] h-[32px]`}
+                        className="object-contain w-full"
                     />
                 </div>
         </section>

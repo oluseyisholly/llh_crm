@@ -17,7 +17,7 @@ export const Logo = ({ className, width = 150, height = 100 }: LogoProps) => {
       className={cn("flex items-center justify-between md:block", className)}
     >
       <Image
-        src={"/images/ikoyi-logo.png"}
+        src={"/images/ikoyi-svg.svg"}
         width={width}
         height={height}
         alt=" Logo"

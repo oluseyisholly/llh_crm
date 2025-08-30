@@ -123,7 +123,7 @@ export default function Profile() {
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Agent</p>
                             <p className="text-[20px] font-medium leading-[28px]">
-                                {data?.agentName || 'Not Assigned'}
+                                {data?.meta?.agentName || 'Not Assigned'}
                             </p>
                         </div>
                         <div>

@@ -23,6 +23,7 @@ export function InvestorTableToolbar<TData>({ table }: DataTableToolbarProps<TDa
             <div className="flex flex-col items-stretch flex-1 gap-2 sm:flex-row sm:items-center">
                 <Input
                     id="search"
+                    label='Search'
                     placeholder="Search investor..."
                     value={table.getState().globalFilter ?? ''}
                     onChange={(event) => table.setGlobalFilter(event.target.value)}

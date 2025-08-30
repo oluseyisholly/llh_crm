@@ -7,7 +7,7 @@ import { useCountryStateSelectors } from '@llh/components/_shared/containers/cou
 import { Dict } from '@packages/types';
 import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
 import { toast } from 'sonner';
-import { useMutation } from 'react-query';
+import { useMutation, useQueryClient } from 'react-query';
 import { updateInvestor } from '@llh/queries/investor';
 import { useRouter } from 'next/navigation';
 import { IInvestor } from '@llh/types/types';
@@ -23,9 +23,11 @@ interface EditInvestorFormProps extends HTMLAttributes<HTMLDivElement> {
 
 const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps) => {
     const router = useRouter();
+    const queryClient = useQueryClient();
 
     const mutation = useMutation(updateInvestor, {
         onSuccess: () => {
+            queryClient.invalidateQueries("investor")
             router.back();
         },
         onError: (e: Error) => {
@@ -62,15 +64,15 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
         const city = formData.get('state') as string;
         const companyAddress = formData.get('companyAddress') as string;
 
-        const data = {
+        const values = {
+            id: data?.id,
             firstName,
             lastName,
             email,
             phoneNumber,
-            country,
-            city,
-            profileImage: image,
-            password: '123456789',
+            ...(country && { country }),
+            ...(city && { city }),
+            ...(image && { profileImage: image }),
             ...(companyName &&
                 type === 'corporate' && {
                     company: {
@@ -81,7 +83,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
                     }
                 })
         };
-        mutation.mutate(data);
+        mutation.mutate(values);
     };
 
     return (
