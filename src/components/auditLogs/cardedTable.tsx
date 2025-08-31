@@ -79,7 +79,7 @@ export default function AuditLogsCardedTable() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    {isLoading ? <CustomLoader /> : <AuditLogsTable data={data?.edges} />}
+                    {isLoading ? <CustomLoader /> : <AuditLogsTable data={data?.edges}/> }
                     <Pagination2
                         currentPage={currentPage}
                         limit={limit}
