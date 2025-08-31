@@ -6,7 +6,7 @@ export const useDownloadCSVQuery = (useFindQueryLazy, search, fromDate, toDate, 
     //     search,
     //     ...args
     // });
-    const [fetch, { isLoading, isError }] = useFindQueryLazy();
+    const [fetch, { isLoading }] = useFindQueryLazy();
 
     async function handledownloadCSV() {
         try {

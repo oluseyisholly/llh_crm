@@ -2,12 +2,12 @@
 import BackButton from '@llh/components/general/backbutton';
 import StatusBar from '@packages/statusBar';
 import { Label } from '@packages/ui';
-import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import {  useAppSelector } from '@llh/redux/store';
 import { formartToNaira } from '@llh/utils';
 import { formatDateTime } from '@packages/utils/dateFormater';
 
 export default function ViewTransactions() {
-    const { trxId, trxStatus, investor, amount, createdAt, subDistrict } = useAppSelector((state) => state.transaction);
+    const { trxId,  investor, amount, createdAt, subDistrict } = useAppSelector((state) => state.transaction);
 
     return (
         <div>

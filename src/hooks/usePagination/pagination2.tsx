@@ -22,7 +22,6 @@ export const useGetPaginationQuery = (useFindQuery, args = {}) => {
     const handlePageChange = ({
         next,
         prev,
-        limit
     }: {
         next?: string;
         prev?: string;

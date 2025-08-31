@@ -10,6 +10,7 @@ export const formartToNaira = (amount: number): string => {
         }
         return data;
     } catch (error) {
+        console.log(error);
         return 'N/A';
     }
 };

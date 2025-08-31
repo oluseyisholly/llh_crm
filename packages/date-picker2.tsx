@@ -9,7 +9,7 @@ import { Calendar } from '@llh/components/ui/calendar';
 import { DateRange } from 'react-day-picker';
 
 export function Calendar22({
-    variant,
+    variant = 'single',
     className,
     htmlFor,
     onValueChange,
@@ -27,7 +27,7 @@ export function Calendar22({
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
     value?: Date | undefined | DateRange;
-    variant: 'single' | 'range';
+    variant?: 'single' | 'range';
 }>) {
     const [internalOpen, setInternalOpen] = React.useState(false);
     const [internalDate, setInternalDate] = React.useState<Date | undefined | DateRange>(
