@@ -15,11 +15,21 @@ export const auditLogsApi = api.injectEndpoints({
                     params
                 } as unknown as FetchArgs),
             providesTags: [investorTag]
+        }),
+        downloadCSV: builder.query<ApiSingleResponse<any>, QueryArgs>({
+            query: (params: QueryArgs) => {
+                return {
+                    url: `${AUDITLOGS.download}`,
+                    params,
+                    responseHandler: async (response) => await response.blob()
+                };
+            }
         })
     })
 });
 
 export const {
     useFindAllAuditLogsQuery,
-    endpoints: { findAllAuditLogs }
+    useLazyDownloadCSVQuery,
+    endpoints: { findAllAuditLogs, downloadCSV }
 } = auditLogsApi;

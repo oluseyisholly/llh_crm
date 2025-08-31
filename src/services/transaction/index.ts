@@ -1,6 +1,6 @@
 import { api } from '@llh/_shared/api/app.api';
 import { ADMIN_URLS } from '@llh/_shared/constant';
-import { ApiArrayResponse, plotQueryArgs, QueryArgs } from '@llh/_shared/namespace';
+import { ApiArrayResponse, ApiSingleResponse, plotQueryArgs, QueryArgs } from '@llh/_shared/namespace';
 import { FetchArgs } from '@reduxjs/toolkit/query';
 import { plotTag } from '../tags';
 import { TransactionNameSpace } from '@llh/_shared/namespace/transaction';
@@ -37,6 +37,15 @@ export const transactionApi = api.injectEndpoints({
                     params
                 } as unknown as FetchArgs),
             providesTags: [plotTag]
+        }),
+        downloadTransactionCSV: builder.query<ApiSingleResponse<any>, QueryArgs>({
+            query: (params: QueryArgs) => {
+                return {
+                    url: `${TRANSACTION_URL.download}`,
+                    params,
+                    responseHandler: async (response) => await response.blob()
+                };
+            }
         })
     })
 });
@@ -47,6 +56,6 @@ export const {
     useLazyFindAllInvestorsByPlotIdQuery,
     useFindAllInvestorsByPlotIdQuery,
     useLazyGetSingleSubDistrictTransactionsQuery,
-
-    endpoints: { findAllTransactions, findAllInvestorsByPlotId, getSingleSubDistrictTransactions }
+    useLazyDownloadTransactionCSVQuery,
+    endpoints: { findAllTransactions, findAllInvestorsByPlotId, getSingleSubDistrictTransactions, downloadTransactionCSV }
 } = transactionApi;

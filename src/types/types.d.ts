@@ -48,6 +48,7 @@ interface IInvestor extends DefaultAttributes {
     agent: string
     status: string
     lastInteractionDate: Date
+    verified: boolean;
     meta: Record<string, any>
 }
 

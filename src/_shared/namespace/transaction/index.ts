@@ -27,6 +27,10 @@ export namespace TransactionNameSpace {
         subDistrict?: SubDistrict | null;
     }
 
+     export interface BalanceType extends AppObject {
+        totalBalance: number;
+    }
+
     export interface ICreateTransaction extends AppObject {
         trxId: string;
         subDistrictId: string;

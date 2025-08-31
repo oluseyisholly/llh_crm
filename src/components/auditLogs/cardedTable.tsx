@@ -2,15 +2,47 @@
 
 import SearchInput from '@llh/components/search-input';
 import { useGetAuditLogs } from '@llh/hooks/auditLogs/api';
+import { useDownloadCSVQuery } from '@llh/hooks/useDownloadCSV';
 import { Card, CardContent, CardDescription, CardHeader } from '@packages/ui';
 import Filter from '../general/fliter';
 import AuditLogsTable from './table';
 // import Pagination from '../general/_component/Pagination';
 import CustomLoader from '../general/_component/Loader';
 import Pagination2 from '../general/_component/pagination2';
+import { CustomButton } from '../general/_component/CustomButton';
+import { useFindAllAuditLogsQuery, useLazyDownloadCSVQuery } from '@llh/services/auditLogs';
+import { Calendar22 } from '@packages/date-picker2';
+import { formatDateForPostgres } from '@llh/utils';
+import { useGetPaginationQuery } from '@llh/hooks/usePagination/pagination2';
+import { DateRange } from 'react-day-picker';
+import { useState } from 'react';
 
 export default function AuditLogsCardedTable() {
-    const { data, currentPage, search, handleSearch, limit, handlePageChange, isLoading } = useGetAuditLogs();
+    const {
+        data,
+        currentPage,
+        search,
+        handleSearch,
+        limit,
+        handlePageChange,
+        isLoading,
+        handleSetFrom_ToDatae,
+        fromDate,
+        toDate
+    } = useGetPaginationQuery(useFindAllAuditLogsQuery);
+
+    const { handledownloadCSV, isLoading: isLoadingExport } = useDownloadCSVQuery(
+        useLazyDownloadCSVQuery,
+        search,
+        fromDate,
+        toDate
+    );
+
+    const handleDateChange = (e: DateRange) => {
+        handleSetFrom_ToDatae(formatDateForPostgres(e.from), formatDateForPostgres(e.to));
+    };
+
+   
 
     return (
         <div>
@@ -25,8 +57,24 @@ export default function AuditLogsCardedTable() {
                                 type="text"
                             />
                         </div>
-                        <div className="flex items-center">
-                            <Filter />
+                        <div className="flex gap-4  items-center">
+                            <CustomButton
+                                disabled={isLoadingExport}
+                                onClick={() => handledownloadCSV()}
+                                variant="outline"
+                            >
+                                Export
+                            </CustomButton>
+
+
+                            <Calendar22
+                                showIcon={true}
+                                className="flex justify-between w-32"
+                                htmlFor=""
+                                placeholder="Date"
+                                onValueChange={(e) => handleDateChange(e as DateRange)}
+                                variant={'range'}
+                            />
                         </div>
                     </CardDescription>
                 </CardHeader>

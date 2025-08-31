@@ -105,8 +105,8 @@ export const InvestorTable = memo(function InvestorTable({
     });
 
     return (
-        <section className={`${className} font-inter`}>
-            <div className="w-full sm:max-w-[997px] border p-6 bg-white  rounded-[8px] shadow-investor">
+        <section className={`${className} w-[80%] font-inter`}>
+            <div className="w-full border p-6 bg-white  rounded-[8px] shadow-investor">
                 <p className="text-2xl leading-[100%] font-[600]">Investors</p>
                 <div className="flex flex-col mt-[20px] gap-4">
                     <section aria-label="Investor table controls">

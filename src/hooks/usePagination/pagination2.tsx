@@ -1,18 +1,21 @@
 'use client';
-import { useFindAllAuditLogsQuery } from '@llh/services/auditLogs';
 import { useState } from 'react';
 
-export const useGetPaginationQuery = (useFindQuery, args = {} ) => {
+export const useGetPaginationQuery = (useFindQuery, args = {}) => {
     const [currentPage, setCurrentPage] = useState(1);
     const [limit, setLimit] = useState(15);
     const [search, setSearch] = useState('');
     const [cursor, setCusor] = useState<any>({ next: '', prev: '' });
+    const [fromDate, setFromDate] = useState<string>();
+    const [toDate, setToDate] = useState<string>();
 
     const { data, isFetching: isLoading } = useFindQuery({
         search,
         limit,
         next: cursor.next,
         prev: cursor.prev,
+        fromDate,
+        toDate,
         ...args
     });
 
@@ -40,6 +43,11 @@ export const useGetPaginationQuery = (useFindQuery, args = {} ) => {
         setLimit(newLimit);
     };
 
+    const handleSetFrom_ToDatae = (from: string, toDate: string) => {
+        setFromDate(from);
+        setToDate(toDate);
+    };
+
     const handleSearch = (newSearch: string) => {
         setSearch(newSearch);
     };
@@ -53,6 +61,9 @@ export const useGetPaginationQuery = (useFindQuery, args = {} ) => {
         handleLimit,
         handleSearch,
         limit,
-        search
+        search,
+        fromDate,
+        toDate,
+        handleSetFrom_ToDatae
     };
 };
