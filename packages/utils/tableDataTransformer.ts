@@ -2,6 +2,8 @@ import { ApiArrayResponse } from '@llh/_shared/namespace';
 import { OfferNameSpace } from '@llh/_shared/namespace/offer';
 import { TransactionNameSpace } from '@llh/_shared/namespace/transaction';
 import { Offer } from '@llh/components/general/_component/types/offers';
+import { ILandCost, IOfferDocumentData } from '@llh/components/general/_component/types/property';
+import { toWords } from 'number-to-words';
 
 export type TransactionRow = {
     id: string;
@@ -28,7 +30,9 @@ export const formatTransactions = (
         status: trx.trxStatus
     }));
 };
+
 export const formatOffers = (apiData: ApiArrayResponse<OfferNameSpace.IOffer[]>): Offer[] => {
+    // console.log('offer: ', apiData?.data?.edges);
     return apiData.data.edges.map((offer) => ({
         id: offer.id,
         district: offer.district,
@@ -44,7 +48,36 @@ export const formatOffers = (apiData: ApiArrayResponse<OfferNameSpace.IOffer[]>)
         plotDetails: offer.plotDetails,
         offerDate: offer.offerDate,
         pricePerSqm: offer.pricePerSqm,
-        paymentTerms: offer.paymentTerms
+        paymentTerms: offer.paymentTerms,
+        discountAdded: offer.discountAdded,
+        totalPurchasedPrice: offer.totalPurchasedPrice,
+        numberOfPlots: offer.numberOfPlots,
+        sqmState: offer.sqmState as string
         // dueDate: offer.dueDate,
     }));
+};
+
+export const formatOfferDocument = (offer: Offer): Partial<IOfferDocumentData> => {
+    // const offer = incomingData.data;
+    return {
+        district: offer.district,
+        landUse: offer.landUse as string,
+        investorName: offer.investorName,
+        // investorEmail: `${offer?.investor?.email}`,
+        density: offer.density as string,
+        landPreference: offer.landPreference as string,
+        plots: offer.plotDetails as ILandCost[], // format as currency
+        totals: {
+            totalSqm: offer.totalSizeSqm as number,
+            landPrice: offer.pricePerSqm as number,
+            discountAmount: offer.discountAdded as number,
+            discountAmountInWords: toWords(offer.discountAdded as number),
+            totalPrice: offer.totalPurchasedPrice as number,
+            perSquareMeter: offer.totalSizeSqm as number,
+            totalPriceInWords: toWords(offer.totalPurchasedPrice as number)
+        },
+        validUntil: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toLocaleDateString('en-GB'),
+        date: new Date().toLocaleDateString('en-GB'),
+        paymentTerms: offer.paymentTerms
+    };
 };

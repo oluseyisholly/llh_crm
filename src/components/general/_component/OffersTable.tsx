@@ -3,12 +3,15 @@ import { OfferNameSpace } from '@llh/_shared/namespace/offer';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { setLastQueryResponse, setOfferResponse } from '@llh/redux/slices/plot';
 import { useAppDispatch } from '@llh/redux/store';
-import { useLazyGetSingleSubdistrictQuery } from '@llh/services';
+import { useLazyGetAllInvestorsOffersQuery, useLazyGetSingleSubdistrictQuery } from '@llh/services';
 import { formatDueDate } from '@packages/utils/dateFormater';
+import { formatOffers } from '@packages/utils/tableDataTransformer';
 import { IconLoader2 } from '@tabler/icons-react';
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { IoRefresh } from 'react-icons/io5';
+import OfferDocumentModal from '../modal/OfferDocumentModal';
 import { ActionButton, Offer, TableColumn } from './types/offers';
 
 interface OffersTableProps {
@@ -32,6 +35,17 @@ export default function OffersTable({
 }: OffersTableProps) {
     const [currentPage, setCurrentPage] = useState(1);
     const [searchQuery, setSearchQuery] = useState('');
+    const [allOffers, setAllOffers] = useState<Offer[]>([]);
+    const [showModal, setShowModal] = useState(false);
+
+    // When offers change and we're not loading, update the state
+    useEffect(() => {
+        if (!isLoading && offers) {
+            setAllOffers(offers);
+        }
+    }, [isLoading, offers]);
+
+    const [getInvestorsOffer, {}] = useLazyGetAllInvestorsOffersQuery();
 
     const dispatch = useAppDispatch();
 
@@ -39,7 +53,7 @@ export default function OffersTable({
     const tabs: { key: OfferNameSpace.OfferStatus; label: string }[] = [
         { key: 'request', label: 'Requests' },
         { key: 'approval', label: 'Approval' },
-        { key: 'sent', label: 'Sent' },
+        { key: 'approved', label: 'Sent' },
         { key: 'accepted', label: 'Accepted' }
     ];
 
@@ -65,7 +79,7 @@ export default function OffersTable({
                 return notAcceptedColumn;
             case 'approval':
                 return notAcceptedColumn;
-            case 'sent':
+            case 'approved':
                 return notAcceptedColumn;
             case 'accepted':
                 return [
@@ -101,11 +115,11 @@ export default function OffersTable({
                 console.log('app: ', offer);
                 router.push(`/plots/create-offer/step-1?approval=1`);
                 break;
-            case 'sent':
+            case 'approved':
                 console.log('View pending offer:', offer);
                 break;
             case 'accepted':
-                console.log('Preview letter for:', offer);
+                setShowModal(true);
                 break;
             default:
                 break;
@@ -131,7 +145,7 @@ export default function OffersTable({
                         onClick: (offer) => handleButtonAction(offer, 'approval')
                     }
                 ];
-            case 'sent':
+            case 'approved':
                 return [
                     {
                         label: 'Pending',
@@ -144,7 +158,7 @@ export default function OffersTable({
                     {
                         label: 'Preview Letter',
                         variant: 'primary',
-                        onClick: (offer) => console.log('Preview letter for:', offer)
+                        onClick: (offer) => handleButtonAction(offer, 'accepted')
                     }
                 ];
             default:
@@ -171,7 +185,14 @@ export default function OffersTable({
     };
 
     // Filter offers by active tab
-    const filteredOffers = offers.filter((offer) => offer.status === activeTab);
+    const filteredOffers = allOffers.filter((offer) => {
+        if (activeTab === 'accepted') {
+            // console.log('sqmState: ', offer.sqmState);
+            return offer.status === activeTab && offer.sqmState === 'reserved';
+        }
+
+        return offer.status === activeTab;
+    });
 
     // Apply search filter
     const searchFilteredOffers = filteredOffers.filter(
@@ -186,7 +207,7 @@ export default function OffersTable({
     const totalPages = Math.ceil(searchFilteredOffers.length / itemsPerPage);
     const startIndex = (currentPage - 1) * itemsPerPage;
     const paginatedOffers = searchFilteredOffers.slice(startIndex, startIndex + itemsPerPage);
-    console.log({ offers });
+    // console.log({ offers });
     // Format due date
     const formatDue = (offer: Offer) => {
         if (!offer.dueDate) return '';
@@ -207,7 +228,7 @@ export default function OffersTable({
             case 'preference':
                 return offer.landPreference || '';
             case 'plots':
-                return offer?.plots;
+                return offer?.numberOfPlots;
             case 'squareMetre':
                 return Number(offer.totalSizeSqm).toLocaleString();
             case 'due':
@@ -242,11 +263,22 @@ export default function OffersTable({
         setCurrentPage(page);
     };
 
+    const refresh = async () => {
+        const data = await getInvestorsOffer({}).unwrap();
+
+        const offer = formatOffers(data) as Offer[];
+        // console.log({ offer });
+        setAllOffers(offer);
+    };
+
     return (
         <div className="bg-white">
             {/* Header */}
             <div className="flex justify-between items-center mb-6">
-                <h1 className="text-2xl font-bold text-gray-900">Offers</h1>
+                <div className="flex gap-2.5 items-center">
+                    <h1 className="text-2xl font-bold text-gray-900">Offers</h1>
+                    <IoRefresh className="w-10 h-4 cursor-pointer" onClick={refresh} />
+                </div>
 
                 {/* Search */}
                 <div className="relative">
@@ -389,6 +421,8 @@ export default function OffersTable({
                     </button>
                 </div>
             </div>
+
+            {showModal && <OfferDocumentModal preview={true} isOpen={showModal} onClose={() => setShowModal(false)} />}
         </div>
     );
 }

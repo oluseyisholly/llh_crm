@@ -1,10 +1,10 @@
 import { api } from '@llh/_shared/api/app.api';
 import { ADMIN_URLS } from '@llh/_shared/constant';
 import { ApiArrayResponse, ApiSingleResponse, plotQueryArgs, QueryArgs } from '@llh/_shared/namespace';
-import { FetchArgs } from '@reduxjs/toolkit/query';
-import { plotTag } from '../tags';
 import { TransactionNameSpace } from '@llh/_shared/namespace/transaction';
 import { downloadResponseHandler } from '@llh/utils';
+import { FetchArgs } from '@reduxjs/toolkit/query';
+import { plotTag } from '../tags';
 
 const TRANSACTION_URL = ADMIN_URLS.TRANSACTION;
 
@@ -58,5 +58,10 @@ export const {
     useFindAllInvestorsByPlotIdQuery,
     useLazyGetSingleSubDistrictTransactionsQuery,
     useLazyDownloadTransactionCSVQuery,
-    endpoints: { findAllTransactions, findAllInvestorsByPlotId, getSingleSubDistrictTransactions, downloadTransactionCSV }
+    endpoints: {
+        findAllTransactions,
+        findAllInvestorsByPlotId,
+        getSingleSubDistrictTransactions,
+        downloadTransactionCSV
+    }
 } = transactionApi;
