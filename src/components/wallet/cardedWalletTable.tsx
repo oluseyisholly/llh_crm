@@ -41,7 +41,7 @@ export default function TransactionsCardedTable() {
     );
 
     const handleDateChange = (e: DateRange) => {
-        handleSetFrom_ToDatae(formatDateForPostgres(e.from), formatDateForPostgres(e.to));
+        handleSetFrom_ToDatae(e.from as Date, e.to as Date);
     };
 
     const handleSelectOptions = (item: string) => {

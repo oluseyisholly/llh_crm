@@ -10,7 +10,6 @@ import Pagination2 from '../general/_component/pagination2';
 import { CustomButton } from '../general/_component/CustomButton';
 import { useFindAllAuditLogsQuery, useLazyDownloadCSVQuery } from '@llh/services/auditLogs';
 import { Calendar22 } from '@packages/date-picker2';
-import { formatDateForPostgres } from '@llh/utils';
 import { useGetPaginationQuery } from '@llh/hooks/usePagination/pagination2';
 import { DateRange } from 'react-day-picker';
 
@@ -36,10 +35,8 @@ export default function AuditLogsCardedTable() {
     );
 
     const handleDateChange = (e: DateRange) => {
-        handleSetFrom_ToDatae(formatDateForPostgres(e.from), formatDateForPostgres(e.to));
+        handleSetFrom_ToDatae(e.from as Date, e.to as Date);
     };
-
-   
 
     return (
         <div>
@@ -63,7 +60,6 @@ export default function AuditLogsCardedTable() {
                                 Export
                             </CustomButton>
 
-
                             <Calendar22
                                 showIcon={true}
                                 className="flex justify-between w-32"
@@ -76,7 +72,7 @@ export default function AuditLogsCardedTable() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    {isLoading ? <CustomLoader /> : <AuditLogsTable data={data?.edges}/> }
+                    {isLoading ? <CustomLoader /> : <AuditLogsTable data={data?.edges} />}
                     <Pagination2
                         currentPage={currentPage}
                         limit={limit}

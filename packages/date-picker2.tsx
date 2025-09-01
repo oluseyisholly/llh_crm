@@ -38,17 +38,18 @@ export function Calendar22({
               }
             : undefined
     );
-    const [clickCount, setClickCount] = React.useState(0); // ✅ track clicks for range
 
     const date = value !== undefined ? value : internalDate;
     const isOpen = externalOpen !== undefined ? externalOpen : internalOpen;
 
+    console.log(internalDate);
+    console.log(date);
+
     const handleOpenChange = (open: boolean) => {
-        if (!open) {
-            setClickCount(0); // ✅ reset counter when closing calendar
-        }
         if (externalOnOpenChange) externalOnOpenChange(open);
-        else setInternalOpen(open);
+        else {
+            setInternalOpen(open);
+        }
     };
 
     const handleSelect = (selected: Date | DateRange | undefined) => {
@@ -60,18 +61,13 @@ export function Calendar22({
             onValueChange?.(selected);
             handleOpenChange(false); // ✅ close immediately for single
         }
-
-        if (variant === 'range') {
-            setClickCount((prev) => prev + 1);
-
-            // ✅ only close after 2 clicks (from & to)
-            if (clickCount + 1 >= 2) {
-                handleOpenChange(false);
-                setClickCount(0); // reset for next open
-                onValueChange?.(selected);
-            }
-        }
     };
+
+    React.useEffect(() => {
+        if (!internalOpen && variant === 'range') {
+            onValueChange?.(internalDate);
+        }
+    }, [internalOpen]);
 
     return (
         <div className="flex flex-col">
