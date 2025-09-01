@@ -30,7 +30,7 @@ const LLHSelect = React.forwardRef<HTMLSelectElement, SelectProps>(
         };
 
         return (
-            <div className="relative w-full">
+            <div className="relative">
                 <select
                     ref={ref}
                     className={cn(

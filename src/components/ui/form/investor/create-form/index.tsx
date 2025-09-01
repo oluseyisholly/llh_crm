@@ -33,7 +33,7 @@ const CreateInvestorForm = ({ type, investor, image }: CreateInvestorFormProps) 
         }
     });
 
-    const { countryOptions, stateOptions, setSelectedCountry } = useCountryStateSelectors({
+    const { countryOptions, stateOptions, setSelectedCountry, phoneCodes } = useCountryStateSelectors({
         defaultCountry: investor?.country,
         defaultState: investor?.city
     });
@@ -56,6 +56,7 @@ const CreateInvestorForm = ({ type, investor, image }: CreateInvestorFormProps) 
         const lastName = formData.get('lastName') as string;
         const email = formData.get('email') as string;
         const phoneNumber = formData.get('phoneNumber') as string;
+        const countryCode = formData.get('countryCode') as string;
 
         const companyName = formData.get('companyName') as string;
         const rcNumber = formData.get('rcNumber') as string;
@@ -72,6 +73,7 @@ const CreateInvestorForm = ({ type, investor, image }: CreateInvestorFormProps) 
             city,
             profileImage: image,
             password: '123456789',
+            countryCode,
             ...(companyName &&
                 type === 'corporate' && {
                     company: {
@@ -114,13 +116,16 @@ const CreateInvestorForm = ({ type, investor, image }: CreateInvestorFormProps) 
                 options={stateOptions.map((state) => ({ label: state.label, value: state.label }))}
             />
 
-            <Input
-                label="Phone Number"
-                placeholder="Phone Number"
-                name="phoneNumber"
-                type="text"
-                className="space-y-2 w-full"
-            />
+            <div className="flex gap-1 w-full">
+                <LLHSelect label="Code" name="countryCode" options={phoneCodes.map((code) => ({ label: code, value: code }))} />
+                <Input
+                    label="Phone Number"
+                    placeholder="Phone Number"
+                    name="phoneNumber"
+                    type="text"
+                    className="space-y-2 w-[95%]"
+                />
+            </div>
 
             <Button
                 type="submit"
