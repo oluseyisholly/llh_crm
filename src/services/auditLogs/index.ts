@@ -3,6 +3,7 @@ import { ADMIN_URLS } from '@llh/_shared/constant';
 import { ApiSingleResponse, QueryArgs } from '@llh/_shared/namespace';
 import { FetchArgs } from '@reduxjs/toolkit/query';
 import { investorTag } from '../tags';
+import { downloadResponseHandler } from '@llh/utils';
 
 const { AUDITLOGS } = ADMIN_URLS;
 
@@ -21,7 +22,7 @@ export const auditLogsApi = api.injectEndpoints({
                 return {
                     url: `${AUDITLOGS.download}`,
                     params,
-                    responseHandler: async (response) => await response.blob()
+                    responseHandler: downloadResponseHandler
                 };
             }
         })

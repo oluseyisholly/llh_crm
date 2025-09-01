@@ -1,5 +1,7 @@
 'use client';
+import { toast } from 'sonner';
 import { downloadCSV } from '../utils';
+import { QueryActionCreatorResult } from '@reduxjs/toolkit/query';
 
 export const useDownloadCSVQuery = (useFindQueryLazy, search, fromDate, toDate, args = {}) => {
     // const { data, isFetching: isLoading } = useFindQueryLazy({
@@ -17,10 +19,13 @@ export const useDownloadCSVQuery = (useFindQueryLazy, search, fromDate, toDate, 
                 ...args
             });
 
-            console.log(response);
+            if (!response?.isSuccess) {
+                throw new Error('No Data');
+            }
 
-            downloadCSV(response?.data);
-        } catch (err) {
+            downloadCSV(response);
+        } catch (err: any) {
+            toast.error(err?.message || 'Error downloading CSV');
             console.error('Error downloading CSV:', err);
         }
     }

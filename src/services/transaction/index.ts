@@ -4,6 +4,7 @@ import { ApiArrayResponse, ApiSingleResponse, plotQueryArgs, QueryArgs } from '@
 import { FetchArgs } from '@reduxjs/toolkit/query';
 import { plotTag } from '../tags';
 import { TransactionNameSpace } from '@llh/_shared/namespace/transaction';
+import { downloadResponseHandler } from '@llh/utils';
 
 const TRANSACTION_URL = ADMIN_URLS.TRANSACTION;
 
@@ -43,7 +44,7 @@ export const transactionApi = api.injectEndpoints({
                 return {
                     url: `${TRANSACTION_URL.download}`,
                     params,
-                    responseHandler: async (response) => await response.blob()
+                    responseHandler: downloadResponseHandler
                 };
             }
         })
