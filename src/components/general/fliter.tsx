@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 
 interface FilterProps {
-    filterOptions: string[];
+    filterOptions?: string[];
     handleSelectOptions: (item: string) => void;
     selectedOption: string;
 }
