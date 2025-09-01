@@ -19,7 +19,7 @@ const Page = () => {
 
     const investors = findAllInvestorsResponse?.data.edges?.map((investor: InvestorNameSpace.Investor) => ({
         investorName: `${investor.firstName} ${investor.lastName}`,
-        phone: investor.phoneNumber,
+        phone: `${investor.meta?.countryCode || ""}${investor.phoneNumber}`,
         date: investor.createdAt,
         accountNumber: investor?.meta?.accountNumber,
         agentName: investor?.meta?.agentName,
@@ -37,7 +37,7 @@ const Page = () => {
 
     const investorsStat: statProp[] = [
         { id: '1', title: 'Total Investors', total: getInvestorCount?.data?.total || 0 },
-        { id: '2', title: 'Default Investors', total: 0 },
+        { id: '2', title: 'Default Investors', total: getInvestorCount?.data?.default || 0 },
         { id: '3', title: 'Active Investors', total: getInvestorCount?.data?.active || 0},
         { id: '4', title: 'Inactive Investors', total: getInvestorCount?.data?.inactive || 0}
     ];

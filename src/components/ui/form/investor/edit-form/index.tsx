@@ -27,7 +27,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
 
     const mutation = useMutation(updateInvestor, {
         onSuccess: () => {
-            queryClient.invalidateQueries("investor")
+            queryClient.invalidateQueries('investor');
             router.back();
         },
         onError: (e: Error) => {
@@ -35,7 +35,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
         }
     });
 
-    const { countryOptions, stateOptions, setSelectedCountry } = useCountryStateSelectors({
+    const { countryOptions, stateOptions, setSelectedCountry, phoneCodes } = useCountryStateSelectors({
         defaultCountry: investor?.country,
         defaultState: investor?.city
     });
@@ -57,6 +57,12 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
         const lastName = formData.get('lastName') as string;
         const email = formData.get('email') as string;
         const phoneNumber = formData.get('phoneNumber') as string;
+        const countryCode = formData.get('countryCode') as string;
+
+        if (phoneNumber.startsWith('+')) {
+            toast.error('Phone Number cannot start with +');
+            return;
+        }
 
         const companyName = formData.get('companyName') as string;
         const rcNumber = formData.get('rcNumber') as string;
@@ -70,6 +76,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
             lastName,
             email,
             phoneNumber,
+            countryCode,
             ...(country && { country }),
             ...(city && { city }),
             ...(image && { profileImage: image }),
@@ -158,14 +165,22 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
                 options={stateOptions.map((state) => ({ label: state.label, value: state.label }))}
             />
 
-            <Input
-                name="phoneNumber"
-                label="Phone Number"
-                type="text"
-                className="space-y-2 w-full"
-                placeholder="Phone Number"
-                defaultValue={data?.phoneNumber}
-            />
+            <div className="flex gap-1 w-full">
+                <LLHSelect
+                    label="Code"
+                    defaultValue={data?.meta?.countryCode}
+                    name="countryCode"
+                    options={phoneCodes.map((code) => ({ label: code, value: code }))}
+                />
+                <Input
+                    label="Phone Number"
+                    placeholder="Phone Number"
+                    name="phoneNumber"
+                    type="text"
+                    className="space-y-2 w-[95%]"
+                    defaultValue={data?.phoneNumber}
+                />
+            </div>
 
             <Button
                 type="submit"

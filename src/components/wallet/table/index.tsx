@@ -1,6 +1,5 @@
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@packages/table';
-import { Badge } from '@packages/ui';
-import { formatDate, formatDateTime } from '@packages/utils/dateFormater';
+import {  formatDateTime } from '@packages/utils/dateFormater';
 import { TransactionTableProps } from './types';
 import { formartToNaira } from '@llh/utils';
 import { useRouter } from 'next/navigation';
@@ -10,7 +9,7 @@ import { setTransactionDetails } from '@llh/redux/slices/transaction';
 import { TransactionNameSpace } from '@llh/_shared/namespace/transaction';
 import { NoTableData } from '@llh/components/general/noDataTablestate';
 
-export default function transactionLogsTable({ data }: TransactionTableProps) {
+export default function TransactionLogsTable({ data }: TransactionTableProps) {
     const router = useRouter();
     const dispatch = useAppDispatch();
 

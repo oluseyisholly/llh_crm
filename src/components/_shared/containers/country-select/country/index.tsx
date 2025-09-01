@@ -26,6 +26,13 @@ export const useCountryStateSelectors = ({
     const [selectedState, setSelectedState] = useState<StateOption | null>(null);
     const [selectedCity, setSelectedCity] = useState<CityOption | null>(null);
 
+    const [phoneCodes, setPhoneCodes] = useState<string[]>([]);
+
+    useEffect(() => {
+        const codes = countryData.map((country) => country.phonecode);
+        setPhoneCodes(codes);
+    }, [countryData]);
+
     useEffect(() => {
         const formattedCountries = countryData.map((country) => ({
             label: country.name,
@@ -105,6 +112,7 @@ export const useCountryStateSelectors = ({
         setSelectedState,
         setSelectedCity,
         handleCountryChange,
-        handleStateChange
+        handleStateChange,
+        phoneCodes
     };
 };
