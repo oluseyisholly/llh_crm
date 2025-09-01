@@ -6,7 +6,7 @@ import { Filters, statProp } from '@llh/components/general/_component/types/prop
 import InventoryView from '@llh/components/general/_component/views/InventoryView';
 import OffersView from '@llh/components/general/_component/views/OffersView';
 import PropertiesView from '@llh/components/general/_component/views/PropertiesView';
-import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { useAppSelector } from '@llh/redux/store';
 import { useGetTotalsQuery } from '@llh/services/plot';
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/card';
 import { IconLoader2 } from '@tabler/icons-react';
@@ -85,11 +85,11 @@ export default function PropertyManagementPage() {
             <div className="py-5 ps-10">
                 <p className="text-3xl font-semibold">Plots</p>
             </div>
-            <section className="grid mt-4  grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <section className="grid mt-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 h-[144px]">
                 {plotStat.map((stat) => {
                     return (
-                        <div key={stat.id} className="rounded-xl border-gray-100">
-                            <Card className="rounded-xl  dark:border-white/5 bg-card text-card-foreground border-1 border-[#EDEFF3] transition-all duration-300 ease-in-out transform-gpu hover:scale-95">
+                        <div key={stat.id} className="rounded-xl border-gray-100 ">
+                            <Card className="rounded-xl h-[144px]  dark:border-white/5 bg-card text-card-foreground border-1 border-[#EDEFF3] transition-all duration-300 ease-in-out transform-gpu hover:scale-95">
                                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                                     <CardTitle className="text-base">{stat.title}</CardTitle>
                                 </CardHeader>

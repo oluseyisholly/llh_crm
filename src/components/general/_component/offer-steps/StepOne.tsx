@@ -15,6 +15,7 @@ import { Calendar22 } from '@packages/date-picker2';
 import { Input } from '@packages/input';
 import { Textarea } from '@packages/textarea';
 import { ChevronDown } from 'lucide-react';
+import { toast } from 'sonner';
 
 export type ModifiedPropertyOption = Omit<PropertyOption, 'sizeSqm'> & {
     landPreference: string[];
@@ -31,7 +32,7 @@ export default function StepOne() {
     const modifiedPropertyOption: ModifiedPropertyOption = {
         phase: ['Phase 1', 'Phase 2', 'Phase 3'],
         district: ['Community Hub', 'Lagoon Views', 'Ikoyi Central', 'Towns Greens', 'Crystal Core', 'Marina Creek'],
-        landUse: ['Office', 'Restaurant'],
+        landUse: ['Office', 'Restaurant', 'Retail'],
         density: ['High', 'Low', 'Medium'],
         landPreference: ['Standard', 'Exclusive', 'Lagoon View']
     };
@@ -71,9 +72,12 @@ export default function StepOne() {
         setOpenCalendarIndex(null);
     };
 
+    console.log('ffer', offerData);
+
     const handleSubmit = () => {
         // console.log({ formValue });
         dispatch(updateLastResponse(formValue as any));
+        toast.success('Your offer details have been saved!');
         router.push(`/plots/create-offer/step-2`);
     };
 
@@ -172,6 +176,13 @@ export default function StepOne() {
                                     ? 'completionDate'
                                     : 'constructionStartDate';
 
+                            // Convert the string date to Date object properly
+                            const dateValue = formValue[field] ? new Date(formValue[field] as string) : undefined;
+
+                            // Ensure it's a valid date
+                            const isValidDate = dateValue instanceof Date && !isNaN(dateValue.getTime());
+                            const displayValue = isValidDate ? dateValue : undefined;
+
                             return (
                                 <div
                                     key={i}
@@ -187,22 +198,29 @@ export default function StepOne() {
                                     />
                                     <Calendar22
                                         showIcon={false}
-                                        onValueChange={(selectedDate) => handleDates(selectedDate, field)}
-                                        value={formValue[field] ? new Date(formValue[field] as string) : undefined}
+                                        onValueChange={(selectedDate) => handleDates(selectedDate as Date, field)}
+                                        value={displayValue}
                                         htmlFor=""
                                         placeholder=""
-                                        className="py-[22px] justify-start border-none shadow-none hover:!bg-transparent"
+                                        className="py-[22px] text-black justify-start border-none shadow-none hover:!bg-transparent"
                                         open={openCalendarIndex === i}
                                         onOpenChange={(open) => {
                                             if (!open) setOpenCalendarIndex(null);
                                         }}
                                     />
 
+                                    {/* Display the selected date as text if value exists */}
+                                    {displayValue && (
+                                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-black pointer-events-none">
+                                            {displayValue.toLocaleDateString()}
+                                        </span>
+                                    )}
+
                                     <label
                                         className={`absolute left-4 transition-all duration-200 pointer-events-none ${
                                             formValue[field]
-                                                ? 'top-0 text-xs text-gray-400'
-                                                : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
+                                                ? 'top-1 text-xs text-gray-400'
+                                                : 'top-1/2 -translate-y-1/2 text-gray-400'
                                         }`}
                                     >
                                         {property}

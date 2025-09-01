@@ -39,6 +39,7 @@ export interface SubDistrictViewProps {
     properties?: PlotNameSpace.ISubDistrict[];
     itemsPerPage?: number;
     slug: string;
+    isLoading: boolean;
 }
 
 export interface ILandCost {

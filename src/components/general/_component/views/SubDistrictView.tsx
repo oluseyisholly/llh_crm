@@ -1,15 +1,24 @@
 'use client';
 
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import BackButton from '../../backbutton';
 import FilterDropdown from '../FilterDropdown';
 import SubDistrictCard from '../cards/subDistrictCard';
 import { Filters, SubDistrictViewProps } from '../types/property';
 
-export default function SubDistrictView({ properties, slug }: SubDistrictViewProps) {
-    console.log({ slug });
-    console.log({ properties });
+export default function SubDistrictView({ properties, isLoading, slug }: SubDistrictViewProps) {
+    // console.log({ slug });
+    // console.log({ properties });
+    const [subdistrict, setSubDistrict] = useState<PlotNameSpace.ISubDistrict[]>([]);
+    // Fixed useEffect
+    useEffect(() => {
+        if (isLoading) {
+            setSubDistrict([]);
+        } else if (properties) {
+            setSubDistrict(properties as PlotNameSpace.ISubDistrict[]);
+        }
+    }, [isLoading, properties]); // Added data to dependencies
 
     const [filters, setFilters] = useState<Filters>({
         phase: '',
@@ -21,7 +30,7 @@ export default function SubDistrictView({ properties, slug }: SubDistrictViewPro
     const [currentPage, setCurrentPage] = useState(1);
 
     const getFilteredProperties = () => {
-        let filtered = properties?.filter((p) => p.district === slug) as PlotNameSpace.ISubDistrict[];
+        let filtered = subdistrict?.filter((p) => p.district === slug) as PlotNameSpace.ISubDistrict[];
 
         // Only apply filter if value is not empty and not 'All'
         if (filters.landUse && filters.landUse !== 'All') {
@@ -44,7 +53,7 @@ export default function SubDistrictView({ properties, slug }: SubDistrictViewPro
     };
 
     const filteredProperties = getFilteredProperties();
-    console.log({ filteredProperties });
+    // console.log({ filteredProperties });
     const startIndex = (currentPage - 1) * itemsPerPage;
     const paginatedProperties = filteredProperties.slice(startIndex, startIndex + itemsPerPage);
 
@@ -88,9 +97,13 @@ export default function SubDistrictView({ properties, slug }: SubDistrictViewPro
 
             {/* Properties Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {paginatedProperties.map((property) => (
-                    <SubDistrictCard key={property.id} slug={slug} property={property} />
-                ))}
+                {isLoading // Show multiple loading skeletons instead of just one spinner
+                    ? Array.from({ length: 4 }).map((_, index) => (
+                          <div key={index} className="animate-pulse bg-gray-200 h-64 rounded-lg"></div>
+                      ))
+                    : paginatedProperties.map((property) => (
+                          <SubDistrictCard key={property.id} slug={slug} property={property} />
+                      ))}
             </div>
         </div>
     );

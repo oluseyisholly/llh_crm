@@ -6,6 +6,7 @@ import { Input } from '@packages/input';
 import { ChevronDown, Plus, Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { toast } from 'sonner';
 import BackButton from '../../backbutton';
 
 export default function OfferStepTwo({ approval }: { approval: string | undefined }) {
@@ -114,6 +115,7 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
                 numberOfPlots
             })
         );
+        toast.success('Your offer details have been saved!');
         const url = approval ? `/plots/create-offer/step-2?approval=1` : `/plots/create-offer/step-3`;
         router.push(url);
     };

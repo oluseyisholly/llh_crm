@@ -9,13 +9,14 @@ import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { useSendOrApproveOfferMutation } from '@llh/services';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
 import { Input } from '@packages/ui';
-import { toast } from '@packages/use-toast';
+import { IconLoader2 } from '@tabler/icons-react';
 import { Trash2 } from 'lucide-react';
 import Form from 'next/form';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { IoIosAdd } from 'react-icons/io';
+import { toast } from 'sonner';
 import OfferDocumentModal from '../../modal/OfferDocumentModal';
 import { Offer } from '../types/offers';
 
@@ -23,7 +24,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
     const offerData = useAppSelector((state) => state.plot.offerResponse) as Offer;
     // const [documentOffer, setDocumentOffer] = useState<typeof formatOfferDocument | null>(null)
     const router = useRouter();
-    const [sendOrApproveOffer] = useSendOrApproveOfferMutation();
+    const [sendOrApproveOffer, { isLoading }] = useSendOrApproveOfferMutation();
     // console.log({ offerData });
     const subDistrictData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
     const dispatch = useAppDispatch();
@@ -42,8 +43,25 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
     });
 
     const handleInputChange = (id: number, field: keyof IPaymentTerms, value: string) => {
-        setFormValues((prevValues) => prevValues.map((term) => (term.id === id ? { ...term, [field]: value } : term)));
+        if (field === 'percentage') {
+            // Clean the value by removing non-numeric characters
+            const cleanValue = value.replace(/[^\d]/g, '');
+
+            // Only update if it's a valid number or empty string
+            if (cleanValue === '' || !isNaN(Number(cleanValue))) {
+                setFormValues((prevValues) =>
+                    prevValues.map((term) => (term.id === id ? { ...term, percentage: cleanValue } : term))
+                );
+            }
+        } else {
+            // For non-percentage fields
+            setFormValues((prevValues) =>
+                prevValues.map((term) => (term.id === id ? { ...term, [field]: value } : term))
+            );
+        }
     };
+
+    // Usage in your component:
 
     const handleAddTerm = () => {
         setFormValues([
@@ -150,19 +168,15 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
             if (data.status) {
                 dispatch(clearOfferResponse());
                 dispatch(clearLastQueryResponse());
-                toast({
-                    variant: 'default',
-                    title: 'successfully sent for approval',
-                    description: 'testing description'
-                });
+                toast.success('Offer details updated successfully');
                 router.push('/plots');
             }
+            // dispatch(clearOfferResponse());
+            // dispatch(clearLastQueryResponse());
+            // toast.success('Offer details updated successfully');
+            // router.push('/plots');
         } catch (error) {
-            toast({
-                variant: 'destructive',
-                title: 'testing Title',
-                description: 'testing description'
-            });
+            toast.error('Failed setting up offer details');
         }
     };
 
@@ -279,7 +293,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                     type="button"
                     className="w-35 text-white bg-Green_primary text-[16px] py-[10] mt-40 rounded-[8px] flex justify-center cursor-pointer hover:opacity-80"
                 >
-                    Continue
+                    {isLoading ? <IconLoader2 className="mr-2 h-10 w-10 animate-spin" /> : 'continue'}
                 </button>
             </div>
             {showModal && (

@@ -2,6 +2,7 @@ import { useAppSelector } from '@llh/redux/store';
 import { formatOfferDocument } from '@packages/utils/tableDataTransformer';
 import { Edit, Play, Send, X } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
+import { toast } from 'sonner';
 import { Offer } from '../_component/types/offers';
 import { IOfferDocumentData } from '../_component/types/property';
 
@@ -132,8 +133,8 @@ export default function OfferDocumentModal({ preview, isOpen, onClose, onEdit, o
             if (onSend) onSend(offerData);
 
             //send email to the investor telling him to go check out the form on their dashboard
-
-            alert('Offer document has been sent successfully!');
+            toast.success('Offer document has been sent successfully!');
+            // alert('Offer document ?has been sent successfully!');
             onClose();
         }, 2000);
     };
@@ -391,7 +392,7 @@ export default function OfferDocumentModal({ preview, isOpen, onClose, onEdit, o
                         Preview
                     </button>
                     {!preview && (
-                        <div>
+                        <div className="flex items-center justify-center gap-4 p-4 border-t bg-gray-50">
                             <button
                                 onClick={onEdit}
                                 className="flex items-center gap-2 px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors"
