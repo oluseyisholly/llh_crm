@@ -13,6 +13,23 @@ export namespace TransactionNameSpace {
         type: string | null;
         agentName: string;
     }
+    export interface TransactionTypes extends AppObject {
+        trxId: string;
+        investorId: string;
+        subDistrictId: string;
+        amount: number;
+        trxStatus: string;
+        paymentStatus: string;
+        paymentMethod: string;
+        hasFullyPaid: boolean;
+        meta: null;
+        investor?: Investor | null;
+        subDistrict?: SubDistrict | null;
+    }
+
+     export interface BalanceType extends AppObject {
+        totalBalance: number;
+    }
 
     export interface ICreateTransaction extends AppObject {
         trxId: string;
@@ -50,4 +67,14 @@ export namespace TransactionNameSpace {
             district: string; //new
         };
     }
+}
+
+interface SubDistrict {
+    district: string;
+}
+
+interface Investor {
+    id: string;
+    firstName: string;
+    lastName: string;
 }

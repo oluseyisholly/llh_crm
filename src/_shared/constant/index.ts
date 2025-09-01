@@ -27,10 +27,15 @@ export const ADMIN_URLS = {
         offer: '/offers'
     },
     TRANSACTION: {
-        index: 'transactions'
+        index: 'transactions',
+        download: 'transactions/download'
     },
     AUDITLOGS: {
-        index: 'audit-trails'
+        index: 'audit-trails',
+        download: 'audit-trails/download'
+    },
+    WALLET: {
+        index: 'wallets/application-balance'
     }
 };
 

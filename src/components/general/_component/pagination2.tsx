@@ -57,7 +57,7 @@ export default function Pagination2({
                     <ChevronLeft size={16} />
                 </button>
 
-                {pages.map((page) => (
+                {/* {pages.map((page) => (
                     <button
                         key={page}
                         // onClick={() => handleSelectPage(page)}
@@ -67,7 +67,7 @@ export default function Pagination2({
                     >
                         {page}
                     </button>
-                ))}
+                ))} */}
 
                 {/* <select
                     value={currentPage}

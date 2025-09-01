@@ -188,13 +188,7 @@ export default function StepOne() {
                                     <Calendar22
                                         showIcon={false}
                                         onValueChange={(selectedDate) => handleDates(selectedDate, field)}
-                                        value={
-                                            formValue[field]
-                                                ? new Date(formValue[field] as string)
-                                                : // : currentPlotData[field]
-                                                  // ? new Date(currentPlotData[field] as string)
-                                                  undefined
-                                        }
+                                        value={formValue[field] ? new Date(formValue[field] as string) : undefined}
                                         htmlFor=""
                                         placeholder=""
                                         className="py-[22px] justify-start border-none shadow-none hover:!bg-transparent"

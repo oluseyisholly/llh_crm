@@ -1,6 +1,4 @@
 // slices/plotForm.ts
-import { ApiSingleResponse } from '@llh/_shared/namespace';
-import { OfferNameSpace } from '@llh/_shared/namespace/offer';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { Offer } from '@llh/components/general/_component/types/offers';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
