@@ -58,6 +58,11 @@ const CreateInvestorForm = ({ type, investor, image }: CreateInvestorFormProps) 
         const phoneNumber = formData.get('phoneNumber') as string;
         const countryCode = formData.get('countryCode') as string;
 
+        if (phoneNumber.startsWith('+')) {
+            toast.error("Phone Number cannot start with +")
+            return;
+        }
+
         const companyName = formData.get('companyName') as string;
         const rcNumber = formData.get('rcNumber') as string;
         const country = formData.get('country') as string;
