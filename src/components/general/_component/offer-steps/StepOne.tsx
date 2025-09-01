@@ -14,6 +14,7 @@ import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { Calendar22 } from '@packages/date-picker2';
 import { Input } from '@packages/input';
 import { Textarea } from '@packages/textarea';
+import { ChevronDown } from 'lucide-react';
 
 export type ModifiedPropertyOption = Omit<PropertyOption, 'sizeSqm'> & {
     landPreference: string[];
@@ -32,7 +33,7 @@ export default function StepOne() {
         district: ['Community Hub', 'Lagoon Views', 'Ikoyi Central', 'Towns Greens', 'Crystal Core', 'Marina Creek'],
         landUse: ['Office', 'Restaurant'],
         density: ['High', 'Low', 'Medium'],
-        landPreference: ['Standard', 'Exclusive']
+        landPreference: ['Standard', 'Exclusive', 'Lagoon View']
     };
     // console.log({ offerData });
 
@@ -85,57 +86,80 @@ export default function StepOne() {
 
                 <Form
                     action={(data: FormData) => {
-                        console.log(data.get('qualities'));
+                        // console.log(data.get('qualities'));
                     }}
                     className="grid gap-5 *:w-full *:max-w-[300px] mt-5 grid-col-1 sm:grid-cols-2"
                 >
                     {/* Select fields */}
                     <div className="flex flex-col w-full gap-5">
                         {Object.keys(modifiedPropertyOption).map((prop, i) => (
-                            <Select
-                                key={i}
-                                value={formValue[prop]}
-                                onValueChange={(value) => setFormValue({ ...formValue, [prop]: value })}
-                            >
-                                <SelectTrigger className="w-full py-[23px]">
-                                    <SelectValue
-                                        placeholder={
-                                            prop === 'phase'
-                                                ? 'Phase'
-                                                : prop === 'district'
-                                                ? 'District'
-                                                : prop === 'landUse'
-                                                ? 'Land Use'
-                                                : prop === 'density'
-                                                ? 'Density'
-                                                : 'Land Preference'
-                                        }
-                                        className="placeholder:!text-[#979da6]"
-                                    />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {modifiedPropertyOption[prop].map((value: string, index: number) => (
-                                        <Fragment key={index}>
-                                            <SelectItem value={value}>{value}</SelectItem>
-                                        </Fragment>
-                                    ))}
-                                </SelectContent>
-                            </Select>
+                            <div className="relative" key={i}>
+                                <Select
+                                    key={i}
+                                    value={formValue[prop]}
+                                    onValueChange={(value) => setFormValue({ ...formValue, [prop]: value })}
+                                >
+                                    <SelectTrigger className="w-full py-[23px]">
+                                        <SelectValue className="placeholder:!text-[#979da6]" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {modifiedPropertyOption[prop].map((value: string, index: number) => (
+                                            <Fragment key={index}>
+                                                <SelectItem value={value}>{value}</SelectItem>
+                                            </Fragment>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
+                                <label
+                                    className={`absolute left-4 transition-all duration-200 pointer-events-none ${
+                                        formValue[prop]
+                                            ? 'top-1 text-xs text-gray-400'
+                                            : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
+                                    }`}
+                                >
+                                    {prop === 'phase'
+                                        ? 'Phase'
+                                        : prop === 'district'
+                                        ? 'District'
+                                        : prop === 'landUse'
+                                        ? 'Land Use'
+                                        : prop === 'density'
+                                        ? 'Density'
+                                        : 'Land Preference'}
+                                </label>
+                                <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+                            </div>
                         ))}
 
                         {/* price of plots */}
-                        <Input
-                            value={formValue.pricePerSqm || ''}
-                            onChange={(e) =>
-                                setFormValue({
-                                    ...formValue,
-                                    pricePerSqm: Number(e.target.value)
-                                })
-                            }
-                            className="w-full py-[23px] placeholder:text-[#979da6]"
-                            placeholder="Price per sqm"
-                            type="number"
-                        />
+                        <div className=" relative">
+                            <Input
+                                value={formValue.pricePerSqm?.toLocaleString() || ''}
+                                onChange={(e) => {
+                                    // Remove commas and other non-digit characters
+                                    const cleanValue = e.target.value.replace(/[^\d]/g, '');
+
+                                    // Only update if it's a valid number or empty string
+                                    if (cleanValue === '' || !isNaN(Number(cleanValue))) {
+                                        setFormValue({
+                                            ...formValue,
+                                            pricePerSqm: cleanValue === '' ? undefined : parseInt(cleanValue, 10)
+                                        });
+                                    }
+                                }}
+                                className="w-full py-[23px] placeholder:text-[#979da6]"
+                                type="text"
+                            />
+                            <label
+                                className={`absolute left-4 transition-all duration-200 pointer-events-none ${
+                                    formValue.pricePerSqm
+                                        ? 'top-1 text-xs text-gray-400'
+                                        : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
+                                }`}
+                            >
+                                Price Per Sqm (N)
+                            </label>
+                        </div>
                     </div>
 
                     {/* Dates + description */}
@@ -172,23 +196,44 @@ export default function StepOne() {
                                                   undefined
                                         }
                                         htmlFor=""
-                                        placeholder={property}
+                                        placeholder=""
                                         className="py-[22px] justify-start border-none shadow-none hover:!bg-transparent"
                                         open={openCalendarIndex === i}
                                         onOpenChange={(open) => {
                                             if (!open) setOpenCalendarIndex(null);
                                         }}
                                     />
+
+                                    <label
+                                        className={`absolute left-4 transition-all duration-200 pointer-events-none ${
+                                            formValue[field]
+                                                ? 'top-0 text-xs text-gray-400'
+                                                : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
+                                        }`}
+                                    >
+                                        {property}
+                                    </label>
+                                    <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
                                 </div>
                             );
                         })}
-
-                        <Textarea
-                            value={formValue.description}
-                            onChange={(e) => setFormValue({ ...formValue, description: e.target.value })}
-                            className="resize-none h-[100px] sm:row-span-7 placeholder:text-[#979da6]"
-                            placeholder="Description"
-                        />
+                        <div className="relative">
+                            <Textarea
+                                value={formValue.description}
+                                onChange={(e) => setFormValue({ ...formValue, description: e.target.value })}
+                                className="resize-none h-[100px] pt-4 sm:row-span-7 placeholder:text-[#979da6]"
+                            />
+                            <label
+                                className={`absolute left-4 transition-all duration-200 pointer-events-none ${
+                                    formValue.description
+                                        ? 'top-1 text-xs text-gray-400'
+                                        : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
+                                }`}
+                            >
+                                Description
+                            </label>
+                            <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+                        </div>
                     </div>
                 </Form>
             </div>

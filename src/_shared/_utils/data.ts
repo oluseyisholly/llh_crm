@@ -318,8 +318,8 @@ export const OfferDocumentData: IOfferDocumentData = {
     phone: '+234 801 234 5678',
     address: '123 Victoria Island, Lagos State',
     plots: [
-        { landSize: '625sqm', quantity: 2 },
-        { landSize: '1000sqm', quantity: 1 }
+        { sqmType: '625sqm', numberOfPlots: 2 },
+        { sqmType: '1000sqm', numberOfPlots: 1 }
     ],
     discount: 5,
     totals: {
@@ -334,7 +334,7 @@ export const OfferDocumentData: IOfferDocumentData = {
     },
     offerNumber: 'OFF-2024-001',
     date: new Date().toLocaleDateString('en-GB'),
-    validUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toLocaleDateString('en-GB'),
+    validUntil: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toLocaleDateString('en-GB'),
     density: 'High',
     landUse: 'Residential',
     // location: 'Victoria Island, Lagos',

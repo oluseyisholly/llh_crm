@@ -178,6 +178,7 @@ export const {
     useLazyGetAllDistrictsQuery,
     useGetAllSubDistrictsQuery,
     useGetAllInvestorsOffersQuery,
+    useLazyGetAllInvestorsOffersQuery,
     useLazyGetAllSubDistrictsQuery,
     useLazyGetAllPlotsQuery,
     useGetAllPlotsQuery,

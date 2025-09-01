@@ -14,6 +14,7 @@ type PlotFormState = {
     subDistrictId?: string;
     offerId?: string;
     plotId?: string;
+    activeTab: string;
 };
 
 const initialState: PlotFormState = {
@@ -41,7 +42,8 @@ const initialState: PlotFormState = {
     districtId: '',
     subDistrictId: '',
     offerId: '',
-    plotId: ''
+    plotId: '',
+    activeTab: 'Inventory'
 };
 
 export const plotFormSlice = createSlice({
@@ -87,6 +89,9 @@ export const plotFormSlice = createSlice({
             state.subDistrictId = action.payload.subDistrictId;
             state.offerId = action.payload.offerId;
             state.plotId = action.payload.plotId;
+        },
+        setActiveTab: (state, action: PayloadAction<string>) => {
+            state.activeTab = action.payload;
         }
     }
 });
@@ -101,7 +106,8 @@ export const {
     clearOfferResponse,
     clearLastQueryResponse,
     resetForm,
-    setIDs
+    setIDs,
+    setActiveTab
 } = plotFormSlice.actions;
 
 export default plotFormSlice.reducer;

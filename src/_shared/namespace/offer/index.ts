@@ -27,7 +27,7 @@ export namespace OfferNameSpace {
         dueDate?: string;
         numberOfPlots: number;
         totalSizeSqm: number;
-        discountAdded: number | null;
+        discountAdded: number | undefined;
         totalPurchasedPrice: number;
         hasMadePayment: boolean;
         offerDocument: string | null;

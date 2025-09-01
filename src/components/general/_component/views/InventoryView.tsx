@@ -8,6 +8,7 @@ import { IconLoader2 } from '@tabler/icons-react';
 import { useRouter } from 'next/navigation';
 import DistrictCard from '../cards/DistrictCard';
 import { Filters } from '../types/property';
+import FilterDropdown from '../FilterDropdown';
 
 interface InventoryViewProps {
     filters: Filters;
@@ -36,16 +37,14 @@ export default function InventoryView({ filters, onFilterChange }: InventoryView
         <div className="space-y-6">
             <div className="flex justify-between items-center">
                 <h2 className="text-2xl font-bold text-gray-900">Districts</h2>
-                <select
-                    value={filters.phase}
-                    onChange={(e) => onFilterChange('phase', e.target.value, 'Inventory')}
-                    className="px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
-                >
-                    <option value="">Phase 1</option>
-                    <option value="Phase 1">Phase 1</option>
-                    <option value="Phase 2">Phase 2</option>
-                    <option value="Phase 3">Phase 3</option>
-                </select>
+                <div className="w-[200px]">
+                    <FilterDropdown
+                        value={filters.phase}
+                        options={['Phase 1', 'Phase 2', 'Phase 3']}
+                        placeholder="Phase 1"
+                        onChange={(value) => onFilterChange('phase', value, 'Inventory')}
+                    />
+                </div>
             </div>
 
             <div className="">

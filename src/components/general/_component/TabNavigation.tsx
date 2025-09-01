@@ -1,12 +1,15 @@
 'use client';
+import { setActiveTab } from '@llh/redux/slices/plot';
+import { useAppDispatch } from '@llh/redux/store';
 import React from 'react';
 
 interface TabNavigationProps {
     activeTab: string;
-    onTabChange: (tab: string) => void;
+    // onTabChange: (tab: string) => void;
 }
 
-export default function TabNavigation({ activeTab, onTabChange }: TabNavigationProps) {
+export default function TabNavigation({ activeTab }: TabNavigationProps) {
+    const dispatch = useAppDispatch();
     const tabs = ['Inventory', 'Properties', 'Offers'];
 
     return (
@@ -15,7 +18,7 @@ export default function TabNavigation({ activeTab, onTabChange }: TabNavigationP
                 {tabs.map((tab) => (
                     <button
                         key={tab}
-                        onClick={() => onTabChange(tab)}
+                        onClick={() => dispatch(setActiveTab(tab))}
                         className={`py-3 px-10 border-b-2 font-medium text-sm transition-colors ${
                             activeTab === tab
                                 ? 'border-teal-500 text-teal-600'

@@ -6,6 +6,7 @@ import { Filters, statProp } from '@llh/components/general/_component/types/prop
 import InventoryView from '@llh/components/general/_component/views/InventoryView';
 import OffersView from '@llh/components/general/_component/views/OffersView';
 import PropertiesView from '@llh/components/general/_component/views/PropertiesView';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { useGetTotalsQuery } from '@llh/services/plot';
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/card';
 import { IconLoader2 } from '@tabler/icons-react';
@@ -28,7 +29,8 @@ export default function PropertyManagementPage() {
         { id: '3', title: 'Sold Plots', total: isError ? 'N/A' : (totalData?.data?.soldPlots as number) }
     ];
 
-    const [activeTab, setActiveTab] = useState('Inventory');
+    // const [activeTab, setActiveTab] = useState('Inventory');
+    const activeTab = useAppSelector((state) => state.plot.activeTab);
     const [currentPage, setCurrentPage] = useState(1);
     const [filters, setFilters] = useState<Filters>({
         phase: '',
@@ -106,7 +108,7 @@ export default function PropertyManagementPage() {
                 })}
             </section>
             <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                {activeTab !== 'SubDistrict' && <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />}
+                {activeTab !== 'SubDistrict' && <TabNavigation activeTab={activeTab} />}
 
                 {renderActiveView()}
             </div>

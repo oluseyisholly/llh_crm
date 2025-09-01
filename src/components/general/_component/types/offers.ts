@@ -20,7 +20,7 @@ export type Offer = {
     totalPurchasedPrice?: number;
     discountAdded?: number;
     investorName?: string;
-    plots?: number;
+    numberOfPlots?: number;
     totalSizeSqm?: number;
     // daysToExpiration?: string;
     subDistrictId?: string;
@@ -29,6 +29,7 @@ export type Offer = {
     offerDate?: string;
     offerDocument?: string;
     sqmState?: string;
+    // numberOfPlots?: number,
 
     plotDetails?: ILandCost[];
 };
