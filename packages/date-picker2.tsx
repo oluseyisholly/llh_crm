@@ -43,12 +43,17 @@ export function Calendar22({
     const date = value !== undefined ? value : internalDate;
     const isOpen = externalOpen !== undefined ? externalOpen : internalOpen;
 
+    console.log(internalDate);
+    console.log(date);
+
     const handleOpenChange = (open: boolean) => {
         if (!open) {
             setClickCount(0); // ✅ reset counter when closing calendar
         }
         if (externalOnOpenChange) externalOnOpenChange(open);
-        else setInternalOpen(open);
+        else {
+            setInternalOpen(open);
+        }
     };
 
     const handleSelect = (selected: Date | DateRange | undefined) => {
@@ -63,13 +68,9 @@ export function Calendar22({
 
         if (variant === 'range') {
             setClickCount((prev) => prev + 1);
-
             // ✅ only close after 2 clicks (from & to)
-            if (clickCount + 1 >= 2) {
-                handleOpenChange(false);
-                setClickCount(0); // reset for next open
-                onValueChange?.(selected);
-            }
+            setClickCount(0); // reset for next open
+            onValueChange?.(selected);
         }
     };
 

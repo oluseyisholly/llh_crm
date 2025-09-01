@@ -1,5 +1,7 @@
 'use client';
+import { formatDateForPostgres } from '@llh/utils';
 import { useState } from 'react';
+import { DateRange } from 'react-day-picker';
 
 export const useGetPaginationQuery = (useFindQuery, args = {}) => {
     const [currentPage, setCurrentPage] = useState(1);
@@ -8,6 +10,7 @@ export const useGetPaginationQuery = (useFindQuery, args = {}) => {
     const [cursor, setCusor] = useState<any>({ next: '', prev: '' });
     const [fromDate, setFromDate] = useState<string>();
     const [toDate, setToDate] = useState<string>();
+    const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
 
     const { data, isFetching: isLoading } = useFindQuery({
         search,
@@ -19,15 +22,7 @@ export const useGetPaginationQuery = (useFindQuery, args = {}) => {
         ...args
     });
 
-    const handlePageChange = ({
-        next,
-        prev,
-    }: {
-        next?: string;
-        prev?: string;
-        limit: number;
-        page?: number;
-    }) => {
+    const handlePageChange = ({ next, prev }: { next?: string; prev?: string; limit: number; page?: number }) => {
         if (next) {
             setCurrentPage((prev) => prev + 1);
             setCusor({ next, prev: '' });
@@ -42,9 +37,10 @@ export const useGetPaginationQuery = (useFindQuery, args = {}) => {
         setLimit(newLimit);
     };
 
-    const handleSetFrom_ToDatae = (from: string, toDate: string) => {
-        setFromDate(from);
-        setToDate(toDate);
+    const handleSetFrom_ToDatae = (from: Date, to: Date) => {
+        setDateRange({ from, to });
+        setFromDate(formatDateForPostgres(from));
+        setToDate(formatDateForPostgres(to));
     };
 
     const handleSearch = (newSearch: string) => {
@@ -63,6 +59,7 @@ export const useGetPaginationQuery = (useFindQuery, args = {}) => {
         search,
         fromDate,
         toDate,
-        handleSetFrom_ToDatae
+        handleSetFrom_ToDatae,
+        dateRange
     };
 };
