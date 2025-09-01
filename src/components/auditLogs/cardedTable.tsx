@@ -1,10 +1,8 @@
 'use client';
 
 import SearchInput from '@llh/components/search-input';
-import { useGetAuditLogs } from '@llh/hooks/auditLogs/api';
 import { useDownloadCSVQuery } from '@llh/hooks/useDownloadCSV';
 import { Card, CardContent, CardDescription, CardHeader } from '@packages/ui';
-import Filter from '../general/fliter';
 import AuditLogsTable from './table';
 // import Pagination from '../general/_component/Pagination';
 import CustomLoader from '../general/_component/Loader';
@@ -15,7 +13,6 @@ import { Calendar22 } from '@packages/date-picker2';
 import { formatDateForPostgres } from '@llh/utils';
 import { useGetPaginationQuery } from '@llh/hooks/usePagination/pagination2';
 import { DateRange } from 'react-day-picker';
-import { useState } from 'react';
 
 export default function AuditLogsCardedTable() {
     const {

@@ -163,7 +163,7 @@ export default function StepOne() {
                                     />
                                     <Calendar22
                                         showIcon={false}
-                                        onValueChange={(selectedDate) => handleDates(selectedDate, field)}
+                                        onValueChange={(selectedDate) => handleDates(selectedDate as Date, field)}
                                         value={formValue[field] ? new Date(formValue[field] as string) : undefined}
                                         htmlFor=""
                                         placeholder={property}

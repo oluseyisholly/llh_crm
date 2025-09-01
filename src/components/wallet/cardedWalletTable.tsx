@@ -1,7 +1,7 @@
 'use client';
 
 import SearchInput from '@llh/components/search-input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@packages/ui';
+import { Card, CardContent, CardDescription, CardHeader } from '@packages/ui';
 import TransactionsTable from './table';
 import Filter from '../general/fliter';
 import Pagination2 from '../general/_component/pagination2';

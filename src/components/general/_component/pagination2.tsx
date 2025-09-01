@@ -40,7 +40,7 @@ export default function Pagination2({
     const pageRange = 5; // Show 5 pages around current page
     const startPage = Math.max(1, currentPage - Math.floor(pageRange / 2));
     const endPage = Math.min(totalPages, startPage + pageRange - 1);
-    const pages = Array.from({ length: endPage - startPage + 1 }, (_, i) => startPage + i);
+    // const pages = Array.from({ length: endPage - startPage + 1 }, (_, i) => startPage + i);
 
     return (
         <div className="flex justify-between items-center ">
