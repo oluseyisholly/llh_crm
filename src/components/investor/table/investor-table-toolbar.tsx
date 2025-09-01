@@ -41,6 +41,8 @@ export function InvestorTableToolbar<TData>({ table }: DataTableToolbarProps<TDa
                         const column = table.getColumn(filter.columnKey);
                         const value = column?.getFilterValue() as string;
 
+                        const displayVlaue = filter.options.find(option => option.value === value);
+
                         return (
                             <DropdownMenu key={filter.columnKey}>
                                 <DropdownMenuTrigger asChild>
@@ -55,7 +57,7 @@ export function InvestorTableToolbar<TData>({ table }: DataTableToolbarProps<TDa
                                         }
                                     >
                                         <FunnelIcon className="w-3 h-3 mr-2" aria-hidden="true" />
-                                        {value ? `${filter.label}: ${value}` : filter.label}
+                                        {value ? `${displayVlaue?.label}` : filter.label}
                                     </Button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="start" aria-label={`${filter.label} filter options`}>

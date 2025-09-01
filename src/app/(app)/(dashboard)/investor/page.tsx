@@ -19,12 +19,12 @@ const Page = () => {
 
     const investors = findAllInvestorsResponse?.data.edges?.map((investor: InvestorNameSpace.Investor) => ({
         investorName: `${investor.firstName} ${investor.lastName}`,
-        phone: `${investor.meta?.countryCode || ""}${investor.phoneNumber}`,
         date: investor.createdAt,
         accountNumber: investor?.meta?.accountNumber,
         agentName: investor?.meta?.agentName,
         accountType: investor?.meta?.name ? "CP" : "I",
         ...investor,
+        phoneNumber: `${investor.meta?.countryCode || ""}${investor.phoneNumber}`,
         status: investor.status || 'NA'
     }));
     const handleOnAddInvestor = () => {
