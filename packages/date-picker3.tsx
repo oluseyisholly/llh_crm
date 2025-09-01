@@ -30,8 +30,6 @@ export function Calendar23({
     const [internalOpen, setInternalOpen] = React.useState(false);
     const [clickCount, setClickCount] = React.useState(0); // ✅ track clicks for range
 
-    console.log(value);
-
     const handleSelect = (selected: Date | DateRange | undefined) => {
         setClickCount((prev) => prev + 1);
 
@@ -39,7 +37,6 @@ export function Calendar23({
         if (clickCount + 1 >= 2) {
             setInternalOpen(false);
             setClickCount(0); // reset for next open
-            onValueChange?.(selected);
         }
     };
 
