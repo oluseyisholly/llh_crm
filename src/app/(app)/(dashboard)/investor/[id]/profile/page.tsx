@@ -83,9 +83,9 @@ export default function Profile() {
                     <section>
                         <Button
                             onClick={() => {
-                                router.push(
-                                    `/investor/${id}/edit?type=${data?.meta?.company ? 'corporate' : 'individual'}`
-                                );
+                                window.location.href = `/investor/${id}/edit?type=${
+                                    data?.meta?.company ? 'corporate' : 'individual'
+                                }`;
                             }}
                             className=" px-3 py-2 cursor-pointer text-Green_primary border-2 border-Green_primary rounded-[5px] bg-white"
                         >
@@ -112,21 +112,25 @@ export default function Profile() {
                                     <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">
                                         Company Name
                                     </p>
-                                    <p className="text-[20px] font-medium leading-[28px]">{data?.meta?.name || "Not Availabe"}</p>
-                                </div>
-
-                                 <div className='w-[20%]'>
-                                    <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">
-                                        RC Number
+                                    <p className="text-[20px] font-medium leading-[28px]">
+                                        {data?.meta?.name || 'Not Availabe'}
                                     </p>
-                                    <p className="text-[20px] font-medium leading-[28px] break-words">{data?.meta?.rcNumber || "Not Added"}</p>
                                 </div>
 
-                                 <div>
+                                <div className="w-[20%]">
+                                    <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">RC Number</p>
+                                    <p className="text-[20px] font-medium leading-[28px] break-words">
+                                        {data?.meta?.rcNumber || 'Not Added'}
+                                    </p>
+                                </div>
+
+                                <div>
                                     <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">
                                         Company Address
                                     </p>
-                                    <p className="text-[20px] font-medium leading-[28px]">{data?.meta?.address || "Not Added"}</p>
+                                    <p className="text-[20px] font-medium leading-[28px]">
+                                        {data?.meta?.address || 'Not Added'}
+                                    </p>
                                 </div>
                             </>
                         )}

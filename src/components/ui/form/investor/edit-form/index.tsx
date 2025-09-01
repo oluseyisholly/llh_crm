@@ -36,8 +36,8 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
     });
 
     const [country, setCountry] = useState(data?.country);
-    const [city, setCity] = useState(data?.city);
-    const [code, setCode] = useState(data?.meta?.countryCode || '');
+    const [city, setCity] = useState('');
+    const [code, setCode] = useState('');
 
     const { countryOptions, stateOptions, setSelectedCountry, phoneCodes } = useCountryStateSelectors({
         defaultCountry: investor?.country,
@@ -54,9 +54,18 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
             setCountry(data.country);
             const selected = countryOptions.find((option) => option.label === data.country) || null;
             setSelectedCountry(selected);
-            setCity(selected?.label);
         }
     }, [data]);
+
+    useEffect(() => {
+        if (country) {
+            setCity(data?.city || '');
+        }
+    }, [country, data?.city]);
+
+    useEffect(() => {
+        setCode((prev) => (!prev ? data?.meta?.countryCode : ''));
+    }, [data?.meta?.countryCode]);
 
     const handleCountryChange = (value: string) => {
         const prop = countryOptions.find((country) => country.label === value);
@@ -199,7 +208,6 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
                     name="phoneNumber"
                     type="number"
                     min={0}
-                    max={20}
                     className="space-y-2 w-[95%]"
                     defaultValue={data?.phoneNumber}
                 />
