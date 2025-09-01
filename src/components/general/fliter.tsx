@@ -22,7 +22,7 @@ export default function Filter({ filterOptions = [], handleSelectOptions, select
                 onClick={() => setOpen(!open)}
                 className="flex items-center text-center border rounded-[8px] py-[6px] w-full px-4 gap-2 hover:bg-gray-100 transition-all cursor-pointer shadow-sm"
             >
-                <Image src="/images/Filters-lines.svg.svg" alt="bar" width={15} height={15} />
+                <Image src="/images/Filters-lines.svg" alt="bar" width={15} height={15} />
                 <p className="hidden sm:block text-[14px]">{selectedOption ? selectedOption : 'Filters'}</p>
             </div>
 
