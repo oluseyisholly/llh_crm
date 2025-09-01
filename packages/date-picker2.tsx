@@ -49,7 +49,6 @@ export function Calendar22({
         if (externalOnOpenChange) externalOnOpenChange(open);
         else {
             setInternalOpen(open);
-            
         }
     };
 

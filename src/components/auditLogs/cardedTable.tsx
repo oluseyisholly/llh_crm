@@ -10,10 +10,8 @@ import Pagination2 from '../general/_component/pagination2';
 import { CustomButton } from '../general/_component/CustomButton';
 import { useFindAllAuditLogsQuery, useLazyDownloadCSVQuery } from '@llh/services/auditLogs';
 import { Calendar22 } from '@packages/date-picker2';
-import { formatDateForPostgres } from '@llh/utils';
 import { useGetPaginationQuery } from '@llh/hooks/usePagination/pagination2';
 import { DateRange } from 'react-day-picker';
-import { Calendar23 } from '@packages/date-picker3';
 
 export default function AuditLogsCardedTable() {
     const {
@@ -26,8 +24,7 @@ export default function AuditLogsCardedTable() {
         isLoading,
         handleSetFrom_ToDatae,
         fromDate,
-        toDate,
-        dateRange
+        toDate
     } = useGetPaginationQuery(useFindAllAuditLogsQuery);
 
     const { handledownloadCSV, isLoading: isLoadingExport } = useDownloadCSVQuery(
