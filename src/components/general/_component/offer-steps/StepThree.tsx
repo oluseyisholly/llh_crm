@@ -1,6 +1,5 @@
 'use client';
 
-import { OfferDocumentData } from '@llh/_shared/_utils/data';
 import { IPaymentTerms } from '@llh/_shared/namespace';
 import { OfferNameSpace } from '@llh/_shared/namespace/offer';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
@@ -10,19 +9,23 @@ import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { useSendOrApproveOfferMutation } from '@llh/services';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
 import { Input } from '@packages/ui';
-import { toast } from '@packages/use-toast';
+import { IconLoader2 } from '@tabler/icons-react';
 import { Trash2 } from 'lucide-react';
 import Form from 'next/form';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { IoIosAdd } from 'react-icons/io';
+import { toast } from 'sonner';
 import OfferDocumentModal from '../../modal/OfferDocumentModal';
 import { Offer } from '../types/offers';
 
 export default function OfferStepThree({ approval }: { approval: string | undefined }) {
     const offerData = useAppSelector((state) => state.plot.offerResponse) as Offer;
-    console.log({ offerData });
+    // const [documentOffer, setDocumentOffer] = useState<typeof formatOfferDocument | null>(null)
+    const router = useRouter();
+    const [sendOrApproveOffer, { isLoading }] = useSendOrApproveOfferMutation();
+    // console.log({ offerData });
     const subDistrictData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
     const dispatch = useAppDispatch();
     // Create a type for internal use that includes ID
@@ -32,7 +35,6 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
     const [formValues, setFormValues] = useState<PaymentTermWithId[]>(() => {
         // Use offerData paymentTerms if approval is "1", otherwise use subDistrictData paymentTerms
         const initialTerms = approval === '1' ? offerData?.paymentTerms || [] : subDistrictData?.paymentTerms || [];
-
         // If no terms exist, start with one empty term
         // Add IDs to each term for internal tracking
         return initialTerms.length > 0
@@ -41,8 +43,25 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
     });
 
     const handleInputChange = (id: number, field: keyof IPaymentTerms, value: string) => {
-        setFormValues((prevValues) => prevValues.map((term) => (term.id === id ? { ...term, [field]: value } : term)));
+        if (field === 'percentage') {
+            // Clean the value by removing non-numeric characters
+            const cleanValue = value.replace(/[^\d]/g, '');
+
+            // Only update if it's a valid number or empty string
+            if (cleanValue === '' || !isNaN(Number(cleanValue))) {
+                setFormValues((prevValues) =>
+                    prevValues.map((term) => (term.id === id ? { ...term, percentage: cleanValue } : term))
+                );
+            }
+        } else {
+            // For non-percentage fields
+            setFormValues((prevValues) =>
+                prevValues.map((term) => (term.id === id ? { ...term, [field]: value } : term))
+            );
+        }
     };
+
+    // Usage in your component:
 
     const handleAddTerm = () => {
         setFormValues([
@@ -119,9 +138,16 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
     const submitOffer = async () => {
         const paymentTermsForBackend = getPaymentTermsForBackend();
         // Merge the data
+
         const mergedData =
             approval === '1'
-                ? { ...subDistrictData, ...offerData, paymentTerms: paymentTermsForBackend, id: offerData.id }
+                ? {
+                      ...subDistrictData,
+                      ...offerData,
+                      paymentTerms: paymentTermsForBackend,
+                      id: offerData.id,
+                      pricePerSqm: offerData.pricePerSqm ?? subDistrictData.pricePerSqm
+                  }
                 : {
                       ...offerData,
                       ...subDistrictData,
@@ -132,36 +158,41 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
 
         // Extract only the fields that belong to OfferCreationType
         const offerCreationData = extractOfferCreationFields(mergedData);
-        // console.log('Sending data:', offerCreationData);
+
         try {
-            await sendOrApproveOffer({ ...offerCreationData, status: approval === '1' ? 'approved' : 'approval' });
-            dispatch(clearOfferResponse());
-            dispatch(clearLastQueryResponse());
-            toast({
-                variant: 'default',
-                title: 'successfully sent for approval',
-                description: 'testing description'
-            });
-            router.push('/plots');
+            const data = await sendOrApproveOffer({
+                ...offerCreationData,
+                status: approval === '1' ? 'approved' : 'approval'
+            }).unwrap();
+
+            if (data.status) {
+                dispatch(clearOfferResponse());
+                dispatch(clearLastQueryResponse());
+                toast.success('Offer details updated successfully');
+                router.push('/plots');
+            }
+            // dispatch(clearOfferResponse());
+            // dispatch(clearLastQueryResponse());
+            // toast.success('Offer details updated successfully');
+            // router.push('/plots');
         } catch (error) {
-            console.log({ error });
-            toast({
-                variant: 'destructive',
-                title: 'testing Title',
-                description: 'testing description'
-            });
+            toast.error('Failed setting up offer details');
         }
     };
 
-    const router = useRouter();
-    const [sendOrApproveOffer] = useSendOrApproveOfferMutation();
     const handleSend = async () => {
         await submitOffer();
     };
+
     const [showModal, setShowModal] = useState(false);
 
     const handleSubmit = () => {
         const paymentTerms = getPaymentTermsForBackend();
+        //check if percentage > 100
+        const totalPercentages = paymentTerms.reduce((acc, terms) => acc + parseInt(terms.percentage), 0);
+        // console.log({ offerData });
+        if (totalPercentages < 100 || totalPercentages > 100) return console.log({ totalPercentages });
+
         if (approval === '1') {
             const updatedSubDistrictData: PlotNameSpace.ISubDistrict = {
                 ...subDistrictData,
@@ -262,7 +293,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                     type="button"
                     className="w-35 text-white bg-Green_primary text-[16px] py-[10] mt-40 rounded-[8px] flex justify-center cursor-pointer hover:opacity-80"
                 >
-                    Continue
+                    {isLoading ? <IconLoader2 className="mr-2 h-10 w-10 animate-spin" /> : 'continue'}
                 </button>
             </div>
             {showModal && (
@@ -271,7 +302,6 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                     onClose={() => setShowModal(false)}
                     onEdit={handleEdit}
                     onSend={handleSend}
-                    offerData={OfferDocumentData}
                 />
             )}
         </div>

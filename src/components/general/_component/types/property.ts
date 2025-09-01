@@ -1,3 +1,4 @@
+import { IPaymentTerms } from '@llh/_shared/namespace';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 
 export type District = {
@@ -38,6 +39,7 @@ export interface SubDistrictViewProps {
     properties?: PlotNameSpace.ISubDistrict[];
     itemsPerPage?: number;
     slug: string;
+    isLoading: boolean;
 }
 
 export interface ILandCost {
@@ -77,12 +79,12 @@ export interface IOfferDocumentData {
     investorEmail: string;
     phone: string;
     address: string;
-    plots: { landSize: string; quantity: number }[];
+    plots: ILandCost[];
     discount: number;
     totals: {
         totalSqm: number;
         landPrice: number;
-        fees: number;
+        fees?: number;
         discountAmount: number;
         discountAmountInWords: string;
         totalPrice: number;
@@ -96,4 +98,6 @@ export interface IOfferDocumentData {
     landUse: string;
     landPreference: string;
     gender: string;
+    district?: string;
+    paymentTerms?: IPaymentTerms[];
 }
