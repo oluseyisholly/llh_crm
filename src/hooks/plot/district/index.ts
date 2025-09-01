@@ -1,6 +1,6 @@
 import { ApiArrayResponse, ApiSingleResponse, plotQueryArgs } from '@llh/_shared/namespace';
 import { usePagination } from '@llh/hooks/usePagination';
-import { selectFindAllDistrictsData, selectFindAllWorkspaceData } from '@llh/redux/selectors/workspace';
+import { selectFindAllDistrictsData } from '@llh/redux/selectors/workspace';
 import { useAppSelector } from '@llh/redux/store';
 import {
     useCreateDistrictMutation,

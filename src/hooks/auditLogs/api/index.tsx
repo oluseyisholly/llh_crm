@@ -15,16 +15,7 @@ export const useGetAuditLogs = () => {
         prev: cursor.prev
     });
 
-    const handlePageChange = ({
-        next,
-        prev,
-        limit
-    }: {
-        next?: string;
-        prev?: string;
-        limit: number;
-        page?: number;
-    }) => {
+    const handlePageChange = ({ next, prev }: { next?: string; prev?: string; limit: number; page?: number }) => {
         if (next) {
             setCurrentPage((prev) => prev + 1);
             setCusor({ next, prev: '' });

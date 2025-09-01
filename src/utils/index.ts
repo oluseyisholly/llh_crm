@@ -10,7 +10,41 @@ export const formartToNaira = (amount: number): string => {
         }
         return data;
     } catch (error) {
-        console.error('Error formatting amount:', error);
+        console.log(error);
         return 'N/A';
     }
 };
+
+export const downloadCSV = async (response: any) => {
+    const blob = response?.data?.blob as Blob;
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', extractFileName(response?.data?.response.headers));
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+};
+
+export const extractFileName = (headers: Headers) => {
+    // look for Content-Disposition header
+    const disposition = headers.get('Content-Disposition');
+    let filename = 'download.csv'; // fallback
+
+    if (disposition && disposition.includes('filename=')) {
+        filename = disposition.split('filename=')[1].replace(/['"]/g, '');
+    }
+    return filename;
+};
+
+export function formatDateForPostgres(date: Date = new Date()): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // getMonth is 0-based
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
+export async function downloadResponseHandler(response: Response) {
+    const blob = await response.blob();
+    return { blob, response };
+}
