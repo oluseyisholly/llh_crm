@@ -31,6 +31,9 @@ export const ADMIN_URLS = {
     },
     AUDITLOGS: {
         index: 'audit-trails'
+    },
+    WALLET: {
+        index: 'wallets/application-balance'
     }
 };
 
