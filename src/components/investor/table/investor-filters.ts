@@ -10,8 +10,8 @@ export const investorFilters: InvestorFilter[] = [
         label: 'Filters',
         options: [
             { label: 'Pending', value: 'pending' },
-            { label: 'Paid fully', value: 'paid' },
-            { label: 'Paid part', value: 'part' }
+            { label: 'Paid fully', value: 'paid-fully' },
+            { label: 'Paid part', value: 'part-partly' }
         ]
     }
 ];

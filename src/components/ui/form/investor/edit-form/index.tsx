@@ -1,6 +1,6 @@
 'use client';
 
-import React, { HTMLAttributes } from 'react';
+import React, { HTMLAttributes, useEffect, useState } from 'react';
 import { Button, Input } from '@packages/ui';
 
 import { useCountryStateSelectors } from '@llh/components/_shared/containers/country-select/country';
@@ -35,6 +35,10 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
         }
     });
 
+    const [country, setCountry] = useState(data?.country);
+    const [city, setCity] = useState('');
+    const [code, setCode] = useState('');
+
     const { countryOptions, stateOptions, setSelectedCountry, phoneCodes } = useCountryStateSelectors({
         defaultCountry: investor?.country,
         defaultState: investor?.city
@@ -44,6 +48,24 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
         const selected = countryOptions.find((option) => option.value === value) || null;
         setSelectedCountry(selected);
     };
+
+    useEffect(() => {
+        if (data?.country) {
+            setCountry(data.country);
+            const selected = countryOptions.find((option) => option.label === data.country) || null;
+            setSelectedCountry(selected);
+        }
+    }, [data]);
+
+    useEffect(() => {
+        if (country) {
+            setCity(data?.city || '');
+        }
+    }, [country, data?.city]);
+
+    useEffect(() => {
+        setCode((prev) => (!prev ? data?.meta?.countryCode : ''));
+    }, [data?.meta?.countryCode]);
 
     const handleCountryChange = (value: string) => {
         const prop = countryOptions.find((country) => country.label === value);
@@ -153,30 +175,39 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
             <LLHSelect
                 label="Country"
                 name="country"
-                onChange={(e) => handleCountryChange(e.target.value)}
-                defaultValue={data?.country}
+                onChange={(e) => {
+                    handleCountryChange(e.target.value);
+                    setCountry(e.target.value);
+                }}
+                value={country}
                 options={countryOptions.map((country) => ({ label: country.label, value: country.label }))}
             />
 
             <LLHSelect
                 label="State"
                 name="state"
-                defaultValue={data?.city}
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
                 options={stateOptions.map((state) => ({ label: state.label, value: state.label }))}
             />
 
             <div className="flex gap-1 w-full">
                 <LLHSelect
                     label="Code"
-                    defaultValue={data?.meta?.countryCode}
+                    value={code}
+                    onChange={(e) => setCode(e.target.value)}
                     name="countryCode"
-                    options={phoneCodes.map((code) => ({ label: code, value: code }))}
+                    options={phoneCodes.map((code) => ({
+                        label: code.startsWith('+') ? code : `+${code}`,
+                        value: code.startsWith('+') ? code : `+${code}`
+                    }))}
                 />
                 <Input
                     label="Phone Number"
                     placeholder="Phone Number"
                     name="phoneNumber"
-                    type="text"
+                    type="number"
+                    min={0}
                     className="space-y-2 w-[95%]"
                     defaultValue={data?.phoneNumber}
                 />

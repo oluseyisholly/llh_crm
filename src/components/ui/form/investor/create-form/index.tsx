@@ -127,7 +127,8 @@ const CreateInvestorForm = ({ type, investor, image }: CreateInvestorFormProps) 
                     label="Phone Number"
                     placeholder="Phone Number"
                     name="phoneNumber"
-                    type="text"
+                    type="number"
+                    min={0}
                     className="space-y-2 w-[95%]"
                 />
             </div>
