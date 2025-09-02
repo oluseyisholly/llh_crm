@@ -33,7 +33,7 @@ export default function DisplayPlot({ id }: { id: string }) {
     // const { data, isLoading, isError } = useGetPlotByQueryQuery(lastResponse ? lastResponse : skipToken);
     const [isViewing, setViewing] = useState<View>('Property Details');
     const handleViewChange = (view: View) => {
-        console.log('view');
+        // console.log('view');
         setViewing(view);
         if (view === 'Investors') {
             push({ plotId: data?.id as string });
@@ -55,7 +55,7 @@ export default function DisplayPlot({ id }: { id: string }) {
             </div>
             <div className="mt-9 relative">
                 <Image
-                    src={data?.images[0] as string}
+                    src={'/images/property-big.png'}
                     alt=""
                     width={1000}
                     height={360}
