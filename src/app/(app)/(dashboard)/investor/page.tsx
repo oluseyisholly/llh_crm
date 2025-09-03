@@ -45,11 +45,11 @@ const Page = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-[#FAFFFF]">
+        <div className="min-h-screen">
             <div className="py-5">
-                <p className="text-3xl font-semibold">Investor</p>
+                <p className="text-2xl font-semibold">Investor</p>
             </div>
-            <section className="grid mt-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 h-[144px]">
+            <section className="grid mt-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {investorsStat.map((stat) => {
                     return (
                         <div key={stat.id} className="rounded-xl border-gray-100 ">
@@ -72,7 +72,7 @@ const Page = () => {
                 })}
             </section>
 
-            <div className="w-full mx-auto py-8">
+            <div className="py-8">
                 <InvestorTable
                     className="mt-[40px]"
                     data={investors || []}

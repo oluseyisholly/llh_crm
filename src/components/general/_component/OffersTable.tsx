@@ -263,21 +263,21 @@ export default function OffersTable({
         setCurrentPage(page);
     };
 
-    const refresh = async () => {
-        const data = await getInvestorsOffer({}).unwrap();
+    // const refresh = async () => {
+    //     const data = await getInvestorsOffer({}).unwrap();
 
-        const offer = formatOffers(data) as Offer[];
-        // console.log({ offer });
-        setAllOffers(offer);
-    };
+    //     const offer = formatOffers(data) as Offer[];
+    //     // console.log({ offer });
+    //     setAllOffers(offer);
+    // };
 
     return (
         <div className="bg-white">
             {/* Header */}
-            <div className="flex justify-between items-center mb-6">
+            <div className="flex justify-between flex-wrap items-center mb-6">
                 <div className="flex gap-2.5 items-center">
                     <h1 className="text-2xl font-bold text-gray-900">Offers</h1>
-                    <IoRefresh className="w-10 h-4 cursor-pointer" onClick={refresh} />
+                    {/* <IoRefresh className="w-10 h-4 cursor-pointer" onClick={refresh} /> */}
                 </div>
 
                 {/* Search */}
@@ -294,8 +294,8 @@ export default function OffersTable({
             </div>
 
             {/* Tabs */}
-            <div className="border-b border-gray-200 mb-6">
-                <div className="flex space-x-8">
+            <div className=" mb-6">
+                <div className="flex space-x-8 overflow-scroll">
                     {tabs.map((tab) => (
                         <button
                             key={tab.key}
@@ -303,10 +303,10 @@ export default function OffersTable({
                                 onTabChange(tab.key);
                                 setCurrentPage(1);
                             }}
-                            className={`py-3 px-1 border-b-2 font-medium text-sm transition-colors ${
+                            className={`py-3 px-5 border-b-2 font-medium text-[14px] transition-colors ${
                                 activeTab === tab.key
                                     ? 'border-teal-500 text-teal-600'
-                                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                                    : 'border-transparent text-[#3C4A67] hover:text-gray-700 hover:border-gray-300'
                             }`}
                         >
                             {tab.label}
@@ -316,19 +316,19 @@ export default function OffersTable({
             </div>
 
             {/* Table */}
-            <div className="overflow-hidden border border-gray-200 rounded-lg">
-                <table className="min-w-full divide-y divide-gray-200">
+            <div className="overflow-hidden rounded-lg overflow-x-scroll">
+                <table className="min-w-full divide-y divide-gray-200 border-b overflow-x-scroll">
                     {/* Header */}
                     <thead className="bg-gray-50">
                         <tr>
                             {getColumns().map((column) => (
                                 <th
                                     key={column.key}
-                                    className={`px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider ${
+                                    className={`px-6 py-3 text-left text-base font-medium text-[#212934] uppercase tracking-wider ${
                                         column.width || ''
                                     }`}
                                 >
-                                    {column.label}
+                                    {column.label.toLowerCase()}
                                 </th>
                             ))}
                         </tr>
@@ -348,7 +348,7 @@ export default function OffersTable({
                                     {getColumns().map((column) => (
                                         <td
                                             key={column.key}
-                                            className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
+                                            className="px-6 py-4 whitespace-nowrap text-base text-gray-900"
                                         >
                                             {renderCellContent(offer, column.key)}
                                         </td>

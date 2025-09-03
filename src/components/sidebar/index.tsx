@@ -1,164 +1,233 @@
+// SideBarScreen.tsx
 /** @format */
 'use client';
-import React, { useEffect, useState } from 'react';
+
+import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useMediaQuery } from 'react-responsive';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-
-import { Label } from '@radix-ui/react-dropdown-menu';
-
 import { Logo } from '../logo';
 import { navigationOptions } from '@llh/_shared/mockdata';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../../../packages/tooltip';
-import Image from 'next/image';
-import { useAuth } from '@llh/hooks';
+import { useAuth } from '@llh/hooks/auth';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@packages/tooltip';
+import { Label } from '@packages/label';
 
 type Props = {
-    setIsOpen: any;
+    setIsOpen: (open: boolean) => void;
     isOpen: boolean;
-    isTab: boolean;
+    isMobile: boolean; // true for <= 640
 };
 
-const SideBarScreen = ({ isOpen, isTab, setIsOpen }: Props) => {
-    const [, setHoveredTab] = useState<string | null>(null);
+const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
     const [activeTab, setActiveTab] = useState<string>('2');
-    const isMd = useMediaQuery({ minWidth: 768, maxWidth: 1023 });
+    const { handleLogout } = useAuth();
 
-    const Sidebar_animation = isTab
-        ? {
-              open: {
-                  x: 0,
-                  width: '15rem',
-                  transition: {
-                      damping: 40
-                  }
-              },
-              closed: {
-                  x: -250,
-                  width: 0,
-                  transition: {
-                      damping: 40,
-                      delay: 0.15
-                  }
-              }
-          }
-        : {
-              open: {
-                  width: '15rem',
-                  transition: {
-                      damping: 40
-                  }
-              },
-              closed: {
-                  width: '4rem',
-                  transition: {
-                      damping: 40
-                  }
-              }
-          };
+    const isTablet = useMediaQuery({ minWidth: 641, maxWidth: 1024 });
+    const isDesktop = useMediaQuery({ minWidth: 1025 });
 
-    useEffect(() => {
-        if (isTab || isMd) {
-            setIsOpen(false);
-        } else {
-            setIsOpen(true);
+    // On mobile: slide in/out; On desktop/tablet: width-collapsible
+    const variants = useMemo(() => {
+        if (isMobile) {
+            return {
+                open: {
+                    x: 0,
+                    transition: { type: 'spring' as const, damping: 25, stiffness: 240 }
+                },
+                closed: {
+                    x: '-100%',
+                    transition: { type: 'spring' as const, damping: 25, stiffness: 240 }
+                }
+            };
         }
-    }, [isTab, isMd, setIsOpen]);
-
-    const handleMouseEnter = (tabId: string) => {
-        setHoveredTab(tabId);
-    };
-
-    const handleMouseLeave = () => {
-        setHoveredTab(null);
-    };
+        return {
+            open: {
+                width: '15rem',
+                transition: { type: 'spring' as const, damping: 25, stiffness: 120 }
+            },
+            closed: {
+                width: '4rem',
+                transition: { type: 'spring' as const, damping: 25, stiffness: 120 }
+            }
+        };
+    }, [isMobile]);
 
     const handleTabClick = (tabId: string) => {
         setActiveTab(tabId);
+        if (isMobile) setIsOpen(false); // auto-close drawer on mobile
     };
 
-    const { handleLogout } = useAuth()
+    // Show expanded content when sidebar is open OR on desktop (always expanded)
+    const showExpanded = isOpen || isDesktop;
 
     return (
-        <motion.div
-            initial={{ x: isTab ? -250 : 0 }}
-            variants={Sidebar_animation}
+        <motion.aside
+            variants={variants}
             animate={isOpen ? 'open' : 'closed'}
-            // className='fixed z-50 border-r border-r-gray-100 w-60 flex flex-col justify-between'
-            className="fixed left-0 z-50 flex flex-col justify-between h-full bg-white w-60"
+            initial={false}
+            className={`fixed left-0 top-0   flex flex-col h-full ${
+                isOpen ? 'z-50' : ' z-20'
+            } bg-white border-r border-gray-200`}
+            //   animate={{
+            //     left: isOpen && isMobile ? '15rem' : '0rem' // slide with sidebar
+            // }}
+            transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+            style={isMobile ? { width: '15rem' } : { width: isOpen ? '15rem' : '4rem' }}
         >
-            <ul className={`flex flex-col ${isOpen ? 'px-4' : 'px-3 items-center '} mt-[14px] gap-1 w-full `}>
-                <div className="mb-8">
-                    {isOpen ? (
-                        <h2 className="font-semibold text-[40px] text-[#008080]">PRISM</h2>
-                    ) : (
-                        <h2 className="font-semibold text-[20px] text-[#008080]">PRISM</h2>
-                    )}
-                </div>
-                {navigationOptions.map((data) => (
-                    <li key={data.id} className="w-full" onClick={() => handleTabClick(data.id)}>
-                        <Link href={data?.href} passHref>
-                            <div
-                                className={`hover:text-primary flex items-center font-semibold h-[40px] rounded ${
-                                    data.id === '9' ? 'mt-10' : ''
-                                } ${isOpen ? 'justify-start gap-x-3 ' : 'justify-center'} ${
-                                    activeTab === data.id ? 'bg-blacky text-primary' : 'text-[#8895A7]'
-                                }`}
-                                onMouseEnter={() => handleMouseEnter(data.id)}
-                                onMouseLeave={handleMouseLeave}
-                            >
-                                {isOpen ? (
-                                    <>
-                                        <div className="text-sm">{data.icon}</div>
-                                        <p className={`text-sm font-medium ${isOpen ? 'flex' : 'hidden'}`}>
-                                            {data.title}
-                                        </p>
-                                    </>
-                                ) : (
-                                    <>
-                                        <TooltipProvider delayDuration={0}>
-                                            <Tooltip>
-                                                <TooltipTrigger>{data.icon}</TooltipTrigger>
-                                                <TooltipContent>
-                                                    <Label className="text-sm text-black ">{data.title}</Label>
-                                                </TooltipContent>
-                                            </Tooltip>
-                                        </TooltipProvider>
-                                    </>
-                                )}
-                            </div>
-                        </Link>
-                    </li>
-                ))}
-            </ul>
-            <div className="flex flex-col ml-5 mt-28">
-                <div className='flex gap-3 cursor-pointer' onClick={handleLogout}>
-                    <Image
-                        src={'/images/logout.png'}
-                        width={30}
-                        height={30}
-                        alt=" Logo"
-                        // className={`w-[172px] h-[32px]`}
-                    />
-                    <p>Logout</p>
-                </div>
-
-                <div className='mt-7 flex justify-center items-center'>
-                <Logo width={100} height={100} />
-                </div>
+            {/* Header */}
+            <div className={` ${showExpanded ? 'px-0' : 'px-0'}`}>
+                {showExpanded ? (
+                    <div className="flex ps-2">
+                        {/* <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                            <div className="w-4 h-4 bg-white rounded-sm" />
+                        </div> */}
+                        {isOpen && (
+                            <Image
+                                src={'/images/llh-logo.png'}
+                                width={100}
+                                height={100}
+                                alt=" Logo"
+                                className={`relative z-50`}
+                            />
+                        )}
+                        {/* <span className="text-xl font-bold text-gray-800">PRISM</span> */}
+                    </div>
+                ) : (
+                    <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <div className="w-4 h-4 bg-white rounded-sm" />
+                    </div>
+                )}
             </div>
-            {!isMd && (
-                <div
-                    onClick={() => setIsOpen(!isOpen)}
-                    className={`p-4 cursor-pointer flex items-center ${isOpen ? 'justify-end' : 'justify-center '}`}
-                >
-                    <div className={`w-8 h-8 flex items-center justify-center rounded-md bg-blacky `}>
-                        {isOpen ? <ChevronLeft color="white" size={18} /> : <ChevronRight size={18} color="white" />}
+
+            {/* Navigation */}
+            <div className="flex-1 overflow-y-auto py-4 relative">
+                <ul className={`space-y-1 ${showExpanded ? 'px-3' : 'px-2 mt-10'}`}>
+                    {navigationOptions.map((data) => (
+                        <li key={data.id} className="w-full">
+                            <Link href={data.href} passHref>
+                                <div
+                                    onClick={() => handleTabClick(data.id)}
+                                    className={`
+                    relative flex items-center h-12 transition-all duration-200 cursor-pointer group
+                    ${showExpanded ? 'px-4 justify-start space-x-3' : 'px-0 justify-center'}
+                    ${
+                        activeTab === data.id
+                            ? 'bg-teal-50 text-teal-600'
+                            : 'text-gray-500 hover:bg-teal-50 hover:text-gray-700'
+                    }
+                    ${data.id === '9' ? 'mt-8' : ''}
+                  `}
+                                >
+                                    {showExpanded ? (
+                                        <>
+                                            <div
+                                                className={`text-xl ${
+                                                    activeTab === data.id ? 'text-teal-600' : 'text-gray-400'
+                                                }`}
+                                            >
+                                                {data.icon}
+                                            </div>
+                                            <span className="text-sm font-medium whitespace-nowrap">{data.title}</span>
+                                        </>
+                                    ) : (
+                                        // Show tooltip for both tablet and desktop when collapsed
+                                        (isTablet || isDesktop) && (
+                                            <TooltipProvider delayDuration={100}>
+                                                <Tooltip>
+                                                    <TooltipTrigger asChild>
+                                                        <div
+                                                            className={`text-xl p-2 rounded-md fixed  z-50 ${
+                                                                activeTab === data.id
+                                                                    ? 'text-teal-600'
+                                                                    : 'text-gray-400'
+                                                            }`}
+                                                        >
+                                                            {data.icon}
+                                                        </div>
+                                                    </TooltipTrigger>
+                                                    <TooltipContent side="right" className="ml-[-5px] z-50">
+                                                        <Label className="text-sm hidden font-medium fixed z-50">
+                                                            {data.title}
+                                                        </Label>
+                                                    </TooltipContent>
+                                                </Tooltip>
+                                            </TooltipProvider>
+                                        )
+                                    )}
+                                </div>
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            {/* Bottom */}
+            <div className="border-t border-gray-100 py-4">
+                {/* Logout */}
+                <div className={`${showExpanded ? 'px-3' : 'px-2'} mb-4`}>
+                    <div
+                        onClick={() => {
+                            handleLogout();
+                            if (isMobile) setIsOpen(false);
+                        }}
+                        className={`
+              flex items-center h-12 rounded-lg cursor-pointer transition-all duration-200 hover:bg-red-50 hover:text-red-600
+              ${showExpanded ? 'px-4 justify-start space-x-3' : 'justify-center'}
+            `}
+                    >
+                        {showExpanded ? (
+                            <div className="flex gap-3 cursor-pointer">
+                                <Image src="/images/logout.png" width={20} height={20} alt="Logout" />
+                                <p className="text-sm font-medium">Logout</p>
+                            </div>
+                        ) : (
+                            <div className="relative group">
+                                <Image
+                                    src="/images/logout.png"
+                                    width={100}
+                                    height={100}
+                                    alt="Logout"
+                                    className="p-2 rounded-md"
+                                />
+                                <div className="absolute left-12 top-1/2 -translate-y-1/2 ml-2 px-2 py-1 bg-gray-900 text-white text-xs rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                                    Logout
+                                </div>
+                            </div>
+                        )}
                     </div>
                 </div>
-            )}
-        </motion.div>
+
+                {/* Company Logo */}
+                <div className={`${showExpanded ? 'px-6' : 'px-2'}`}>
+                    {showExpanded ? (
+                        <div className="flex items-center space-x-2">
+                            <Image
+                                src="/images/lagoon.svg"
+                                width={40}
+                                height={40}
+                                alt="Logout"
+                                className="p-2 rounded-md"
+                            />
+                            <span className={`text-sm ${isTablet && !isOpen && 'hidden'} text-[#414141] font-semibold`}>
+                                Ikoyi Lagoons
+                            </span>
+                        </div>
+                    ) : (
+                        // <Logo width={32} height={32} />
+                        <div className="flex flex-col items-center">
+                            <Image
+                                src="/images/lagoon.svg"
+                                width={40}
+                                height={40}
+                                alt="Logout"
+                                className="p-2 rounded-md"
+                            />
+                            <span className={`text-sm text-center text-[#414141] font-semibold`}>Ikoyi Lagoons</span>
+                        </div>
+                    )}
+                </div>
+            </div>
+        </motion.aside>
     );
 };
 
