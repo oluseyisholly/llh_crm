@@ -16,7 +16,7 @@ export default function FilterDropdown({ value, options, placeholder, onChange }
             value={value}
             onValueChange={(value) => onChange(value)}
         >
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full bg-white">
                 <SelectValue placeholder={placeholder} />
             </SelectTrigger>
 

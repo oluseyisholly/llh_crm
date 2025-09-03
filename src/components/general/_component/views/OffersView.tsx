@@ -20,7 +20,7 @@ export default function OffersView() {
     };
 
     return (
-        <div className="p-6">
+        <div className="border shadow rounded p-5 bg-white">
             <OffersTable
                 offers={offers}
                 isLoading={isLoading}

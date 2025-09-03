@@ -26,12 +26,12 @@ const HomePage = () => {
     const setDate = () => {};
 
     return (
-        <div className="min-h-screen bg-[#FAFFFF]">
+        <div className="min-h-screen overflow-hidden">
             <div className="py-5">
                 <p className="text-3xl font-semibold">Dashboard</p>
                 <p>Hi {authData?.firstName} 👋, here&apos;s what&apos;s happening today.</p>
             </div>
-            <section className="grid mt-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 h-[144px]">
+            <section className="grid mt-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {dashboardStat.map((stat) => {
                     return (
                         <div key={stat.id} className="rounded-xl border-gray-100 ">
@@ -55,28 +55,28 @@ const HomePage = () => {
             </section>
 
             <div className="w-full mx-auto py-8">
-                 <div className="p-5 bg-white mb-7 w-full border-[1px] border-[#E1E7EC] rounded-[8px]">
-                <div className="flex justify-between">
-                    <h3 className="text-[24px] font-semibold">Analytics</h3>
-                    <div>
-                        <DatePicker setDate={setDate} />
+                <div className="p-5 bg-white mb-7 w-full border-[1px] border-[#E1E7EC] rounded-[8px]">
+                    <div className="flex justify-between">
+                        <h3 className="text-[24px] font-semibold">Analytics</h3>
+                        <div>
+                            <DatePicker setDate={setDate} />
+                        </div>
                     </div>
+
+                    <div className="flex gap-10">
+                        <div>
+                            <h3 className="text-[24px] font-semibold">{data?.totalPlot || 0}</h3>
+                            <p className="text-[16px]">Total Plots</p>
+                        </div>
+
+                        <div>
+                            <h3 className="text-[24px] font-semibold">{formatCurrency(data?.totalTransaction || 0)}</h3>
+                            <p className="text-[16px]">Total Transactions</p>
+                        </div>
+                    </div>
+
+                    <LineGraph data={(data?.analytics?.transactions || []).concat(data?.analytics?.plots || [])} />
                 </div>
-
-                <div className="flex gap-10">
-                    <div>
-                        <h3 className="text-[24px] font-semibold">{data?.totalPlot || 0}</h3>
-                        <p className="text-[16px]">Total Plots</p>
-                    </div>
-
-                    <div>
-                        <h3 className="text-[24px] font-semibold">{formatCurrency(data?.totalTransaction || 0)}</h3>
-                        <p className="text-[16px]">Total Transactions</p>
-                    </div>
-                </div>
-
-                <LineGraph data={(data?.analytics?.transactions || []).concat(data?.analytics?.plots || [])} />
-            </div>
             </div>
 
             <div className="w-full mx-auto py-8">
