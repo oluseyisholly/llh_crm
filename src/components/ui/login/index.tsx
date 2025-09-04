@@ -28,7 +28,7 @@ const LoginComponent = () => {
                 });
                 // This should be remove later and ensure all query relies on http cookies
                 localStorage.setItem('llh-tk', data?.meta?.token);
-                router.push('/investor');
+                router.push('/home');
             } else {
                 toast.error('Email/Password is incorrect');
             }

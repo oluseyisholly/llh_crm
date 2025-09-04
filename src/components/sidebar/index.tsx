@@ -20,7 +20,7 @@ type Props = {
 };
 
 const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
-    const [activeTab, setActiveTab] = useState<string>('2');
+    const [activeTab, setActiveTab] = useState<string>('1');
     const { handleLogout } = useAuth();
 
     const isTablet = useMediaQuery({ minWidth: 641, maxWidth: 1024 });

@@ -15,7 +15,7 @@ const SelectProjectForm = () => {
         }
 
         localStorage.setItem('project', proj);
-        router.push('/home');
+        router.push('/auth/login');
     };
 
     return (
