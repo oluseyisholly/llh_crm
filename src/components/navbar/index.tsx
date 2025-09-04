@@ -54,9 +54,9 @@ const Navbar = ({}: { isOpen: boolean; mdScreen: boolean }) => {
                         <img src="/images/notification-icon.svg" alt="Notification" className="w-6 h-6 text-blue-500" />
 
                         {data?.totalCount && (
-                            <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold px-3.5 rounded-full">
+                            <div className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold px-1.5 rounded-full">
                                 {data?.totalCount}
-                            </span>
+                            </div>
                         )}
                     </div>
                     {open && (
