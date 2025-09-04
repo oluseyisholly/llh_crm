@@ -63,7 +63,7 @@ const LLHSelect = React.forwardRef<HTMLSelectElement, SelectProps>(
                             `absolute left-3 -top-2 z-10 inline-block px-1 text-xs transition-all
                pointer-events-none text-muted-foreground`,
                             // adapt background for dark mode if you use it:
-                            'bg-white dark:bg-slate-900'
+                            'bg-transparent'
                         )}
                     >
                         {label}
