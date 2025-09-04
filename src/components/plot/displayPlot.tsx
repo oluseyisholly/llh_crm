@@ -6,7 +6,6 @@ import InvestorTable from '@llh/components/investor/table/investor-table';
 import { useAppSelector } from '@llh/redux/store';
 import {
     useLazyFindAllInvestorsByPlotIdQuery,
-    useLazyFindAllTransactionsQuery,
     useLazyGetSingleSubDistrictTransactionsQuery
 } from '@llh/services';
 import { formatTransactions, TransactionRow } from '@packages/utils/tableDataTransformer';
@@ -20,6 +19,7 @@ type View = 'Property Details' | 'Transactions' | 'Payment' | 'Investors';
 export default function DisplayPlot({ id }: { id: string }) {
     console.log({ id });
     const data = useAppSelector((state) => state.plot.lastResponse);
+    const [, setSearch] = useState("");
 
     const [push, { data: investorsData, isLoading }] = useLazyFindAllInvestorsByPlotIdQuery();
 
@@ -120,6 +120,7 @@ export default function DisplayPlot({ id }: { id: string }) {
             {isViewing === 'Transactions' && <TransactionTable data={transactions} isLoading={isLoadingTransactions} />}
             {isViewing === 'Investors' && (
                 <InvestorTable
+                setSearch={setSearch}
                     data={investorsData && investorsData !== undefined ? investorsData.data.edges : []}
                     isLoading={isLoading}
                 />
