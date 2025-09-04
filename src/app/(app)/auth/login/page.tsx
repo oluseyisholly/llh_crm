@@ -1,11 +1,19 @@
 /** @format */
-'use client'
+'use client';
 
-import LoginComponent from "@llh/components/ui/login";
-import React from "react";
+import LoginComponent from '@llh/components/ui/login';
+import React, { useEffect } from 'react';
 
 const LoginPage = () => {
-  return <LoginComponent />;
+    useEffect(() => {
+        const proj = localStorage.getItem('project');
+
+        if (!proj) {
+            window.location.href = '/';
+        }
+    }, []);
+
+    return <LoginComponent />;
 };
 
 export default LoginPage;

@@ -84,7 +84,7 @@ export default function Profile() {
                         <Button
                             onClick={() => {
                                 window.location.href = `/investor/${id}/edit?type=${
-                                    data?.meta?.company ? 'corporate' : 'individual'
+                                    data?.meta?.name ? 'corporate' : 'individual'
                                 }`;
                             }}
                             className=" px-3 py-2 cursor-pointer text-Green_primary border-2 border-Green_primary rounded-[5px] bg-white"
@@ -148,9 +148,9 @@ export default function Profile() {
                                 {data?.meta?.name ? 'Corporate' : 'Individual'}
                             </p>
                         </div>
-                        <div>
+                        <div className='flex flex-col gap-2'>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Account Status</p>
-                            <p className=" text-center p-2">
+                            <p className=" text-center p-5">
                                 <VerificationStatus status={data?.status || 'pending'} />
                             </p>
                         </div>

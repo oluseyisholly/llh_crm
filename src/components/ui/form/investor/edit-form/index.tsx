@@ -125,7 +125,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
                         type="text"
                         className="space-y-2 w-full"
                         placeholder="Company Name"
-                        defaultValue={data?.meta?.company?.name}
+                        defaultValue={data?.meta?.name}
                     />
                     <Input
                         label="RC Number"
@@ -133,7 +133,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
                         type="text"
                         className="space-y-2 w-full"
                         placeholder="RC Number"
-                        defaultValue={data?.meta?.company?.rcNumber}
+                        defaultValue={data?.meta?.rcNumber}
                     />
                 </>
             )}
@@ -168,7 +168,7 @@ const EditInvestorForm = ({ type, investor, data, image }: EditInvestorFormProps
                     type="string"
                     className="space-y-2 w-full"
                     placeholder="Company Address"
-                    defaultValue={data?.meta?.company?.address}
+                    defaultValue={data?.meta?.address}
                 />
             )}
 

@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Form, FormControl, FormField, FormItem, Input } from '@packages/ui';
 import { PasswordInput } from '@llh/components/_shared';
-import { Button } from '@packages/button';
+import { Button } from '@packages/ui';
 import { IconLoader2 } from '@tabler/icons-react';
 
 interface SignInFormProps extends HTMLAttributes<HTMLDivElement> {
@@ -40,7 +40,7 @@ const SignInForm = (props: SignInFormProps) => {
                         control={form.control}
                         name="email"
                         render={({ field }) => (
-                            <FormItem className="w-full h-12 mt-1 mb-2">
+                            <FormItem className="w-full h-12 mt-1 mb-5">
                                 <FormControl>
                                     <Input placeholder="Email address" label='Email address' className="h-12" {...field} />
                                 </FormControl>
@@ -51,14 +51,14 @@ const SignInForm = (props: SignInFormProps) => {
                         control={form.control}
                         name="password"
                         render={({ field }) => (
-                            <FormItem className="w-full h-12 mt-1 mb-2">
+                            <FormItem className="w-full h-12 mt-1 mb-5">
                                 <FormControl>
                                     <PasswordInput className="h-12" placeholder="Password" label="Password" {...field} />
                                 </FormControl>
                             </FormItem>
                         )}
                     />
-                    <Button className="h-12 " disabled={isLoading}>
+                    <Button className="bg-Green_primary w-full" disabled={isLoading}>
                         {isLoading ? <IconLoader2 className="w-4 h-4 ml-2 animate-spin" /> : 'Login'}
                     </Button>
                 </form>

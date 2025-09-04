@@ -4,36 +4,62 @@ import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMe
 import { Table } from '@tanstack/react-table';
 import { FunnelIcon, X } from 'lucide-react';
 import { investorFilters, type InvestorFilter } from './investor-filters';
-import { useState } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { instance } from '@llh/queries/base';
 
 interface DataTableToolbarProps<TData> {
     table: Table<TData>;
     onAddInvestorClick?: () => void;
+    setSearch: Dispatch<SetStateAction<string>>;
 }
 
-export function InvestorTableToolbar<TData>({ table }: DataTableToolbarProps<TData>) {
+export function InvestorTableToolbar<TData>({ table, setSearch }: DataTableToolbarProps<TData>) {
     const isFiltered = table.getState().columnFilters.length > 0;
     const [isOpen, setOpen] = useState(false);
+    const [subSearch, setSubSearch] = useState("");
 
     const router = useRouter();
+
+    const downloadCSV = async () => {
+        try {
+            console.log({ subSearch });
+            const response = await instance().get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/investors/download`, {
+                responseType: 'blob',
+                params: { ...(subSearch && { search: subSearch }) }
+            });
+
+            // Create a download link dynamically
+            const url = window.URL.createObjectURL(new Blob([response.data]));
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'investors.csv'); // filename
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        } catch (error) {
+            console.error('Error downloading CSV:', error);
+        }
+    };
 
     return (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col items-stretch flex-1 gap-2 sm:flex-row sm:items-center">
                 <Input
                     id="search"
-                    label='Search'
+                    label="Search"
                     placeholder="Search investor..."
-                    value={table.getState().globalFilter ?? ''}
-                    onChange={(event) => table.setGlobalFilter(event.target.value)}
+                    onChange={(event) => {
+                        setSearch(event.target.value);
+                        setSubSearch(event.target.value);
+                    }}
                     className="h-11 w-full sm:w-[150px] lg:w-[250px]"
                     aria-label="Search users by name, email, or other attributes"
                 />
             </div>
             <div className="flex gap-4 flex-wrap">
                 <div
-                    className="flex items-center w-full gap-2 h-11 sm:w-auto"
+                    className="flex items-center w-full gap-2 h-[48px] sm:w-auto"
                     role="group"
                     aria-label="Filter controls"
                 >
@@ -41,15 +67,13 @@ export function InvestorTableToolbar<TData>({ table }: DataTableToolbarProps<TDa
                         const column = table.getColumn(filter.columnKey);
                         const value = column?.getFilterValue() as string;
 
-                        const displayVlaue = filter.options.find(option => option.value === value);
+                        const displayVlaue = filter.options.find((option) => option.value === value);
 
                         return (
                             <DropdownMenu key={filter.columnKey}>
                                 <DropdownMenuTrigger asChild>
-                                    <Button
-                                        variant="outline"
-                                        size="sm"
-                                        className="w-[100px] border-dashed h-11"
+                                    <div
+                                        className="w-[117px] cursor-pointer h-[48px] flex items-center border-[1px] border-[#D5D7DA] rounded-[8px] justify-center"
                                         aria-label={
                                             value
                                                 ? `Filter by ${filter.label}: ${value}. Click to change.`
@@ -58,7 +82,7 @@ export function InvestorTableToolbar<TData>({ table }: DataTableToolbarProps<TDa
                                     >
                                         <FunnelIcon className="w-3 h-3 mr-2" aria-hidden="true" />
                                         {value ? `${displayVlaue?.label}` : filter.label}
-                                    </Button>
+                                    </div>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="start" aria-label={`${filter.label} filter options`}>
                                     {filter.options.map((option) => (
@@ -89,14 +113,17 @@ export function InvestorTableToolbar<TData>({ table }: DataTableToolbarProps<TDa
                     )}
                 </div>
                 <div className="relative group">
-                    <button className="h-10 sm:h-12 sm:w-[172px] w-[135px] [@media(min-width:680px)]:w-[150px] [@media(min-width:680px)]:h-11 bg-[#f2f4f4] cursor-pointer transition-all text-black text-[14px] [@media(min-width:680px)]:text-[16px] sm:text-[18px] font-medium   rounded-[8px] flex items-center justify-center border-[rgba(0,128,128,1)] border-[1px]">
+                    <button
+                        onClick={downloadCSV}
+                        className="h-10 sm:h-[48px] sm:w-[136px] w-[135px] bg-[#ffffff] cursor-pointer transition-all text-black text-[14px] sm:text-[18px] font-medium rounded-[8px] flex items-center justify-center border-[rgba(0,128,128,1)] border-[1px]"
+                    >
                         <span>Export</span>
                     </button>
                 </div>
                 <div className="relative group">
                     <button
                         onClick={() => setOpen(!isOpen)}
-                        className="h-10 sm:h-12 sm:w-[172px] w-[135px] [@media(min-width:680px)]:w-[150px] [@media(min-width:680px)]:h-11 bg-[rgba(0,128,128,1)] cursor-pointer transition-all text-white text-[14px] [@media(min-width:680px)]:text-[16px] sm:text-[18px] font-medium   rounded-[8px] flex items-center justify-center"
+                        className="h-10 sm:h-[48px] sm:w-[172px] w-[135px] bg-[rgba(0,128,128,1)] cursor-pointer transition-all text-white text-[14px] sm:text-[18px] font-medium   rounded-[8px] flex items-center justify-center"
                     >
                         <span>Add Investor</span>
                     </button>

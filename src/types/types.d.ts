@@ -52,6 +52,16 @@ interface IInvestor extends DefaultAttributes {
     meta: Record<string, any>
 }
 
+interface INotification extends DefaultAttributes {
+    message: string;
+    investor: string;
+    read: boolean;
+    action: string; // offer sent, offer approved
+    actionId: string // transactionId, offerId, etc
+    actionTye: "offer" | "transaction"
+    admin: string /// admin id
+}
+
 interface IPurchasedPlot extends DefaultAttributes {
     offerId: string
     status: string // paid-fully, paid-half

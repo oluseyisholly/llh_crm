@@ -6,6 +6,10 @@ import { useInvestor } from '@llh/hooks';
 import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/ui';
 import { IconLoader2 } from '@tabler/icons-react';
+import { useQuery } from 'react-query';
+import { fetchInvestor } from '@llh/queries/investor';
+import { useCallback, useEffect, useState } from 'react';
+import { debounce } from '@llh/hooks/debounce';
 
 type statProp = {
     id: string;
@@ -15,11 +19,13 @@ type statProp = {
 
 const Page = () => {
     const router = useRouter();
+    const [search, setSearch] = useState('');
 
-    const { findAllInvestorsLoading, findAllInvestorsResponse } = useInvestor({ callInvestors: true });
     const { getInvestorCount, getInvestorCountLoading } = useInvestor({ callInvestorCount: true });
 
-    const investors = findAllInvestorsResponse?.data.edges?.map((investor: InvestorNameSpace.Investor) => ({
+    const { data, isLoading } = useQuery(['investors', search], () => fetchInvestor(search));
+
+    const investors = data?.edges?.map((investor: InvestorNameSpace.Investor) => ({
         investorName: `${investor.firstName} ${investor.lastName}`,
         date: investor.createdAt,
         accountNumber: investor?.meta?.accountNumber,
@@ -29,6 +35,18 @@ const Page = () => {
         phoneNumber: `${investor.meta?.countryCode || ''}${investor.phoneNumber}`,
         status: investor.status || 'NA'
     }));
+
+    const onSearch = (value: string) => {
+        console.log(value);
+        setSearch(value);
+    };
+
+    const debouncedSearch = useCallback(debounce(onSearch, 500), []);
+
+    useEffect(() => {
+        debouncedSearch(search);
+    }, [search, debouncedSearch]);
+
     const handleOnAddInvestor = () => {
         router.push('/investor/add');
     };
@@ -52,7 +70,7 @@ const Page = () => {
             <section className="grid mt-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {investorsStat.map((stat) => {
                     return (
-                        <div key={stat.id} className="rounded-xl border-gray-100 ">
+                        <div key={stat.id} className="rounded-[8px] border-gray-100 ">
                             <Card className="rounded-xl h-[144px]  dark:border-white/5 bg-card text-card-foreground border-1 border-[#EDEFF3] transition-all duration-300 ease-in-out transform-gpu hover:scale-95">
                                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                                     <CardTitle className="text-base">{stat.title}</CardTitle>
@@ -72,13 +90,14 @@ const Page = () => {
                 })}
             </section>
 
-            <div className="py-8">
+            <div className="">
                 <InvestorTable
+                    setSearch={setSearch}
                     className="mt-[40px]"
                     data={investors || []}
                     onAddInvestor={handleOnAddInvestor}
                     onViewInvestorDetails={handleOnViewInvestor}
-                    isLoading={findAllInvestorsLoading}
+                    isLoading={isLoading}
                 />
             </div>
         </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { Dict } from '@packages/types';
-import { memo, useCallback, useMemo, useState } from 'react';
+import { Dispatch, memo, SetStateAction, useCallback, useMemo, useState } from 'react';
 import { InvestorTableToolbar } from './investor-table-toolbar';
 import {
     Row,
@@ -42,6 +42,7 @@ interface InvestorTableProps {
     investorToShowCase?: Dict | null;
     onShowcaseClose?: () => void;
     onViewInvestorDetails?: (investor) => void;
+    setSearch: Dispatch<SetStateAction<string>>
 }
 
 export const InvestorTable = memo(function InvestorTable({
@@ -51,7 +52,8 @@ export const InvestorTable = memo(function InvestorTable({
     onEditInvestor,
     onAddInvestor,
     onViewInvestorDetails,
-    isLoading
+    isLoading,
+    setSearch
 }: InvestorTableProps) {
     const [rowSelection, setRowSelection] = useState({});
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
@@ -109,7 +111,7 @@ export const InvestorTable = memo(function InvestorTable({
                 <p className="text-2xl leading-[100%] font-[600]">Investors</p>
                 <div className="flex flex-col mt-[20px] gap-4">
                     <section aria-label="Investor table controls">
-                        <InvestorTableToolbar table={table} onAddInvestorClick={onAddInvestor} />
+                        <InvestorTableToolbar setSearch={setSearch} table={table} onAddInvestorClick={onAddInvestor} />
                     </section>
 
                     <section aria-label="Investor data table" className={`${isLoading ? 'flex justify-center' : ''}`}>
