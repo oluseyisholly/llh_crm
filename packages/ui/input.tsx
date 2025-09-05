@@ -11,9 +11,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <div className="relative w-full">
         <input
           type={type}
-          placeholder=" " // 👈 important for peer-placeholder-shown
+          placeholder=" "
           className={cn(
-            `peer h-12 w-full rounded-md border border-input bg-transparent px-3 pt-4 pb-1 text-sm shadow-sm
+            `peer h-[64px] w-full rounded-md border border-input bg-transparent px-3 pt-4 pb-1 text-sm shadow-sm
              placeholder-transparent focus:border-primary focus:ring-0 disabled:cursor-not-allowed disabled:opacity-50`,
             className
           )}

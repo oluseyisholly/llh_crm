@@ -19,7 +19,7 @@ export const Logo = ({ className, width = 24, height = 24, link = "/" }: LogoPro
                 width={width}
                 height={height}
                 alt=" Logo"
-                className={`border ${className}`}
+                className={`${className}`}
             />
         </Link>
     );

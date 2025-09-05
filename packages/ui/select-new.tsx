@@ -35,7 +35,7 @@ const LLHSelect = React.forwardRef<HTMLSelectElement, SelectProps>(
                     ref={ref}
                     className={cn(
                         `block w-full appearance-none h-[64px] rounded-md border border-input bg-transparent
-             px-3 pt-3 pb-2 text-sm focus:outline-none focus:ring-0`,
+             px-3 text-sm focus:outline-none focus:ring-0`,
                         className
                     )}
                     onFocus={() => setFocused(true)}
