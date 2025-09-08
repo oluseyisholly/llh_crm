@@ -151,7 +151,7 @@ export default function Profile() {
                         <div className='flex flex-col gap-2'>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Account Status</p>
                             <p className=" text-center p-5">
-                                <VerificationStatus status={data?.status || 'pending'} />
+                                <VerificationStatus status={data?.verifed ? "verified" : "pending"} />
                             </p>
                         </div>
                     </section>
