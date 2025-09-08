@@ -1,7 +1,7 @@
 /** @format */
 
 import { NavLink, PropertyOption, StatProp } from '@llh/types/types';
-import { Home, Users, Map, Wallet, FileText, Settings } from 'lucide-react';
+import { Home, Users, Map, Wallet, FileText, Settings, UserCheck } from 'lucide-react';
 
 export const navigationOptions: NavLink[] = [
     {
@@ -28,12 +28,12 @@ export const navigationOptions: NavLink[] = [
         href: `/wallet`,
         icon: <Wallet size={20} />
     },
-    // {
-    //     id: '5',
-    //     title: 'Agent Tracking',
-    //     href: `/agent`,
-    //     icon: <UserCheck size={20} />
-    // },
+    {
+        id: '5',
+        title: 'Agent Tracking',
+        href: `/agent`,
+        icon: <UserCheck size={20} />
+    },
     // {
     //     id: '6',
     //     title: 'Reports',

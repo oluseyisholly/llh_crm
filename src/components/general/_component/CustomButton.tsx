@@ -4,14 +4,15 @@ import { cn } from '@packages/utils';
 
 // 1. Define variants
 const buttonVariants = cva(
-    'inline-flex items-center justify-center rounded-lg text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none',
+    'inline-flex items-center whitespace-nowrap break-keep cursor-pointer justify-center rounded-[8px] text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none',
     {
         variants: {
             variant: {
-                primary: 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-400',
-                secondary: 'bg-gray-100 text-gray-800 hover:bg-gray-200 focus:ring-gray-300',
-                outline: 'border border-[rgba(0,128,128,1)]  text-[rgba(0,128,128,1)] hover:bg-gray-100 focus:ring-gray-200 border-[1px] ',
-                danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-400'
+                primary: 'bg-blue-600 text-white bg-[rgba(0,128,128,1)] hover:bg-gray-300 focus:ring-gray-100',
+                secondary: 'bg-gray-100 text-gray-800 hover:bg-gray-300 focus:ring-gray-300',
+                outline:
+                    'border border-[rgba(0,128,128,1)]  text-[rgba(0,128,128,1)] hover:bg-gray-300 focus:ring-gray-100 border-[1px] ',
+                danger: 'bg-white border-red-700 text-red-700 hover:bg-white focus:ring-red-400 border-[1px]'
             },
             size: {
                 sm: 'px-3 py-1.5 text-xs',
@@ -21,7 +22,7 @@ const buttonVariants = cva(
         },
         defaultVariants: {
             variant: 'primary',
-            size: 'md'
+            size: 'lg'
         }
     }
 );

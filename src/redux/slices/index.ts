@@ -4,6 +4,12 @@ import auth from './auth';
 import ui from './ui';
 import plot from './plot';
 import transaction from './transaction';
+import role from './role';
+import admin from './admin';
+import permission from './permission';
+
+
+
 
 import { api } from '@llh/_shared/api/app.api';
 
@@ -12,5 +18,8 @@ export default combineReducers({
     auth,
     ui,
     plot,
-    transaction
+    transaction,
+    role,
+    admin,
+    permission
 });

@@ -16,42 +16,42 @@ export default function ViewTransactions() {
             <div className="grid grid-cols-2 mt-6">
                 <div className="mb-8">
                     <Label className="text-black/50">Transaction ID</Label>
-                    <p className="text-[20px] ">{trxId || 'N/A'}</p>
+                    <p className="text-[20px] font-[500] ">{trxId || 'N/A'}</p>
                 </div>
 
                 <div className="mb-8">
                     <Label className="text-black/50">Investor Name</Label>
-                    <p className="text-[20px] ">{`${investor?.firstName || 'N/A'} ${investor?.lastName || ''}`}</p>
+                    <p className="text-[20px] font-[500]">{`${investor?.firstName || 'N/A'} ${investor?.lastName || ''}`}</p>
                 </div>
 
                 <div className="mb-8">
                     <Label className="text-black/50">Amount</Label>
-                    <p className="text-[20px] ">{formartToNaira(amount)}</p>
+                    <p className="text-[20px] font-[500]">{formartToNaira(amount)}</p>
                 </div>
 
                 <div className="mb-8">
                     <Label className="text-black/50">Plots</Label>
-                    <p className="text-[20px] ">{'10'}</p>
+                    <p className="text-[20px] font-[500]">{'10'}</p>
                 </div>
 
                 <div className="mb-8">
                     <Label className="text-black/50">Payment method</Label>
-                    <p className="text-[20px] ">{'Pay with card, Visa *8494'}</p>
+                    <p className="text-[20px] font-[500]">{'Pay with card, Visa *8494'}</p>
                 </div>
 
                 <div className="mb-8">
                     <Label className="text-black/50">Districts</Label>
-                    <p className="text-[20px] ">{subDistrict?.district || 'N/A'}</p>
+                    <p className="text-[20px] font-[500]">{subDistrict?.district || 'N/A'}</p>
                 </div>
 
                 <div className="mb-8">
                     <Label className="text-black/50">Payment Left</Label>
-                    <p className="text-[20px] ">{'₦9,000,000,000'}</p>
+                    <p className="text-[20px] font-[500]">{'₦9,000,000,000'}</p>
                 </div>
 
                 <div className="mb-8">
                     <Label className="text-black/50">Land Use</Label>
-                    <p className="text-[20px] ">{'Commercial Use'}</p>
+                    <p className="text-[20px] font-[500]">{'Commercial Use'}</p>
                 </div>
 
                 <div className="mb-8 flex flex-col gap-2">
@@ -61,27 +61,27 @@ export default function ViewTransactions() {
 
                 <div className="mb-8">
                     <Label className="text-black/50">Preference</Label>
-                    <p className="text-[20px] ">{'Urban'}</p>
+                    <p className="text-[20px] font-[500]">{'Urban'}</p>
                 </div>
 
                 <div className="mb-8">
                     <Label className="text-black/50">Payment status</Label>
-                    <p className="text-[20px] ">{<StatusBar variant={'recieved'} />}</p>
+                    <p className="text-[20px] font-[500]">{<StatusBar variant={'recieved'} />}</p>
                 </div>
 
                 <div className="mb-8">
                     <Label className="text-black/50">Density</Label>
-                    <p className="text-[20px] ">{'High Density Property'}</p>
+                    <p className="text-[20px] font-[500]">{'High Density Property'}</p>
                 </div>
 
                 <div className="mb-8">
                     <Label className="text-black/50">Date</Label>
-                    <p className="text-[20px] ">{formatDateTime(createdAt as string)}</p>
+                    <p className="text-[20px] font-[500]">{formatDateTime(createdAt as string)}</p>
                 </div>
 
                 <div className="mb-8">
                     <Label className="text-black/50">Square metre</Label>
-                    <p className="text-[20px] ">{'625sqm'}</p>
+                    <p className="text-[20px] font-[500]">{'625sqm'}</p>
                 </div>
             </div>
         </div>

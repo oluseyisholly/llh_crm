@@ -36,6 +36,15 @@ export const ADMIN_URLS = {
     },
     WALLET: {
         index: 'wallets/application-balance'
+    },
+    ADMIN: {
+        index: 'admins',
+        download: 'download'
+    },
+    ROLE: {
+        index: 'roles',
+        download: 'download',
+        permissions: 'roles/permissions'
     }
 };
 
