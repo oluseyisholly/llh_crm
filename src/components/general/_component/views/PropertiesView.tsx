@@ -40,16 +40,16 @@ export default function PropertiesView({
         // Initialize with empty array if plot is undefined
         let filtered = plot || [];
 
-        if (filters.district) {
+        if (filters.district && filters.district !== 'All') {
             filtered = filtered.filter((p) => p.district === filters.district);
         }
-        if (filters.landUse) {
+        if (filters.landUse && filters.landUse !== 'All') {
             filtered = filtered.filter((p) => p.landUse === filters.landUse);
         }
-        if (filters.density) {
+        if (filters.density && filters.density !== 'All') {
             filtered = filtered.filter((p) => p.density === filters.density);
         }
-        if (filters.preference) {
+        if (filters.preference && filters.preference !== 'All') {
             filtered = filtered.filter((p) => p.preference === filters.preference);
         }
 
@@ -72,7 +72,7 @@ export default function PropertiesView({
                     <label>Phase</label>
                     <FilterDropdown
                         value={filters.phase}
-                        options={['Phase 1', 'Phase 2', 'Phase 3']}
+                        options={['All', 'Phase 1', 'Phase 2', 'Phase 3']}
                         placeholder="All"
                         onChange={(value) => onFilterChange('phase', value, 'Properties')}
                     />
@@ -82,7 +82,7 @@ export default function PropertiesView({
                     <label>District</label>
                     <FilterDropdown
                         value={filters.district as string}
-                        options={['Ikoyi Central', 'Community Hub', 'Town Greens', 'Marina Creek']}
+                        options={['All', 'Ikoyi Central', 'Community Hub', 'Town Greens', 'Marina Creek']}
                         placeholder="All"
                         onChange={(value) => onFilterChange('district', value, 'Properties')}
                     />
@@ -91,7 +91,7 @@ export default function PropertiesView({
                     <label>Land Use</label>
                     <FilterDropdown
                         value={filters.landUse}
-                        options={['Office', 'Residential', 'Hotel', 'Retail', 'Townhouses']}
+                        options={['All', 'Office', 'Residential', 'Hotel', 'Retail', 'Townhouses']}
                         placeholder="All"
                         onChange={(value) => onFilterChange('landUse', value, 'Properties')}
                     />
@@ -101,7 +101,7 @@ export default function PropertiesView({
                     <label>Density</label>
                     <FilterDropdown
                         value={filters.density}
-                        options={['High', 'Medium', 'Low']}
+                        options={['All', 'High', 'Medium', 'Low']}
                         placeholder="All"
                         onChange={(value) => onFilterChange('density', value, 'Properties')}
                     />
@@ -111,7 +111,7 @@ export default function PropertiesView({
                     <label>Preference</label>
                     <FilterDropdown
                         value={filters.preference}
-                        options={['Standard', 'Lagoon View', 'Park View', 'Waterfront']}
+                        options={['All', 'Standard', 'Lagoon View', 'Park View', 'Waterfront']}
                         placeholder="All"
                         onChange={(value) => onFilterChange('preference', value, 'Properties')}
                     />

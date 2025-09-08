@@ -6,7 +6,6 @@ import InvestorTable from '@llh/components/investor/table/investor-table';
 import { useAppSelector } from '@llh/redux/store';
 import {
     useLazyFindAllInvestorsByPlotIdQuery,
-    useLazyFindAllTransactionsQuery,
     useLazyGetSingleSubDistrictTransactionsQuery
 } from '@llh/services';
 import { formatTransactions, TransactionRow } from '@packages/utils/tableDataTransformer';
@@ -20,6 +19,7 @@ type View = 'Property Details' | 'Transactions' | 'Payment' | 'Investors';
 export default function DisplayPlot({ id }: { id: string }) {
     console.log({ id });
     const data = useAppSelector((state) => state.plot.lastResponse);
+    const [, setSearch] = useState("");
 
     const [push, { data: investorsData, isLoading }] = useLazyFindAllInvestorsByPlotIdQuery();
 
@@ -33,7 +33,7 @@ export default function DisplayPlot({ id }: { id: string }) {
     // const { data, isLoading, isError } = useGetPlotByQueryQuery(lastResponse ? lastResponse : skipToken);
     const [isViewing, setViewing] = useState<View>('Property Details');
     const handleViewChange = (view: View) => {
-        console.log('view');
+        // console.log('view');
         setViewing(view);
         if (view === 'Investors') {
             push({ plotId: data?.id as string });
@@ -55,7 +55,7 @@ export default function DisplayPlot({ id }: { id: string }) {
             </div>
             <div className="mt-9 relative">
                 <Image
-                    src={data?.images[0] as string}
+                    src={'/images/property-big.png'}
                     alt=""
                     width={1000}
                     height={360}
@@ -120,6 +120,7 @@ export default function DisplayPlot({ id }: { id: string }) {
             {isViewing === 'Transactions' && <TransactionTable data={transactions} isLoading={isLoadingTransactions} />}
             {isViewing === 'Investors' && (
                 <InvestorTable
+                setSearch={setSearch}
                     data={investorsData && investorsData !== undefined ? investorsData.data.edges : []}
                     isLoading={isLoading}
                 />

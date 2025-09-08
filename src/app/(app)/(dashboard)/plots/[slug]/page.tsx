@@ -19,5 +19,5 @@ export default function SubDistrictPage() {
     });
     console.log({ data, isLoading, isError });
 
-    return isLoading ? <p>Loading...</p> : <SubDistrictView properties={data?.data?.edges} slug={formattedSlug} />;
+    return <SubDistrictView properties={data?.data?.edges} slug={formattedSlug} isLoading={isLoading} />;
 }

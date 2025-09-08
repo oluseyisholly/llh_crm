@@ -21,7 +21,7 @@ export const plotApi = api.injectEndpoints({
         }),
         getAllDistricts: builder.query<ApiArrayResponse<PlotNameSpace.IDistrict[]>, plotQueryArgs>({
             query: (params: plotQueryArgs) => {
-                console.log('districtttttttttttttttt: ', params);
+                // console.log('districtttttttttttttttt: ', params);
                 return {
                     url: `${PLOT_URL.district}/all`,
                     params
@@ -63,7 +63,7 @@ export const plotApi = api.injectEndpoints({
         //SUBDISTRICT
         getAllSubDistricts: builder.query<ApiArrayResponse<PlotNameSpace.ISubDistrict[]>, plotQueryArgs>({
             query: (params: plotQueryArgs) => {
-                console.log('paramssssssss: ', params);
+                // console.log('paramssssssss: ', params);
                 return {
                     url: `${PLOT_URL.sub_district}/all`,
                     params
@@ -73,7 +73,7 @@ export const plotApi = api.injectEndpoints({
         }),
         getSingleSubdistrict: builder.query<ApiSingleResponse<PlotNameSpace.ISubDistrict>, plotQueryArgs>({
             query: (params: plotQueryArgs) => {
-                console.log({ params });
+                // console.log({ params });
                 return {
                     url: `${PLOT_URL.sub_district}/single/${params?.id}`,
                     method: GET
@@ -106,7 +106,7 @@ export const plotApi = api.injectEndpoints({
         //PLOTS
         getAllPlots: builder.query<ApiArrayResponse<PlotNameSpace.IAllPurchasedPlot[]>, plotQueryArgs>({
             query: (params: plotQueryArgs) => {
-                console.log('parrrraammmmmmmmm');
+                // console.log('parrrraammmmmmmmm');
                 return {
                     url: `${PLOT_URL.index}/all`,
                     params
@@ -178,6 +178,7 @@ export const {
     useLazyGetAllDistrictsQuery,
     useGetAllSubDistrictsQuery,
     useGetAllInvestorsOffersQuery,
+    useLazyGetAllInvestorsOffersQuery,
     useLazyGetAllSubDistrictsQuery,
     useLazyGetAllPlotsQuery,
     useGetAllPlotsQuery,

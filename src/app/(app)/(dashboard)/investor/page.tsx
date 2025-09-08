@@ -4,6 +4,12 @@ import InvestorTable from '@llh/components/investor/table/investor-table';
 import { useRouter } from 'next/navigation';
 import { useInvestor } from '@llh/hooks';
 import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
+import { Card, CardContent, CardHeader, CardTitle } from '@packages/ui';
+import { IconLoader2 } from '@tabler/icons-react';
+import { useQuery } from 'react-query';
+import { fetchInvestor } from '@llh/queries/investor';
+import { useCallback, useEffect, useState } from 'react';
+import { debounce } from '@llh/hooks/debounce';
 
 type statProp = {
     id: string;
@@ -13,20 +19,34 @@ type statProp = {
 
 const Page = () => {
     const router = useRouter();
+    const [search, setSearch] = useState('');
 
-    const { findAllInvestorsLoading, findAllInvestorsResponse } = useInvestor({ callInvestors: true });
-    const { getInvestorCount } = useInvestor({ callInvestorCount: true });
+    const { getInvestorCount, getInvestorCountLoading } = useInvestor({ callInvestorCount: true });
 
-    const investors = findAllInvestorsResponse?.data.edges?.map((investor: InvestorNameSpace.Investor) => ({
+    const { data, isLoading } = useQuery(['investors', search], () => fetchInvestor(search));
+
+    const investors = data?.edges?.map((investor: InvestorNameSpace.Investor) => ({
         investorName: `${investor.firstName} ${investor.lastName}`,
-        phone: investor.phoneNumber,
         date: investor.createdAt,
         accountNumber: investor?.meta?.accountNumber,
         agentName: investor?.meta?.agentName,
-        accountType: investor?.meta?.name ? "CP" : "I",
+        accountType: investor?.meta?.name ? 'CP' : 'I',
         ...investor,
+        phoneNumber: `${investor.meta?.countryCode || ''}${investor.phoneNumber}`,
         status: investor.status || 'NA'
     }));
+
+    const onSearch = (value: string) => {
+        console.log(value);
+        setSearch(value);
+    };
+
+    const debouncedSearch = useCallback(debounce(onSearch, 500), []);
+
+    useEffect(() => {
+        debouncedSearch(search);
+    }, [search, debouncedSearch]);
+
     const handleOnAddInvestor = () => {
         router.push('/investor/add');
     };
@@ -37,38 +57,49 @@ const Page = () => {
 
     const investorsStat: statProp[] = [
         { id: '1', title: 'Total Investors', total: getInvestorCount?.data?.total || 0 },
-        { id: '2', title: 'Default Investors', total: 0 },
-        { id: '3', title: 'Active Investors', total: getInvestorCount?.data?.active || 0},
-        { id: '4', title: 'Inactive Investors', total: getInvestorCount?.data?.inactive || 0}
+        { id: '2', title: 'Default Investors', total: getInvestorCount?.data?.default || 0 },
+        { id: '3', title: 'Active Investors', total: getInvestorCount?.data?.active || 0 },
+        { id: '4', title: 'Inactive Investors', total: getInvestorCount?.data?.inactive || 0 }
     ];
 
     return (
-        <div className="w-full font-inter">
-            <section className="mx-auto px-4">
-                <div className="">
-                    <h1 className="text-2xl font-semibold leading-8">Investors</h1>
-                </div>
-                <div className="flex gap-4 w-screen mt-8">
-                    {investorsStat.map((stat) => {
-                        return (
-                            <div
-                                key={stat.id}
-                                className="rounded-[8px] bg-[rgba(255,255,255,1)] border border-[rgba(225,231,236,1)] h-[144px] w-full sm:w-[255px] shrink-0 gap-[10px] flex flex-col justify-center px-6"
-                            >
-                                <div className="text-[16px] font-semibold">{stat.title}</div>
-                                <div className="text-[32px] font-bold">{stat.total}</div>
-                            </div>
-                        );
-                    })}
-                </div>
+        <div className="min-h-screen">
+            <div className="py-5">
+                <p className="text-2xl font-semibold">Investor</p>
+            </div>
+            <section className="grid mt-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {investorsStat.map((stat) => {
+                    return (
+                        <div key={stat.id} className="rounded-[8px] border-gray-100 ">
+                            <Card className="rounded-xl h-[144px]  dark:border-white/5 bg-card text-card-foreground border-1 border-[#EDEFF3] transition-all duration-300 ease-in-out transform-gpu hover:scale-95">
+                                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                                    <CardTitle className="text-base">{stat.title}</CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-[32px] font-semibold">
+                                        {getInvestorCountLoading ? (
+                                            <IconLoader2 className="mr-2 h-10 w-10 animate-spin" />
+                                        ) : (
+                                            stat.total?.toLocaleString()
+                                        )}
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </div>
+                    );
+                })}
+            </section>
+
+            <div className="">
                 <InvestorTable
+                    setSearch={setSearch}
                     className="mt-[40px]"
                     data={investors || []}
                     onAddInvestor={handleOnAddInvestor}
                     onViewInvestorDetails={handleOnViewInvestor}
-                    isLoading={findAllInvestorsLoading}
+                    isLoading={isLoading}
                 />
-            </section>
+            </div>
         </div>
     );
 };

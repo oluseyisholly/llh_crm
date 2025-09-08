@@ -1,24 +1,24 @@
 'use client';
 
 import { Dict } from '@packages/types';
-import { memo, useCallback, useMemo, useState } from 'react';
+import { Dispatch, memo, SetStateAction, useCallback, useMemo, useState } from 'react';
 import { InvestorTableToolbar } from './investor-table-toolbar';
 import {
-    ColumnFiltersState,
-    getCoreRowModel,
-    getFacetedRowModel,
-    getFacetedUniqueValues,
-    getFilteredRowModel,
-    getPaginationRowModel,
-    getSortedRowModel,
     Row,
     SortingState,
     useReactTable,
-    VisibilityState
+    getCoreRowModel,
+    VisibilityState,
+    getSortedRowModel,
+    ColumnFiltersState,
+    getFacetedRowModel,
+    getFilteredRowModel,
+    getPaginationRowModel,
+    getFacetedUniqueValues,
 } from '@tanstack/react-table';
+import { IconLoader2 } from '@tabler/icons-react';
 import { investorTableColumns } from './investor-table-columns';
 import { DataTable, DataTablePagination } from '@llh/components/_shared';
-import { IconLoader2 } from '@tabler/icons-react';
 
 interface InvestorTableProps {
     className?: string;
@@ -42,6 +42,7 @@ interface InvestorTableProps {
     investorToShowCase?: Dict | null;
     onShowcaseClose?: () => void;
     onViewInvestorDetails?: (investor) => void;
+    setSearch: Dispatch<SetStateAction<string>>
 }
 
 export const InvestorTable = memo(function InvestorTable({
@@ -51,7 +52,8 @@ export const InvestorTable = memo(function InvestorTable({
     onEditInvestor,
     onAddInvestor,
     onViewInvestorDetails,
-    isLoading
+    isLoading,
+    setSearch
 }: InvestorTableProps) {
     const [rowSelection, setRowSelection] = useState({});
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
@@ -59,11 +61,10 @@ export const InvestorTable = memo(function InvestorTable({
     const [sorting, setSorting] = useState<SortingState>([]);
     const [globalFilter, setGlobalFilter] = useState('');
 
-
     // Memoize the global filter function
     const globalFilterFn = useCallback((row: Row<Dict>, _columnId: string, filterValue: string) => {
         const search = filterValue.toLowerCase();
-        return ['investorName', 'email', 'phoneNumber', 'agentName'].some((key) => {
+        return ['investorName', 'email', 'phoneNumber', 'agentName', 'accountNumber'].some((key) => {
             const value = row.getValue(key);
             return typeof value === 'string' && value.toLowerCase().includes(search);
         });
@@ -105,12 +106,12 @@ export const InvestorTable = memo(function InvestorTable({
     });
 
     return (
-        <section className={`${className} w-[80%] font-inter`}>
+        <section className={`${className} w-full font-inter`}>
             <div className="w-full border p-6 bg-white  rounded-[8px] shadow-investor">
                 <p className="text-2xl leading-[100%] font-[600]">Investors</p>
                 <div className="flex flex-col mt-[20px] gap-4">
                     <section aria-label="Investor table controls">
-                        <InvestorTableToolbar table={table} onAddInvestorClick={onAddInvestor} />
+                        <InvestorTableToolbar setSearch={setSearch} table={table} onAddInvestorClick={onAddInvestor} />
                     </section>
 
                     <section aria-label="Investor data table" className={`${isLoading ? 'flex justify-center' : ''}`}>
@@ -119,7 +120,6 @@ export const InvestorTable = memo(function InvestorTable({
                         ) : (
                             <DataTable table={table} onClick={onViewInvestorDetails} />
                         )}
-                        {/* {isLoading ? <Skeleton /> : <DataTable table={table} onClick={onViewInvestorDetails} />} */}
                     </section>
 
                     <section aria-label="Pagination">

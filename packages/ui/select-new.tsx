@@ -30,12 +30,12 @@ const LLHSelect = React.forwardRef<HTMLSelectElement, SelectProps>(
         };
 
         return (
-            <div className="relative w-full">
+            <div className="relative">
                 <select
                     ref={ref}
                     className={cn(
-                        `block w-full appearance-none h-12 rounded-md border border-input bg-transparent
-             px-3 pt-3 pb-2 text-sm focus:outline-none focus:ring-0`,
+                        `block w-full appearance-none h-[64px] rounded-md border border-input bg-transparent
+             px-3 text-sm focus:outline-none focus:ring-0`,
                         className
                     )}
                     onFocus={() => setFocused(true)}
@@ -63,7 +63,7 @@ const LLHSelect = React.forwardRef<HTMLSelectElement, SelectProps>(
                             `absolute left-3 -top-2 z-10 inline-block px-1 text-xs transition-all
                pointer-events-none text-muted-foreground`,
                             // adapt background for dark mode if you use it:
-                            'bg-white dark:bg-slate-900'
+                            'bg-transparent'
                         )}
                     >
                         {label}

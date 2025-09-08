@@ -1,18 +1,28 @@
-import { useState, useRef } from 'react';
-import { X, Play, Edit, Send } from 'lucide-react';
+import { useAppSelector } from '@llh/redux/store';
+import { formatOfferDocument } from '@packages/utils/tableDataTransformer';
+import { Edit, Play, Send, X } from 'lucide-react';
+import { useMemo, useRef, useState } from 'react';
+import { toast } from 'sonner';
+import { Offer } from '../_component/types/offers';
 import { IOfferDocumentData } from '../_component/types/property';
 
 export interface IOfferDocumentProps {
     isOpen: boolean;
     onClose: () => void;
-    onEdit: () => void;
-    onSend: (offerData: any) => void;
-    offerData: IOfferDocumentData;
+    onEdit?: () => void;
+    onSend?: (offerData: any) => void;
+    preview?: boolean;
 }
 
-export default function OfferDocumentModal({ isOpen, onClose, onEdit, onSend, offerData }: IOfferDocumentProps) {
+export default function OfferDocumentModal({ preview, isOpen, onClose, onEdit, onSend }: IOfferDocumentProps) {
     const documentRef = useRef<HTMLDivElement>(null);
     const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
+    const documentData = useAppSelector((state) => state.plot.offerResponse) as Offer;
+    // console.log({ documentData });
+
+    const offerData = useMemo<Partial<IOfferDocumentData>>(() => {
+        return documentData ? formatOfferDocument(documentData) : {};
+    }, [documentData]);
 
     if (!isOpen) return null;
 
@@ -119,11 +129,12 @@ export default function OfferDocumentModal({ isOpen, onClose, onEdit, onSend, of
         // Simulate PDF generation and sending
         setTimeout(() => {
             setIsGeneratingPDF(false);
+
             if (onSend) onSend(offerData);
 
             //send email to the investor telling him to go check out the form on their dashboard
-
-            alert('Offer document has been sent successfully!');
+            toast.success('Offer document has been sent successfully!');
+            // alert('Offer document ?has been sent successfully!');
             onClose();
         }, 2000);
     };
@@ -176,14 +187,14 @@ export default function OfferDocumentModal({ isOpen, onClose, onEdit, onSend, of
                             </div>
 
                             <div className="font-bold text-sm text-center mb-4 underline">
-                                LETTER OF OFFER FOR LAND IN IKOYI LAGOONS ISLAND, IKOYI NORTH, LAGOS
+                                LETTER OF OFFER FOR LAND IN {offerData.district?.toUpperCase()}, LAGOS
                             </div>
 
                             <div className="text-sm mb-6 text-justify">
                                 Further to your recent enquiry, Lagos Lagoon Highway Real Estate Limited (LLHLRE) is
                                 pleased to offer you land in the above real estate development (off plan), on the
-                                following terms and conditions. Please note that this offer is valid for 7 days from the
-                                date of this letter.
+                                following terms and conditions. Please note that this offer is valid for 14 days from
+                                the date of this letter.
                             </div>
 
                             {/* Property Details Table */}
@@ -192,8 +203,7 @@ export default function OfferDocumentModal({ isOpen, onClose, onEdit, onSend, of
                                     <div className="font-bold">PROPERTY SIZE:</div>
                                     <div className="col-span-2">
                                         A plot of land measuring approximately{' '}
-                                        <span className="text-red-600">{offerData.plots[0].landSize}</span> square
-                                        meters
+                                        <span className="text-red-600">{offerData.totals?.totalSqm}</span> square meters
                                     </div>
                                 </div>
 
@@ -226,15 +236,17 @@ export default function OfferDocumentModal({ isOpen, onClose, onEdit, onSend, of
                                 </div>
 
                                 <div className="grid grid-cols-3 gap-4 text-sm">
-                                    <div className="font-bold text-red-600">&lt;DISCOUNTED&gt; LAND PRICE:</div>
+                                    <div className="font-bold text-red-600">
+                                        {offerData.discount} DISCOUNTED LAND PRICE:
+                                    </div>
                                     <div className="col-span-2">
                                         <span className="text-red-600">
-                                            {offerData.totals.perSquareMeter.toLocaleString()}
+                                            {offerData.totals && offerData.totals.totalSqm.toLocaleString()}
                                         </span>{' '}
                                         per square meter, totaling{' '}
                                         <span className="text-red-600">
-                                            {offerData.totals.totalPrice.toLocaleString()} (
-                                            {offerData.totals.totalPriceInWords})
+                                            {offerData.totals && offerData.totals.totalPrice.toLocaleString()} (
+                                            {offerData.totals && offerData.totals.totalPriceInWords})
                                         </span>{' '}
                                         Naira Only) for the Property.
                                     </div>
@@ -251,8 +263,8 @@ export default function OfferDocumentModal({ isOpen, onClose, onEdit, onSend, of
                                     <div className="col-span-2">
                                         5% of the land price, plus VAT, being{' '}
                                         <span className="text-red-600">
-                                            {offerData.totals.discountAmount.toLocaleString()} (
-                                            {offerData.totals.discountAmountInWords})
+                                            {offerData.totals && offerData.totals.discountAmount.toLocaleString()} (
+                                            {offerData.totals && offerData.totals.discountAmountInWords})
                                         </span>{' '}
                                         Naira Only) including VAT.
                                     </div>
@@ -262,8 +274,8 @@ export default function OfferDocumentModal({ isOpen, onClose, onEdit, onSend, of
                                     <div className="font-bold">TOTAL PURCHASE PRICE:</div>
                                     <div className="col-span-2">
                                         <span className="text-red-600">
-                                            {offerData.totals.totalPrice.toLocaleString()} (
-                                            {offerData.totals.totalPriceInWords})
+                                            {offerData.totals && offerData.totals.totalPrice.toLocaleString()} (
+                                            {offerData.totals && offerData.totals.totalPriceInWords})
                                         </span>{' '}
                                         Naira Only)
                                     </div>
@@ -379,23 +391,26 @@ export default function OfferDocumentModal({ isOpen, onClose, onEdit, onSend, of
                         <Play className="h-4 w-4" />
                         Preview
                     </button>
+                    {!preview && (
+                        <div className="flex items-center justify-center gap-4 p-4 border-t bg-gray-50">
+                            <button
+                                onClick={onEdit}
+                                className="flex items-center gap-2 px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors"
+                            >
+                                <Edit className="h-4 w-4" />
+                                Edit Offer
+                            </button>
 
-                    <button
-                        onClick={onEdit}
-                        className="flex items-center gap-2 px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors"
-                    >
-                        <Edit className="h-4 w-4" />
-                        Edit Offer
-                    </button>
-
-                    <button
-                        onClick={handleSendOffer}
-                        disabled={isGeneratingPDF}
-                        className="flex items-center gap-2 px-6 py-2 bg-teal-600 text-white rounded-md hover:bg-teal-700 transition-colors disabled:opacity-50"
-                    >
-                        <Send className="h-4 w-4" />
-                        {isGeneratingPDF ? 'Sending...' : 'Send Offer'}
-                    </button>
+                            <button
+                                onClick={handleSendOffer}
+                                disabled={isGeneratingPDF}
+                                className="flex items-center gap-2 px-6 py-2 bg-teal-600 text-white rounded-md hover:bg-teal-700 transition-colors disabled:opacity-50"
+                            >
+                                <Send className="h-4 w-4" />
+                                {isGeneratingPDF ? 'Approving...' : 'Approve Offer'}
+                            </button>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

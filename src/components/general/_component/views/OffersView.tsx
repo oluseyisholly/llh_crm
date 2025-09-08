@@ -10,17 +10,17 @@ import { Offer } from '../types/offers';
 
 export default function OffersView() {
     const [activeTab, setActiveTab] = useState<OfferNameSpace.OfferStatus>('request');
-    const { data, isLoading, isError, isFetching } = useGetAllInvestorsOffersQuery({});
+    const { data, isLoading, isError } = useGetAllInvestorsOffersQuery({});
     const offers = useMemo<Offer[]>(() => {
         return data ? formatOffers(data) : [];
     }, [data]);
 
     const handleSearch = (query: string) => {
-        console.log('Search query:', query);
+        // console.log('Search query:', query);
     };
 
     return (
-        <div className="p-6">
+        <div className="border shadow rounded p-5 bg-white">
             <OffersTable
                 offers={offers}
                 isLoading={isLoading}

@@ -6,6 +6,7 @@ import { Filters, statProp } from '@llh/components/general/_component/types/prop
 import InventoryView from '@llh/components/general/_component/views/InventoryView';
 import OffersView from '@llh/components/general/_component/views/OffersView';
 import PropertiesView from '@llh/components/general/_component/views/PropertiesView';
+import { useAppSelector } from '@llh/redux/store';
 import { useGetTotalsQuery } from '@llh/services/plot';
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/card';
 import { IconLoader2 } from '@tabler/icons-react';
@@ -28,7 +29,8 @@ export default function PropertyManagementPage() {
         { id: '3', title: 'Sold Plots', total: isError ? 'N/A' : (totalData?.data?.soldPlots as number) }
     ];
 
-    const [activeTab, setActiveTab] = useState('Inventory');
+    // const [activeTab, setActiveTab] = useState('Inventory');
+    const activeTab = useAppSelector((state) => state.plot.activeTab);
     const [currentPage, setCurrentPage] = useState(1);
     const [filters, setFilters] = useState<Filters>({
         phase: '',
@@ -79,15 +81,15 @@ export default function PropertyManagementPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#FAFFFF]">
-            <div className="py-5 ps-10">
-                <p className="text-3xl font-semibold">Plots</p>
+        <div className="min-h-screen">
+            <div className="py-5 ">
+                <p className="text-2xl font-semibold">Plots</p>
             </div>
-            <section className="grid mt-4  grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <section className="grid mt-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {plotStat.map((stat) => {
                     return (
-                        <div key={stat.id} className="rounded-xl border-gray-100">
-                            <Card className="rounded-xl  dark:border-white/5 bg-card text-card-foreground border-1 border-[#EDEFF3] transition-all duration-300 ease-in-out transform-gpu hover:scale-95">
+                        <div key={stat.id} className="rounded-xl border-gray-100 ">
+                            <Card className="rounded-xl h-[144px] shadow  dark:border-white/5 bg-card text-card-foreground border-1 border-[#EDEFF3] transition-all duration-300 ease-in-out transform-gpu hover:scale-95">
                                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                                     <CardTitle className="text-base">{stat.title}</CardTitle>
                                 </CardHeader>
@@ -105,10 +107,9 @@ export default function PropertyManagementPage() {
                     );
                 })}
             </section>
-            <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                {activeTab !== 'SubDistrict' && <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />}
-
-                {renderActiveView()}
+            <div className="mt-8">
+                {activeTab !== 'SubDistrict' && <TabNavigation activeTab={activeTab} />}
+                <div className=" w-full mx-auto p  py-8">{renderActiveView()}</div>
             </div>
         </div>
     );

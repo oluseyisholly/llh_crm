@@ -2,16 +2,18 @@
 
 import { updateOffer } from '@llh/redux/slices/plot';
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { Input } from '@packages/input';
 import { ChevronDown, Plus, Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { toast } from 'sonner';
 import BackButton from '../../backbutton';
 
 export default function OfferStepTwo({ approval }: { approval: string | undefined }) {
     const router = useRouter();
     const offerData = useAppSelector((state) => state.plot.offerResponse);
     const subData = useAppSelector((state) => state.plot.lastResponse);
-    const [discount, setDiscount] = useState(0);
+    const [discount, setDiscount] = useState(Number(offerData?.discountAdded) || 0);
     const dispatch = useAppDispatch();
 
     // console.log('steppppppppppp: ', offerData);
@@ -96,9 +98,24 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
     const handleSubmit = () => {
         // console.log({ totals });
         const plotDetails = getPlotDetailsWithoutId();
+        const totalSqm = plots.reduce((sum, plot) => {
+            if (!plot.sqmType || !plot.numberOfPlots) return sum;
+            const sqm = parseInt(plot.sqmType.replace('sqm', ''));
+            return sum + sqm * plot.numberOfPlots;
+        }, 0);
+
+        const numberOfPlots = plotDetails.reduce((acc, details) => acc + (details.numberOfPlots as number), 0);
+        // console.log({ numberOfPlots });
         dispatch(
-            updateOffer({ plotDetails: plotDetails, discountAdded: discount, totalPurchasedPrice: totals.totalPrice })
+            updateOffer({
+                plotDetails: plotDetails,
+                totalSizeSqm: totalSqm,
+                discountAdded: discount,
+                totalPurchasedPrice: totals.totalPrice,
+                numberOfPlots
+            })
         );
+        toast.success('Your offer details have been saved!');
         const url = approval ? `/plots/create-offer/step-2?approval=1` : `/plots/create-offer/step-3`;
         router.push(url);
     };
@@ -145,7 +162,7 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
 
                         {/* Plot Quantity */}
                         <div className="relative col-span-1">
-                            <input
+                            {/* <input
                                 type="number"
                                 min="1"
                                 value={plot.numberOfPlots as number}
@@ -163,7 +180,40 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
                                 }`}
                             >
                                 Number of Plots
-                            </label>
+                            </label> */}
+                            <div className=" relative">
+                                <Input
+                                    value={plot.numberOfPlots?.toLocaleString() || ''}
+                                    onChange={(e) => {
+                                        // Remove commas and other non-digit characters
+                                        const cleanValue = e.target.value.replace(/[^\d]/g, '');
+
+                                        // Only update if it's a valid number or empty string
+                                        if (cleanValue === '' || !isNaN(Number(cleanValue))) {
+                                            updatePlot(
+                                                plot.id as number,
+                                                'numberOfPlots',
+                                                cleanValue === '' ? undefined : parseInt(cleanValue)
+                                            );
+                                            // setFormValue({
+                                            //     ...formValue,
+                                            //     pricePerSqm: cleanValue === '' ? undefined : parseInt(cleanValue, 10)
+                                            // });
+                                        }
+                                    }}
+                                    className="w-full py-[23px] placeholder:text-[#979da6]"
+                                    type="text"
+                                />
+                                <label
+                                    className={`absolute left-4 transition-all duration-200 pointer-events-none ${
+                                        plot.numberOfPlots
+                                            ? 'top-1 text-xs text-gray-400'
+                                            : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
+                                    }`}
+                                >
+                                    Number of Plots
+                                </label>
+                            </div>
                         </div>
 
                         {/* Delete Button (only show if more than one plot exists) */}

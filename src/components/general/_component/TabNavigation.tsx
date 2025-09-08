@@ -1,4 +1,6 @@
 'use client';
+import { setActiveTab } from '@llh/redux/slices/plot';
+import { useAppDispatch } from '@llh/redux/store';
 import React from 'react';
 
 interface TabNavigationProps {
@@ -7,10 +9,13 @@ interface TabNavigationProps {
     onTabChange: (tab: string) => void;
 }
 
-export default function TabNavigation({ activeTab, onTabChange, tabs = ['Inventory', 'Properties', 'Offers'] }: TabNavigationProps) {
-
+export default function TabNavigation({
+    activeTab,
+    onTabChange,
+    tabs = ['Inventory', 'Properties', 'Offers']
+}: TabNavigationProps) {
     return (
-        <div className="border-b border-gray-200 mb-6">
+        <div className="">
             <div className="flex">
                 {tabs.map((tab) => (
                     <button

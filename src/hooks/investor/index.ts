@@ -57,7 +57,7 @@ interface UseInvestorReturnsType {
     createInvestorResponse: Dict;
     triggerInvestorCount: any;
     getInvestorCountLoading: boolean;
-    getInvestorCount: ApiSingleResponse<{ total: number; active: number; inactive: number }> | undefined;
+    getInvestorCount: ApiSingleResponse<{ total: number; active: number; inactive: number; default: number; }> | undefined;
 
     deactivateInvestor: MutationTrigger<any>;
     deactivateInvestorResponse: Dict

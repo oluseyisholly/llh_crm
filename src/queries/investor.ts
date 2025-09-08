@@ -23,3 +23,10 @@ export const getInvestor = async (id: string) => {
     .catch(next);
   return data?.data;
 };
+
+export const fetchInvestor = async (search: string) => {
+  const { data } = await instance()
+    .get(`/investors`, { params: { ...(search && { search }) } })
+    .catch(next);
+  return data?.data;
+};

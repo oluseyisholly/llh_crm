@@ -12,7 +12,7 @@ export const navigationOptions: NavLink[] = [
     },
     {
         id: '2',
-        title: 'Investor',
+        title: 'Investors',
         href: `/investor`,
         icon: <Users size={20} />
     },

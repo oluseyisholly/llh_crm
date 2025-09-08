@@ -61,7 +61,13 @@ export default function Profile() {
                         <div className="grid gap-4">
                             <div className="w-[120px] h-[120px] flex justify-center items-center rounded-full border-[1px] border-black">
                                 {data?.meta?.profileImage ? (
-                                    <Image src={data?.meta?.profileImage} alt="profile-pic" className='w-[120px] h-[120px] rounded-full' width={72} height={72} />
+                                    <Image
+                                        src={data?.meta?.profileImage}
+                                        alt="profile-pic"
+                                        className="w-[120px] h-[120px] rounded-full"
+                                        width={72}
+                                        height={72}
+                                    />
                                 ) : (
                                     <p className="text-center text-3xl font-bold">
                                         {data?.firstName?.charAt(0)}
@@ -77,9 +83,9 @@ export default function Profile() {
                     <section>
                         <Button
                             onClick={() => {
-                                router.push(
-                                    `/investor/${id}/edit?type=${data?.meta?.company ? 'corporate' : 'individual'}`
-                                );
+                                window.location.href = `/investor/${id}/edit?type=${
+                                    data?.meta?.name ? 'corporate' : 'individual'
+                                }`;
                             }}
                             className=" px-3 py-2 cursor-pointer text-Green_primary border-2 border-Green_primary rounded-[5px] bg-white"
                         >
@@ -95,8 +101,39 @@ export default function Profile() {
                         </div>
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Phone Number</p>
-                            <p className="text-[20px] font-medium leading-[28px]">{data?.phoneNumber}</p>
+                            <p className="text-[20px] font-medium leading-[28px]">
+                                {data?.meta?.countryCode}
+                                {data?.phoneNumber}
+                            </p>
                         </div>
+                        {data?.meta?.name && (
+                            <>
+                                <div>
+                                    <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">
+                                        Company Name
+                                    </p>
+                                    <p className="text-[20px] font-medium leading-[28px]">
+                                        {data?.meta?.name || 'Not Availabe'}
+                                    </p>
+                                </div>
+
+                                <div className="w-[20%]">
+                                    <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">RC Number</p>
+                                    <p className="text-[20px] font-medium leading-[28px] break-words">
+                                        {data?.meta?.rcNumber || 'Not Added'}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">
+                                        Company Address
+                                    </p>
+                                    <p className="text-[20px] font-medium leading-[28px]">
+                                        {data?.meta?.address || 'Not Added'}
+                                    </p>
+                                </div>
+                            </>
+                        )}
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">City</p>
                             <p className="text-[20px] font-medium leading-[28px]">{data?.city}</p>
@@ -108,12 +145,12 @@ export default function Profile() {
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Investor Type</p>
                             <p className="text-[20px] font-medium leading-[28px]">
-                                {data?.meta?.company ? 'Corporate' : 'Individual'}
+                                {data?.meta?.name ? 'Corporate' : 'Individual'}
                             </p>
                         </div>
-                        <div>
+                        <div className='flex flex-col gap-2'>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Account Status</p>
-                            <p className=" text-center p-2">
+                            <p className=" text-center p-5">
                                 <VerificationStatus status={data?.status || 'pending'} />
                             </p>
                         </div>

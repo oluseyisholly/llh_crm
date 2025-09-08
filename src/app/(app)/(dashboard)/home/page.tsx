@@ -1,10 +1,9 @@
 /** @format */
 
-import HomePage from "@llh/components/ui/dashboard/home";
-import React from "react";
+import HomePage from '@llh/components/ui/dashboard/home';
 
 const page = () => {
-  return <HomePage />;
+    return <HomePage />;
 };
 
 export default page;
