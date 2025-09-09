@@ -1,0 +1,47 @@
+import { Permissions } from '@llh/_shared/namespace/role';
+import { NavLink } from '@llh/types/types';
+
+export const ModuleKeys = {
+    admin: 'Admin',
+    investor: 'Investor',
+    role: 'Role',
+    dashboard: 'Dashboard',
+    plot: 'Plot',
+    audit: 'Audit',
+    agent: 'Agent',
+    wallet: 'Wallet'
+};
+
+export const actionKeys = {
+    canView: 'canView',
+    canUpdate: 'canUpdate',
+    canDelete: 'canDelete',
+    canCreate: 'canCreate'
+};
+
+export function findAction(moduleKey: string, actionKey: string, permissions: Permissions[]) {
+    try {
+        const permission = permissions.find((item) => item.module == moduleKey);
+        return permission?.permissions[actionKey];
+    } catch (err) {
+        return false;
+    }
+}
+
+export function filterNavActions(NavLink: NavLink[], permissions: Permissions[]) {
+    return NavLink.filter((item) => {
+        const moduleObject = permissions.find((permission) => permission.module === item.moduleKey);
+
+        return moduleObject ? moduleObject.permissions.canView : true;
+    });
+}
+
+const formatKey = (key: string) =>
+    key
+        .replace(/^can/, 'Can') // replace starting "can" with "Can"
+        .replace(/([A-Z])/g, ' $1') // insert spaces before caps
+        .trim();
+
+export function buildPermissionLabel(key: string, entity: string) {
+    return `${formatKey(key)} ${entity}`;
+}

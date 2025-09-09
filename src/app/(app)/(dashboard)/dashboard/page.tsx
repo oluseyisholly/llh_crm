@@ -5,7 +5,7 @@ import React from "react";
 
 const Dashboard = () => {
   return (
-    <div className="w-full">
+    <div className="w-full  px-[5px]  lg:px-[70px] ">
       <section className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Investors</h1>
         <div className="flex items-center gap-x-3">

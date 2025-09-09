@@ -63,7 +63,7 @@ const Page = () => {
     ];
 
     return (
-        <div className="min-h-screen">
+        <div className="min-h-screen px-[5px]  lg:px-[70px] ">
             <div className="py-5">
                 <p className="text-2xl font-semibold">Investor</p>
             </div>

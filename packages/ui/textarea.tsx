@@ -2,18 +2,38 @@ import * as React from 'react';
 import { cn } from '@packages/utils/cn';
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
+export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+    label?: string;
+}
 
-const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(({ className, ...props }, ref) => {
+const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(({ className, label, ...props }, ref) => {
     return (
-        <textarea
-            className={cn(
-                'flex min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
-                className
+        <div className="relative w-full">
+            <textarea
+                placeholder=" " // 👈 important for peer-placeholder-shown
+                className={cn(
+                    `peer  w-full rounded-md border border-input bg-transparent  font-[500] px-3 pt-6 pb-1 text-sm 
+                    shadow-sm placeholder-transparent focus:border-primary focus:ring-0 disabled:cursor-not-allowed 
+                    disabled:opacity-50 min-h-[149px]  `,
+                    className
+                )}
+                ref={ref}
+                {...props}
+            />
+            {label && (
+                <label
+                    className={cn(
+                        `absolute left-3 text-muted-foreground transition-all
+               top-3.5 text-sm font-[400]
+               peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
+               peer-focus:top-1 peer-focus:text-xs peer-focus:text-primary
+               peer-[:not(:placeholder-shown)]:top-1 peer-[:not(:placeholder-shown)]:text-xs`
+                    )}
+                >
+                    {label}
+                </label>
             )}
-            ref={ref}
-            {...props}
-        />
+        </div>
     );
 });
 Textarea.displayName = 'Textarea';

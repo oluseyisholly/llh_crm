@@ -5,7 +5,7 @@ import EditInvestorFormContainer from '@llh/components/investor/container/EditIn
 export default function Kyc() {
 
     return (
-        <div>
+        <div className={'px-[5px]  lg:px-[70px] '}>
             <EditInvestorFormContainer />
         </div>
     );

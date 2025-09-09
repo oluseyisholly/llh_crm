@@ -73,7 +73,7 @@ export interface ApiSingleResponse<T> {
 export interface ApiRequest {
     id?: string;
     ids?: string[];
-    options: Option;
+    options?: Option;
 }
 
 export interface ApiPagination {

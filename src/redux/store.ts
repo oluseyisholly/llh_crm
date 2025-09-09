@@ -10,7 +10,7 @@ import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
 const persistConfig = {
     key: 'root',
     storage,
-    whitelist: ['auth', 'plot']
+    whitelist: ['auth', 'plot', 'admin', 'role', 'permission']
 };
 
 export const persistedReducer = persistReducer(persistConfig, appReducer);

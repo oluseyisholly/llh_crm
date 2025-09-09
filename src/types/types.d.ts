@@ -8,6 +8,7 @@ export type NavLink = {
   title: string;
   href: string;
   icon: React.ReactNode;
+  moduleKey: string
 };
 
 type CountryOption = { label: string; value: string };
