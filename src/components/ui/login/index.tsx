@@ -32,6 +32,8 @@ const LoginComponent = () => {
                 // This should be remove later and ensure all query relies on http cookies
                 localStorage.setItem('llh-tk', data?.meta?.token);
 
+                console.log('logged in', data?.data?.roleData?.permission);
+
                 dispatch(setPermissionDetails(data?.data?.roleData?.permission));
 
                 router.push('/home');

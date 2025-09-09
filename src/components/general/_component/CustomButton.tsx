@@ -12,7 +12,8 @@ const buttonVariants = cva(
                 secondary: 'bg-gray-100 text-gray-800 hover:bg-gray-300 focus:ring-gray-300',
                 outline:
                     'border border-[rgba(0,128,128,1)]  text-[rgba(0,128,128,1)] hover:bg-gray-300 focus:ring-gray-100 border-[1px] ',
-                danger: 'bg-white border-red-700 text-red-700 hover:bg-white focus:ring-red-400 border-[1px]'
+                ordinary: 'border border-[black]  text-[black] hover:bg-gray-300 focus:ring-gray-100 border-[1px] ',
+                danger: 'bg-white border-red-700 text-red-700 hover:bg-gray-300 focus:ring-gray-300 border-[1px]'
             },
             size: {
                 sm: 'px-3 py-1.5 text-xs',

@@ -5,12 +5,12 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
     label?: string;
 }
 
-const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, type = 'text', label, ...props }, ref) => {
+const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, placeholder, type = 'text', label, ...props }, ref) => {
     return (
         <div className="relative w-full">
             <input
                 type={type}
-                placeholder=" " // 👈 important for peer-placeholder-shown
+                placeholder={placeholder || ''} // 👈 important for peer-placeholder-shown
                 className={cn(
                     `peer h-[64px] w-full rounded-md border border-input bg-transparent px-3 pt-4 pb-1 font-[500] text-[16px] shadow-sm
              placeholder-transparent focus:border-primary focus:ring-0 disabled:cursor-not-allowed disabled:opacity-50`,

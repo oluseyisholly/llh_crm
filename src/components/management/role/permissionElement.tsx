@@ -1,11 +1,12 @@
 'use client';
 
 import CustomLoader from '@llh/components/general/_component/Loader';
+import { buildPermissionLabel } from '@llh/utils/permissions';
 import { Checkbox } from '@packages/ui';
 type PermissionComponentType = {
     data: Permissions[];
     handleCheckChange: (a: string, b: boolean, c: number) => void;
-    isLoading: boolean
+    isLoading: boolean;
 };
 
 export interface Permissions {
@@ -27,7 +28,7 @@ export default function PermissionComponent({ data, handleCheckChange, isLoading
             <h3 className="text-[18px] font-[500] mb-[24px]">Permissions</h3>
 
             {isLoading ? (
-                <CustomLoader className={'block'}/>
+                <CustomLoader className={'block'} />
             ) : (
                 <>
                     {data.map((item, index) => {
@@ -40,7 +41,7 @@ export default function PermissionComponent({ data, handleCheckChange, isLoading
                                     {arr.map((item2) => (
                                         <Checkbox
                                             key={item2[0]}
-                                            label={item2[0]}
+                                            label={buildPermissionLabel(item2[0], item.module)}
                                             checked={item2[1]}
                                             onCheckedChange={() => handleCheckChange(item2[0], item2[1], index)}
                                         />

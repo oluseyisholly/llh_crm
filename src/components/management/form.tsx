@@ -5,8 +5,9 @@ import useFormData from '@llh/hooks/useFormData';
 import { Input } from '@packages/ui';
 import { LLHSelect } from '@packages/ui/select-new';
 import { AdminTypes } from './types';
-import useCreateUpdateAdmin from '@llh/hooks/admin/useCreateUpdateAdmin';
+import useCreateUpdateAdmin from '@llh/hooks/admin/useCreateUpdateDeleteAdmin';
 import { CustomButton } from '../general/_component/CustomButton';
+import { PasswordInput } from '../_shared';
 
 const ManagementForm = ({ _data }) => {
     const initialState = {
@@ -67,6 +68,7 @@ const ManagementForm = ({ _data }) => {
                     value={formData.phoneNumber}
                     onChange={handleChange}
                     className="space-y-2 w-full"
+                    placeholder={'+234567899009'}
                 />
 
                 {/* <Input
@@ -87,9 +89,8 @@ const ManagementForm = ({ _data }) => {
                     options={roleOptions}
                 />
                 {!!!_data && (
-                    <Input
+                    <PasswordInput
                         label="Password"
-                        type={'password'}
                         value={formData.password}
                         onChange={handleChange}
                         name="password"

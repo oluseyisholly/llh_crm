@@ -17,6 +17,7 @@ export interface AdminTypes {
     gender?: string;
     roleId: string;
     password?: string;
+    isActive?: boolean
 }
 
 type RoleData = {

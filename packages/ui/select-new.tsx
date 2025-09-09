@@ -34,8 +34,8 @@ const LLHSelect = React.forwardRef<HTMLSelectElement, SelectProps>(
                 <select
                     ref={ref}
                     className={cn(
-                        `block w-full appearance-none h-[64px] rounded-md border border-input bg-transparent
-             px-3 text-sm focus:outline-none focus:ring-0`,
+                        `appearance-none peer h-[64px] w-full rounded-md border border-input bg-transparent px-3 pt-4 pb-1 font-[500] text-[16px] shadow-sm
+                                 placeholder-transparent focus:border-primary focus:ring-0 disabled:cursor-not-allowed disabled:opacity-50`,
                         className
                     )}
                     onFocus={() => setFocused(true)}
@@ -60,10 +60,11 @@ const LLHSelect = React.forwardRef<HTMLSelectElement, SelectProps>(
                 {(focused || hasValue) && (
                     <label
                         className={cn(
-                            `absolute left-3 -top-2 z-10 inline-block px-1 text-xs transition-all
-               pointer-events-none text-muted-foreground`,
-                            // adapt background for dark mode if you use it:
-                            'bg-transparent'
+                            `absolute left-3 text-muted-foreground transition-all
+                                       top-3.5 text-sm font-[400]
+                                       peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
+                                       peer-focus:top-1 peer-focus:text-xs peer-focus:text-primary
+                                       peer-[:not(:placeholder-shown)]:top-1 peer-[:not(:placeholder-shown)]:text-xs`
                         )}
                     >
                         {label}

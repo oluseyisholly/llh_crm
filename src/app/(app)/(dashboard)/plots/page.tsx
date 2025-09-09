@@ -81,7 +81,7 @@ export default function PropertyManagementPage() {
     };
 
     return (
-        <div className="min-h-screen">
+        <div className="min-h-screen px-[5px]  lg:px-[70px] ">
             <div className="py-5 ">
                 <p className="text-2xl font-semibold">Plots</p>
             </div>
@@ -108,7 +108,7 @@ export default function PropertyManagementPage() {
                 })}
             </section>
             <div className="mt-8">
-                {activeTab !== 'SubDistrict' && <TabNavigation activeTab={activeTab} />}
+                {activeTab !== 'SubDistrict' && <TabNavigation activeTab={activeTab}  />}
                 <div className=" w-full mx-auto p  py-8">{renderActiveView()}</div>
             </div>
         </div>

@@ -13,7 +13,7 @@ export default function AdminTable({ data }: AdminTableProps) {
     const handleClick = (role: AdminTypes) => {
         console.log('Clicked transaction:', role);
         dispatch(setadminDetails(role));
-        router.push('/management/edit-employee');
+        router.push('/management/view');
     };
 
     return (

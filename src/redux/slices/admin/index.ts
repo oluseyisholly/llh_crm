@@ -12,7 +12,8 @@ const initialState: AdminTypes = {
     roleId: '',
     id: '',
     password: '',
-    gender: ''
+    gender: '',
+    isActive: false
 };
 
 export const adminSlice = createSlice({
@@ -23,6 +24,10 @@ export const adminSlice = createSlice({
             Object.assign(state, action.payload);
         },
 
+        updateIsActive: (state, action: PayloadAction<boolean>) => {
+            state.isActive = action.payload;
+        },
+
         reset: (state) => {
             Object.assign(state, initialState);
         }
@@ -30,6 +35,6 @@ export const adminSlice = createSlice({
 });
 
 // Export all actions
-export const { setadminDetails, reset } = adminSlice.actions;
+export const { setadminDetails, reset, updateIsActive } = adminSlice.actions;
 
 export default adminSlice.reducer;

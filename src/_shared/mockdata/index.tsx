@@ -1,6 +1,7 @@
 /** @format */
 
 import { NavLink, PropertyOption, StatProp } from '@llh/types/types';
+import { ModuleKeys } from '@llh/utils/permissions';
 import { Home, Users, Map, Wallet, FileText, Settings, UserCheck } from 'lucide-react';
 
 export const navigationOptions: NavLink[] = [
@@ -8,31 +9,36 @@ export const navigationOptions: NavLink[] = [
         id: '1',
         title: 'Dashboard',
         href: `/home`,
-        icon: <Home size={20} />
+        icon: <Home size={20} />,
+        moduleKey: ModuleKeys.dashboard
     },
     {
         id: '2',
         title: 'Investors',
         href: `/investor`,
-        icon: <Users size={20} />
+        icon: <Users size={20} />,
+        moduleKey: ModuleKeys.investor
     },
     {
         id: '3',
         title: 'Plots',
         href: `/plots`,
-        icon: <Map size={20} />
+        icon: <Map size={20} />,
+        moduleKey: ModuleKeys.plot
     },
     {
         id: '4',
         title: 'Wallet',
         href: `/wallet`,
-        icon: <Wallet size={20} />
+        icon: <Wallet size={20} />,
+        moduleKey: ModuleKeys.wallet
     },
     {
         id: '5',
         title: 'Agent Tracking',
         href: `/agent`,
-        icon: <UserCheck size={20} />
+        icon: <UserCheck size={20} />,
+        moduleKey: ModuleKeys.agent
     },
     // {
     //     id: '6',
@@ -44,13 +50,15 @@ export const navigationOptions: NavLink[] = [
         id: '7',
         title: 'Audit Logs',
         href: `/audit-logs`,
-        icon: <FileText size={20} />
+        icon: <FileText size={20} />,
+        moduleKey: 'none'
     },
     {
         id: '8',
         title: 'Management',
         href: `/management`,
-        icon: <Settings size={20} />
+        icon: <Settings size={20} />,
+        moduleKey: ModuleKeys.admin
     }
 ];
 
@@ -339,8 +347,6 @@ export const cities = [
     'Yobe',
     'Zamfara'
 ];
-
-
 
 export const propertyOptions: PropertyOption = {
     district: ['Community Hub', 'Lagoon Views', 'Ikoyi Central', 'Towns Greens', 'Crystal Core', 'Marina Creek'],

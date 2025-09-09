@@ -1,5 +1,5 @@
 import { api } from '@llh/_shared/api/app.api';
-import { ADMIN_URLS, PUT, POST } from '@llh/_shared/constant';
+import { ADMIN_URLS, PUT, POST, DELETE } from '@llh/_shared/constant';
 import { ApiArrayPagination, ApiSingleResponse, QueryArgs } from '@llh/_shared/namespace';
 import { FetchArgs } from '@reduxjs/toolkit/query';
 import { investorTag } from '../tags';
@@ -48,6 +48,24 @@ export const adminApi = api.injectEndpoints({
                 };
             },
             invalidatesTags: [investorTag]
+        }),
+        deleteAdmin: builder.mutation<ApiSingleResponse<any>, string>({
+            query: (id) => {
+                return {
+                    url: `${ADMIN.index}/${id}`,
+                    method: DELETE,
+                };
+            },
+            invalidatesTags: [investorTag]
+        }),
+        deActivateAdmin: builder.mutation<ApiSingleResponse<any>, string>({
+            query: (id) => {
+                return {
+                    url: `${ADMIN.deactivate}/${id}`,
+                    method: POST,
+                };
+            },
+            invalidatesTags: [investorTag]
         })
     })
 });
@@ -57,5 +75,7 @@ export const {
     useLazyDownloadAdminCSVQuery,
     useCreateAdminMutation,
     useUpdateAdminMutation,
-    endpoints: { findAllAdmin, downloadAdminCSV, createAdmin, updateAdmin }
+    useDeleteAdminMutation,
+    useDeActivateAdminMutation,
+    endpoints: { findAllAdmin, downloadAdminCSV, createAdmin, updateAdmin, deleteAdmin, deActivateAdmin }
 } = adminApi;

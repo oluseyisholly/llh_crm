@@ -39,7 +39,9 @@ export const ADMIN_URLS = {
     },
     ADMIN: {
         index: 'admins',
-        download: 'download'
+        download: 'download',
+        deactivate: 'admins/deactivate'
+
     },
     ROLE: {
         index: 'roles',

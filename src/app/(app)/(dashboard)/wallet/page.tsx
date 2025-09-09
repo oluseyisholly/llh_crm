@@ -4,7 +4,7 @@ import BalanceContent from '@llh/components/wallet/balance';
 
 export default function Page() {
     return (
-        <div className="min-h-screen">
+        <div className="min-h-screen px-[5px]  lg:px-[70px] ">
             <section className="flex items-center justify-between py-5">
                 <h1 className="text-2xl font-semibold">Wallet</h1>
             </section>

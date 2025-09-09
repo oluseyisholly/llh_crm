@@ -6,12 +6,12 @@ import React from 'react';
 interface TabNavigationProps {
     activeTab: string;
     tabs?: string[];
-    onTabChange: (tab: string) => void;
+    onTabChange?: (tab: string) => void;
 }
 
 export default function TabNavigation({
     activeTab,
-    onTabChange,
+    onTabChange = () => {},
     tabs = ['Inventory', 'Properties', 'Offers']
 }: TabNavigationProps) {
     return (
