@@ -32,7 +32,7 @@ const HomePage = () => {
     const setDate = () => {};
 
     return (
-        <div className="min-h-screen overflow-hidden">
+        <div className="min-h-screen overflow-hidden  px-[5px]  lg:px-[70px] ">
             <div className="py-5">
                 <p className="text-3xl font-semibold">Dashboard</p>
                 <p>Hi {authData?.firstName} 👋, here&apos;s what&apos;s happening today.</p>
