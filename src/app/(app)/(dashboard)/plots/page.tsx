@@ -6,7 +6,8 @@ import { Filters, statProp } from '@llh/components/general/_component/types/prop
 import InventoryView from '@llh/components/general/_component/views/InventoryView';
 import OffersView from '@llh/components/general/_component/views/OffersView';
 import PropertiesView from '@llh/components/general/_component/views/PropertiesView';
-import { useAppSelector } from '@llh/redux/store';
+import { setActiveTab } from '@llh/redux/slices/plot';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { useGetTotalsQuery } from '@llh/services/plot';
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/card';
 import { IconLoader2 } from '@tabler/icons-react';
@@ -14,6 +15,9 @@ import { useState } from 'react';
 
 export default function PropertyManagementPage() {
     const { data: totalData, isLoading, isError } = useGetTotalsQuery({});
+
+    const tabs = ['Inventory', 'Properties', 'Offers'];
+    const dispatch = useAppDispatch();
 
     const plotStat: statProp[] = [
         {
@@ -108,7 +112,9 @@ export default function PropertyManagementPage() {
                 })}
             </section>
             <div className="mt-8">
-                {activeTab !== 'SubDistrict' && <TabNavigation activeTab={activeTab}  />}
+                {activeTab !== 'SubDistrict' && (
+                    <TabNavigation activeTab={activeTab} tabs={tabs} onTabChange={(tab) => dispatch(setActiveTab(tab))} />
+                )}
                 <div className=" w-full mx-auto p  py-8">{renderActiveView()}</div>
             </div>
         </div>
