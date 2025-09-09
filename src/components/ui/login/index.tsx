@@ -45,7 +45,7 @@ const LoginComponent = () => {
 
     return (
         <section className="flex items-center flex-col justify-center h-screen m">
-            <Logo link="/auth/login" height={150} width={120} className="mt-5" />
+            <Logo link="/auth/login" height={190} width={190} className="mt-5" />
 
             <div className="flex flex-col items-center justify-between h-full max-w-xl px-4 py-10">
                 <div className="flex sm:w-[510px] mx-auto flex-col flex-1 justify-center gap-6 w-full items-center h-full">

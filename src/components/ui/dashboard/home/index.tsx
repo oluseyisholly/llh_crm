@@ -1,16 +1,18 @@
 /* eslint-disable @next/next/no-img-element */
 /** @format */
 'use client';
+
 import React from 'react';
-import { DatePicker } from '../../../../../packages/date-picker';
-import { useQuery } from 'react-query';
 import { useAuth } from '@llh/hooks';
+import { useQuery } from 'react-query';
+import { IconLoader2 } from '@tabler/icons-react';
+import { LLHSelect } from '@packages/ui/select-new';
 import { getDashboard } from '@llh/queries/transaction';
 import { formatCurrency } from '@llh/_shared/_utils/currency';
 import Transactions from '@llh/components/general/transactions';
 import LineGraph from '@llh/components/_shared/Graphs/LineGraph';
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/ui';
-import { IconLoader2 } from '@tabler/icons-react';
+
 
 const HomePage = () => {
     const { authData } = useAuth();
@@ -26,10 +28,9 @@ const HomePage = () => {
             title: 'Total Transactions',
             total: formatCurrency(data?.totalTransaction || 0)
         },
-        { id: '4', icon: '/images/dashboard-icon-4.svg', title: 'Total Agent', total: data?.totalAgent || 0 }
+        { id: '4', icon: '/images/dashboard-icon-4.svg', title: 'Total Agents', total: data?.totalAgent || 0 }
     ];
 
-    const setDate = () => {};
 
     return (
         <div className="min-h-screen overflow-hidden  px-[5px]  lg:px-[70px] ">
@@ -74,7 +75,16 @@ const HomePage = () => {
                     <div className="flex justify-between">
                         <h3 className="text-[24px] font-semibold">Analytics</h3>
                         <div>
-                            <DatePicker setDate={setDate} />
+                            <LLHSelect
+                                label="Filter"
+                                name="filter"
+                                options={[
+                                    { label: 'Daily', value: '1' },
+                                    { label: 'Weekly', value: '7' },
+                                    { label: 'Monthly', value: '30' },
+                                    { label: 'Yearly', value: '365' }
+                                ]}
+                            />
                         </div>
                     </div>
 
@@ -89,9 +99,9 @@ const HomePage = () => {
 
                         <div>
                             <h3 className="text-[24px] font-semibold">{formatCurrency(data?.totalTransaction || 0)}</h3>
-                            <div className='flex rounded-[50px] gap-2 px-2  py-[2px] items-center'>
-                            <div className={`w-[5px] h-[5px] rounded-full bg-[#799EFF]`}></div>
-                            <p className="text-[16px]">Total Transactions</p>
+                            <div className="flex rounded-[50px] gap-2 px-2  py-[2px] items-center">
+                                <div className={`w-[5px] h-[5px] rounded-full bg-[#799EFF]`}></div>
+                                <p className="text-[16px]">Total Transactions</p>
                             </div>
                         </div>
                     </div>

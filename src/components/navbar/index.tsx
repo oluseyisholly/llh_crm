@@ -53,11 +53,11 @@ const Navbar = ({}: { isOpen: boolean; mdScreen: boolean }) => {
                     <div className="relative inline-block cursor-pointer" onClick={() => setOpen((prev) => !prev)}>
                         <img src="/images/notification-icon.svg" alt="Notification" className="w-6 h-6 text-blue-500" />
 
-                        {data?.totalCount && (
+                        {data?.totalCount ? (
                             <div className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold px-1.5 rounded-full">
                                 {data?.totalCount}
                             </div>
-                        )}
+                        ): <></>}
                     </div>
                     {open && (
                         <div className="absolute right-3 mt-8 w-[400px] z-50">
