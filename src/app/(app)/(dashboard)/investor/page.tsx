@@ -30,6 +30,7 @@ const Page = () => {
         date: investor.createdAt,
         accountNumber: investor?.meta?.accountNumber,
         agentName: investor?.meta?.agentName,
+        offerStatus: investor?.meta?.offerStatus,
         accountType: investor?.meta?.name ? 'CP' : 'I',
         ...investor,
         phoneNumber: `${investor.meta?.countryCode || ''}${investor.phoneNumber}`,
