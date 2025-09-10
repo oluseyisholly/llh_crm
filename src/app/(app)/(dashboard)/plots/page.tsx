@@ -10,6 +10,7 @@ import { useAppSelector } from '@llh/redux/store';
 import { useGetTotalsQuery } from '@llh/services/plot';
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/card';
 import { IconLoader2 } from '@tabler/icons-react';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 export default function PropertyManagementPage() {
@@ -79,11 +80,30 @@ export default function PropertyManagementPage() {
                 return null;
         }
     };
+    const router = useRouter();
+    const toForm = (buttonType: string) => {
+        buttonType === 'district' ? router.push('/plots/create-district/step-1') : router.push('/plots/manage-phase');
+    };
 
     return (
         <div className="min-h-screen">
-            <div className="py-5 ">
+            <div className="py-5 flex items-center justify-between ">
                 <p className="text-2xl font-semibold">Plots</p>
+                <div className="flex justify-end gap-x-3 w-[50%]">
+                    <button
+                        onClick={() => toForm('phase')}
+                        className="border-[#008080] cursor-pointer rounded border w-full  max-w-[170px] py-3 text-xl hover:border-[#006666] hover:border-2"
+                    >
+                        Manage Phase
+                    </button>
+
+                    <button
+                        onClick={() => toForm('district')}
+                        className="bg-[#008080] cursor-pointer w-full rounded max-w-[170px] text-white px-10 py-3 text-xl hover:bg-[#006666]"
+                    >
+                        Add District
+                    </button>
+                </div>
             </div>
             <section className="grid mt-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {plotStat.map((stat) => {

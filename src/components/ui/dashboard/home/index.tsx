@@ -26,7 +26,7 @@ const HomePage = () => {
             title: 'Total Transactions',
             total: formatCurrency(data?.totalTransaction || 0)
         },
-        { id: '4', icon: '/images/dashboard-icon-4.svg', title: 'Total Agent', total: data?.totalAgent || 0 }
+        { id: '4', icon: '/images/dashboard-icon-4.svg', title: 'Total Agents', total: data?.totalAgent || 0 }
     ];
 
     const setDate = () => {};
@@ -89,9 +89,9 @@ const HomePage = () => {
 
                         <div>
                             <h3 className="text-[24px] font-semibold">{formatCurrency(data?.totalTransaction || 0)}</h3>
-                            <div className='flex rounded-[50px] gap-2 px-2  py-[2px] items-center'>
-                            <div className={`w-[5px] h-[5px] rounded-full bg-[#799EFF]`}></div>
-                            <p className="text-[16px]">Total Transactions</p>
+                            <div className="flex rounded-[50px] gap-2 px-2  py-[2px] items-center">
+                                <div className={`w-[5px] h-[5px] rounded-full bg-[#799EFF]`}></div>
+                                <p className="text-[16px]">Total Transactions</p>
                             </div>
                         </div>
                     </div>

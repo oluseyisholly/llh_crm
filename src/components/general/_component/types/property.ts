@@ -40,6 +40,7 @@ export interface SubDistrictViewProps {
     itemsPerPage?: number;
     slug: string;
     isLoading: boolean;
+    districtId?: string;
 }
 
 export interface ILandCost {

@@ -52,7 +52,7 @@ export default function OffersTable({
     // Tab configuration
     const tabs: { key: OfferNameSpace.OfferStatus; label: string }[] = [
         { key: 'request', label: 'Requests' },
-        { key: 'approval', label: 'Approval' },
+        { key: 'approval', label: 'Approved' },
         { key: 'approved', label: 'Sent' },
         { key: 'accepted', label: 'Accepted' }
     ];
@@ -61,16 +61,16 @@ export default function OffersTable({
     const getColumns = (): TableColumn[] => {
         const baseColumns: TableColumn[] = [
             { key: 'investorName', label: 'Investor Name', width: 'w-32' },
-            { key: 'districts', label: 'Districts', width: 'w-32' }
+            { key: 'districts', label: 'District', width: 'w-32' }
         ];
 
         const notAcceptedColumn = [
             ...baseColumns,
             { key: 'landUse', label: 'Land Use', width: 'w-24' },
             { key: 'density', label: 'Density', width: 'w-24' },
-            { key: 'preference', label: 'Preference', width: 'w-28' },
-            { key: 'plots', label: 'Plots', width: 'w-20' },
-            { key: 'squareMetre', label: 'Square Metre', width: 'w-28' },
+            { key: 'preference', label: 'View', width: 'w-28' },
+            { key: 'plots', label: 'No. of Plots', width: 'w-20' },
+            { key: 'squareMetre', label: 'Size (SQM)', width: 'w-28' },
             { key: 'actions', label: '', width: 'w-32' }
         ];
 
@@ -84,7 +84,7 @@ export default function OffersTable({
             case 'accepted':
                 return [
                     ...baseColumns,
-                    { key: 'plots', label: 'Plots', width: 'w-20' },
+                    { key: 'No. of Plots', label: 'Plots', width: 'w-20' },
                     { key: 'squareMetre', label: 'Square Metre', width: 'w-28' },
                     { key: 'due', label: 'Due', width: 'w-48' },
                     { key: 'actions', label: '', width: 'w-32' }
@@ -324,11 +324,11 @@ export default function OffersTable({
                             {getColumns().map((column) => (
                                 <th
                                     key={column.key}
-                                    className={`px-6 py-3 text-left text-base font-medium text-[#212934] uppercase tracking-wider ${
+                                    className={`px-6 py-3 text-left text-base font-semibold text-[#212934] tracking-wider ${
                                         column.width || ''
                                     }`}
                                 >
-                                    {column.label.toLowerCase()}
+                                    {column.label}
                                 </th>
                             ))}
                         </tr>
