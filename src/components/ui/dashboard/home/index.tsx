@@ -13,24 +13,41 @@ import Transactions from '@llh/components/general/transactions';
 import LineGraph from '@llh/components/_shared/Graphs/LineGraph';
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/ui';
 
-
 const HomePage = () => {
     const { authData } = useAuth();
 
     const { data, isLoading } = useQuery(['dashboard'], getDashboard);
 
     const dashboardStat = [
-        { id: '1', icon: '/images/dashboard-icon-1.svg', title: 'Total Plots Sold', total: data?.totalPlot || 0 },
-        { id: '2', icon: '/images/dashboard-icon-2.svg', title: 'Total Investors', total: data?.totalInvestor || 0 },
+        {
+            id: '1',
+            icon: '/images/dashboard-icon-1.svg',
+            link: '/plots',
+            title: 'Total Plots Sold',
+            total: data?.totalPlot || 0
+        },
+        {
+            id: '2',
+            icon: '/images/dashboard-icon-2.svg',
+            link: '/investor',
+            title: 'Total Investors',
+            total: data?.totalInvestor || 0
+        },
         {
             id: '3',
             icon: '/images/dashboard-icon-3.svg',
             title: 'Total Transactions',
+            link: '/wallet',
             total: formatCurrency(data?.totalTransaction || 0)
         },
-        { id: '4', icon: '/images/dashboard-icon-4.svg', title: 'Total Agents', total: data?.totalAgent || 0 }
+        {
+            id: '4',
+            icon: '/images/dashboard-icon-4.svg',
+            // link: '/agent',
+            title: 'Total Agents',
+            total: data?.totalAgent || 0
+        }
     ];
-
 
     return (
         <div className="min-h-screen overflow-hidden  px-[5px]  lg:px-[70px] ">
@@ -41,7 +58,15 @@ const HomePage = () => {
             <section className="grid mt-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {dashboardStat.map((stat) => {
                     return (
-                        <div key={stat.id} className="rounded-xl border-gray-100 ">
+                        <div
+                            key={stat.id}
+                            className="rounded-xl border-gray-100 cursor-pointer"
+                            onClick={() => {
+                                if (stat.link) {
+                                    return (window.location.href = stat.link || '');
+                                }
+                            }}
+                        >
                             <Card className="rounded-[8px] h-[144px]  dark:border-white/5 bg-card text-card-foreground border-1 border-[#EDEFF3] transition-all duration-300 ease-in-out transform-gpu hover:scale-95">
                                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                                     <CardTitle className="text-[16px]">{stat.title}</CardTitle>
@@ -74,10 +99,11 @@ const HomePage = () => {
                 <div className="p-5 bg-white mb-7 w-full border-[1px] border-[#E1E7EC] rounded-[8px]">
                     <div className="flex justify-between">
                         <h3 className="text-[24px] font-semibold">Analytics</h3>
-                        <div>
+                        <div className="w-[150px]">
                             <LLHSelect
                                 label="Filter"
                                 name="filter"
+                                placeholder="Filter"
                                 options={[
                                     { label: 'Daily', value: '1' },
                                     { label: 'Weekly', value: '7' },

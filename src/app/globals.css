@@ -82,9 +82,9 @@ html {
     scroll-behavior: smooth;
 }
 
-::-webkit-scrollbar {
-    display: none;
-}
+/* ::-webkit-scrollbar {
+    display: ;
+} */
 
 * {
     scroll-behavior: smooth;
@@ -95,13 +95,15 @@ html {
     display: none;
 }
 
-.hide-scrollbar {
-    scrollbar-width: none; /* Firefox */
-}
+/* Firefox */
+/* .hide-scrollbar {
+    scrollbar-width: none; 
+} */
 
-.hide-scrollbar {
-    -ms-overflow-style: none; /* IE and Edge */
-}
+/* IE and Edge */
+/* .hide-scrollbar {
+    -ms-overflow-style: none; 
+} */
 
 /*---break--- */
 

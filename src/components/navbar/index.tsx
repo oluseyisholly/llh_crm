@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
 import { useAuth } from '@llh/hooks';
-import { ChevronDown } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import { FaUserLarge } from 'react-icons/fa6';
 import Image from 'next/image';
@@ -124,7 +123,7 @@ const Navbar = ({}: { isOpen: boolean; mdScreen: boolean }) => {
                             {' '}
                             {authData?.firstName} {authData?.lastName}
                         </p>
-                        <ChevronDown />
+                        {/* <ChevronDown /> */}
                     </div>
                 </div>
             </section>
