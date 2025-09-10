@@ -1,15 +1,11 @@
 'use client';
 
 import { IPaymentTerms } from '@llh/_shared/namespace';
-import { OfferNameSpace } from '@llh/_shared/namespace/offer';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import BackButton from '@llh/components/general/backbutton';
-import { clearLastQueryResponse, clearOfferResponse, updateLastResponse, updateOffer } from '@llh/redux/slices/plot';
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
-import { useSendOrApproveOfferMutation } from '@llh/services';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
 import { Input } from '@packages/ui';
-import { IconLoader2 } from '@tabler/icons-react';
 import { Trash2 } from 'lucide-react';
 import Form from 'next/form';
 import Image from 'next/image';
@@ -17,7 +13,6 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { IoIosAdd } from 'react-icons/io';
 import { toast } from 'sonner';
-import OfferDocumentModal from '../../modal/OfferDocumentModal';
 import { Offer } from '../types/offers';
 
 export default function StepTwo({ slug, id }: { slug: string; id: string | undefined }) {

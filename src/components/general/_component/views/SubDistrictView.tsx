@@ -1,12 +1,12 @@
 'use client';
 
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import BackButton from '../../backbutton';
 import FilterDropdown from '../FilterDropdown';
 import SubDistrictCard from '../cards/subDistrictCard';
 import { Filters, SubDistrictViewProps } from '../types/property';
-import { useRouter } from 'next/navigation';
 
 export default function SubDistrictView({ districtId, properties, isLoading, slug }: SubDistrictViewProps) {
     // console.log({ slug });

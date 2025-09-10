@@ -8,12 +8,6 @@ type SearchParams = Promise<{ [key: string]: string | undefined }>;
 export default async function Page({ params, searchParams }: { params: Params; searchParams: SearchParams }) {
     const { slug } = await params;
     const { id, approval } = await searchParams;
-    // console.log({ slug, approval, id });
-
-    console.log({ slug, id });
-    // const slug = param.slug;
-    // const id = param.id;
-    // const approval = param.approval;
 
     return approval && approval === '1' ? (
         <OfferStepTwo approval={approval} />
