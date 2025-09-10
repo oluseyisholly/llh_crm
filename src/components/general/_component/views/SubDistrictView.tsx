@@ -66,7 +66,7 @@ export default function SubDistrictView({ districtId, properties, isLoading, slu
     };
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 px-[5px]  lg:px-[70px]">
             {/* Back Button and Title */}
             <div className="flex items-center space-x-4 justify-between">
                 <BackButton isArrow={true} title={slug} isBadge={false} />

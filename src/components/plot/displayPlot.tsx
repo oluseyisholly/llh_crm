@@ -48,7 +48,7 @@ export default function DisplayPlot({ id }: { id: string }) {
     };
 
     return (
-        <div>
+        <div className="px-[5px]  lg:px-[50px]">
             <div className="flex items-center justify-between space-x-4">
                 <BackButton
                     isArrow={true}
