@@ -40,9 +40,14 @@ const SignInForm = (props: SignInFormProps) => {
                         control={form.control}
                         name="email"
                         render={({ field }) => (
-                            <FormItem className="w-full h-12 mt-1 mb-5">
+                            <FormItem className="w-full h-17 mt-1 mb-5">
                                 <FormControl>
-                                    <Input placeholder="Email address" label='Email address' className="h-12" {...field} />
+                                    <Input
+                                        placeholder="Email address"
+                                        label="Email address"
+                                        className="h-17"
+                                        {...field}
+                                    />
                                 </FormControl>
                             </FormItem>
                         )}
@@ -51,9 +56,14 @@ const SignInForm = (props: SignInFormProps) => {
                         control={form.control}
                         name="password"
                         render={({ field }) => (
-                            <FormItem className="w-full h-12 mt-1 mb-5">
+                            <FormItem className="w-full h-17 mt-1 mb-5">
                                 <FormControl>
-                                    <PasswordInput className="h-12" placeholder="Password" label="Password" {...field} />
+                                    <PasswordInput
+                                        className="h-17"
+                                        placeholder="Password"
+                                        label="Password"
+                                        {...field}
+                                    />
                                 </FormControl>
                             </FormItem>
                         )}
