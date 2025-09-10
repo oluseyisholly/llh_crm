@@ -86,13 +86,17 @@ export default function PropertyManagementPage() {
     };
     const router = useRouter();
     const toForm = (buttonType: string) => {
-        buttonType === 'district' ? router.push('/plots/create-district/step-1') : router.push('/plots/manage-phase');
+        if (buttonType === 'district') {
+            router.push('/plots/create-district/step-1');
+            return;
+        }
+        router.push('/plots/manage-phase');
     };
 
     return (
         <div className="min-h-screen px-[5px]  lg:px-[70px]">
             <div className="py-5 flex items-center justify-between ">
-                <p className="text-2xl font-semibold">Plots</p>
+                <p className="text-2xl font-black">Plots</p>
                 <div className="flex justify-end gap-x-3 w-[50%]">
                     <button
                         onClick={() => toForm('phase')}
