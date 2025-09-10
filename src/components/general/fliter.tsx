@@ -37,10 +37,10 @@ export default function Filter({ filterOptions = [], handleSelectOptions, select
             {/* Dropdown */}
             {open && (
                 <div className="absolute mt-2 w-48 bg-white border rounded-lg shadow-lg right-0 z-10">
-                    <ul className="py-2 text-sm text-gray-700">
+                    <ul className="py-1 text-sm text-gray-700">
                         <li
                             onClick={() => handleSelectOptions('')}
-                            className="px-4 py-2 hover:bg-gray-100 cursor-pointer capitalize"
+                            className="px-4 py-1 hover:bg-gray-100 cursor-pointer capitalize"
                         >
                             all
                         </li>
@@ -49,7 +49,7 @@ export default function Filter({ filterOptions = [], handleSelectOptions, select
                             <li
                                 key={item}
                                 onClick={() => handleSelectOptions(item)}
-                                className="px-4 py-2 hover:bg-gray-100 cursor-pointer capitalize"
+                                className="px-4 py-1 hover:bg-gray-100 cursor-pointer capitalize"
                             >
                                 {item}
                             </li>

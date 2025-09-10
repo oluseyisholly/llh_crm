@@ -12,7 +12,7 @@ export const useGetPaginationQuery = (useFindQuery, args = {}) => {
     const [toDate, setToDate] = useState<string>();
     const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
 
-    const { data, isFetching: isLoading } = useFindQuery({
+    const { data, isFetching: isLoading, error, isError } = useFindQuery({
         search,
         limit,
         next: cursor.next,
@@ -21,6 +21,8 @@ export const useGetPaginationQuery = (useFindQuery, args = {}) => {
         toDate,
         ...args
     });
+
+    console.log(error)
 
     const handlePageChange = ({ next, prev }: { next?: string; prev?: string; limit: number; page?: number }) => {
         if (next) {
@@ -48,7 +50,7 @@ export const useGetPaginationQuery = (useFindQuery, args = {}) => {
     };
 
     return {
-        data: data?.data,
+        data: data?.data || { edges: [] },
         isLoading,
         isError: false,
         currentPage,

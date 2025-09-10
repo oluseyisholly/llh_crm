@@ -53,7 +53,7 @@ export default function Profile() {
                     <p className="font-semibold">
                         {data?.firstName} {data?.lastName}
                     </p>
-                    <VerificationStatus status={data?.status || 'pending'} />
+                    <VerificationStatus status={data?.verified ? 'verified' : 'pending'} />
                 </div>
                 <TabsNav id={id as string} />
                 <div className="flex justify-between mt-5">
@@ -148,10 +148,10 @@ export default function Profile() {
                                 {data?.meta?.name ? 'Corporate' : 'Individual'}
                             </p>
                         </div>
-                        <div className='flex flex-col gap-2'>
+                        <div className="flex flex-col gap-2">
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Account Status</p>
                             <p className=" text-center p-5">
-                                <VerificationStatus status={data?.verifed ? "verified" : "pending"} />
+                                <VerificationStatus status={data?.verified ? 'verified' : 'pending'} />
                             </p>
                         </div>
                     </section>

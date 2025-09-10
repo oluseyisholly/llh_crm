@@ -12,8 +12,8 @@ export default function Page() {
     const router = useRouter();
 
     const { id } = useParams();
-    const { data } = useQuery(['investor', id], () => getInvestor(id as string))
-    const { data: transactionData } = useQuery(['transactions', id], () => fetchTransaction(id as string))
+    const { data } = useQuery(['investor', id], () => getInvestor(id as string));
+    const { data: transactionData } = useQuery(['transactions', id], () => fetchTransaction(id as string));
 
     console.log(transactionData);
 
@@ -30,13 +30,13 @@ export default function Page() {
                     <div className="text-lg font-semibold">
                         {data?.firstName} {data?.lastName}
                     </div>
-                    <VerificationStatus status={data?.status || "pending"} />
+                    <VerificationStatus status={data?.verified ? 'verified' : 'pending'} />
                 </div>
 
                 <TabsNav id={id as string} />
 
                 <div className="mt-[26px]">
-                    <Transactions data={data || [] as any} />
+                    <Transactions data={data || ([] as any)} />
                 </div>
             </section>
         </div>

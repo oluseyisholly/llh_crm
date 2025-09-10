@@ -12,6 +12,8 @@ import { navigationOptions } from '@llh/_shared/mockdata';
 import { useAuth } from '@llh/hooks/auth';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@packages/tooltip';
 import { Label } from '@packages/label';
+import { filterNavActions } from '@llh/utils/permissions';
+import { useAppSelector } from '@llh/redux/store';
 
 type Props = {
     setIsOpen: (open: boolean) => void;
@@ -22,6 +24,7 @@ type Props = {
 const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
     const [activeTab, setActiveTab] = useState<string>('1');
     const { handleLogout } = useAuth();
+    const permissionData = useAppSelector((state) => state.permission);
 
     const isTablet = useMediaQuery({ minWidth: 641, maxWidth: 1024 });
     const isDesktop = useMediaQuery({ minWidth: 1025 });
@@ -59,6 +62,8 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
 
     // Show expanded content when sidebar is open OR on desktop (always expanded)
     const showExpanded = isOpen || isDesktop;
+
+    console.log(permissionData);
 
     return (
         <motion.aside
@@ -102,8 +107,8 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
             {/* Navigation */}
             <div className="flex-1 overflow-y-auto py-4 mt-5 relative">
                 <ul className={`space-y-1 ${showExpanded ? 'px-3' : 'px-2 mt-10'}`}>
-                    {navigationOptions.map((data) => (
-                        <li key={data.id} className="w-full text-lg mb-[12px]">
+                    {filterNavActions(navigationOptions, permissionData).map((data) => (
+                        <li key={data.id} className="w-full">
                             <Link href={data.href} passHref>
                                 <div
                                     onClick={() => handleTabClick(data.id)}

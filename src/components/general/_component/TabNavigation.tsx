@@ -5,20 +5,22 @@ import React from 'react';
 
 interface TabNavigationProps {
     activeTab: string;
-    // onTabChange: (tab: string) => void;
+    tabs?: string[];
+    onTabChange: (tab: string) => void;
 }
 
-export default function TabNavigation({ activeTab }: TabNavigationProps) {
-    const dispatch = useAppDispatch();
-    const tabs = ['Inventory', 'Properties', 'Offers'];
-
+export default function TabNavigation({
+    activeTab,
+    onTabChange,
+    tabs = ['Inventory', 'Properties', 'Offers']
+}: TabNavigationProps) {
     return (
         <div className="">
             <div className="flex">
                 {tabs.map((tab) => (
                     <button
                         key={tab}
-                        onClick={() => dispatch(setActiveTab(tab))}
+                        onClick={() => onTabChange(tab)}
                         className={`py-3 px-10 border-b-2 font-medium text-base transition-colors ${
                             activeTab === tab
                                 ? 'border-teal-500 text-teal-600'
