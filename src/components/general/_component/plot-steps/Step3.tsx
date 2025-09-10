@@ -1,159 +1,113 @@
-// 'use client';
+'use client';
 
-// import Previews from '@llh/components/general/_component/Previews';
-// import BackButton from '@llh/components/general/backbutton';
-// import { updateFormData } from '@llh/redux/slices/plot';
-// import { useAppDispatch, useAppSelector } from '@llh/redux/store';
-// import { deleteFiles, processFiles, uploadMany } from '@packages/utils/fileProcessor';
-// import Image from 'next/image';
-// import { useRouter, useSearchParams } from 'next/navigation';
-// import { useState } from 'react';
+import BackButton from '@llh/components/general/backbutton';
+import React, { useState } from 'react';
+import Image from 'next/image';
+import { useRouter, useSearchParams } from 'next/navigation';
+import Previews from '@llh/components/general/_component/Previews';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { updateFormData } from '@llh/redux/slices/plot';
+import { deleteFiles, processFiles, uploadMany } from '@packages/utils/fileProcessor';
+import { toast } from 'sonner';
 
-// export default function PlotStepThree() {
-//     const { plot } = useAppSelector((state) => state);
-//     const [file, setFile] = useState<File[] | string[]>(plot.formData.publicDocuments || []);
-//     const [privateFile, setPrivateFile] = useState<File[] | string[]>(plot.formData.offerDocuments || []);
-//     const router = useRouter();
-//     const dispatch = useAppDispatch();
-//     const searchParams = useSearchParams();
-//     const pid = searchParams.get('pid');
+export default function PlotStepThree({ id }: { id: string | undefined }) {
+    const searchParams = useSearchParams();
+    const pid = searchParams.get('pid');
+    const savedFormValues = useAppSelector((state) => state.plot.formData);
+    const plotToBeUpdatedValues = useAppSelector((state) => state.plot.lastResponse);
+    const currentPlotValues = pid ? plotToBeUpdatedValues : savedFormValues;
 
-//     const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>, documentType?: string, index?: number) => {
-//         console.log({ file });
-//         const fileList = e.target.files;
-//         if (!fileList) return;
-//         const fileArray = Array.from(fileList);
-//         console.log({ fileArray });
-//         if (typeof index === 'number') {
-//             console.log({ index });
+    const [file, setFile] = useState<File[] | string[]>(currentPlotValues?.images || []);
+    const router = useRouter();
+    const dispatch = useAppDispatch();
 
-//             const updateFn = documentType === 'public' ? setFile : setPrivateFile;
+    const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>, _type?: string, index?: number) => {
+        const fileList = e.target.files;
 
-//             updateFn((prev: any) => {
-//                 const updated = [...prev];
-//                 updated[index] = fileArray[0];
-//                 return updated;
-//             });
-//         } else {
-//             const updateFn = documentType === 'public' ? setFile : setPrivateFile;
-//             updateFn((prev: any) => [...prev, ...fileArray]);
-//         }
-//     };
+        if (!fileList) return;
 
-//     const removeFile = (index: number, documentType?: string) => {
-//         const remainingFiles = file.filter((el) => el !== file[index]) as File[];
-//         const updateFn = documentType === 'public' ? setFile : setPrivateFile;
+        const fileArray = Array.from(fileList);
+        if (typeof index === 'number') {
+            setFile((prev: any) => {
+                const updated = [...prev];
+                updated[index] = fileArray[0]; // Replace at index
+                return updated;
+            });
+        } else {
+            // Adding new images
+            setFile((prev: any) => [...prev, ...fileArray]);
+        }
+    };
 
-//         updateFn([...remainingFiles]);
-//     };
+    const removeFile = (index: number) => {
+        const remainingFiles = file.filter((el) => el !== file[index]) as File[];
+        setFile([...remainingFiles]);
+    };
 
-//     const handleContinue = async () => {
-//         const publicFinal = await processFiles({
-//             currentFiles: file,
-//             previousUrls: (plot.formData.publicDocuments as string[]) || [],
-//             uploadMany, // assuming this is available in scope
-//             onDelete: async (deletedUrls) => {
-//                 console.log('Deleted URLs:', deletedUrls);
-//                 return await deleteFiles(deletedUrls);
-//             }
-//         });
+    const handleSubmit = async () => {
+        const finalUrls = await processFiles({
+            currentFiles: file,
+            previousUrls: (currentPlotValues?.images as string[]) || [],
+            uploadMany,
+            onDelete: async (deletedUrls) => {
+                console.log('Deleted URLs:', deletedUrls);
+                return await deleteFiles(deletedUrls);
+            }
+        });
 
-//         const privateFinal = await processFiles({
-//             currentFiles: privateFile,
-//             previousUrls: (plot.formData.offerDocuments as string[]) || [],
-//             uploadMany,
-//             onDelete: async (deletedUrls) => {
-//                 console.log('Deleted URLs:', deletedUrls);
-//                 return await deleteFiles(deletedUrls);
-//             }
-//         });
+        // Save to Redux
+        dispatch(updateFormData({ images: finalUrls }));
+        toast.success(id ? 'Plot updated successfully' : 'Plot created Successfully');
 
-//         // Save to Redux
-//         dispatch(
-//             updateFormData({
-//                 publicDocuments: publicFinal,
-//                 offerDocuments: privateFinal
-//             })
-//         );
+        router.push('/plots');
 
-//         if (pid) {
-//             router.push(`/plots/update/step-4?pid=${pid}`)
-//         } else {
-//             router.push('/plots/add/step-4');
-//         }
-//     };
+        console.log('Final URLs:', finalUrls);
+    };
 
-//     return (
-//         <div className="px-10">
-//             <BackButton isArrow={true} title="Add New Plots" isBadge={false} />
-//             <div className="my-9">
-//                 <p className="text-[12px] font-semibold">3/ 4: Plot informations</p>
-//             </div>
+    return (
+        <div className="px-10">
+            <BackButton isArrow={true} title={id ? 'Edit Plot' : 'Add Plot'} isBadge={false} />
+            <div className="my-9">
+                <p className="text-[12px] font-semibold">3 / 3: Property Photo</p>
+            </div>
 
-//             {/* Public document container */}
-//             <p>Public documents</p>
-//             <div className="flex flex-wrap gap-5 shrink-0 my-2 mb-5">
-//                 {/* upload landed property */}
-//                 <input
-//                     id="fileUpdatePublic"
-//                     hidden
-//                     type="file"
-//                     accept=".pdf,application/pdf"
-//                     onChange={(e) => handleFileUpload(e, 'public')}
-//                 />
-//                 <label htmlFor="fileUpdatePublic">
-//                     <div className="border border-dashed border-[#B8C4CE] w-50 h-40 cursor-pointer flex flex-col justify-center items-center p-5 text-center rounded-[5px]">
-//                         <Image src={'/images/upload.svg'} alt="upload document" width={30} height={30} />
-//                         <span className="text-[12px] ">Upload all Land public document.</span>
-//                         <span className="text-[8px]">Max file size 5MB</span>
-//                     </div>
-//                 </label>
+            {/* container */}
+            <div className=" flex flex-wrap gap-10">
+                {/* upload landed property */}
+                <input id="fileInput" hidden type="file" accept="image/*" multiple onChange={handleFileUpload} />
 
-//                 {/* landed property preview */}
-//                 <Previews
-//                     handleFileUpload={handleFileUpload}
-//                     removeFile={removeFile}
-//                     file={file}
-//                     documentType="public"
-//                 />
-//             </div>
+                <div className="w-full max-w-[420px] ">
+                    <div className="border border-dashed h-[200px] mb-4 border-[#B8C4CE]  flex flex-col justify-center items-center p-5 text-center rounded-[5px]">
+                        <Image src={'/images/upload.svg'} alt="upload document" width={30} height={30} />
+                        <div>
+                            <span className="text-[12px] ">Upload Land Properties photo</span>{' '}
+                            <label htmlFor="fileInput">
+                                <span className="text-[12px] cursor-pointer text-teal-800 underline">Choose file</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div className="text-[8px] text-[#B8C4CE] flex justify-between w-full">
+                        <p>Supported formats: PDF, JPG, PNG</p>
+                        <p>maximum Size: 25MB</p>
+                    </div>
+                </div>
 
-//             {/* private document container */}
-//             <p className="">Private documents</p>
-//             <div className="flex flex-wrap gap-5 shrink-0 ">
-//                 {/* upload landed property */}
-//                 <input
-//                     id="fileUpdatePrivate"
-//                     hidden
-//                     type="file"
-//                     accept=".pdf,application/pdf"
-//                     onChange={handleFileUpload}
-//                 />
+                <Previews
+                    handleFileUpload={handleFileUpload}
+                    removeFile={removeFile}
+                    file={file}
+                    documentType="image"
+                />
+            </div>
 
-//                 <label htmlFor="fileUpdatePrivate">
-//                     <div className="border border-dashed border-[#B8C4CE] w-50 h-40 cursor-pointer flex flex-col justify-center items-center p-5 text-center rounded-[5px]">
-//                         <Image src={'/images/upload.svg'} alt="upload document" width={30} height={30} />
-//                         <span className="text-[12px] ">Upload all Land Private document.</span>
-//                         <span className="text-[8px]">Max file size 5MB</span>
-//                     </div>
-//                 </label>
-
-//                 {/* landed property preview */}
-//                 <Previews
-//                     handleFileUpload={handleFileUpload}
-//                     removeFile={removeFile}
-//                     file={privateFile}
-//                     documentType="private"
-//                 />
-//             </div>
-//             <div>
-//                 <button
-//                     onClick={handleContinue}
-//                     className="w-40 hover:opacity-80 cursor-pointer bg-Green_primary text-[18px] py-2 mt-20 rounded-[5px] text-white"
-//                 >
-//                     Continue
-//                 </button>
-//             </div>
-//         </div>
-//     );
-// }
+            <div>
+                <button
+                    onClick={handleSubmit}
+                    className="w-40 hover:opacity-80 cursor-pointer bg-Green_primary text-[18px] py-2 mt-20 rounded-[5px] text-white"
+                >
+                    Submit
+                </button>
+            </div>
+        </div>
+    );
+}

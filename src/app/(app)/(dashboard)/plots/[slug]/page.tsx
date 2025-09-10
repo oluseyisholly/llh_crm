@@ -1,5 +1,6 @@
 'use client';
 
+import Phase from '@llh/components/general/_component/phase/Phase';
 import SubDistrictView from '@llh/components/general/_component/views/SubDistrictView';
 import { useAppSelector } from '@llh/redux/store';
 import { useGetAllSubDistrictsQuery } from '@llh/services/plot';
@@ -19,5 +20,14 @@ export default function SubDistrictPage() {
     });
     console.log({ data, isLoading, isError });
 
-    return <SubDistrictView properties={data?.data?.edges} slug={formattedSlug} isLoading={isLoading} />;
+    return slug === 'manage-phase' ? (
+        <Phase />
+    ) : (
+        <SubDistrictView
+            districtId={districtId}
+            properties={data?.data?.edges}
+            slug={formattedSlug}
+            isLoading={isLoading}
+        />
+    );
 }

@@ -1,106 +1,323 @@
-// 'use client';
+'use client';
 
-// import BackButton from '@llh/components/general/backbutton';
-// import React, { useState } from 'react';
-// import Image from 'next/image';
-// import { useRouter, useSearchParams } from 'next/navigation';
-// import Previews from '@llh/components/general/_component/Previews';
-// import { useAppDispatch, useAppSelector } from '@llh/redux/store';
-// import { updateFormData } from '@llh/redux/slices/plot';
-// import { deleteFiles, processFiles, uploadMany } from '@packages/utils/fileProcessor';
+import { IPaymentTerms } from '@llh/_shared/namespace';
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import BackButton from '@llh/components/general/backbutton';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
+import { Input } from '@packages/ui';
+import { Trash2 } from 'lucide-react';
+import Form from 'next/form';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { IoIosAdd } from 'react-icons/io';
+import { toast } from 'sonner';
+import { Offer } from '../types/offers';
 
-// export default function PlotStepTwo() {
-//     const searchParams = useSearchParams();
-//     const pid = searchParams.get('pid');
-//     const savedFormValues = useAppSelector((state) => state.plot.formData);
-//     const plotToBeUpdatedValues = useAppSelector((state) => state.plot.lastResponse?.data);
-//     const currentPlotValues = pid ? plotToBeUpdatedValues : savedFormValues;
+export default function StepTwo({ slug, id }: { slug: string; id: string | undefined }) {
+    const offerData = useAppSelector((state) => state.plot.offerResponse) as Offer;
+    // const [documentOffer, setDocumentOffer] = useState<typeof formatOfferDocument | null>(null)
+    const router = useRouter();
+    // const [sendOrApproveOffer, { isLoading }] = useSendOrApproveOfferMutation();
+    // console.log({ offerData });
+    const subDistrictData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
+    const dispatch = useAppDispatch();
+    // Create a type for internal use that includes ID
+    type PaymentTermWithId = IPaymentTerms & { id: number };
 
-//     const [file, setFile] = useState<File[] | string[]>(currentPlotValues?.images || []);
-//     const router = useRouter();
-//     const dispatch = useAppDispatch();
+    // Initialize form values based on approval status
+    const [formValues, setFormValues] = useState<PaymentTermWithId[]>(() => {
+        // Use offerData paymentTerms if approval is "1", otherwise use subDistrictData paymentTerms
+        const initialTerms = id ? subDistrictData?.paymentTerms : [];
+        // If no terms exist, start with one empty term
+        // Add IDs to each term for internal tracking
+        return initialTerms.length > 0
+            ? initialTerms.map((term) => ({ ...term, id: Date.now() + Math.random() }))
+            : [{ percentage: '', term: '', id: Date.now() + Math.random() }];
+    });
 
-//     const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>, _type?: string, index?: number) => {
-//         const fileList = e.target.files;
+    const handleInputChange = (id: number, field: keyof IPaymentTerms, value: string) => {
+        if (field === 'percentage') {
+            // Clean the value by removing non-numeric characters
+            const cleanValue = value.replace(/[^\d]/g, '');
 
-//         if (!fileList) return;
+            // Only update if it's a valid number or empty string
+            if (cleanValue === '' || !isNaN(Number(cleanValue))) {
+                setFormValues((prevValues) =>
+                    prevValues.map((term) => (term.id === id ? { ...term, percentage: cleanValue } : term))
+                );
+            }
+        } else {
+            // For non-percentage fields
+            setFormValues((prevValues) =>
+                prevValues.map((term) => (term.id === id ? { ...term, [field]: value } : term))
+            );
+        }
+    };
 
-//         const fileArray = Array.from(fileList);
-//         if (typeof index === 'number') {
-//             setFile((prev: any) => {
-//                 const updated = [...prev];
-//                 updated[index] = fileArray[0]; // Replace at index
-//                 return updated;
-//             });
-//         } else {
-//             // Adding new images
-//             setFile((prev: any) => [...prev, ...fileArray]);
-//         }
-//     };
+    // Usage in your component:
 
-//     const removeFile = (index: number) => {
-//         const remainingFiles = file.filter((el) => el !== file[index]) as File[];
-//         setFile([...remainingFiles]);
-//     };
+    const handleAddTerm = () => {
+        setFormValues([
+            ...formValues,
+            {
+                percentage: '',
+                term: '',
+                id: Date.now() + Math.random()
+            }
+        ]);
+    };
 
-//     const handleContinue = async () => {
-//         const finalUrls = await processFiles({
-//             currentFiles: file,
-//             previousUrls: (currentPlotValues?.images as string[]) || [],
-//             uploadMany,
-//             onDelete: async (deletedUrls) => {
-//                 console.log('Deleted URLs:', deletedUrls);
-//                 return await deleteFiles(deletedUrls);
-//             }
-//         });
+    const handleRemoveTerm = (id: number) => {
+        if (formValues.length <= 1) return; // Don't remove the last term
+        setFormValues(formValues.filter((term) => term.id !== id));
+    };
 
-//         // Save to Redux
-//         dispatch(updateFormData({ images: finalUrls }));
+    // Function to get the data without IDs for submission to backend
+    const getPaymentTermsForBackend = (): IPaymentTerms[] => {
+        return formValues.map(({ id, ...rest }) => rest);
+    };
 
-//         if (pid) {
-//             router.push(`/plots/update/step-3?pid=${pid}`)
-//         } else {
-//             router.push('/plots/add/step-3');
-//         }
-//         console.log('Final URLs:', finalUrls);
-//     };
+    // const handleEdit = () => {
+    //     setShowModal(false);
+    //     // Navigate back to offer steps
+    //     router.push(`/plots/create-offer/step-1?approval=1`);
+    // };
 
-//     return (
-//         <div className="px-10">
-//             <BackButton isArrow={true} title="Add New Plots" isBadge={false} />
-//             <div className="my-9">
-//                 <p className="text-[12px] font-semibold">2/ 4: Plot informations</p>
-//             </div>
+    // Create a type guard to check if a key belongs to IOffer type
+    // const isOfferUpdateKey = (key: string): key is keyof OfferNameSpace.IOffer => {
+    //     const offerCreationKeys: (keyof OfferNameSpace.IOffer)[] = [
+    //         'id',
+    //         'density',
+    //         'district',
+    //         'landUse',
+    //         'landPreference',
+    //         'pricePerSqm',
+    //         'reclaimationStartDate',
+    //         'completionDate',
+    //         'constructionStartDate',
+    //         'description',
+    //         'images',
+    //         'publicDocument',
+    //         'paymentTerms',
+    //         'status',
+    //         'numberOfPlots',
+    //         'totalSizeSqm',
+    //         'totalPurchasedPrice',
+    //         'discountAdded',
+    //         'totalSizeSqm',
+    //         'phase',
+    //         'dueDate',
+    //         'offerDate',
+    //         'offerDocument',
+    //         'sqmState',
+    //         'plotDetails'
+    //     ];
+    //     return offerCreationKeys.includes(key as keyof OfferNameSpace.IOffer);
+    // };
 
-//             {/* container */}
-//             <div className=" flex flex-wrap gap-10">
-//                 {/* upload landed property */}
-//                 <input id="fileInput" hidden type="file" accept="image/*" multiple onChange={handleFileUpload} />
+    // Function to extract only OfferCreationType fields from an object
+    // const extractOfferCreationFields = (obj: any): OfferNameSpace.IOffer => {
+    //     const result: Partial<OfferNameSpace.IOffer> = {};
 
-//                 <label htmlFor="fileInput">
-//                     <div className="border border-dashed border-[#B8C4CE] w-50 h-40 cursor-pointer flex flex-col justify-center items-center p-5 text-center rounded-[5px]">
-//                         <Image src={'/images/upload.svg'} alt="upload document" width={30} height={30} />
-//                         <span className="text-[12px] ">Upload all Land property photos</span>
-//                         <span className="text-[8px]">Max file size 5MB</span>
-//                     </div>
-//                 </label>
+    //     Object.keys(obj).forEach((key) => {
+    //         if (isOfferUpdateKey(key) && obj[key] !== undefined) {
+    //             result[key] = obj[key];
+    //         }
+    //     });
 
-//                 <Previews
-//                     handleFileUpload={handleFileUpload}
-//                     removeFile={removeFile}
-//                     file={file}
-//                     documentType="image"
-//                 />
-//             </div>
+    //     return result as OfferNameSpace.IOffer;
+    // };
 
-//             <div>
-//                 <button
-//                     onClick={handleContinue}
-//                     className="w-40 hover:opacity-80 cursor-pointer bg-Green_primary text-[18px] py-2 mt-20 rounded-[5px] text-white"
-//                 >
-//                     Continue
-//                 </button>
-//             </div>
-//         </div>
-//     );
-// }
+    // const submitOffer = async () => {
+    //     const paymentTermsForBackend = getPaymentTermsForBackend();
+    //     // Merge the data
+
+    //     const mergedData =
+    //         approval === '1'
+    //             ? {
+    //                   ...subDistrictData,
+    //                   ...offerData,
+    //                   paymentTerms: paymentTermsForBackend,
+    //                   id: offerData.id,
+    //                   pricePerSqm: offerData.pricePerSqm ?? subDistrictData.pricePerSqm
+    //               }
+    //             : {
+    //                   ...offerData,
+    //                   ...subDistrictData,
+    //                   paymentTerms: paymentTermsForBackend,
+    //                   id: offerData.id,
+    //                   pricePerSqm: subDistrictData?.pricePerSqm
+    //               };
+
+    //     // Extract only the fields that belong to OfferCreationType
+    //     const offerCreationData = extractOfferCreationFields(mergedData);
+
+    //     try {
+    //         // const data = await sendOrApproveOffer({
+    //         //     ...offerCreationData,
+    //         //     status: approval === '1' ? 'approved' : 'approval'
+    //         // }).unwrap();
+
+    //         if (data.status) {
+    //             dispatch(clearOfferResponse());
+    //             dispatch(clearLastQueryResponse());
+    //             toast.success('Offer details updated successfully');
+    //             router.push('/plots/add-plots');
+    //         }
+    //         // dispatch(clearOfferResponse());
+    //         // dispatch(clearLastQueryResponse());
+    //         // toast.success('Offer details updated successfully');
+    //         // router.push('/plots');
+    //     } catch (error) {
+    //         toast.error('Failed setting up offer details');
+    //     }
+    // };
+
+    // const handleSend = async () => {
+    //     await submitOffer();
+    // };
+
+    // const [showModal, setShowModal] = useState(false);
+
+    const handleSubmit = () => {
+        const paymentTerms = getPaymentTermsForBackend();
+        //check if percentage > 100
+        const totalPercentages = paymentTerms.reduce((acc, terms) => acc + parseInt(terms.percentage), 0);
+        // console.log({ offerData });
+        if (totalPercentages < 100 || totalPercentages > 100)
+            return toast.error('Total Percentages must be equal to 100');
+
+        // if (approval === '1') {
+        //     const updatedSubDistrictData: PlotNameSpace.ISubDistrict = {
+        //         ...subDistrictData,
+        //         paymentTerms
+        //     };
+        //     dispatch(updateLastResponse(updatedSubDistrictData));
+        // } else {
+        //     const updatedOfferData: Offer = {
+        //         ...offerData,
+        //         paymentTerms
+        //     };
+        //     dispatch(updateOffer(updatedOfferData));
+        // }
+        id ? router.push(`/plots/edit-plot/step-3?id=${id}`) : router.push(`/plots/add-plot/step-3`);
+
+        // approval ? setShowModal(true) : submitOffer();
+    };
+
+    return (
+        <div className="px-10">
+            <BackButton isArrow={true} title={id ? 'Edit Plot' : 'Add Plot'} isBadge={false} />
+
+            {/* Header */}
+            <div className="mt-9  pb-2 mb-6">
+                <h2 className="text-base font-medium text-gray-800">2 / 3: Payment Terms</h2>
+            </div>
+
+            <Form action={() => {}}>
+                {formValues.map((term, index) => (
+                    <div
+                        key={term.id}
+                        className="grid grid-cols-1 sm:grid-cols-[200px_1fr_auto] gap-3 sm:gap-5 sm:pr-30 mb-7 sm:mb-5 items-center"
+                    >
+                        <div className="w-full border rounded-md flex items-center px-4 justify-between">
+                            <div className="relative w-full">
+                                <Input
+                                    value={term.percentage}
+                                    onChange={(e) => handleInputChange(term.id, 'percentage', e.target.value)}
+                                    name={`percentage-${term.id}`}
+                                    className="peer ps-4 placeholder-transparent w-full border-none shadow-none text-base max-w-[100px] focus:outline-none bg-transparent pt-2"
+                                    placeholder=""
+                                />
+                                <label
+                                    className={`absolute left-4 transition-all duration-200 pointer-events-none ${
+                                        term.percentage
+                                            ? 'top-[5px] text-xs text-gray-400'
+                                            : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-[-2px] peer-focus:text-xs peer-focus:text-gray-400'
+                                    }`}
+                                >
+                                    Percentage
+                                </label>
+                            </div>
+                            <Image src={'/images/percentage-square.png'} alt="percentage" width={20} height={20} />
+                        </div>
+
+                        <Select value={term.term} onValueChange={(value) => handleInputChange(term.id, 'term', value)}>
+                            <SelectTrigger className="w-full !py-7 cursor-pointer !h-max max-w-[480px] sm:min-w-[250px] relative">
+                                <SelectValue placeholder="Select Terms" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {terms.map((data, i) => (
+                                    <SelectItem className="cursor-pointer" value={data} key={i}>
+                                        {data}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+
+                        {/* Delete button for extra terms */}
+                        {formValues.length > 1 && (
+                            <button
+                                type="button"
+                                onClick={() => handleRemoveTerm(term.id)}
+                                className="text-red-500 hover:text-red-700 p-2 rounded-full hover:bg-red-100 transition-colors self-center"
+                                title="Remove term"
+                            >
+                                <Trash2 className="h-5 w-5" />
+                            </button>
+                        )}
+                    </div>
+                ))}
+
+                <div>
+                    <button
+                        onClick={handleAddTerm}
+                        type="button"
+                        className="w-35 border-2 border-[#008080] text-[16px] py-2 mt-10 rounded-[8px] text-Green_primary flex justify-center cursor-pointer"
+                    >
+                        <IoIosAdd className="text-[25px]" />
+                        Add Terms
+                    </button>
+                </div>
+            </Form>
+
+            <div>
+                <button
+                    onClick={handleSubmit}
+                    type="button"
+                    className="w-35 text-white bg-Green_primary text-[16px] py-[10] mt-40 rounded-[8px] flex justify-center cursor-pointer hover:opacity-80"
+                >
+                    {/* {isLoading ? <IconLoader2 className="mr-2 h-10 w-10 animate-spin" /> : 'continue'} */}
+                    Continue
+                </button>
+            </div>
+            {/* {showModal && (
+                <OfferDocumentModal
+                    isOpen={showModal}
+                    onClose={() => setShowModal(false)}
+                    onEdit={handleEdit}
+                    onSend={handleSend}
+                />
+            )} */}
+        </div>
+    );
+}
+const terms: string[] = [
+    'Initial deposit',
+    '1 months from reclaimation start date',
+    '2 months from reclaimation start date',
+    '3 months from reclaimation start date',
+    '4 months from reclaimation start date',
+    '5 months from reclaimation start date',
+    '6 months from reclaimation start date',
+    '7 months from reclaimation start date',
+    '8 months from reclaimation start date',
+    '9 months from reclaimation start date',
+    '10 months from reclaimation start date',
+    '11 months from reclaimation start date',
+    '12 months from reclaimation start date',
+    '18 months from reclaimation start date',
+    'on handover of land'
+];

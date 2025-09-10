@@ -1,13 +1,14 @@
 'use client';
 
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import BackButton from '../../backbutton';
 import FilterDropdown from '../FilterDropdown';
 import SubDistrictCard from '../cards/subDistrictCard';
 import { Filters, SubDistrictViewProps } from '../types/property';
 
-export default function SubDistrictView({ properties, isLoading, slug }: SubDistrictViewProps) {
+export default function SubDistrictView({ districtId, properties, isLoading, slug }: SubDistrictViewProps) {
     // console.log({ slug });
     // console.log({ properties });
     const [subdistrict, setSubDistrict] = useState<PlotNameSpace.ISubDistrict[]>([]);
@@ -57,11 +58,33 @@ export default function SubDistrictView({ properties, isLoading, slug }: SubDist
     const startIndex = (currentPage - 1) * itemsPerPage;
     const paginatedProperties = filteredProperties.slice(startIndex, startIndex + itemsPerPage);
 
+    const router = useRouter();
+    const toForm = (buttonType: string) => {
+        buttonType === 'district'
+            ? router.push(`/plots/edit-district/step-1?id=${districtId}`)
+            : router.push('/plots/add-plot/step-1');
+    };
+
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 px-[5px]  lg:px-[70px]">
             {/* Back Button and Title */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-4 justify-between">
                 <BackButton isArrow={true} title={slug} isBadge={false} />
+                <div className="flex justify-end gap-x-3 w-[50%]">
+                    <button
+                        onClick={() => toForm('district')}
+                        className="border-[#008080] cursor-pointer rounded border w-full  max-w-[170px] py-3 text-xl hover:border-[#006666] hover:border-2"
+                    >
+                        Edit District
+                    </button>
+
+                    <button
+                        onClick={() => toForm('plot')}
+                        className="bg-[#008080] cursor-pointer w-full rounded max-w-[170px] text-white px-10 py-3 text-xl hover:bg-[#006666]"
+                    >
+                        Add Plots
+                    </button>
+                </div>
             </div>
 
             {/* Filters */}
