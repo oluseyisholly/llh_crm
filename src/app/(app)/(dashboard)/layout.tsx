@@ -54,9 +54,9 @@ const GeneralLayout = ({ children }: { children: React.ReactNode }) => {
             >
                 <Navbar isOpen={isOpen} mdScreen={isTablet} />
 
-                <div className={`mx-auto  pb-10 overflow-y-auto h-screen pt-20`}>{children}</div>
+                {/* <div className={`mx-auto  pb-10 overflow-y-auto h-screen pt-20`}>{children}</div> */}
 
-                {/* <div className="px-4 pb-10 overflow-y-auto h-screen pt-20 bg-[#dff1f178]">{children}</div> */}
+                <div className="px-4 pb-10 overflow-y-auto h-screen pt-20 bg-[#dff1f178]">{children}</div>
             </div>
         </div>
     );
