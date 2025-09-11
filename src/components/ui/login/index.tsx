@@ -8,10 +8,12 @@ import { Dict } from '@packages/types';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import Image from 'next/image';
-// import { setPermissionDetails } from '@llh/redux/slices/permission';
+import { setPermissionDetails } from '@llh/redux/slices/permission';
+import { useAppDispatch } from '@llh/redux/store';
 
 const LoginComponent = () => {
     const router = useRouter();
+    const dispatch = useAppDispatch();
 
     const { signIn, signInResponse } = useAuth();
     const { isLoading: signInLoading } = signInResponse;
@@ -30,9 +32,7 @@ const LoginComponent = () => {
                 // This should be remove later and ensure all query relies on http cookies
                 localStorage.setItem('llh-tk', data?.meta?.token);
 
-                console.log('logged in', data?.data?.roleData?.permission);
-
-                // dispatch(setPermissionDetails(data?.data?.roleData?.permission));
+                dispatch(setPermissionDetails(data?.data?.roleData?.permission));
 
                 router.push('/home');
             } else {
