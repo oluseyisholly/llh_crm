@@ -11,6 +11,8 @@ export default function ManagementCardedTable() {
     const permissionData = useAppSelector((state) => state.permission);
     const canViewAdmin = findAction(ModuleKeys.admin, actionKeys.canView, permissionData);
 
+    console.log('can view admin', canViewAdmin);
+
     const [activeTab, setActiveTab] = useState('employee');
 
     const renderActiveView = () => {

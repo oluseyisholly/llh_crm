@@ -12,7 +12,7 @@ interface useCreateUpdateRequestTypes {
 export default function useApiRequests({ formData }: useCreateUpdateRequestTypes) {
     const [openDelete, setOpenDelete] = useState(false);
 
-    const { id, description } = formData;
+    const { id } = formData;
 
     const [createRequest, { isLoading: isCreateLoading }] = useCreateRequestMutation();
     const [treatRequest, { isLoading: isTreatLoading }] = useTreatRequestMutation();
@@ -23,10 +23,7 @@ export default function useApiRequests({ formData }: useCreateUpdateRequestTypes
 
     const handleCreateRequest = async () => {
         try {
-            if (!formData.name) {
-                toast.error('Name is required');
-                return;
-            }
+           
             const result = await createRequest({ payload: formData as RequestsType }).unwrap();
             router.push('/management');
             toast.success('Success');
