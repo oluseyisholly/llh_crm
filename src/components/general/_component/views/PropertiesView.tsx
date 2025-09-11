@@ -91,7 +91,7 @@ export default function PropertiesView({
                     <label>Land Use</label>
                     <FilterDropdown
                         value={filters.landUse}
-                        options={['All', 'Office', 'Residential', 'Hotel', 'Retail', 'Townhouses']}
+                        options={['All', 'Office', 'Residential', 'Hotel', 'Retail']}
                         placeholder="All"
                         onChange={(value) => onFilterChange('landUse', value, 'Properties')}
                     />
@@ -108,10 +108,10 @@ export default function PropertiesView({
                 </div>
 
                 <div className="w-full">
-                    <label>Preference</label>
+                    <label>View</label>
                     <FilterDropdown
                         value={filters.preference}
-                        options={['All', 'Standard', 'Lagoon View', 'Park View', 'Waterfront']}
+                        options={['All', 'Standard', 'Lagoon', 'Park', 'Waterfront']}
                         placeholder="All"
                         onChange={(value) => onFilterChange('preference', value, 'Properties')}
                     />

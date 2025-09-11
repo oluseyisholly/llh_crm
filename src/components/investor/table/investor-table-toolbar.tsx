@@ -5,7 +5,6 @@ import { Table } from '@tanstack/react-table';
 import { FunnelIcon, X } from 'lucide-react';
 import { investorFilters, type InvestorFilter } from './investor-filters';
 import { Dispatch, SetStateAction, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { instance } from '@llh/queries/base';
 
 interface DataTableToolbarProps<TData> {
@@ -17,9 +16,7 @@ interface DataTableToolbarProps<TData> {
 export function InvestorTableToolbar<TData>({ table, setSearch }: DataTableToolbarProps<TData>) {
     const isFiltered = table.getState().columnFilters.length > 0;
     const [isOpen, setOpen] = useState(false);
-    const [subSearch, setSubSearch] = useState("");
-
-    const router = useRouter();
+    const [subSearch, setSubSearch] = useState('');
 
     const downloadCSV = async () => {
         try {
@@ -130,16 +127,16 @@ export function InvestorTableToolbar<TData>({ table, setSearch }: DataTableToolb
                     {isOpen && (
                         <div className=" absolute z-30 top-13 left-0 bg-white w-[180px] border-1 rounded-[8px] h-[110px] p-4 flex flex-col gap-3 shadow-dropdown">
                             <div
-                                onClick={() => router.push('/investor/create?type=individual')}
+                                onClick={() => (window.location.href = '/investor/create?type=individual')}
                                 className="text-[16px] font-semibold font-openSans text-[rgba(65,70,81,1)] px-2 py-1 rounded-[8px] border-[rgba(0,128,128,1)] cursor-pointer hover:ring-1 active:scale-90 transition-all"
                             >
-                                As an Individual
+                                Add Individual
                             </div>
                             <div
-                                onClick={() => router.push('/investor/create?type=corporate')}
+                                onClick={() => (window.location.href = '/investor/create?type=corporate')}
                                 className="text-[16px] font-semibold font-openSans text-[rgba(65,70,81,1)] px-2 py-1 rounded-[8px] border-[rgba(0,128,128,1)] cursor-pointer hover:ring-1 active:scale-90 transition-all"
                             >
-                                As a Corporate
+                                Add Corporate
                             </div>
                         </div>
                     )}

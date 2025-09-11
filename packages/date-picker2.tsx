@@ -42,8 +42,8 @@ export function Calendar22({
     const date = value !== undefined ? value : internalDate;
     const isOpen = externalOpen !== undefined ? externalOpen : internalOpen;
 
-    console.log(internalDate);
-    console.log(date);
+    // console.log(internalDate);
+    // console.log(date);
 
     const handleOpenChange = (open: boolean) => {
         if (externalOnOpenChange) externalOnOpenChange(open);
@@ -55,7 +55,7 @@ export function Calendar22({
     const handleSelect = (selected: Date | DateRange | undefined) => {
         setInternalDate(selected);
 
-        console.log(selected);
+        // console.log(selected);
 
         if (variant === 'single') {
             onValueChange?.(selected);

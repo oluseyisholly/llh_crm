@@ -30,6 +30,7 @@ const Page = () => {
         date: investor.createdAt,
         accountNumber: investor?.meta?.accountNumber,
         agentName: investor?.meta?.agentName,
+        offerStatus: investor?.meta?.offerStatus,
         accountType: investor?.meta?.name ? 'CP' : 'I',
         ...investor,
         phoneNumber: `${investor.meta?.countryCode || ''}${investor.phoneNumber}`,
@@ -65,7 +66,7 @@ const Page = () => {
     return (
         <div className="min-h-screen px-[5px]  lg:px-[70px] ">
             <div className="py-5">
-                <p className="text-2xl font-semibold">Investor</p>
+                <p className="text-3xl font-black">Investors</p>
             </div>
             <section className="grid mt-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {investorsStat.map((stat) => {

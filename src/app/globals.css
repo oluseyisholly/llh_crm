@@ -1,5 +1,5 @@
 /** @format */
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap'); */
 @import 'tailwindcss';
 @import 'tw-animate-css';
 /*---break--- */
@@ -64,6 +64,7 @@
 body {
     background: white;
     color: black;
+    font-family: var(--font-aptos), sans-serif;
 }
 
 p,
@@ -82,9 +83,9 @@ html {
     scroll-behavior: smooth;
 }
 
-::-webkit-scrollbar {
-    display: none;
-}
+/* ::-webkit-scrollbar {
+    display: ;
+} */
 
 * {
     scroll-behavior: smooth;
@@ -95,17 +96,20 @@ html {
     display: none;
 }
 
-.hide-scrollbar {
-    scrollbar-width: none; /* Firefox */
-}
+/* Firefox */
+/* .hide-scrollbar {
+    scrollbar-width: none; 
+} */
 
-.hide-scrollbar {
-    -ms-overflow-style: none; /* IE and Edge */
-}
+/* IE and Edge */
+/* .hide-scrollbar {
+    -ms-overflow-style: none; 
+} */
 
 /*---break--- */
 
 :root {
+    font-family: var(--font-aptos), sans-serif;
     --radius: 0.625rem;
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);

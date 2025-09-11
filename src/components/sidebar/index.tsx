@@ -7,7 +7,6 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useMediaQuery } from 'react-responsive';
-import { Logo } from '../logo';
 import { navigationOptions } from '@llh/_shared/mockdata';
 import { useAuth } from '@llh/hooks/auth';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@packages/tooltip';
@@ -82,20 +81,20 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
             {/* Header */}
             <div className={` ${showExpanded ? 'px-0' : 'px-0'}`}>
                 {showExpanded ? (
-                    <div className="flex ps-2">
+                    <div className="flex pt-5 ps-2 items-center">
                         {/* <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
                             <div className="w-4 h-4 bg-white rounded-sm" />
                         </div> */}
                         {isOpen && (
                             <Image
-                                src={'/images/llh-logo.png'}
-                                width={100}
-                                height={100}
-                                alt=" Logo"
-                                className={`relative z-50`}
+                                src="/images/lagoon.svg"
+                                width={40}
+                                height={40}
+                                alt="Logout"
+                                className="p-2 rounded-md"
                             />
                         )}
-                        {/* <span className="text-xl font-bold text-gray-800">PRISM</span> */}
+                        <span className="text-xl font-semibold text-gray-800">Ikoyi Lagoons</span>
                     </div>
                 ) : (
                     <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
@@ -105,7 +104,7 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
             </div>
 
             {/* Navigation */}
-            <div className="flex-1 overflow-y-auto py-4 relative">
+            <div className="flex-1 overflow-y-auto py-4 mt-5 relative">
                 <ul className={`space-y-1 ${showExpanded ? 'px-3' : 'px-2 mt-10'}`}>
                     {filterNavActions(navigationOptions, permissionData).map((data) => (
                         <li key={data.id} className="w-full">
@@ -132,7 +131,7 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
                                             >
                                                 {data.icon}
                                             </div>
-                                            <span className="text-sm font-medium whitespace-nowrap">{data.title}</span>
+                                            <span className="text-lg font-medium whitespace-nowrap">{data.title}</span>
                                         </>
                                     ) : (
                                         // Show tooltip for both tablet and desktop when collapsed
@@ -183,7 +182,7 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
                         {showExpanded ? (
                             <div className="flex gap-3 cursor-pointer">
                                 <Image src="/images/logout.png" width={20} height={20} alt="Logout" />
-                                <p className="text-sm font-medium">Logout</p>
+                                <p className="text-lg font-medium">Logout</p>
                             </div>
                         ) : (
                             <div className="relative group">
@@ -205,29 +204,29 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
                 {/* Company Logo */}
                 <div className={`${showExpanded ? 'px-6' : 'px-2'}`}>
                     {showExpanded ? (
-                        <div className="flex items-center space-x-2">
+                        <div className="flex  space-x-2">
                             <Image
-                                src="/images/lagoon.svg"
-                                width={40}
-                                height={40}
-                                alt="Logout"
-                                className="p-2 rounded-md"
+                                src={'/images/llh-logo.png'}
+                                width={70}
+                                height={70}
+                                alt=" Logo"
+                                className={`relative z-50`}
                             />
-                            <span className={`text-sm ${isTablet && !isOpen && 'hidden'} text-[#414141] font-semibold`}>
+                            {/* <span className={`text-sm ${isTablet && !isOpen && 'hidden'} text-[#414141] font-semibold`}>
                                 Ikoyi Lagoons
-                            </span>
+                            </span> */}
                         </div>
                     ) : (
                         // <Logo width={32} height={32} />
-                        <div className="flex flex-col items-center">
+                        <div className="flex  flex-col">
                             <Image
-                                src="/images/lagoon.svg"
-                                width={40}
-                                height={40}
-                                alt="Logout"
-                                className="p-2 rounded-md"
+                                src={'/images/llh-logo.png'}
+                                width={80}
+                                height={80}
+                                alt=" Logo"
+                                className={`relative z-50`}
                             />
-                            <span className={`text-sm text-center text-[#414141] font-semibold`}>Ikoyi Lagoons</span>
+                            {/* <span className={`text-sm text-center text-[#414141] font-semibold`}>Ikoyi Lagoons</span> */}
                         </div>
                     )}
                 </div>

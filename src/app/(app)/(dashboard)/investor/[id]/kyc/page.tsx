@@ -1,17 +1,23 @@
+/* eslint-disable @next/next/no-img-element */
 'use client';
+
 import { GoArrowLeft } from 'react-icons/go';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Form from 'next/form';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
-import { Label } from '@radix-ui/react-dropdown-menu';
 import { useParams, useRouter } from 'next/navigation';
 import VerificationStatus from '@llh/components/general/verification-status';
 import TabsNav from '@llh/components/_shared/TabsNav';
-import { useInvestor } from '@llh/hooks';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { getKYC, manageKYC } from '@llh/queries/kyc';
+import { toast } from 'sonner';
+import { getInvestor } from '@llh/queries/investor';
+import { LLHSelect } from '@packages/ui/select-new';
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogTrigger } from '@packages/ui';
 
 type VerificationStatus = 'Approve' | 'Pending' | 'Decline';
 
 export default function Kyc() {
+    const queryClient = useQueryClient();
     const handleChange = (value: string) => {
         setVerification(value);
     };
@@ -19,25 +25,35 @@ export default function Kyc() {
     const router = useRouter();
     const { id } = useParams();
 
-    const { getInvestorKycData } = useInvestor({
-        id: id as string,
-        callInvestorKyc: true
-    });
-    const { getInvestorData } = useInvestor({ id: id as string });
-    const { data } = getInvestorKycData || {};
+    const { data } = useQuery(['investorKyc', id], () => getKYC(String(id)));
+    const { data: investorData } = useQuery(['investor', id], () => getInvestor(String(id)));
     const [verificationStatus, setVerification] = useState<VerificationStatus | string>(data?.status);
 
-    const { createOrUpdateKYC, createOrUpdateKYCResponse } = useInvestor({});
+    useEffect(() => {
+        if (data?.status) {
+            setVerification(data.status);
+        }
+    }, [data]);
 
-    const { isLoading } = createOrUpdateKYCResponse;
+    const mutation = useMutation(manageKYC, {
+        onSuccess: () => {
+            queryClient.invalidateQueries(['investorKyc', id]);
+        },
+        onError: (error: Error) => {
+            toast.error(error.message);
+        }
+    });
 
     const handleSubmit = (formData: FormData) => {
         const reason = formData.get('declineReason') as string;
-        createOrUpdateKYC({
-            payload: { id, status: verificationStatus.toLowerCase(), declineReason: reason },
-            options: { noSuccessMessage: true, successMessage: 'KYC updated successfully' }
+        mutation.mutate({
+            id: String(id),
+            status: verificationStatus.toLowerCase(),
+            declineReason: reason
         });
     };
+
+    console.log(investorData?.verified, 'tr -- poo');
 
     return (
         <div className="">
@@ -50,9 +66,9 @@ export default function Kyc() {
                 >
                     <GoArrowLeft className="text-[20px] font-bold" />
                     <p className="font-semibold">
-                        {getInvestorData?.data?.firstName} {getInvestorData?.data?.lastName}
+                        {investorData?.firstName} {investorData?.lastName}
                     </p>
-                    <VerificationStatus status={getInvestorData?.data?.status || "pending"} />
+                    <VerificationStatus status={investorData?.verified ? 'verified' : 'pending'} />
                 </div>
 
                 <TabsNav id={id as string} />
@@ -91,7 +107,21 @@ export default function Kyc() {
 
                         <div className="*:text-[16px]">
                             <p>Photo</p>
-                            <p className="text-Green_primary">view</p>
+                            <AlertDialog>
+                                <AlertDialogTrigger className="text-Green_primary cursor-pointer">
+                                    View
+                                </AlertDialogTrigger>
+
+                                <AlertDialogContent className="px-10 rounded-[2px]">
+                                    <img
+                                        src={data?.documents?.find((doc) => doc.type === 'photo')?.url || ''}
+                                        alt="proof of address"
+                                    />
+                                    <AlertDialogCancel onClick={() => {}} className="h-12 w-[150px]">
+                                        <div>Cancel</div>
+                                    </AlertDialogCancel>
+                                </AlertDialogContent>
+                            </AlertDialog>
                         </div>
 
                         <div className="*:text-[16px]">
@@ -102,7 +132,24 @@ export default function Kyc() {
                         <div className="*:text-[16px]">
                             <p>Valid Document</p>
                             <p>International Passport</p>
-                            <p className="text-Green_primary">View</p>
+                            <AlertDialog>
+                                <AlertDialogTrigger className="text-Green_primary cursor-pointer">
+                                    View
+                                </AlertDialogTrigger>
+
+                                <AlertDialogContent className="px-10 rounded-[2px]">
+                                    <img
+                                        src={
+                                            data?.documents?.find((doc) => doc.type === 'international-passport')
+                                                ?.url || ''
+                                        }
+                                        alt="proof of address"
+                                    />
+                                    <AlertDialogCancel onClick={() => {}} className="h-12 w-[150px]">
+                                        <div>Cancel</div>
+                                    </AlertDialogCancel>
+                                </AlertDialogContent>
+                            </AlertDialog>
                         </div>
 
                         <div className="*:text-[16px]">
@@ -113,7 +160,21 @@ export default function Kyc() {
                         <div className="*:text-[16px]">
                             <p>Proof of Address</p>
                             <p>Utility bill</p>
-                            <p className="text-Green_primary">View</p>
+                            <AlertDialog>
+                                <AlertDialogTrigger className="text-Green_primary cursor-pointer">
+                                    View
+                                </AlertDialogTrigger>
+
+                                <AlertDialogContent className="px-10 rounded-[2px]">
+                                    <img
+                                        src={data?.documents?.find((doc) => doc.type === 'proof-of-address')?.url || ''}
+                                        alt="proof of address"
+                                    />
+                                    <AlertDialogCancel onClick={() => {}} className="h-12 w-[150px]">
+                                        <div>Cancel</div>
+                                    </AlertDialogCancel>
+                                </AlertDialogContent>
+                            </AlertDialog>
                         </div>
 
                         <div className="*:text-[16px]">
@@ -125,24 +186,27 @@ export default function Kyc() {
                     {/* set verification status */}
                     <section>
                         <Form action={handleSubmit}>
-                            <Label>Status</Label>
-                            <Select onValueChange={handleChange} defaultValue={data?.status || "pending"}>
-                                <SelectTrigger className="w-[200px] border-1 cursor-pointer p-5 rounded-[8px]">
-                                    <SelectValue placeholder="" />
-                                </SelectTrigger>
-                                <SelectContent defaultValue={data?.status || "pending"}>
-                                    <SelectItem value="approved">Approve</SelectItem>
-                                    <SelectItem value="decline">Decline</SelectItem>
-                                    <SelectItem value="pending">Pending</SelectItem>
-                                </SelectContent>
-                            </Select>
+                            <LLHSelect
+                                label="Status"
+                                name="status"
+                                onChange={(e) => {
+                                    handleChange(e.target.value);
+                                }}
+                                value={verificationStatus}
+                                options={[
+                                    { label: 'Approve', value: 'approved' },
+                                    { label: 'Pending', value: 'pending' },
+                                    { label: 'Decline', value: 'declined' }
+                                ]}
+                            />
 
                             {/* text field is declined */}
-                            {verificationStatus === 'Decline' && (
+                            {verificationStatus === 'declined' && (
                                 <div className="mt-5">
                                     <p className="text-[16px]">Reason why?</p>
                                     <textarea
                                         name="declineReason"
+                                        defaultValue={data?.meta?.declineReason || ''}
                                         className="border placeholder:text-[16px] placeholder:text-[rgba(82,89,100,1)] border-[rgba(0,128,128,1)] w-[200px] h-[80px] mt-4 rounded-[5px] resize-none p-2"
                                         placeholder="Expired international passport"
                                     ></textarea>
@@ -153,7 +217,7 @@ export default function Kyc() {
                                     type="submit"
                                     className="bg-[rgba(0,128,128,1)] text-white w-[200px] border-2 p-2 h-[50px] rounded-[8px] cursor-pointer hover:opacity-85 transition-all"
                                 >
-                                    {isLoading ? "Submitting...": "Submit"}
+                                    {mutation.isLoading ? 'Submitting...' : 'Submit'}
                                 </button>
                             </div>
                         </Form>

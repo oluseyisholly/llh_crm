@@ -12,16 +12,14 @@ import { useQuery } from 'react-query';
 import { fetchPlot } from '@llh/queries/plot';
 import { IPurchasedPlot } from '@llh/types/types';
 
-
-
 export default function Properties() {
     const router = useRouter();
 
     const { id } = useParams();
-    const { data } = useQuery(['investor', id], () => getInvestor(id as string))
-    const { data: plotData } = useQuery<IPurchasedPlot[]>(['investor-plots', id], () => fetchPlot(id as string))
+    const { data } = useQuery(['investor', id], () => getInvestor(id as string));
+    const { data: plotData } = useQuery<IPurchasedPlot[]>(['investor-plots', id], () => fetchPlot(id as string));
 
-    console.log(plotData)
+    console.log(plotData);
 
     return (
         <div className="">
@@ -33,14 +31,16 @@ export default function Properties() {
                     className=" cursor-pointer  h-[85px] flex items-center gap-4 sm:text-[20px] font-inter font-medium"
                 >
                     <GoArrowLeft className="text-[20px] font-bold" />
-                    <p className="font-semibold">{data?.firstName} {data?.lastName}</p>
-                    <VerificationStatus status={data?.status || "pending"} />
+                    <p className="font-semibold">
+                        {data?.firstName} {data?.lastName}
+                    </p>
+                    <VerificationStatus status={data?.verified ? 'verified' : 'pending'} />
                 </div>
 
                 <TabsNav id={id as string} />
 
                 <div className="grid gap-10 mt-5 sm:grid-cols-2">
-                    {([]).map((property: any) => (
+                    {[].map((property: any) => (
                         <Link href={`/investor/properties/${property.id}`} key={property.id}>
                             <div className="flex bg-white rounded-[5px] max-w-[490px]  ">
                                 <Image src={property.image} width={200} height={194} alt="" />

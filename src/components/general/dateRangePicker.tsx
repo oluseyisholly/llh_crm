@@ -6,9 +6,10 @@ import "react-datepicker/dist/react-datepicker.css";
 
 interface DateRangePickerProps {
   onChange: (range: { startDate: Date | null; endDate: Date | null }) => void;
+  showLabel?: boolean
 }
 
-export default function CustomDateRangePicker({ onChange }: DateRangePickerProps) {
+export default function CustomDateRangePicker({ onChange, showLabel = true }: DateRangePickerProps) {
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
 
@@ -21,7 +22,7 @@ export default function CustomDateRangePicker({ onChange }: DateRangePickerProps
 
   return (
     <div className="w-full flex flex-col gap-2">
-      <label className="text-sm font-medium text-gray-600">Select Date Range</label>
+      {showLabel && <label className="text-sm font-medium text-gray-600">Select Date Range</label>}
       <DatePicker
         selected={startDate}
         onChange={handleChange}

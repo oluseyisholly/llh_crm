@@ -1,13 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import { useAuth } from '@llh/hooks';
-import { ChevronDown } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import { FaUserLarge } from 'react-icons/fa6';
 import Image from 'next/image';
 import { fetchNotifications, readNotification } from '@llh/queries/notification';
 import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { INotification } from '@llh/types/types';
-
 
 const Navbar = ({}: { isOpen: boolean; mdScreen: boolean }) => {
     const queryClient = useQueryClient();
@@ -16,7 +14,7 @@ const Navbar = ({}: { isOpen: boolean; mdScreen: boolean }) => {
 
     const dropdownRef = useRef<HTMLDivElement>(null);
 
-    const { data } = useQuery<{ edges: INotification[], totalCount: number }>('notifications', fetchNotifications);
+    const { data } = useQuery<{ edges: INotification[]; totalCount: number }>('notifications', fetchNotifications);
 
     console.log(data);
 
@@ -47,16 +45,22 @@ const Navbar = ({}: { isOpen: boolean; mdScreen: boolean }) => {
     return (
         <div className="  fixed left-0 right-0 z-50 transition-all inset-x-0 dark:bg-blacky dark:border-b h-20  bg-white/75 backdrop-blur-xl">
             <section className="flex h-full items-center justify-between pr-8 pl-0 md:pl-4">
-                <Image src={'/images/llh-logo.png'} width={100} height={100} alt=" Logo" className={`relative z-50`} />
+                {/* <Image src={'/images/llh-logo.png'} width={100} height={100} alt=" Logo" className={`relative z-50`} /> */}
+                <div className="flex items-center gap-x-3 pl-4">
+                    <Image src="/images/lagoon.svg" width={30} height={30} alt="Logout" className={`relative z-50`} />
+                    <span className="text-xl font-semibold">Ikoyi Lagoons</span>
+                </div>
 
                 <div className="flex gap-5" ref={dropdownRef}>
                     <div className="relative inline-block cursor-pointer" onClick={() => setOpen((prev) => !prev)}>
                         <img src="/images/notification-icon.svg" alt="Notification" className="w-6 h-6 text-blue-500" />
 
-                        {data?.totalCount && (
+                        {data?.totalCount ? (
                             <div className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold px-1.5 rounded-full">
                                 {data?.totalCount}
                             </div>
+                        ) : (
+                            <></>
                         )}
                     </div>
                     {open && (
@@ -124,7 +128,7 @@ const Navbar = ({}: { isOpen: boolean; mdScreen: boolean }) => {
                             {' '}
                             {authData?.firstName} {authData?.lastName}
                         </p>
-                        <ChevronDown />
+                        {/* <ChevronDown /> */}
                     </div>
                 </div>
             </section>

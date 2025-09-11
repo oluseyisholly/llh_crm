@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 export type InvestorFilter = {
     columnKey: string;
     label: string;
@@ -11,7 +12,9 @@ export const investorFilters: InvestorFilter[] = [
         options: [
             { label: 'Pending', value: 'pending' },
             { label: 'Paid fully', value: 'paid-fully' },
-            { label: 'Paid part', value: 'part-partly' }
+            { label: 'Paid part', value: 'part-partly' },
+            // @ts-ignore
+            { label: 'N/A', value: null },
         ]
     }
 ];
