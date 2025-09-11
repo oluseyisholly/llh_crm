@@ -1,9 +1,12 @@
 import { useCreateRoleMutation, useUpdateRoleMutation } from '@llh/services/roles';
+import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 
 export default function useCreateUpdateRole({ formData, isUpdate = false }) {
     const [createRole, { isLoading: isCreateLoading }] = useCreateRoleMutation();
     const [updateRole, { isLoading: isUpdateLoading }] = useUpdateRoleMutation();
+
+    const router = useRouter();
 
     const handleCreateRole = async () => {
         try {
@@ -17,8 +20,8 @@ export default function useCreateUpdateRole({ formData, isUpdate = false }) {
                       }
                   }).unwrap()
                 : await createRole({ payload: formData }).unwrap();
+            router.push('/management/role');
 
-            console.log(result);
             toast.success('Success');
             return result;
         } catch (error: any) {

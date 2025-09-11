@@ -1,4 +1,5 @@
 import AdminCardedTable from '@llh/components/management/cardedTable';
+import ManagementCardedTable from '@llh/components/management/TabCardedTable';
 import React from 'react';
 
 const Admin = () => {
@@ -8,7 +9,7 @@ const Admin = () => {
                 <h1 className="text-2xl font-semibold">Management</h1>
             </section>
             <section>
-                <AdminCardedTable />
+                <ManagementCardedTable />
             </section>
         </div>
     );
