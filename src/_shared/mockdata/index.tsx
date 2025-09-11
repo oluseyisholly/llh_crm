@@ -2,7 +2,7 @@
 
 import { NavLink, PropertyOption, StatProp } from '@llh/types/types';
 import { ModuleKeys } from '@llh/utils/permissions';
-import { Home, Users, Map, Wallet, FileText, Settings, UserCheck } from 'lucide-react';
+import { Home, Users, Map, Wallet, FileText, Settings } from 'lucide-react';
 
 export const navigationOptions: NavLink[] = [
     {
@@ -33,13 +33,13 @@ export const navigationOptions: NavLink[] = [
         icon: <Wallet size={20} />,
         moduleKey: ModuleKeys.wallet
     },
-    {
-        id: '5',
-        title: 'Agent Tracking',
-        href: `/agent`,
-        icon: <UserCheck size={20} />,
-        moduleKey: ModuleKeys.agent
-    },
+    // {
+    //     id: '5',
+    //     title: 'Agent Tracking',
+    //     href: `/agent`,
+    //     icon: <UserCheck size={20} />,
+    //     moduleKey: ModuleKeys.agent
+    // },
     // {
     //     id: '6',
     //     title: 'Reports',
@@ -51,14 +51,14 @@ export const navigationOptions: NavLink[] = [
         title: 'Audit Logs',
         href: `/audit-logs`,
         icon: <FileText size={20} />,
-        moduleKey: 'none'
+        moduleKey: ModuleKeys.audit
     },
     {
         id: '8',
         title: 'Management',
         href: `/management`,
         icon: <Settings size={20} />,
-        moduleKey: ModuleKeys.admin
+        moduleKey: 'none'
     }
 ];
 

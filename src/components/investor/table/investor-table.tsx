@@ -64,7 +64,7 @@ export const InvestorTable = memo(function InvestorTable({
     // Memoize the global filter function
     const globalFilterFn = useCallback((row: Row<Dict>, _columnId: string, filterValue: string) => {
         const search = filterValue.toLowerCase();
-        return ['investorName', 'email', 'phoneNumber', 'agentName', 'accountNumber'].some((key) => {
+        return ['investorName', 'phoneNumber', 'agentName', 'accountNumber'].some((key) => {
             const value = row.getValue(key);
             return typeof value === 'string' && value.toLowerCase().includes(search);
         });

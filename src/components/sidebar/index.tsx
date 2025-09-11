@@ -7,7 +7,6 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useMediaQuery } from 'react-responsive';
-import { Logo } from '../logo';
 import { navigationOptions } from '@llh/_shared/mockdata';
 import { useAuth } from '@llh/hooks/auth';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@packages/tooltip';

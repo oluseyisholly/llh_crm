@@ -25,8 +25,6 @@ export default function useCreateUpdateDeleteAdmin({ formData, isUpdate = false 
     const [deleteAdmin, { isLoading: isDeleteLoading }] = useDeleteAdminMutation();
     const [deActivateAdmin, { isLoading: isDeActivateLoading }] = useDeActivateAdminMutation();
 
-    
-
     const router = useRouter();
     const dispatch = useAppDispatch();
 
@@ -39,6 +37,8 @@ export default function useCreateUpdateDeleteAdmin({ formData, isUpdate = false 
                       payload: { firstName, lastName, email, gender, phoneNumber, password, roleId, id }
                   }).unwrap()
                 : await createAdmin({ payload: formData }).unwrap();
+
+            router.push('/management');
 
             toast.success('Success');
             return result;
@@ -88,6 +88,6 @@ export default function useCreateUpdateDeleteAdmin({ formData, isUpdate = false 
         openDelete,
         openDeActivate,
         setOpenDeActivate,
-        setOpenDelete,
+        setOpenDelete
     };
 }
