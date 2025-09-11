@@ -7,6 +7,8 @@ import transaction from './transaction';
 import role from './role';
 import admin from './admin';
 import permission from './permission';
+import request from './request';
+
 
 
 
@@ -21,5 +23,6 @@ export default combineReducers({
     transaction,
     role,
     admin,
-    permission
+    permission,
+    request
 });

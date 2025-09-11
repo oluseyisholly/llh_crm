@@ -9,14 +9,16 @@ export const ModuleKeys = {
     plot: 'Plot',
     audit: 'Audit',
     agent: 'Agent',
-    wallet: 'Wallet'
+    wallet: 'Wallet',
+    request: 'Request'
 };
 
 export const actionKeys = {
     canView: 'canView',
     canUpdate: 'canUpdate',
     canDelete: 'canDelete',
-    canCreate: 'canCreate'
+    canCreate: 'canCreate',
+    canTreat: 'canTreat'
 };
 
 export function findAction(moduleKey: string, actionKey: string, permissions: Permissions[]) {

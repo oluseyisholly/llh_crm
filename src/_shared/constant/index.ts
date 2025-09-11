@@ -47,6 +47,13 @@ export const ADMIN_URLS = {
         index: 'roles',
         download: 'download',
         permissions: 'roles/permissions'
+    },
+    REQUEST: {
+        index: 'requests',
+        treat: 'requests/treat',
+        decline: 'requests/decline',
+        download: 'requests/download'
+
     }
 };
 

@@ -1,0 +1,39 @@
+'use client';
+
+import TabNavigation from '@llh/components/general/_component/TabNavigation';
+import { useState } from 'react';
+import RequestCardedTable from './requests/cardedTable';
+import AdminCardedTable from './cardedTable';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
+import { useAppSelector } from '@llh/redux/store';
+
+export default function ManagementCardedTable() {
+    const permissionData = useAppSelector((state) => state.permission);
+    const canViewAdmin = findAction(ModuleKeys.admin, actionKeys.canView, permissionData);
+
+    const [activeTab, setActiveTab] = useState('employee');
+
+    const renderActiveView = () => {
+        switch (activeTab) {
+            case 'employee':
+                return <AdminCardedTable />;
+            case 'requests':
+                return <RequestCardedTable />;
+            default:
+                return null;
+        }
+    };
+
+    return (
+        <div className="w-full mx-auto  py-8">
+            {canViewAdmin ? (
+                <>
+                    <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} tabs={['employee', 'requests']} />
+                    {renderActiveView()}
+                </>
+            ) : (
+                <RequestCardedTable />
+            )}
+        </div>
+    );
+}

@@ -13,10 +13,10 @@ const Header = ({ hasBack = false, title, pageUrl ='', buttonName= '' }) => {
 
     return (
         <main>
-            <section className={`flex ${hasBack ? 'bg-white' : ''} px-[5px]  lg:px-[70px] items-center justify-between py-[22px]`}>
+            <section className={`flex ${hasBack ? 'bg-white' : ''} px-[5px] dark:bg-blacky dark:border-b  bg-white/75 backdrop-blur-xl  lg:px-[70px] items-center justify-between py-[22px]`}>
                 <div className="flex items-center gap-[16px]">
                     {hasBack && <BackButton isArrow={true} isBadge={false} />}
-                    <h1 className="text-2xl font-semibold">{title}</h1>
+                    <h1 className=" text-2xl font-black ">{title}</h1>
                 </div>
                 {pageUrl && <CustomButton size = {'md'} variant={'outline'} onClick={() => handleNavigation()}>{buttonName}</CustomButton>}
             </section>
