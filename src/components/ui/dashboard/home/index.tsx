@@ -100,10 +100,7 @@ const HomePage = () => {
                     <div className="flex justify-between">
                         <h3 className="text-[24px] font-semibold">Analytics</h3>
                         <div className="w-[200px]">
-                            <CustomDateRangePicker
-                            onChange={(e) => console.log(e)}
-                            showLabel={false}
-                            />
+                            <CustomDateRangePicker onChange={(e) => console.log(e)} showLabel={false} />
                         </div>
                     </div>
 
