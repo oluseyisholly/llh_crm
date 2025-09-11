@@ -5,7 +5,7 @@ export type RequestTableProps = {
 };
 
 export interface RequestsType extends AppObject {
-    id: string;
+    id?: string;
     name: string;
     status: string;
     description: string;

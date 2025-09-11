@@ -1,13 +1,8 @@
 'use client';
 
 import { Input, Textarea } from '@packages/ui';
-import React, { useEffect } from 'react';
-import { useGetAllPermissions } from '@llh/hooks/role/api';
-import PermissionComponent, { Permissions } from './permissionElement';
 import { CustomButton } from '@llh/components/general/_component/CustomButton';
 import useFormData from '@llh/hooks/useFormData';
-import useCreateUpdateRole from '@llh/hooks/role/api/useCreateUpdateRole';
-import { RoleRequest } from '@llh/_shared/namespace/role';
 import { RequestsType } from '@llh/_shared/namespace/request';
 import useApiRequests from '@llh/hooks/requests';
 import { useAppSelector } from '@llh/redux/store';
