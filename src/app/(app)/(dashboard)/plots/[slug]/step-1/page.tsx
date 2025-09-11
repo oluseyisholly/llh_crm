@@ -1,6 +1,6 @@
+import DistrictStepOne from '@llh/components/general/_component/district-steps/StepOne';
 import OfferStepOne from '@llh/components/general/_component/offer-steps/StepOne';
 import OfferStepTwo from '@llh/components/general/_component/offer-steps/StepTwo';
-import DistrictStepOne from '@llh/components/general/_component/district-steps/StepOne';
 import PlotStepOne from '@llh/components/general/_component/plot-steps/Step1';
 
 type Params = Promise<{ slug: string }>;

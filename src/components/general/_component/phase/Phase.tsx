@@ -1,45 +1,77 @@
-import { useState } from 'react';
-import BackButton from '../../backbutton';
+import {
+    useCreatePhaseMutation,
+    useDeletePhaseMutation,
+    useGetAllPhasesQuery,
+    useUpdatePhaseMutation
+} from '@llh/services';
+import { Phase } from '@llh/types/types';
 import { Button } from '@packages/button';
+import { IconLoader2 } from '@tabler/icons-react';
+import { useEffect, useState } from 'react';
+import { toast } from 'sonner';
+import BackButton from '../../backbutton';
 
-interface Phase {
-    id: string;
-    title: string;
-    isEditing: boolean;
-}
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@packages/ui/dialog';
+
+// ... keep your imports and mutations as before
 
 const PhaseComponent = () => {
-    const [phases, setPhases] = useState<Phase[]>([
-        // { id: '1', title: 'Phase 1', isEditing: false },
-        // { id: '2', title: 'Phase 2', isEditing: false },
-        // { id: '3', title: 'Phase 3', isEditing: false }
-    ]);
+    const { data, isLoading, isError, isFetching, refetch } = useGetAllPhasesQuery({});
+    const [createPhase, { isLoading: isLoadingPhase }] = useCreatePhaseMutation();
+    const [updatePhase, { isLoading: isLoadingPhaseUpdate }] = useUpdatePhaseMutation();
+    const [deletePhase, { isLoading: isLoadingDeleteUpdate }] = useDeletePhaseMutation();
 
+    const [phases, setPhases] = useState<Phase[]>([]);
     const [isAddingPhase, setIsAddingPhase] = useState(false);
     const [newPhaseTitle, setNewPhaseTitle] = useState('');
     const [editingPhaseTitle, setEditingPhaseTitle] = useState('');
+
+    // 🔹 state for modal
+    const [phaseToDelete, setPhaseToDelete] = useState<Phase | null>(null);
+
+    useEffect(() => {
+        if (!isLoading && data) {
+            setPhases(data.data.edges.map((p: any) => ({ ...p, isEditing: false })));
+        }
+    }, [data, isLoading]);
 
     const handleAddPhase = () => {
         setIsAddingPhase(true);
         setNewPhaseTitle(`Phase ${phases.length + 1}`);
     };
 
-    const handleSaveNewPhase = () => {
+    const handleSaveNewPhase = async () => {
         if (newPhaseTitle.trim()) {
-            const newPhase: Phase = {
-                id: Date.now().toString(),
-                title: newPhaseTitle.trim(),
-                isEditing: false
-            };
-            setPhases([...phases, newPhase]);
+            try {
+                await createPhase({ title: newPhaseTitle.trim() }).unwrap();
+                toast.success('Phase successfully created!');
+                setIsAddingPhase(false);
+                setNewPhaseTitle('');
+                refetch();
+            } catch (error) {
+                toast.error('Error creating phase');
+                console.error('Error creating phase:', error);
+            }
         }
-        setIsAddingPhase(false);
-        setNewPhaseTitle('');
     };
 
-    const handleDiscardNewPhase = () => {
-        setIsAddingPhase(false);
-        setNewPhaseTitle('');
+    // 🔹 Open modal instead of deleting immediately
+    const confirmDeletePhase = (phase: Phase) => {
+        setPhaseToDelete(phase);
+    };
+
+    // 🔹 Proceed with delete after confirm
+    const handleConfirmDelete = async () => {
+        if (!phaseToDelete) return;
+        try {
+            await deletePhase({ id: phaseToDelete.id }).unwrap();
+            toast.success('Phase successfully deleted!');
+            setPhaseToDelete(null);
+            refetch();
+        } catch (error) {
+            toast.error('Error deleting phase');
+            console.error('Error deleting phase:', error);
+        }
     };
 
     const handleEditPhase = (id: string) => {
@@ -50,13 +82,19 @@ const PhaseComponent = () => {
         }
     };
 
-    const handleSaveEdit = (id: string) => {
+    const handleSaveEdit = async (id: string) => {
         if (editingPhaseTitle.trim()) {
-            setPhases(
-                phases.map((p) => (p.id === id ? { ...p, title: editingPhaseTitle.trim(), isEditing: false } : p))
-            );
+            try {
+                await updatePhase({ id, title: editingPhaseTitle.trim() }).unwrap();
+                toast.success('Phase successfully updated!');
+                setEditingPhaseTitle('');
+                setPhases(phases.map((p) => ({ ...p, isEditing: false })));
+                refetch();
+            } catch (error) {
+                toast.error('Error updating phase');
+                console.error('Error updating phase:', error);
+            }
         }
-        setEditingPhaseTitle('');
     };
 
     const handleDiscardEdit = (id: string) => {
@@ -64,11 +102,7 @@ const PhaseComponent = () => {
         setEditingPhaseTitle('');
     };
 
-    const handleDeletePhase = (id: string) => {
-        if (phases.length > 1) {
-            // Keep at least one phase
-            setPhases(phases.filter((p) => p.id !== id));
-        }
+    const handleCancelNewPhase = () => {
         setIsAddingPhase(false);
         setNewPhaseTitle('');
     };
@@ -76,12 +110,13 @@ const PhaseComponent = () => {
     return (
         <section>
             <BackButton isArrow={true} title="Manage Phase" isBadge={false} />
-            <div className="mt-9 w-full shadow bg-white p-10">
+            <div className="mt-9 w-full shadow bg-white p-10 rounded-2xl">
                 <div className="flex justify-between items-center mb-6">
                     <p className="font-semibold text-2xl">Phases</p>
                     <Button
                         onClick={handleAddPhase}
                         className="bg-[#008080] max-w-[172px] py-7 text-xl hover:bg-[#006666]"
+                        disabled={isLoadingPhase}
                     >
                         Add Phase
                     </Button>
@@ -89,10 +124,16 @@ const PhaseComponent = () => {
 
                 <p className="text-sm mb-4 font-medium text-gray-600">Phase Title</p>
 
+                {isLoading || (isFetching && <IconLoader2 className="mr-2 h-10 w-10 animate-spin" />)}
+                {isError && <p className="text-red-500">Failed to load phases.</p>}
+
                 <div className="space-y-4">
                     {/* Existing Phases */}
                     {phases.map((phase) => (
-                        <div key={phase.id} className="flex justify-between items-center py-2">
+                        <div
+                            key={phase.id}
+                            className="flex justify-between items-center py-3 px-4 border rounded-lg hover:bg-gray-50 transition"
+                        >
                             {phase.isEditing ? (
                                 <div className="flex items-center gap-4 flex-1">
                                     <input
@@ -106,8 +147,13 @@ const PhaseComponent = () => {
                                         <button
                                             onClick={() => handleSaveEdit(phase.id)}
                                             className="text-[#008080] text-sm font-medium hover:text-[#006666]"
+                                            disabled={isLoadingPhaseUpdate}
                                         >
-                                            Save
+                                            {isLoadingPhaseUpdate ? (
+                                                <IconLoader2 className="h-5 w-5 animate-spin" />
+                                            ) : (
+                                                'Save'
+                                            )}
                                         </button>
                                         <button
                                             onClick={() => handleDiscardEdit(phase.id)}
@@ -120,12 +166,20 @@ const PhaseComponent = () => {
                             ) : (
                                 <>
                                     <span className="text-gray-800 text-sm">{phase.title}</span>
-                                    <button
-                                        onClick={() => handleEditPhase(phase.id)}
-                                        className="text-[#008080] text-sm font-medium hover:text-[#006666]"
-                                    >
-                                        Edit
-                                    </button>
+                                    <div className="flex gap-10">
+                                        <button
+                                            onClick={() => handleEditPhase(phase.id)}
+                                            className="text-[#008080] text-sm font-medium hover:text-[#006666]"
+                                        >
+                                            Edit
+                                        </button>
+                                        <button
+                                            onClick={() => confirmDeletePhase(phase)}
+                                            className="text-red-500 text-sm font-medium hover:text-red-600"
+                                        >
+                                            Delete
+                                        </button>
+                                    </div>
                                 </>
                             )}
                         </div>
@@ -146,14 +200,15 @@ const PhaseComponent = () => {
                                     <button
                                         onClick={handleSaveNewPhase}
                                         className="text-[#008080] text-sm font-medium hover:text-[#006666]"
+                                        disabled={isLoadingPhase}
                                     >
                                         Add
                                     </button>
                                     <button
-                                        onClick={handleDiscardNewPhase}
+                                        onClick={handleCancelNewPhase}
                                         className="text-red-500 text-sm font-medium hover:text-red-600"
                                     >
-                                        Delete
+                                        Cancel
                                     </button>
                                 </div>
                             </div>
@@ -161,6 +216,32 @@ const PhaseComponent = () => {
                     )}
                 </div>
             </div>
+
+            {/* 🔹 Confirmation Modal */}
+            <Dialog open={!!phaseToDelete} onOpenChange={() => setPhaseToDelete(null)}>
+                <DialogContent className="sm:max-w-md">
+                    <DialogHeader>
+                        <DialogTitle className="text-lg font-semibold text-gray-900">Delete Phase</DialogTitle>
+                    </DialogHeader>
+                    <p className="text-sm text-gray-600">
+                        Are you sure you want to delete{' '}
+                        <span className="font-medium text-gray-900">{phaseToDelete?.title}</span>? <br />
+                        This action cannot be undone.
+                    </p>
+                    <DialogFooter className="mt-6 flex justify-end gap-3">
+                        <Button variant="outline" onClick={() => setPhaseToDelete(null)} className="px-5 py-2 text-sm">
+                            Cancel
+                        </Button>
+                        <Button
+                            onClick={handleConfirmDelete}
+                            disabled={isLoadingDeleteUpdate}
+                            className="bg-red-600 hover:bg-red-700 px-5 py-2 text-sm"
+                        >
+                            {isLoadingDeleteUpdate ? <IconLoader2 className="h-5 w-5 animate-spin" /> : 'Delete'}
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
         </section>
     );
 };
