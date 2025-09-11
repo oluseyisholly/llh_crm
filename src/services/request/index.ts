@@ -4,7 +4,7 @@ import { ApiSingleResponse, QueryArgs } from '@llh/_shared/namespace';
 import { FetchArgs } from '@reduxjs/toolkit/query';
 import { investorTag } from '../tags';
 import { downloadResponseHandler } from '@llh/utils';
-import { RequestsType, RequestsTypeExtended, RequestTypeExtended } from '@llh/_shared/namespace/request';
+import { RequestsType, RequestsTypeExtended } from '@llh/_shared/namespace/request';
 
 const { REQUEST } = ADMIN_URLS;
 
@@ -40,7 +40,7 @@ export const RequestApi = api.injectEndpoints({
             invalidatesTags: [investorTag]
         }),
 
-        treatRequest: builder.mutation<ApiSingleResponse<any>, RequestsTypeExtended>({
+        treatRequest: builder.mutation<ApiSingleResponse<any>, string>({
             query: (id) => {
                 return {
                     url: `${REQUEST.treat}/${id}`,
