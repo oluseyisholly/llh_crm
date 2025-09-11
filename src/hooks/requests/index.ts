@@ -12,7 +12,7 @@ interface useCreateUpdateRequestTypes {
 export default function useApiRequests({ formData }: useCreateUpdateRequestTypes) {
     const [openDelete, setOpenDelete] = useState(false);
 
-    const { id, description } = formData;
+    const { id } = formData;
 
     const [createRequest, { isLoading: isCreateLoading }] = useCreateRequestMutation();
     const [treatRequest, { isLoading: isTreatLoading }] = useTreatRequestMutation();
