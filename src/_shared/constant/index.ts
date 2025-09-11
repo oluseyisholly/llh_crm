@@ -24,7 +24,8 @@ export const ADMIN_URLS = {
         index: '/plots',
         district: '/districts',
         sub_district: '/sub-districts',
-        offer: '/offers'
+        offer: '/offers',
+        phase: '/phases'
     },
     TRANSACTION: {
         index: 'transactions',
@@ -41,7 +42,6 @@ export const ADMIN_URLS = {
         index: 'admins',
         download: 'download',
         deactivate: 'admins/deactivate'
-
     },
     ROLE: {
         index: 'roles',

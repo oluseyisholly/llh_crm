@@ -2,21 +2,19 @@
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
 import Form from 'next/form';
-import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Fragment, useState } from 'react';
+import { Fragment, useCallback, useEffect, useState } from 'react';
 import { PropertyOption } from '../types/property';
 
-import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import BackButton from '@llh/components/general/backbutton';
-import { updateLastResponse } from '@llh/redux/slices/plot';
-import { useAppDispatch, useAppSelector } from '@llh/redux/store';
-import { Calendar22 } from '@packages/date-picker2';
+import { updateDistrictForm } from '@llh/redux/slices/plot';
+import { useAppDispatch } from '@llh/redux/store';
+import { useGetAllPhasesQuery, useGetSingleDistrictQuery } from '@llh/services';
 import { Input } from '@packages/input';
-import { Textarea } from '@packages/textarea';
-import { ChevronDown, Plus, X } from 'lucide-react';
-import { toast } from 'sonner';
+import { ChevronDown, X } from 'lucide-react';
 import { IoIosAdd } from 'react-icons/io';
+import { toast } from 'sonner';
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 
 export type ModifiedPropertyOption = Omit<PropertyOption, 'sizeSqm'> & {
     landPreference: string[];
@@ -31,25 +29,47 @@ export default function StepOne({ slug }: { slug: string }) {
     console.log({ id });
     console.log('district slug: ', slug);
     const dispatch = useAppDispatch();
-    const offerData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
+    // const offerData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
+    const { data: phaseData, isLoading: isLoadingPhase } = useGetAllPhasesQuery({});
+    const [phase, setPhase] = useState<PlotNameSpace.IPhase[] | null>(null);
 
-    const [openCalendarIndex, setOpenCalendarIndex] = useState<number | null>(null);
+    useEffect(() => {
+        if (!isLoadingPhase && phaseData) {
+            // ✅ Data is ready here
+            console.log('Phase data:', phaseData);
+            setPhase(phaseData.data.edges);
+        }
+    }, [isLoadingPhase, phaseData]);
 
-    const [formValue, setFormValue] = useState<{
-        districtTitle: string;
-        phase: string;
-        landUse: string[];
-        density: string[];
-        landPreference: string[];
-        totalSquareMeters: number | undefined;
-    }>({
-        districtTitle: offerData?.district || '',
-        phase: offerData?.districtData?.phase || '',
-        landUse: [],
-        density: [],
-        landPreference: [],
-        totalSquareMeters: offerData?.pricePerSqm
+    const { data, isLoading, isError } = useGetSingleDistrictQuery({ id: id as string }, { skip: !id });
+
+    // const districtData = useAppSelector((state) => state.plot.districtForm) as PlotNameSpace.IDistrict;
+
+    const [formValue, setFormValue] = useState({
+        name: '',
+        phase: '',
+        landUse: [] as string[],
+        density: [] as string[],
+        landPreference: [] as string[],
+        totalSquareMeters: undefined as number | undefined,
+        images: [] as string[]
     });
+
+    // update local state when districtData changes
+    useEffect(() => {
+        if (!isLoading && data?.data) {
+            console.log({ data });
+            setFormValue({
+                name: data.data.name || '',
+                phase: data.data.phase || '',
+                landUse: data.data.landUse || [],
+                density: data.data.density || [],
+                landPreference: data.data.landPreference || [],
+                totalSquareMeters: data.data.totalSquareMeters,
+                images: data.data.images || []
+            });
+        }
+    }, [isLoading, data]);
 
     // -------- DENSITY --------
     const addDensityField = () => {
@@ -107,7 +127,7 @@ export default function StepOne({ slug }: { slug: string }) {
 
     // -------- SUBMIT --------
     const handleSubmit = () => {
-        if (!formValue.districtTitle.trim()) {
+        if (!formValue.name.trim()) {
             toast.error('District title is required');
             return;
         }
@@ -132,15 +152,19 @@ export default function StepOne({ slug }: { slug: string }) {
             return;
         }
 
+        const phaseData = phase?.find((p) => p.title === formValue.phase);
         const cleanedFormValue = {
             ...formValue,
             density: formValue.density.filter((d) => d.trim()),
             landPreference: formValue.landPreference.filter((p) => p.trim()),
-            landUse: formValue.landUse.filter((l) => l.trim())
+            landUse: formValue.landUse.filter((l) => l.trim()),
+            phaseId: phaseData?.id
         };
 
-        dispatch(updateLastResponse(cleanedFormValue as any));
-        toast.success('Your offer details have been saved!');
+        console.log('cleaned: ', cleanedFormValue);
+
+        dispatch(updateDistrictForm(cleanedFormValue as any));
+        toast.success('Your details have been saved!');
         id ? router.push(`/plots/update-district/step-2?id=${id}`) : router.push(`/plots/create-district/step-2`);
     };
 
@@ -169,9 +193,13 @@ export default function StepOne({ slug }: { slug: string }) {
                                 </SelectTrigger>
                                 <SelectContent>
                                     <Fragment>
-                                        <SelectItem value={'Phase 1'}>Phase 1</SelectItem>
-                                        <SelectItem value={'Phase 2'}>Phase 2</SelectItem>
-                                        <SelectItem value={'Phase 3'}>Phase 3</SelectItem>
+                                        {phase?.map((p, i) => (
+                                            <SelectItem key={i} value={p.title}>
+                                                {p.title}
+                                            </SelectItem>
+                                        ))}
+                                        {/* <SelectItem value={'Phase 2'}>Phase 2</SelectItem>
+                                        <SelectItem value={'Phase 3'}>Phase 3</SelectItem> */}
                                     </Fragment>
                                 </SelectContent>
                             </Select>
@@ -190,14 +218,14 @@ export default function StepOne({ slug }: { slug: string }) {
                         {/* District title */}
                         <div className=" relative">
                             <Input
-                                value={formValue.districtTitle || ''}
-                                onChange={(e) => setFormValue({ ...formValue, districtTitle: e.target.value })}
+                                value={formValue.name || ''}
+                                onChange={(e) => setFormValue({ ...formValue, name: e.target.value })}
                                 className="w-full py-[23px] placeholder:text-[#979da6]"
                                 type="text"
                             />
                             <label
                                 className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                                    formValue.districtTitle
+                                    formValue.name
                                         ? 'top-1 text-xs text-gray-400'
                                         : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
                                 }`}
@@ -347,7 +375,7 @@ export default function StepOne({ slug }: { slug: string }) {
                                                     : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
                                             }`}
                                         >
-                                            Preference
+                                            View
                                         </label>
                                     </div>
                                     <button
@@ -365,7 +393,7 @@ export default function StepOne({ slug }: { slug: string }) {
                                 className="max-w-[240px] w-full border-2 border-[#008080] text-[16px] py-2 mt-6 rounded-[8px] text-Green_primary flex justify-center  items-center gap-x-4  cursor-pointer"
                             >
                                 <IoIosAdd className="text-[25px]" />
-                                Add Preference Type
+                                Add View Type
                             </button>
                         </div>
                     </div>

@@ -90,7 +90,7 @@ export default function PropertyManagementPage() {
     };
 
     return (
-        <div className="min-h-screen px-[5px]  lg:px-[70px]">
+        <div className="min-h-screen">
             <div className="py-5 flex items-center justify-between ">
                 <p className="text-2xl font-semibold">Plots</p>
                 <div className="flex justify-end gap-x-3 w-[50%]">

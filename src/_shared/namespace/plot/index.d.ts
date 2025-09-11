@@ -24,22 +24,19 @@ export namespace PlotNameSpace {
         // meta: Dict | null;
     }
 
-    // export interface PlotRequest extends ApiRequest {
-    //     payload?: {
-    //         id?: string;
-    //         phase: string;
-    //         landUse: string;
-    //         sizeSqm: string;
-    //         district: string;
-    //         density: string;
-    //         landPreference: string;
-    //     };
-    // }
+    export interface IPhase extends AppObject {
+        title: string;
+    }
 
     export interface IDistrict extends AppObject {
         name: string;
         totalSquareMeters: number;
         phase: string;
+        phaseId: string;
+        landUse: string[];
+        landPreference: string[];
+        density: string[];
+        images?: string[];
     }
 
     export interface ITotals extends AppObject {
@@ -78,9 +75,9 @@ export namespace PlotNameSpace {
         availableSqm: number;
         pricePerSqm: number;
         status: string;
+        plotType: string[];
         districtData?: Partial<IDistrict>;
     }
-
     export interface IInvestor extends AppObject {
         firstName: string;
         lastName: string;

@@ -1,25 +1,32 @@
 'use client';
 
-import BackButton from '@llh/components/general/backbutton';
-import React, { useState } from 'react';
-import Image from 'next/image';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import Previews from '@llh/components/general/_component/Previews';
+import BackButton from '@llh/components/general/backbutton';
+import { clearSubDistrictForm } from '@llh/redux/slices/plot';
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
-import { updateFormData } from '@llh/redux/slices/plot';
+import { useCreateSubDistrictMutation, useUpdateSubDistrictMutation } from '@llh/services';
 import { deleteFiles, processFiles, uploadMany } from '@packages/utils/fileProcessor';
+import { IconLoader2 } from '@tabler/icons-react';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import React, { useState } from 'react';
 import { toast } from 'sonner';
 
 export default function PlotStepThree({ id }: { id: string | undefined }) {
-    const searchParams = useSearchParams();
-    const pid = searchParams.get('pid');
-    const savedFormValues = useAppSelector((state) => state.plot.formData);
-    const plotToBeUpdatedValues = useAppSelector((state) => state.plot.lastResponse);
-    const currentPlotValues = pid ? plotToBeUpdatedValues : savedFormValues;
+    // const searchParams = useSearchParams();
 
-    const [file, setFile] = useState<File[] | string[]>(currentPlotValues?.images || []);
+    const subDistrictForm = useAppSelector((state) => state.plot.subDistrictForm) as PlotNameSpace.ISubDistrict;
+    const existingSubdistrictData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
+    const subDistrictData = id ? existingSubdistrictData : subDistrictForm;
+    // console.log({ subDistrictData });
+
+    const [file, setFile] = useState<File[] | string[]>(id ? subDistrictData?.images || [] : []);
     const router = useRouter();
     const dispatch = useAppDispatch();
+
+    const [updateSubDistrict, { isLoading }] = useUpdateSubDistrictMutation();
+    const [createSubDistrict, { isLoading: isLoadingCreation }] = useCreateSubDistrictMutation();
 
     const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>, _type?: string, index?: number) => {
         const fileList = e.target.files;
@@ -45,23 +52,35 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
     };
 
     const handleSubmit = async () => {
-        const finalUrls = await processFiles({
-            currentFiles: file,
-            previousUrls: (currentPlotValues?.images as string[]) || [],
-            uploadMany,
-            onDelete: async (deletedUrls) => {
-                console.log('Deleted URLs:', deletedUrls);
-                return await deleteFiles(deletedUrls);
+        try {
+            const finalUrls = await processFiles({
+                currentFiles: file,
+                previousUrls: (subDistrictData?.images as string[]) || [],
+                uploadMany,
+                onDelete: async (deletedUrls) => {
+                    console.log('Deleted URLs:', deletedUrls);
+                    return await deleteFiles(deletedUrls);
+                }
+            });
+
+            const update = { ...subDistrictData, id: id as string, images: finalUrls };
+            const create = { ...subDistrictData, images: finalUrls, soldPlots: 0, status: 'available' };
+
+            const result = id
+                ? await updateSubDistrict(update as any).unwrap()
+                : await createSubDistrict(create as any).unwrap();
+
+            if (result.status) {
+                toast.success(id ? 'Plot updated successfully' : 'Plot created Successfully');
+                dispatch(clearSubDistrictForm());
+                // console.log('Final URLs:', finalUrls);
+
+                router.push('/plots');
             }
-        });
-
-        // Save to Redux
-        dispatch(updateFormData({ images: finalUrls }));
-        toast.success(id ? 'Plot updated successfully' : 'Plot created Successfully');
-
-        router.push('/plots');
-
-        console.log('Final URLs:', finalUrls);
+        } catch (error) {
+            toast.error('error updating the district. Please Try again!');
+            console.log({ error });
+        }
     };
 
     return (
@@ -105,7 +124,11 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
                     onClick={handleSubmit}
                     className="w-40 hover:opacity-80 cursor-pointer bg-Green_primary text-[18px] py-2 mt-20 rounded-[5px] text-white"
                 >
-                    Submit
+                    {isLoading || isLoadingCreation ? (
+                        <IconLoader2 className="mr-2 h-10 w-10 animate-spin" />
+                    ) : (
+                        'Submit'
+                    )}
                 </button>
             </div>
         </div>
