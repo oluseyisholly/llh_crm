@@ -6,14 +6,14 @@ interface ProcessFilesOptions {
     onDelete?: (deletedUrls: string[]) => string | Promise<string>;
 }
 
-const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || '';
+let baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || '';
 export const uploadMany = async (files: File[]): Promise<string[]> => {
     const form = new FormData();
     files.forEach((file) => {
         form.append('files', file); // append each file individually
     });
-
-    const res = await fetch(`${baseUrl}/plots/upload-file`, {
+    baseUrl = baseUrl.replace('/v1', '');
+    const res = await fetch(`${baseUrl}/upload-files`, {
         method: 'POST',
         body: form
     });
@@ -60,7 +60,8 @@ export const processFiles = async ({
 export const deleteFiles = async (urls: string[]): Promise<string> => {
     if (urls.length === 0) return 'No files to delete';
     const secureUrl = urls[0];
-    const res = await fetch(`${baseUrl}/plots/delete-file`, {
+    baseUrl = baseUrl.replace('/v1', '');
+    const res = await fetch(`${baseUrl}/delete-uploaded-files`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'

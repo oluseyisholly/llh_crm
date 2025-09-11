@@ -94,9 +94,9 @@ export default function PropertyManagementPage() {
     };
 
     return (
-        <div className="min-h-screen px-[5px]  lg:px-[70px]">
+        <div className="min-h-screen px-[5px]  lg:px-[40px]">
             <div className="py-5 flex items-center justify-between ">
-                <p className="text-2xl font-black">Plots</p>
+                <p className="text-3xl font-black">Plots</p>
                 <div className="flex justify-end gap-x-3 w-[50%]">
                     <button
                         onClick={() => toForm('phase')}

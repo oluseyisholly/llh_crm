@@ -13,7 +13,7 @@ import { useAppDispatch } from '@llh/redux/store';
 
 const LoginComponent = () => {
     const router = useRouter();
-    const dispatch = useAppDispatch();
+    const dispatch = useAppDispatch()
 
     const { signIn, signInResponse } = useAuth();
     const { isLoading: signInLoading } = signInResponse;
@@ -24,11 +24,6 @@ const LoginComponent = () => {
             options: { noSuccessMessage: true }
         }).then(async ({ data }: any) => {
             if (data?.data) {
-                // await fetch('/api/admin', {
-                //     method: 'POST',
-                //     headers: { 'Content-Type': 'application/json' },
-                //     body: JSON.stringify({ token: data?.meta?.token })
-                // });
                 // This should be remove later and ensure all query relies on http cookies
                 localStorage.setItem('llh-tk', data?.meta?.token);
 

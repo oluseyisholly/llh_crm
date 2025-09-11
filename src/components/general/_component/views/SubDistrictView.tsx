@@ -1,6 +1,8 @@
 'use client';
 
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { clearSubDistrictForm } from '@llh/redux/slices/plot';
+import { useAppDispatch } from '@llh/redux/store';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import BackButton from '../../backbutton';
@@ -9,10 +11,9 @@ import SubDistrictCard from '../cards/subDistrictCard';
 import { Filters, SubDistrictViewProps } from '../types/property';
 
 export default function SubDistrictView({ districtId, properties, isLoading, slug }: SubDistrictViewProps) {
-    // console.log({ slug });
-    // console.log({ properties });
     const [subdistrict, setSubDistrict] = useState<PlotNameSpace.ISubDistrict[]>([]);
-    // Fixed useEffect
+    const dispatch = useAppDispatch();
+
     useEffect(() => {
         if (isLoading) {
             setSubDistrict([]);
@@ -54,15 +55,18 @@ export default function SubDistrictView({ districtId, properties, isLoading, slu
     };
 
     const filteredProperties = getFilteredProperties();
-    // console.log({ filteredProperties });
+
     const startIndex = (currentPage - 1) * itemsPerPage;
     const paginatedProperties = filteredProperties.slice(startIndex, startIndex + itemsPerPage);
 
     const router = useRouter();
     const toForm = (buttonType: string) => {
-        buttonType === 'district'
-            ? router.push(`/plots/edit-district/step-1?id=${districtId}`)
-            : router.push('/plots/add-plot/step-1');
+        if (buttonType === 'district') {
+            router.push(`/plots/edit-district/step-1?id=${districtId}`);
+        } else {
+            dispatch(clearSubDistrictForm());
+            router.push('/plots/add-plot/step-1');
+        }
     };
 
     return (
@@ -93,7 +97,7 @@ export default function SubDistrictView({ districtId, properties, isLoading, slu
                     <label>Land Use</label>
                     <FilterDropdown
                         value={filters.landUse}
-                        options={['All', 'Office', 'Residential', 'Hotel', 'Retail', 'Townhouses']}
+                        options={['All', 'Office', 'Residential', 'Hotel', 'Retail']}
                         placeholder="All"
                         onChange={(value) => onFilterChange('landUse', value)}
                     />
@@ -108,10 +112,10 @@ export default function SubDistrictView({ districtId, properties, isLoading, slu
                     />
                 </div>
                 <div className="w-full">
-                    <label>Preference</label>
+                    <label>View</label>
                     <FilterDropdown
                         value={filters.preference}
-                        options={['All', 'Standard', 'Lagoon View', 'Park View', 'Waterfront']}
+                        options={['All', 'Standard', 'Lagoon', 'Park', 'Waterfront']}
                         placeholder="All"
                         onChange={(value) => onFilterChange('preference', value)}
                     />
@@ -120,13 +124,25 @@ export default function SubDistrictView({ districtId, properties, isLoading, slu
 
             {/* Properties Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {isLoading // Show multiple loading skeletons instead of just one spinner
-                    ? Array.from({ length: 4 }).map((_, index) => (
-                          <div key={index} className="animate-pulse bg-gray-200 h-64 rounded-lg"></div>
-                      ))
-                    : paginatedProperties.map((property) => (
-                          <SubDistrictCard key={property.id} slug={slug} property={property} />
-                      ))}
+                {isLoading ? (
+                    Array.from({ length: 4 }).map((_, index) => (
+                        <div key={index} className="animate-pulse bg-gray-200 h-64 rounded-lg"></div>
+                    ))
+                ) : filteredProperties.length === 0 ? (
+                    <div className="col-span-full flex flex-col items-center justify-center py-20">
+                        <p className="text-gray-500 text-lg mb-6">No subdistricts available here yet.</p>
+                        <button
+                            onClick={() => toForm('plot')}
+                            className="bg-[#008080] hover:bg-[#006666] text-white px-10 py-3 rounded-lg shadow-md transition"
+                        >
+                            + Add Plot
+                        </button>
+                    </div>
+                ) : (
+                    paginatedProperties.map((property) => (
+                        <SubDistrictCard key={property.id} slug={slug} property={property} />
+                    ))
+                )}
             </div>
         </div>
     );

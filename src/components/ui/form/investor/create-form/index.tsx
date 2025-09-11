@@ -59,7 +59,7 @@ const CreateInvestorForm = ({ type, investor, image }: CreateInvestorFormProps) 
         const countryCode = formData.get('countryCode') as string;
 
         if (phoneNumber.startsWith('+')) {
-            toast.error("Phone Number cannot start with +")
+            toast.error('Phone Number cannot start with +');
             return;
         }
 
@@ -122,7 +122,14 @@ const CreateInvestorForm = ({ type, investor, image }: CreateInvestorFormProps) 
             />
 
             <div className="flex gap-1 w-full">
-                <LLHSelect label="Code" name="countryCode" options={phoneCodes.map((code) => ({ label: code, value: code }))} />
+                <LLHSelect
+                    label="Code"
+                    name="countryCode"
+                    options={phoneCodes.map((code) => ({
+                        label: code.startsWith('+') ? code : `+${code}`,
+                        value: code.startsWith('+') ? code : `+${code}`
+                    }))}
+                />
                 <Input
                     label="Phone Number"
                     placeholder="Phone Number"
