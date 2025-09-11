@@ -1,14 +1,14 @@
 'use client';
 
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { clearSubDistrictForm } from '@llh/redux/slices/plot';
+import { useAppDispatch } from '@llh/redux/store';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import BackButton from '../../backbutton';
 import FilterDropdown from '../FilterDropdown';
 import SubDistrictCard from '../cards/subDistrictCard';
 import { Filters, SubDistrictViewProps } from '../types/property';
-import { clearSubDistrictForm } from '@llh/redux/slices/plot';
-import { useAppDispatch } from '@llh/redux/store';
 
 export default function SubDistrictView({ districtId, properties, isLoading, slug }: SubDistrictViewProps) {
     const [subdistrict, setSubDistrict] = useState<PlotNameSpace.ISubDistrict[]>([]);

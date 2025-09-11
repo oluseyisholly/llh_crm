@@ -1,7 +1,7 @@
 'use client';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
-import Image from 'next/image';
 import { Trash2 } from 'lucide-react';
+import Image from 'next/image';
 
 interface DistrictCardProps {
     district: PlotNameSpace.IDistrict;

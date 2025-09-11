@@ -1,17 +1,17 @@
 'use client';
 
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import Previews from '@llh/components/general/_component/Previews';
 import BackButton from '@llh/components/general/backbutton';
-import React, { useState } from 'react';
+import { clearDistrictForm } from '@llh/redux/slices/plot';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { useCreateDistrictMutation, useUpdateDistrictMutation } from '@llh/services';
+import { deleteFiles, processFiles, uploadMany } from '@packages/utils/fileProcessor';
+import { IconLoader2 } from '@tabler/icons-react';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
-import Previews from '@llh/components/general/_component/Previews';
-import { useAppDispatch, useAppSelector } from '@llh/redux/store';
-import { clearDistrictForm, updateFormData } from '@llh/redux/slices/plot';
-import { deleteFiles, processFiles, uploadMany } from '@packages/utils/fileProcessor';
+import React, { useState } from 'react';
 import { toast } from 'sonner';
-import { useCreateDistrictMutation, useUpdateDistrictMutation } from '@llh/services';
-import { PlotNameSpace } from '@llh/_shared/namespace/plot';
-import { IconLoader2 } from '@tabler/icons-react';
 
 export default function PlotStepTwo() {
     const searchParams = useSearchParams();

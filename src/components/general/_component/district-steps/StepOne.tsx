@@ -3,9 +3,10 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
 import Form from 'next/form';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Fragment, useCallback, useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { PropertyOption } from '../types/property';
 
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import BackButton from '@llh/components/general/backbutton';
 import { updateDistrictForm } from '@llh/redux/slices/plot';
 import { useAppDispatch } from '@llh/redux/store';
@@ -14,7 +15,6 @@ import { Input } from '@packages/input';
 import { ChevronDown, X } from 'lucide-react';
 import { IoIosAdd } from 'react-icons/io';
 import { toast } from 'sonner';
-import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 
 export type ModifiedPropertyOption = Omit<PropertyOption, 'sizeSqm'> & {
     landPreference: string[];
