@@ -1,4 +1,4 @@
-import { RequestType } from '@llh/_shared/namespace/request';
+import { RequestsType } from '@llh/_shared/namespace/request';
 import { useAppDispatch } from '@llh/redux/store';
 import { useCreateRequestMutation, useDeclineRequestMutation, useTreatRequestMutation } from '@llh/services/request';
 import { useRouter } from 'next/navigation';
@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 interface useCreateUpdateRequestTypes {
-    formData: Partial<RequestType>;
+    formData: Partial<RequestsType>;
 }
 
 export default function useApiRequests({ formData }: useCreateUpdateRequestTypes) {
@@ -23,7 +23,11 @@ export default function useApiRequests({ formData }: useCreateUpdateRequestTypes
 
     const handleCreateRequest = async () => {
         try {
-            const result = await createRequest({ payload: formData }).unwrap();
+            if (!formData.name) {
+                toast.error('Name is required');
+                return;
+            }
+            const result = await createRequest({ payload: formData as RequestsType }).unwrap();
             router.push('/management');
             toast.success('Success');
             return result;
@@ -49,7 +53,7 @@ export default function useApiRequests({ formData }: useCreateUpdateRequestTypes
 
     const handleTreatRequest = async () => {
         try {
-            const result = await treatRequest(id).unwrap();
+            const result = await treatRequest(id as string).unwrap();
 
             // dispatch(updateIsActive(!isActive));
             router.push('/management');
@@ -63,7 +67,7 @@ export default function useApiRequests({ formData }: useCreateUpdateRequestTypes
 
     const handleDeclineRequest = async () => {
         try {
-            const result = await declineRequest({ payload: formData }).unwrap();
+            const result = await declineRequest({ payload: formData as RequestsType }).unwrap();
 
             // dispatch(updateIsActive(!isActive));
             router.push('/management');
