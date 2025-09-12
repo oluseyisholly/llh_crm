@@ -13,12 +13,14 @@ import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 
 export default function ViewRequestDetails() {
     const data = useAppSelector((state) => state.request);
+    const { authData } = useAppSelector((state) => state.auth);
+
     const router = useRouter();
 
-    const permissionData = useAppSelector((state) => state.permission);
-    const canTreatRequest = findAction(ModuleKeys.request, actionKeys.canTreat, permissionData);
+    // const permissionData = useAppSelector((state) => state.permission);
+    // const canTreatRequest = findAction(ModuleKeys.request, actionKeys.canTreat, permissionData);
 
-    const { id, description, admin, createdAt, status, declineDescription } = data;
+    const { id, description, admin, createdAt, status, declineDescription, adminId } = data;
 
     const { handleTreatRequest, isTreatLoading } = useApiRequests({
         formData: data
@@ -114,7 +116,7 @@ export default function ViewRequestDetails() {
                 </AlertDialog>
             </div> */}
 
-            {(canTreatRequest && status === 'pending') && (
+            {adminId !== authData?.id && status === 'pending' && (
                 <div className="flex gap-[10px]">
                     <CustomButton
                         disabled={isTreatLoading}

@@ -22,9 +22,7 @@ const ManagementForm = ({ _data }) => {
 
     const { data, isLoading } = useGetAllRoles();
 
-    console.log(data);
 
-    console.log(_data);
 
     const roleOptions = ((data?.edges as any[]) || []).map((item) => ({
         value: item.id,

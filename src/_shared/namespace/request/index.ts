@@ -12,6 +12,8 @@ export interface RequestsType extends AppObject {
     declineDescription?: string;
     admin?: AdminData | null;
     adminId?: string;
+    roleId?: string
+    role?: RoleData
 };
 
 type AdminData = {
@@ -19,6 +21,10 @@ type AdminData = {
     lastName: string;
 };
 
+
+type RoleData = {
+    name: string;
+};
 
 export interface RequestsTypeExtended extends ApiRequest {
     payload?: RequestsType;
