@@ -6,6 +6,8 @@ import { FunnelIcon, X } from 'lucide-react';
 import { investorFilters, type InvestorFilter } from './investor-filters';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { instance } from '@llh/queries/base';
+import { useAppSelector } from '@llh/redux/store';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 
 interface DataTableToolbarProps<TData> {
     table: Table<TData>;
@@ -17,6 +19,9 @@ export function InvestorTableToolbar<TData>({ table, setSearch }: DataTableToolb
     const isFiltered = table.getState().columnFilters.length > 0;
     const [isOpen, setOpen] = useState(false);
     const [subSearch, setSubSearch] = useState('');
+    const permissionData = useAppSelector((state) => state.permission);
+    const canCreateInvestor = findAction(ModuleKeys.investor, actionKeys.canCreate, permissionData);
+    const canViewInvestor = findAction(ModuleKeys.investor, actionKeys.canView, permissionData);
 
     const downloadCSV = async () => {
         try {
@@ -109,6 +114,8 @@ export function InvestorTableToolbar<TData>({ table, setSearch }: DataTableToolb
                         </Button>
                     )}
                 </div>
+
+                {canViewInvestor &&
                 <div className="relative group">
                     <button
                         onClick={downloadCSV}
@@ -117,6 +124,8 @@ export function InvestorTableToolbar<TData>({ table, setSearch }: DataTableToolb
                         <span>Export</span>
                     </button>
                 </div>
+                }
+                {canCreateInvestor &&
                 <div className="relative group">
                     <button
                         onClick={() => setOpen(!isOpen)}
@@ -141,6 +150,7 @@ export function InvestorTableToolbar<TData>({ table, setSearch }: DataTableToolb
                         </div>
                     )}
                 </div>
+                }
             </div>
         </div>
     );

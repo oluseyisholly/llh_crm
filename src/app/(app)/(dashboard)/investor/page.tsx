@@ -10,6 +10,8 @@ import { useQuery } from 'react-query';
 import { fetchInvestor } from '@llh/queries/investor';
 import { useCallback, useEffect, useState } from 'react';
 import { debounce } from '@llh/hooks/debounce';
+import { useAppSelector } from '@llh/redux/store';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 
 type statProp = {
     id: string;
@@ -20,6 +22,8 @@ type statProp = {
 const Page = () => {
     const router = useRouter();
     const [search, setSearch] = useState('');
+    const permissionData = useAppSelector((state) => state.permission);
+    const canViewInvestor = findAction(ModuleKeys.investor, actionKeys.canView, permissionData);
 
     const { getInvestorCount, getInvestorCountLoading } = useInvestor({ callInvestorCount: true });
 
@@ -95,7 +99,7 @@ const Page = () => {
                 <InvestorTable
                     setSearch={setSearch}
                     className="mt-[40px]"
-                    data={investors || []}
+                    data={canViewInvestor ? investors || [] : []}
                     onAddInvestor={handleOnAddInvestor}
                     onViewInvestorDetails={handleOnViewInvestor}
                     isLoading={isLoading}
