@@ -169,19 +169,19 @@ export default function OfferDocumentModal({ preview, isOpen, onClose, onEdit, o
                             </div>
 
                             <div className="text-sm mb-4">
-                                <div className="text-red-600">{offerData.date}</div>
+                                <div className="text-red-600">{offerData.date || new Date().toLocaleDateString('en-GB')}</div>
                             </div>
 
                             <div className="text-sm space-y-1">
-                                <div className="text-red-600">{offerData.investorName}</div>
-                                <div className="text-red-600">{offerData.address}</div>
+                                <div className="text-red-600">{offerData.investorName || 'N/A'}</div>
+                                {offerData.address && <div className="text-red-600">offerData.address</div>}
                             </div>
 
                             <div className="mt-6 mb-4">
                                 <div className="text-sm">
                                     Dear{' '}
                                     <span className="text-red-600">
-                                        {offerData.gender === 'male' ? 'Sir' : 'Madam'}
+                                        {(offerData.gender === 'male' || !offerData.gender) ? 'Sir' : 'Madam'}
                                     </span>
                                 </div>
                             </div>
@@ -203,21 +203,21 @@ export default function OfferDocumentModal({ preview, isOpen, onClose, onEdit, o
                                     <div className="font-bold">PROPERTY SIZE:</div>
                                     <div className="col-span-2">
                                         A plot of land measuring approximately{' '}
-                                        <span className="text-red-600">{offerData.totals?.totalSqm}</span> square meters
+                                        <span className="text-red-600">{offerData.totals?.totalSqm?.toLocaleString() || 'N/A'}</span> square meters
                                     </div>
                                 </div>
 
                                 <div className="grid grid-cols-3 gap-4 text-sm">
                                     <div className="font-bold">PROPERTY TYPE:</div>
                                     <div className="col-span-2">
-                                        <span className="text-red-600">{offerData.landUse}</span>
+                                        <span className="text-red-600">{offerData.landUse || 'N/A'}</span>
                                     </div>
                                 </div>
 
                                 <div className="grid grid-cols-3 gap-4 text-sm">
                                     <div className="font-bold">DESCRIPTION OF PROPERTY:</div>
                                     <div className="col-span-2">
-                                        A <span className="text-red-600">{offerData.landPreference}</span> view plot,
+                                        A <span className="text-red-600">{offerData.landPreference || 'standard'}</span> view plot,
                                         serviced with power, water, sewage, drainage and telecommunications systems upon
                                         completion of the development.
                                     </div>
@@ -226,7 +226,7 @@ export default function OfferDocumentModal({ preview, isOpen, onClose, onEdit, o
                                 <div className="grid grid-cols-3 gap-4 text-sm">
                                     <div className="font-bold">ZONING:</div>
                                     <div className="col-span-2">
-                                        <span className="text-red-600">{offerData.density}</span> density
+                                        <span className="text-red-600">{offerData.density || 'N/A'}</span> density
                                     </div>
                                 </div>
 
@@ -237,16 +237,16 @@ export default function OfferDocumentModal({ preview, isOpen, onClose, onEdit, o
 
                                 <div className="grid grid-cols-3 gap-4 text-sm">
                                     <div className="font-bold text-red-600">
-                                        {offerData.discount} DISCOUNTED LAND PRICE:
+                                        {offerData.discount ? `${offerData.discount}%` : '%'} DISCOUNTED LAND PRICE:
                                     </div>
                                     <div className="col-span-2">
                                         <span className="text-red-600">
-                                            {offerData.totals && offerData.totals.totalSqm.toLocaleString()}
+                                            ₦{offerData.totals?.landPrice?.toLocaleString() || 'N/A'}
                                         </span>{' '}
                                         per square meter, totaling{' '}
                                         <span className="text-red-600">
-                                            {offerData.totals && offerData.totals.totalPrice.toLocaleString()} (
-                                            {offerData.totals && offerData.totals.totalPriceInWords})
+                                            ₦{offerData.totals?.totalPrice?.toLocaleString() || 'N/A'} (
+                                            {offerData.totals?.totalPriceInWords || 'N/A'})
                                         </span>{' '}
                                         Naira Only) for the Property.
                                     </div>
@@ -263,8 +263,8 @@ export default function OfferDocumentModal({ preview, isOpen, onClose, onEdit, o
                                     <div className="col-span-2">
                                         5% of the land price, plus VAT, being{' '}
                                         <span className="text-red-600">
-                                            {offerData.totals && offerData.totals.discountAmount.toLocaleString()} (
-                                            {offerData.totals && offerData.totals.discountAmountInWords})
+                                            ₦{offerData.totals?.discountAmount?.toLocaleString() || 'N/A'} (
+                                            {offerData.totals?.discountAmountInWords || 'N/A'})
                                         </span>{' '}
                                         Naira Only) including VAT.
                                     </div>
@@ -274,8 +274,8 @@ export default function OfferDocumentModal({ preview, isOpen, onClose, onEdit, o
                                     <div className="font-bold">TOTAL PURCHASE PRICE:</div>
                                     <div className="col-span-2">
                                         <span className="text-red-600">
-                                            {offerData.totals && offerData.totals.totalPrice.toLocaleString()} (
-                                            {offerData.totals && offerData.totals.totalPriceInWords})
+                                            ₦{offerData.totals?.totalPrice?.toLocaleString() || 'N/A'} (
+                                            {offerData.totals?.totalPriceInWords || 'N/A'})
                                         </span>{' '}
                                         Naira Only)
                                     </div>

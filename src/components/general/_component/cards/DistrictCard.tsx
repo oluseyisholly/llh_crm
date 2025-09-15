@@ -1,5 +1,7 @@
 'use client';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { useAppSelector } from '@llh/redux/store';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 import { Trash2 } from 'lucide-react';
 import Image from 'next/image';
 
@@ -10,6 +12,8 @@ interface DistrictCardProps {
 }
 
 export default function DistrictCard({ district, onClick, onDelete }: DistrictCardProps) {
+    const permissionData = useAppSelector((state) => state.permission);
+    const canDeleteAdmin = findAction(ModuleKeys.admin, actionKeys.canDelete, permissionData);
     return (
         <div
             onClick={onClick}
@@ -31,7 +35,7 @@ export default function DistrictCard({ district, onClick, onDelete }: DistrictCa
                     }}
                     className=" bg-white hidden rounded-full px-5 py-0  hover:bg-gray-100"
                 >
-                    <Trash2 size={18} className="text-red-600" />
+                    {canDeleteAdmin && <Trash2 size={18} className="text-red-600" />}
                 </button>
             </div>
         </div>

@@ -119,6 +119,8 @@ export default function OffersTable({
                 console.log('View pending offer:', offer);
                 break;
             case 'accepted':
+                console.log('Viewing accepted offer:', offer);
+                dispatch(setOfferResponse(offer));
                 setShowModal(true);
                 break;
             default:

@@ -59,25 +59,33 @@ export const formatOffers = (apiData: ApiArrayResponse<OfferNameSpace.IOffer[]>)
 
 export const formatOfferDocument = (offer: Offer): Partial<IOfferDocumentData> => {
     // const offer = incomingData.data;
+    const discountAmount = offer.discountAdded || 0;
+    const totalPrice = offer.totalPurchasedPrice || 0;
+    
     return {
-        district: offer.district,
-        landUse: offer.landUse as string,
-        investorName: offer.investorName,
-        // investorEmail: `${offer?.investor?.email}`,
-        density: offer.density as string,
-        landPreference: offer.landPreference as string,
-        plots: offer.plotDetails as ILandCost[], // format as currency
+        district: offer.district || 'N/A',
+        landUse: offer.landUse || 'N/A',
+        investorName: offer.investorName || 'N/A',
+        // investorEmail: 'N/A', // Will need to be populated from investor data
+        // phone: 'N/A', // Will need to be populated from investor data
+        // address: 'N/A', // Will need to be populated from investor data
+        // gender: 'male', // Default to male, can be improved with actual data
+        density: offer.density || 'N/A',
+        landPreference: offer.landPreference || 'N/A',
+        plots: offer.plotDetails || [],
+        discount: discountAmount,
         totals: {
-            totalSqm: offer.totalSizeSqm as number,
-            landPrice: offer.pricePerSqm as number,
-            discountAmount: offer.discountAdded as number,
-            discountAmountInWords: toWords(offer.discountAdded as number),
-            totalPrice: offer.totalPurchasedPrice as number,
-            perSquareMeter: offer.totalSizeSqm as number,
-            totalPriceInWords: toWords(offer.totalPurchasedPrice as number)
+            totalSqm: offer.totalSizeSqm || 0,
+            landPrice: offer.pricePerSqm || 0,
+            discountAmount: discountAmount,
+            discountAmountInWords: discountAmount > 0 ? toWords(discountAmount) : 'zero',
+            totalPrice: totalPrice,
+            perSquareMeter: offer.pricePerSqm || 0,
+            totalPriceInWords: totalPrice > 0 ? toWords(totalPrice) : 'zero'
         },
+        offerNumber: offer.id || 'N/A',
         validUntil: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toLocaleDateString('en-GB'),
-        date: new Date().toLocaleDateString('en-GB'),
-        paymentTerms: offer.paymentTerms
+        date: offer.offerDate ? new Date(offer.offerDate).toLocaleDateString('en-GB') : new Date().toLocaleDateString('en-GB'),
+        paymentTerms: offer.paymentTerms || []
     };
 };

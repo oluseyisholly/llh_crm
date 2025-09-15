@@ -43,8 +43,8 @@ export interface QueryArgs {
     archived?: boolean;
     plotId?: string;
     status?: string;
-    next?: string 
-    prev?: string 
+    next?: string;
+    prev?: string;
 }
 
 export interface plotQueryArgs {
@@ -57,6 +57,7 @@ export interface plotQueryArgs {
     investorId?: string;
     subDistrictId?: string;
     districtId?: string;
+    title?: string;
 }
 
 export interface Meta {

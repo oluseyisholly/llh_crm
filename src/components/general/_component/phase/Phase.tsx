@@ -12,6 +12,8 @@ import { toast } from 'sonner';
 import BackButton from '../../backbutton';
 
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@packages/ui/dialog';
+import { useAppSelector } from '@llh/redux/store';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 
 // ... keep your imports and mutations as before
 
@@ -21,10 +23,16 @@ const PhaseComponent = () => {
     const [updatePhase, { isLoading: isLoadingPhaseUpdate }] = useUpdatePhaseMutation();
     const [deletePhase, { isLoading: isLoadingDeleteUpdate }] = useDeletePhaseMutation();
 
+    console.log({ data });
     const [phases, setPhases] = useState<Phase[]>([]);
     const [isAddingPhase, setIsAddingPhase] = useState(false);
     const [newPhaseTitle, setNewPhaseTitle] = useState('');
     const [editingPhaseTitle, setEditingPhaseTitle] = useState('');
+    const permissionData = useAppSelector((state) => state.permission);
+
+    // const canCreateAdmin = findAction(ModuleKeys.admin, actionKeys.canCreate, permissionData);
+    const canUpdateAdmin = findAction(ModuleKeys.admin, actionKeys.canUpdate, permissionData);
+    const canDeleteAdmin = findAction(ModuleKeys.admin, actionKeys.canDelete, permissionData);
 
     // 🔹 state for modal
     const [phaseToDelete, setPhaseToDelete] = useState<Phase | null>(null);
@@ -108,7 +116,7 @@ const PhaseComponent = () => {
     };
 
     return (
-        <section>
+        <section className="h-screen px-[5px]  lg:px-[40px]">
             <BackButton isArrow={true} title="Manage Phase" isBadge={false} />
             <div className="mt-9 w-full shadow bg-white p-10 rounded-2xl">
                 <div className="flex justify-between items-center mb-6">
@@ -129,61 +137,72 @@ const PhaseComponent = () => {
 
                 <div className="space-y-4">
                     {/* Existing Phases */}
-                    {phases.map((phase) => (
-                        <div
-                            key={phase.id}
-                            className="flex justify-between items-center py-3 px-4 border rounded-lg hover:bg-gray-50 transition"
-                        >
-                            {phase.isEditing ? (
-                                <div className="flex items-center gap-4 flex-1">
-                                    <input
-                                        type="text"
-                                        value={editingPhaseTitle}
-                                        onChange={(e) => setEditingPhaseTitle(e.target.value)}
-                                        className="border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#008080] focus:border-transparent"
-                                        autoFocus
-                                    />
-                                    <div className="flex gap-2">
-                                        <button
-                                            onClick={() => handleSaveEdit(phase.id)}
-                                            className="text-[#008080] text-sm font-medium hover:text-[#006666]"
-                                            disabled={isLoadingPhaseUpdate}
-                                        >
-                                            {isLoadingPhaseUpdate ? (
-                                                <IconLoader2 className="h-5 w-5 animate-spin" />
-                                            ) : (
-                                                'Save'
+                    {[...phases]
+                        .sort((a, b) => {
+                            // Extract the number from the title, fallback to 0 if not found
+                            const numA = parseInt(a.title.match(/\d+/)?.[0] || '0', 10);
+                            const numB = parseInt(b.title.match(/\d+/)?.[0] || '0', 10);
+                            return numA - numB;
+                        })
+                        .map((phase) => (
+                            <div
+                                key={phase.id}
+                                className="flex justify-between items-center py-3 px-4 border rounded-lg hover:bg-gray-50 transition"
+                            >
+                                {phase.isEditing ? (
+                                    <div className="flex items-center gap-4 flex-1">
+                                        <input
+                                            type="text"
+                                            value={editingPhaseTitle}
+                                            onChange={(e) => setEditingPhaseTitle(e.target.value)}
+                                            className="border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#008080] focus:border-transparent"
+                                            autoFocus
+                                        />
+                                        <div className="flex gap-2">
+                                            <button
+                                                onClick={() => handleSaveEdit(phase.id)}
+                                                className="text-[#008080] text-sm font-medium hover:text-[#006666]"
+                                                disabled={isLoadingPhaseUpdate}
+                                            >
+                                                {isLoadingPhaseUpdate ? (
+                                                    <IconLoader2 className="h-5 w-5 animate-spin" />
+                                                ) : (
+                                                    'Save'
+                                                )}
+                                            </button>
+                                            <button
+                                                onClick={() => handleDiscardEdit(phase.id)}
+                                                className="text-red-500 text-sm font-medium hover:text-red-600"
+                                            >
+                                                Discard
+                                            </button>
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <>
+                                        <span className="text-gray-800 text-sm">{phase.title}</span>
+                                        <div className="flex gap-10">
+                                            {canUpdateAdmin && (
+                                                <button
+                                                    onClick={() => handleEditPhase(phase.id)}
+                                                    className="text-[#008080] text-sm font-medium hover:text-[#006666]"
+                                                >
+                                                    Edit
+                                                </button>
                                             )}
-                                        </button>
-                                        <button
-                                            onClick={() => handleDiscardEdit(phase.id)}
-                                            className="text-red-500 text-sm font-medium hover:text-red-600"
-                                        >
-                                            Discard
-                                        </button>
-                                    </div>
-                                </div>
-                            ) : (
-                                <>
-                                    <span className="text-gray-800 text-sm">{phase.title}</span>
-                                    <div className="flex gap-10">
-                                        <button
-                                            onClick={() => handleEditPhase(phase.id)}
-                                            className="text-[#008080] text-sm font-medium hover:text-[#006666]"
-                                        >
-                                            Edit
-                                        </button>
-                                        <button
-                                            onClick={() => confirmDeletePhase(phase)}
-                                            className="text-red-500 text-sm font-medium hover:text-red-600"
-                                        >
-                                            Delete
-                                        </button>
-                                    </div>
-                                </>
-                            )}
-                        </div>
-                    ))}
+                                            {canDeleteAdmin && (
+                                                <button
+                                                    onClick={() => confirmDeletePhase(phase)}
+                                                    className="text-red-500 text-sm font-medium hover:text-red-600"
+                                                >
+                                                    Delete
+                                                </button>
+                                            )}
+                                        </div>
+                                    </>
+                                )}
+                            </div>
+                        ))}
 
                     {/* Add New Phase Input */}
                     {isAddingPhase && (
