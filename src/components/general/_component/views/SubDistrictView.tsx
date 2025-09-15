@@ -2,7 +2,8 @@
 
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { clearSubDistrictForm } from '@llh/redux/slices/plot';
-import { useAppDispatch } from '@llh/redux/store';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import BackButton from '../../backbutton';
@@ -13,6 +14,9 @@ import { Filters, SubDistrictViewProps } from '../types/property';
 export default function SubDistrictView({ districtId, properties, isLoading, slug }: SubDistrictViewProps) {
     const [subdistrict, setSubDistrict] = useState<PlotNameSpace.ISubDistrict[]>([]);
     const dispatch = useAppDispatch();
+    const permissionData = useAppSelector((state) => state.permission);
+    const canCreatePlot = findAction(ModuleKeys.plot, actionKeys.canCreate, permissionData);
+    const canUpdatePlot = findAction(ModuleKeys.plot, actionKeys.canUpdate, permissionData);
 
     useEffect(() => {
         if (isLoading) {
@@ -75,19 +79,22 @@ export default function SubDistrictView({ districtId, properties, isLoading, slu
             <div className="flex items-center space-x-4 justify-between">
                 <BackButton isArrow={true} title={slug} isBadge={false} />
                 <div className="flex justify-end gap-x-3 w-[50%]">
-                    <button
-                        onClick={() => toForm('district')}
-                        className="border-[#008080] cursor-pointer rounded border w-full  max-w-[170px] py-3 text-xl hover:border-[#006666] hover:border-2"
-                    >
-                        Edit District
-                    </button>
-
-                    <button
-                        onClick={() => toForm('plot')}
-                        className="bg-[#008080] cursor-pointer w-full rounded max-w-[170px] text-white px-10 py-3 text-xl hover:bg-[#006666]"
-                    >
-                        Add Plots
-                    </button>
+                    {canUpdatePlot && (
+                        <button
+                            onClick={() => toForm('district')}
+                            className="border-[#008080] cursor-pointer rounded border w-full  max-w-[170px] py-3 text-xl hover:border-[#006666] hover:border-2"
+                        >
+                            Edit District
+                        </button>
+                    )}
+                    {canCreatePlot && (
+                        <button
+                            onClick={() => toForm('plot')}
+                            className="bg-[#008080] cursor-pointer w-full rounded max-w-[170px] text-white px-10 py-3 text-xl hover:bg-[#006666]"
+                        >
+                            Add Plots
+                        </button>
+                    )}
                 </div>
             </div>
 

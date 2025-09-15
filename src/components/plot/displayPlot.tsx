@@ -11,12 +11,15 @@ import { useMemo, useState } from 'react';
 import BackButton from '../general/backbutton';
 import TransactionTable from '../investor/table/transaction-table';
 import { useRouter } from 'next/navigation';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 
 type View = 'Property Details' | 'Transactions' | 'Payment' | 'Investors';
 
 export default function DisplayPlot({ id }: { id: string }) {
     console.log({ id });
     const data = useAppSelector((state) => state.plot.lastResponse);
+    const permissionData = useAppSelector((state) => state.permission);
+    const canUpdateAdmin = findAction(ModuleKeys.admin, actionKeys.canUpdate, permissionData);
     const [, setSearch] = useState('');
 
     const [push, { data: investorsData, isLoading }] = useLazyFindAllInvestorsByPlotIdQuery();
@@ -56,15 +59,16 @@ export default function DisplayPlot({ id }: { id: string }) {
                     subTitle={`${data?.landUse}, ${data?.density}, ${data?.landPreference}`}
                     isBadge={false}
                 />
-
-                <div className="flex justify-end gap-x-3 w-[50%]">
-                    <button
-                        onClick={toForm}
-                        className="bg-[#008080] cursor-pointer w-full rounded max-w-[170px] text-white px-10 py-3 text-xl hover:bg-[#006666]"
-                    >
-                        Edit Plot
-                    </button>
-                </div>
+                {canUpdateAdmin && (
+                    <div className="flex justify-end gap-x-3 w-[50%]">
+                        <button
+                            onClick={toForm}
+                            className="bg-[#008080] cursor-pointer w-full rounded max-w-[170px] text-white px-10 py-3 text-xl hover:bg-[#006666]"
+                        >
+                            Edit Plot
+                        </button>
+                    </div>
+                )}
             </div>
             <div className="mt-9 relative">
                 <Image

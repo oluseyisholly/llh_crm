@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@packages/ui/dialog';
 import { Button } from '@packages/button';
 import { IconLoader2 } from '@tabler/icons-react';
+import { Phase } from '@llh/types/types';
 
 interface InventoryViewProps {
     filters: Filters;
@@ -21,14 +22,15 @@ interface InventoryViewProps {
 export default function InventoryView({ filters, onFilterChange }: InventoryViewProps) {
     const { data, isLoading, isError, isFetching, refetch } = useGetAllPhasesQuery({});
     const [deleteDistrict, { isLoading: deleteLoading }] = useDeleteDistrictMutation({});
-    const [phases, setPhases] = useState<string[]>([]);
+    const [phases, setPhases] = useState<Phase[]>([]);
     const [districtToDelete, setDistrictToDelete] = useState<PlotNameSpace.IDistrict | null>(null);
 
     useEffect(() => {
         if (!isLoading && data) {
-            setPhases(data.data.edges.map((p) => p.title));
+            setPhases(data.data.edges);
         }
     }, [data, isLoading]);
+    // console.log({ phases });
 
     const dispatch = useAppDispatch();
     const {
@@ -65,7 +67,14 @@ export default function InventoryView({ filters, onFilterChange }: InventoryView
                 <div className="w-[200px]">
                     <FilterDropdown
                         value={filters.phase}
-                        options={phases}
+                        options={[...phases]
+                            .sort((a, b) => {
+                                // Extract the number from the title, fallback to 0 if not found
+                                const numA = parseInt(a.title.match(/\d+/)?.[0] || '0', 10);
+                                const numB = parseInt(b.title.match(/\d+/)?.[0] || '0', 10);
+                                return numA - numB;
+                            })
+                            .map((p) => p.title)}
                         placeholder="Phase 1"
                         onChange={(value) => onFilterChange('phase', value, 'Inventory')}
                     />
