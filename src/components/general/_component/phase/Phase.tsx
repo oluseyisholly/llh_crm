@@ -31,8 +31,8 @@ const PhaseComponent = () => {
     const permissionData = useAppSelector((state) => state.permission);
 
     // const canCreateAdmin = findAction(ModuleKeys.admin, actionKeys.canCreate, permissionData);
-    const canUpdateAdmin = findAction(ModuleKeys.admin, actionKeys.canUpdate, permissionData);
-    const canDeleteAdmin = findAction(ModuleKeys.admin, actionKeys.canDelete, permissionData);
+    const canUpdatePlot = findAction(ModuleKeys.plot, actionKeys.canUpdate, permissionData);
+    const canDeletePlot = findAction(ModuleKeys.plot, actionKeys.canDelete, permissionData);
 
     // 🔹 state for modal
     const [phaseToDelete, setPhaseToDelete] = useState<Phase | null>(null);
@@ -182,7 +182,7 @@ const PhaseComponent = () => {
                                     <>
                                         <span className="text-gray-800 text-sm">{phase.title}</span>
                                         <div className="flex gap-10">
-                                            {canUpdateAdmin && (
+                                            {canUpdatePlot && (
                                                 <button
                                                     onClick={() => handleEditPhase(phase.id)}
                                                     className="text-[#008080] text-sm font-medium hover:text-[#006666]"
@@ -190,7 +190,7 @@ const PhaseComponent = () => {
                                                     Edit
                                                 </button>
                                             )}
-                                            {canDeleteAdmin && (
+                                            {canDeletePlot && (
                                                 <button
                                                     onClick={() => confirmDeletePhase(phase)}
                                                     className="text-red-500 text-sm font-medium hover:text-red-600"

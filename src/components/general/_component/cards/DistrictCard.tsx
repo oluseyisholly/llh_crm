@@ -13,7 +13,7 @@ interface DistrictCardProps {
 
 export default function DistrictCard({ district, onClick, onDelete }: DistrictCardProps) {
     const permissionData = useAppSelector((state) => state.permission);
-    const canDeleteAdmin = findAction(ModuleKeys.admin, actionKeys.canDelete, permissionData);
+    const canDeleteAdmin = findAction(ModuleKeys.plot, actionKeys.canDelete, permissionData);
     return (
         <div
             onClick={onClick}

@@ -18,7 +18,9 @@ import { useState } from 'react';
 export default function PropertyManagementPage() {
     const { data: totalData, isLoading, isError } = useGetTotalsQuery({});
     const permissionData = useAppSelector((state) => state.permission);
-    const canCreateAdmin = findAction(ModuleKeys.admin, actionKeys.canCreate, permissionData);
+    // console.log({ permissionData });
+    const canCreatePlot = findAction(ModuleKeys.plot, actionKeys.canCreate, permissionData);
+    // console.log({ canCreatePlot });
 
     const tabs = ['Inventory', 'Properties', 'Offers'];
     const dispatch = useAppDispatch();
@@ -100,7 +102,7 @@ export default function PropertyManagementPage() {
         <div className="min-h-screen px-[5px]  lg:px-[40px]">
             <div className="py-5 flex items-center justify-between ">
                 <p className="text-3xl font-black">Plots</p>
-                {canCreateAdmin && (
+                {canCreatePlot && (
                     <div className="flex justify-end gap-x-3 w-[50%]">
                         <button
                             onClick={() => toForm('phase')}
