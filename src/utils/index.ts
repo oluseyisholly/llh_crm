@@ -48,3 +48,8 @@ export async function downloadResponseHandler(response: Response) {
     const blob = await response.blob();
     return { blob, response };
 }
+
+export const gender = [
+    { id: 'male', name: 'Male' },
+    { id: 'female', name: 'Female' }
+];

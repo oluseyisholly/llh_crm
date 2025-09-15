@@ -7,9 +7,18 @@ import { AlertDialog } from "@radix-ui/react-alert-dialog";
 import { AlertDialogTrigger } from "@packages/alert-dialog";
 import CustomAlert from "../general/_component/CustomAlert";
 import useCreateUpdateDeleteAdmin from "@llh/hooks/admin/useCreateUpdateDeleteAdmin";
+import { actionKeys, findAction, ModuleKeys } from "@llh/utils/permissions";
 
 export default function ViewEmployeeDetails() {
-  const data = useAppSelector((state) => state.admin);
+  const { admin: data, permission: permissionData } = useAppSelector(
+    (state) => state
+  );
+
+  const canDeleteAdmin = findAction(
+    ModuleKeys.admin,
+    actionKeys.canDelete,
+    permissionData
+  );
 
   const {
     id,
@@ -84,7 +93,7 @@ export default function ViewEmployeeDetails() {
 
           <div className="mb-8">
             <Label className="text-black/50">Gender</Label>
-            <p className="text-[20px] font-[500]">{"Male"}</p>
+            <p className="text-[20px] font-[500] capitalize">{gender}</p>
           </div>
 
           <div className="mb-8">
@@ -93,40 +102,46 @@ export default function ViewEmployeeDetails() {
           </div>
         </div>
       </div>
-      <div className="flex gap-[16px] pt-[20px]">
-        <AlertDialog open={openDelete} onOpenChange={setOpenDelete}>
-          <AlertDialogTrigger>
-            <CustomButton className="w-[170px]" variant={"danger"}>
-              Delete
-            </CustomButton>
-          </AlertDialogTrigger>
-          <CustomAlert
-            action="Delete"
-            title={"Are you sure you want to delete this Admin record?"}
-            handleAction={handleDeleteAdmin}
-            isLoading={isDeleteLoading}
-          />
-        </AlertDialog>
-
-        <AlertDialog open={openDeActivate} onOpenChange={setOpenDeActivate}>
-          {isActive ? (
+      {canDeleteAdmin && (
+        <div className="flex gap-[16px] pt-[20px]">
+          <AlertDialog open={openDelete} onOpenChange={setOpenDelete}>
             <AlertDialogTrigger>
-              <CustomButton className="w-[170px]" variant={"ordinary"}>
-                Deactivate
+              <CustomButton className="w-[170px]" variant={"danger"}>
+                Delete
               </CustomButton>
             </AlertDialogTrigger>
-          ) : (
-            <CustomButton onClick={handleDeActivateAdmin} className="w-[170px]" variant={"outline"}>
-              Activate
-            </CustomButton>
-          )}
-          <CustomAlert
-            title={"Are you sure you want to deactivate this Admin record?"}
-            handleAction={handleDeActivateAdmin}
-            isLoading={isDeActivateLoading}
-          />
-        </AlertDialog>
-      </div>
+            <CustomAlert
+              action="Delete"
+              title={"Are you sure you want to delete this Admin record?"}
+              handleAction={handleDeleteAdmin}
+              isLoading={isDeleteLoading}
+            />
+          </AlertDialog>
+
+          <AlertDialog open={openDeActivate} onOpenChange={setOpenDeActivate}>
+            {isActive ? (
+              <AlertDialogTrigger>
+                <CustomButton className="w-[170px]" variant={"ordinary"}>
+                  Deactivate
+                </CustomButton>
+              </AlertDialogTrigger>
+            ) : (
+              <CustomButton
+                onClick={handleDeActivateAdmin}
+                className="w-[170px]"
+                variant={"outline"}
+              >
+                Activate
+              </CustomButton>
+            )}
+            <CustomAlert
+              title={"Are you sure you want to deactivate this Admin record?"}
+              handleAction={handleDeActivateAdmin}
+              isLoading={isDeActivateLoading}
+            />
+          </AlertDialog>
+        </div>
+      )}
     </div>
   );
 }

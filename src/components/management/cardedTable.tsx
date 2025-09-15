@@ -21,6 +21,7 @@ export default function AdminCardedTable() {
     const permissionData = useAppSelector((state) => state.permission);
 
     const canViewRole = findAction(ModuleKeys.role, actionKeys.canView, permissionData);
+    const canAddAdmin = findAction(ModuleKeys.admin, actionKeys.canCreate, permissionData);
 
     const {
         data,
@@ -80,13 +81,15 @@ export default function AdminCardedTable() {
                                 </CustomButton>
                             )}
 
-                            <CustomButton
-                                disabled={isLoadingExport}
-                                onClick={() => handleAddEmployee()}
-                                variant="primary"
-                            >
-                                Add Employee
-                            </CustomButton>
+                            {canAddAdmin && (
+                                <CustomButton
+                                    disabled={isLoadingExport}
+                                    onClick={() => handleAddEmployee()}
+                                    variant="primary"
+                                >
+                                    Add Employee
+                                </CustomButton>
+                            )}
 
                             {/* <Calendar22
                                 showIcon={true}

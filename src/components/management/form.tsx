@@ -8,6 +8,7 @@ import { AdminTypes } from './types';
 import useCreateUpdateAdmin from '@llh/hooks/admin/useCreateUpdateDeleteAdmin';
 import { CustomButton } from '../general/_component/CustomButton';
 import { PasswordInput } from '../_shared';
+import { gender } from '@llh/utils';
 
 const ManagementForm = ({ _data }) => {
     const initialState = {
@@ -22,9 +23,12 @@ const ManagementForm = ({ _data }) => {
 
     const { data, isLoading } = useGetAllRoles();
 
-
-
     const roleOptions = ((data?.edges as any[]) || []).map((item) => ({
+        value: item.id,
+        label: item.name
+    }));
+
+    const genderOptions = (gender as any[]).map((item) => ({
         value: item.id,
         label: item.name
     }));
@@ -77,6 +81,15 @@ const ManagementForm = ({ _data }) => {
                     onChange={handleChange}
                     className="space-y-2 w-full"
                 /> */}
+                <LLHSelect
+                    label="Gender"
+                    name="gender"
+                    onChange={handleChange}
+                    value={formData.gender}
+                    className="space-y-2 w-full"
+                    // defaultValue={data?.country}
+                    options={genderOptions}
+                />
                 <LLHSelect
                     label="Role"
                     name="roleId"
