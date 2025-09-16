@@ -61,9 +61,7 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
 
     // Show expanded content when sidebar is open OR on desktop (always expanded)
     const showExpanded = isOpen || isDesktop;
-
-    console.log(permissionData);
-
+    
     return (
         <motion.aside
             variants={variants}

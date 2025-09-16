@@ -14,7 +14,7 @@ import {
     getFacetedRowModel,
     getFilteredRowModel,
     getPaginationRowModel,
-    getFacetedUniqueValues,
+    getFacetedUniqueValues
 } from '@tanstack/react-table';
 import { IconLoader2 } from '@tabler/icons-react';
 import { investorTableColumns } from './investor-table-columns';
@@ -42,7 +42,10 @@ interface InvestorTableProps {
     investorToShowCase?: Dict | null;
     onShowcaseClose?: () => void;
     onViewInvestorDetails?: (investor) => void;
-    setSearch: Dispatch<SetStateAction<string>>
+    setSearch: Dispatch<SetStateAction<string>>;
+    setFilter: Dispatch<SetStateAction<Record<string, any>>>;
+    filter: Record<string, any>;
+    onFilter: () => void;
 }
 
 export const InvestorTable = memo(function InvestorTable({
@@ -53,7 +56,10 @@ export const InvestorTable = memo(function InvestorTable({
     onAddInvestor,
     onViewInvestorDetails,
     isLoading,
-    setSearch
+    setSearch,
+    setFilter,
+    filter,
+    onFilter
 }: InvestorTableProps) {
     const [rowSelection, setRowSelection] = useState({});
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
@@ -111,7 +117,14 @@ export const InvestorTable = memo(function InvestorTable({
                 <p className="text-2xl leading-[100%] font-[600]">Investors</p>
                 <div className="flex flex-col mt-[20px] gap-4">
                     <section aria-label="Investor table controls">
-                        <InvestorTableToolbar setSearch={setSearch} table={table} onAddInvestorClick={onAddInvestor} />
+                        <InvestorTableToolbar
+                            filter={filter}
+                            setFilter={setFilter}
+                            onFilter={onFilter}
+                            setSearch={setSearch}
+                            table={table}
+                            onAddInvestorClick={onAddInvestor}
+                        />
                     </section>
 
                     <section aria-label="Investor data table" className={`${isLoading ? 'flex justify-center' : ''}`}>
