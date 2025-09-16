@@ -9,6 +9,7 @@ import PropertiesView from '@llh/components/general/_component/views/PropertiesV
 import { setActiveTab } from '@llh/redux/slices/plot';
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { useGetTotalsQuery } from '@llh/services/plot';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/card';
 import { IconLoader2 } from '@tabler/icons-react';
 import { useRouter } from 'next/navigation';
@@ -16,6 +17,10 @@ import { useState } from 'react';
 
 export default function PropertyManagementPage() {
     const { data: totalData, isLoading, isError } = useGetTotalsQuery({});
+    const permissionData = useAppSelector((state) => state.permission);
+    // console.log({ permissionData });
+    const canCreatePlot = findAction(ModuleKeys.plot, actionKeys.canCreate, permissionData);
+    // console.log({ canCreatePlot });
 
     const tabs = ['Inventory', 'Properties', 'Offers'];
     const dispatch = useAppDispatch();
@@ -97,21 +102,23 @@ export default function PropertyManagementPage() {
         <div className="min-h-screen px-[5px]  lg:px-[40px]">
             <div className="py-5 flex items-center justify-between ">
                 <p className="text-3xl font-black">Plots</p>
-                <div className="flex justify-end gap-x-3 w-[50%]">
-                    <button
-                        onClick={() => toForm('phase')}
-                        className="border-[#008080] cursor-pointer rounded border w-full  max-w-[170px] py-3 text-xl hover:border-[#006666] hover:border-2"
-                    >
-                        Manage Phase
-                    </button>
+                {canCreatePlot && (
+                    <div className="flex justify-end gap-x-3 w-[50%]">
+                        <button
+                            onClick={() => toForm('phase')}
+                            className="border-[#008080] cursor-pointer rounded border w-full  max-w-[170px] py-3 text-xl hover:border-[#006666] hover:border-2"
+                        >
+                            Manage Phase
+                        </button>
 
-                    <button
-                        onClick={() => toForm('district')}
-                        className="bg-[#008080] cursor-pointer w-full rounded max-w-[170px] text-white px-10 py-3 text-xl hover:bg-[#006666]"
-                    >
-                        Add District
-                    </button>
-                </div>
+                        <button
+                            onClick={() => toForm('district')}
+                            className="bg-[#008080] cursor-pointer w-full rounded max-w-[170px] text-white px-10 py-3 text-xl hover:bg-[#006666]"
+                        >
+                            Add District
+                        </button>
+                    </div>
+                )}
             </div>
             <section className="grid mt-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {plotStat.map((stat) => {

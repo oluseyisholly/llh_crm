@@ -15,6 +15,7 @@ import { Input } from '@packages/input';
 import { ChevronDown, X } from 'lucide-react';
 import { IoIosAdd } from 'react-icons/io';
 import { toast } from 'sonner';
+import { Phase } from '@llh/types/types';
 
 export type ModifiedPropertyOption = Omit<PropertyOption, 'sizeSqm'> & {
     landPreference: string[];
@@ -31,7 +32,7 @@ export default function StepOne({ slug }: { slug: string }) {
     const dispatch = useAppDispatch();
     // const offerData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
     const { data: phaseData, isLoading: isLoadingPhase } = useGetAllPhasesQuery({});
-    const [phase, setPhase] = useState<PlotNameSpace.IPhase[] | null>(null);
+    const [phase, setPhase] = useState<Phase[] | null>(null);
 
     useEffect(() => {
         if (!isLoadingPhase && phaseData) {

@@ -24,9 +24,9 @@ export namespace PlotNameSpace {
         // meta: Dict | null;
     }
 
-    export interface IPhase extends AppObject {
-        title: string;
-    }
+    // export interface IPhase extends AppObject {
+    //     title: string;
+    // }
 
     export interface IDistrict extends AppObject {
         name: string;

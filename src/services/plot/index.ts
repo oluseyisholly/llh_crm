@@ -7,6 +7,7 @@ import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { FetchArgs } from '@reduxjs/toolkit/query';
 import { plotTag } from '../tags';
 import { method } from 'lodash';
+import { Phase } from '@llh/types/types';
 
 const PLOT_URL = ADMIN_URLS.PLOT;
 
@@ -62,7 +63,7 @@ export const plotApi = api.injectEndpoints({
         }),
         deleteDistrict: builder.mutation<ApiSingleResponse<PlotNameSpace.IDistrict>, plotQueryArgs>({
             query: (payload) => {
-                console.log(payload);
+                // console.log(payload);
                 return {
                     url: `${PLOT_URL.district}/${payload.id}`,
                     method: DELETE
@@ -115,9 +116,9 @@ export const plotApi = api.injectEndpoints({
         }),
 
         //PHASE
-        getAllPhases: builder.query<ApiArrayResponse<PlotNameSpace.IPhase[]>, plotQueryArgs>({
-            query: (params: plotQueryArgs) => {
-                console.log('paramssssssss: ', params);
+        getAllPhases: builder.query<ApiArrayResponse<Phase[]>, plotQueryArgs>({
+            query: (_params: plotQueryArgs) => {
+                // console.log('paramssssssss: ', params);
                 return {
                     url: `${PLOT_URL.phase}/all`,
                     method: GET
@@ -136,7 +137,7 @@ export const plotApi = api.injectEndpoints({
         //     providesTags: [plotTag]
         // }),
 
-        createPhase: builder.mutation<ApiSingleResponse<PlotNameSpace.IPhase>, PlotNameSpace.IPhase>({
+        createPhase: builder.mutation<ApiSingleResponse<Phase>, plotQueryArgs>({
             query: (payload) => {
                 return {
                     url: PLOT_URL.phase,
@@ -146,9 +147,9 @@ export const plotApi = api.injectEndpoints({
             },
             invalidatesTags: [plotTag]
         }),
-        updatePhase: builder.mutation<ApiSingleResponse<PlotNameSpace.IPhase>, PlotNameSpace.IPhase>({
+        updatePhase: builder.mutation<ApiSingleResponse<Phase>, plotQueryArgs>({
             query: (payload) => {
-                console.log(payload);
+                // console.log(payload);
                 return {
                     url: `${PLOT_URL.phase}`,
                     method: PATCH,
@@ -157,9 +158,9 @@ export const plotApi = api.injectEndpoints({
             },
             invalidatesTags: [plotTag]
         }),
-        deletePhase: builder.mutation<ApiSingleResponse<PlotNameSpace.IPhase>, plotQueryArgs>({
+        deletePhase: builder.mutation<ApiSingleResponse<Phase>, plotQueryArgs>({
             query: (payload) => {
-                console.log(payload);
+                // console.log(payload);
                 return {
                     url: `${PLOT_URL.phase}/${payload.id}`,
                     method: DELETE

@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { Fragment, useEffect, useState } from 'react';
 import { PropertyOption } from '../types/property';
 
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import BackButton from '@llh/components/general/backbutton';
 import { updateLastResponse, updateSubDistrictForm } from '@llh/redux/slices/plot';
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
@@ -17,7 +18,6 @@ import { Textarea } from '@packages/textarea';
 import { ChevronDown, X } from 'lucide-react';
 import { IoIosAdd } from 'react-icons/io';
 import { toast } from 'sonner';
-import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 
 export type ModifiedPropertyOption = Omit<PropertyOption, 'sizeSqm'> & {
     landPreference: string[];
