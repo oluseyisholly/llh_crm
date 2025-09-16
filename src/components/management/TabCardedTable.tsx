@@ -1,12 +1,11 @@
 'use client';
 
 import TabNavigation from '@llh/components/general/_component/TabNavigation';
-import { useState } from 'react';
 import RequestCardedTable from './requests/cardedTable';
 import AdminCardedTable from './cardedTable';
-import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { setadminTabValue } from '@llh/redux/slices/adminTab';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 
 export default function ManagementCardedTable() {
     const { permission: permissionData, adminTab } = useAppSelector((state) => state);
@@ -17,7 +16,7 @@ export default function ManagementCardedTable() {
     // const [activeTab, setActiveTab] = useState('employee');
 
     const setActiveTab = (data: string) => {
-        dispatch(setadminTabValue({activeTab:data}));
+        dispatch(setadminTabValue({ activeTab: data }));
     };
 
     const renderActiveView = () => {
