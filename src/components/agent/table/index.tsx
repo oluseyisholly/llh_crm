@@ -9,10 +9,11 @@ export default function AgentTable({ data }) {
     const dispatch = useAppDispatch();
     const router = useRouter();
 
-    const handleClick = (role: AdminTypes) => {
-        console.log('Clicked transaction:', role);
-        dispatch(setadminDetails(role));
-        router.push('/management/edit-employee');
+    const handleClick = (agent: any) => {
+        console.log('Clicked agent:', agent);
+        if (agent.id) {
+            router.push(`/agent/${agent.id}`);
+        }
     };
 
     return (
@@ -29,21 +30,20 @@ export default function AgentTable({ data }) {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {agentData.length === 0 ? (
+                    {!data || data.length === 0 ? (
                         <NoTableData />
                     ) : (
-                        agentData?.map((agent) => (
+                        data?.map((agent) => (
                             <TableRow
-                                // onClick={() => handleClick(agent)}
+                                onClick={() => handleClick(agent)}
                                 key={agent.id}
                                 className=" *:py-3 cursor-pointer"
                             >
-                                <TableCell>{agent.name}</TableCell>
-                                <TableCell> {agent.code}</TableCell>
-                                <TableCell>{agent.noofinvestors}</TableCell>
-                                <TableCell>{agent.totalTransaction}</TableCell>
-
-                                <TableCell>{agent.totalCommission}</TableCell>
+                                <TableCell>{agent.firstName}</TableCell>
+                                <TableCell>{agent.agentCode || 'N/A'}</TableCell>
+                                <TableCell>{agent.noOfInvestors || 0}</TableCell>
+                                <TableCell>₦{agent.totalTransactions || 0}</TableCell>
+                                <TableCell>₦{agent.totalCommission || 0}</TableCell>
                             </TableRow>
                         ))
                     )}
@@ -52,38 +52,3 @@ export default function AgentTable({ data }) {
         </>
     );
 }
-
-const agentData = [
-    {
-        id: 1,
-        name: 'Joseph Ajayi',
-        code: 'JA975348567',
-        noofinvestors: 40,
-        totalTransaction: '₦20,200,000,000',
-        totalCommission: '₦20,200,000,000'
-    },
-    {
-        id: 2,
-        name: 'Joseph Ajayi',
-        code: 'JA975348567',
-        noofinvestors: 40,
-        totalTransaction: '₦20,200,000,000',
-        totalCommission: '₦20,200,000,000'
-    },
-    {
-        id: 3,
-        name: 'Joseph Ajayi',
-        code: 'JA975348567',
-        noofinvestors: 40,
-        totalTransaction: '₦20,200,000,000',
-        totalCommission: '₦20,200,000,000'
-    },
-    {
-        id: 4,
-        name: 'Joseph Ajayi',
-        code: 'JA975348567',
-        noofinvestors: 40,
-        totalTransaction: '₦20,200,000,000',
-        totalCommission: '₦20,200,000,000'
-    }
-];

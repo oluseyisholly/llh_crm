@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader } from '@packages/ui';
 import CustomLoader from '../general/_component/Loader';
 import Pagination2 from '../general/_component/pagination2';
 import { CustomButton } from '../general/_component/CustomButton';
-import { useFindAllAdminQuery, useLazyDownloadAdminCSVQuery } from '@llh/services/admin';
+import { useFindAllAgentsQuery } from '@llh/services/agent';
 import { useGetPaginationQuery } from '@llh/hooks/usePagination/pagination2';
 import { DateRange } from 'react-day-picker';
 import { useRouter } from 'next/navigation';
@@ -28,14 +28,15 @@ export default function AgentCardedTable() {
         handleSetFrom_ToDatae,
         fromDate,
         toDate
-    } = useGetPaginationQuery(useFindAllAdminQuery);
+    } = useGetPaginationQuery(useFindAllAgentsQuery);
 
-    const { handledownloadCSV, isLoading: isLoadingExport } = useDownloadCSVQuery(
-        useLazyDownloadAdminCSVQuery,
-        search,
-        fromDate,
-        toDate
-    );
+    // Note: CSV download functionality would need to be implemented for agents
+    // const { handledownloadCSV, isLoading: isLoadingExport } = useDownloadCSVQuery(
+    //     useLazyDownloadAdminCSVQuery,
+    //     search,
+    //     fromDate,
+    //     toDate
+    // );
 
     const handleDateChange = (e: DateRange) => {
         handleSetFrom_ToDatae(e.from as Date, e.to as Date);
@@ -49,14 +50,36 @@ export default function AgentCardedTable() {
         router.push('/management/add-employee');
     };
 
+    const handleExport = () => {
+        const rows = (data?.edges || []).map((agent: any) => ({
+            'Agent Name': agent.firstName,
+            'Agent Code': agent.agentCode || 'N/A',
+            'No Of Investors': agent.noOfInvestors || '0',
+            'Total Transaction': agent.totalTransactions || '0',
+            'Total Commission': '0'
+        }));
+
+        const headers = ['Agent Name','Agent Code','No Of Investors','Total Transaction','Total Commission'];
+        const csv = [headers.join(','), ...rows.map(r => headers.map(h => `"${String((r as any)[h] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'agents.csv');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    };
+
     return (
         <div>
             <Card>
                 <CardHeader className="grid gap-5">
-                    <CardDescription className="flex items-center justify-between flex-wrap-reverse gap-3 pt-4">
+                    <div className="flex items-center justify-between flex-wrap-reverse gap-3 pt-4">
                         <div className="w-60">
                             <SearchInput
-                                placeholder="Search employee"
+                                placeholder="Search agents"
                                 value={search}
                                 onChange={(e) => handleSearch(e.target.value)}
                                 type="text"
@@ -65,8 +88,8 @@ export default function AgentCardedTable() {
                         <div className="flex gap-4  items-center">
                             <Filter selectedOption={''} handleSelectOptions={() => {}} />
                             <CustomButton
-                                disabled={isLoadingExport}
-                                // onClick={() => handleManageRoles()}
+                                disabled={false}
+                                onClick={handleExport}
                                 variant="outline"
                             >
                                 Export
@@ -81,7 +104,7 @@ export default function AgentCardedTable() {
                                 variant={'range'}
                             /> */}
                         </div>
-                    </CardDescription>
+                    </div>
                 </CardHeader>
                 <CardContent>
                     {isLoading ? <CustomLoader /> : <AgentTable data={data?.edges} />}

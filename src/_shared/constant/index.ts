@@ -47,6 +47,9 @@ export const ADMIN_URLS = {
         index: 'roles',
         download: 'download',
         permissions: 'roles/permissions'
+    },
+    AGENT: {
+        index: 'admins/agents'
     }
 };
 
