@@ -6,7 +6,7 @@ import ManagementForm from "./form";
 const UpdateEmployee = ({}) => {
   const data = useAppSelector((state) => state.admin);
 
-  return <ManagementForm _data={data} />;
+  return <ManagementForm _data={{ ...data }} />;
 };
 
 export default UpdateEmployee;

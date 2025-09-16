@@ -28,13 +28,13 @@ export default function useCreateUpdateDeleteAdmin({ formData, isUpdate = false 
     const router = useRouter();
     const dispatch = useAppDispatch();
 
-    const { firstName, lastName, email, gender, phoneNumber, password, roleId, id, isActive } = formData;
+    const { firstName, lastName, email, gender, phoneNumber, password, roleId, id, isActive , countryCode} = formData;
 
     const handleCreateAdmin = async () => {
         try {
             const result = isUpdate
                 ? await updateAdmin({
-                      payload: { firstName, lastName, email, gender, phoneNumber, password, roleId, id }
+                      payload: {countryCode, firstName, lastName, email, gender, phoneNumber, password, roleId, id }
                   }).unwrap()
                 : await createAdmin({ payload: formData }).unwrap();
 
