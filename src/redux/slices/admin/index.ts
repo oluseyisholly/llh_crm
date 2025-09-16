@@ -8,6 +8,7 @@ const initialState: AdminTypes = {
     firstName: '',
     lastName: '',
     phoneNumber: '',
+    countryCode: '',
     email: '',
     roleId: '',
     id: '',

@@ -27,6 +27,7 @@ export default function ViewEmployeeDetails() {
     email,
     roleId,
     phoneNumber,
+    countryCode,
     gender,
     password,
     roleData,
@@ -62,7 +63,7 @@ export default function ViewEmployeeDetails() {
 
           <div className="mb-8">
             <Label className="text-black/50">Phone Number</Label>
-            <p className="text-[20px] font-[500]">{phoneNumber}</p>
+            <p className="text-[20px] font-[500]">{`${countryCode}${phoneNumber}`}</p>
           </div>
 
           <div className="mb-8">
