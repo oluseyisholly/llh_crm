@@ -8,6 +8,9 @@ import { AdminTypes } from './types';
 import useCreateUpdateAdmin from '@llh/hooks/admin/useCreateUpdateDeleteAdmin';
 import { CustomButton } from '../general/_component/CustomButton';
 import { PasswordInput } from '../_shared';
+import { gender } from '@llh/utils';
+import { useCountryStateSelectors } from '../_shared/containers/country-select/country';
+import { useState } from 'react';
 
 const ManagementForm = ({ _data }) => {
     const initialState = {
@@ -17,14 +20,21 @@ const ManagementForm = ({ _data }) => {
         roleId: '',
         phoneNumber: '',
         gender: '',
-        password: ''
+        password: '',
+        countryCode: ''
     };
 
+
     const { data, isLoading } = useGetAllRoles();
-
-
+    const { phoneCodes } = useCountryStateSelectors({});
+    // const [code, setCode] = useState('');
 
     const roleOptions = ((data?.edges as any[]) || []).map((item) => ({
+        value: item.id,
+        label: item.name
+    }));
+
+    const genderOptions = (gender as any[]).map((item) => ({
         value: item.id,
         label: item.name
     }));
@@ -32,10 +42,18 @@ const ManagementForm = ({ _data }) => {
     const { handleChange, formData, setFormData } = useFormData<AdminTypes>({
         initialState: _data ? _data : initialState
     });
-    const { handleCreateAdmin, isCreateLoading } = useCreateUpdateAdmin({ formData, isUpdate: !!_data });
+
+    const handleFurtherChange = (e) => {
+        if (e.target.value === '0' && formData.phoneNumber === '') return;
+        handleChange(e);
+    };
+    const { handleCreateAdmin, isCreateLoading } = useCreateUpdateAdmin({
+        formData,
+        isUpdate: !!_data
+    });
 
     return (
-        <div className={` gap-[16px] pb-[80px]`}>
+        <div className={`gap-[16px] pb-[80px]`}>
             <div className="flex flex-col gap-[24px] max-w-[400px]">
                 <Input
                     label="First Name"
@@ -59,7 +77,7 @@ const ManagementForm = ({ _data }) => {
                     className="space-y-2 w-full"
                     onChange={handleChange}
                 />
-                <Input
+                {/* <Input
                     label="Phone Number"
                     name="phoneNumber"
                     type={'tel'}
@@ -67,7 +85,29 @@ const ManagementForm = ({ _data }) => {
                     onChange={handleChange}
                     className="space-y-2 w-full"
                     placeholder={'+234567899009'}
-                />
+                /> */}
+
+                <div className="flex gap-1 w-full">
+                    <LLHSelect
+                        label="Code"
+                        name="countryCode"
+                        options={phoneCodes.map((code) => ({
+                            label: code.startsWith('+') ? code : `+${code}`,
+                            value: code.startsWith('+') ? code : `+${code}`
+                        }))}
+                        onChange={handleChange}
+                        value={formData.countryCode}
+                    />
+                    <Input
+                        label="Phone Number"
+                        placeholder="Phone Number"
+                        name="phoneNumber"
+                        value={formData.phoneNumber}
+                        onChange={handleFurtherChange}
+                        type="number"
+                        className="space-y-2 w-full"
+                    />
+                </div>
 
                 {/* <Input
                     label="Gender"
@@ -77,6 +117,15 @@ const ManagementForm = ({ _data }) => {
                     onChange={handleChange}
                     className="space-y-2 w-full"
                 /> */}
+                <LLHSelect
+                    label="Gender"
+                    name="gender"
+                    onChange={handleChange}
+                    value={formData.gender}
+                    className="space-y-2 w-full"
+                    // defaultValue={data?.country}
+                    options={genderOptions}
+                />
                 <LLHSelect
                     label="Role"
                     name="roleId"

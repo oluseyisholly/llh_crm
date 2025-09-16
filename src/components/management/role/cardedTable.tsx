@@ -15,8 +15,12 @@ import RoleTable from './table';
 import { useRouter } from 'next/navigation';
 import Filter from '@llh/components/general/fliter';
 import { useFindAllRoleQuery, useLazyDownloadRoleCSVQuery } from '@llh/services/roles';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
+import { useAppSelector } from '@llh/redux/store';
 
 export default function RoleCardedTable() {
+    const { permission: permissionData } = useAppSelector((state) => state);
+
     const router = useRouter();
     const {
         data,
@@ -30,6 +34,8 @@ export default function RoleCardedTable() {
         fromDate,
         toDate
     } = useGetPaginationQuery(useFindAllRoleQuery);
+
+    const canAddRole = findAction(ModuleKeys.role, actionKeys.canCreate, permissionData);
 
     const { handledownloadCSV, isLoading: isLoadingExport } = useDownloadCSVQuery(
         useLazyDownloadRoleCSVQuery,
@@ -61,13 +67,15 @@ export default function RoleCardedTable() {
                         </div>
                         <div className="flex gap-4 items-center">
                             <Filter selectedOption={''} handleSelectOptions={() => {}} />
-                            <CustomButton
-                                disabled={isLoadingExport}
-                                onClick={() => handleAddNewRole()}
-                                variant="primary"
-                            >
-                                Add New Role
-                            </CustomButton>
+                            {canAddRole && (
+                                <CustomButton
+                                    disabled={isLoadingExport}
+                                    onClick={() => handleAddNewRole()}
+                                    variant="primary"
+                                >
+                                    Add New Role
+                                </CustomButton>
+                            )}
                         </div>
                     </CardDescription>
                 </CardHeader>

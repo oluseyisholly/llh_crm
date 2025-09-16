@@ -13,7 +13,9 @@ export type AdminTypes = {
     phoneNumber?: string;
     gender?: string;
     roleId: string;
-    password?: string
+    password?: string;
+    meta?: any;
+    countryCode: string;
 };
 
 type RoleData = {

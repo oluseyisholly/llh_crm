@@ -136,7 +136,7 @@ const CreateInvestorForm = ({ type, investor, image }: CreateInvestorFormProps) 
                     name="phoneNumber"
                     type="number"
                     min={0}
-                    className="space-y-2 w-[95%]"
+                    className="space-y-2 w-full"
                 />
             </div>
 

@@ -1,22 +1,26 @@
 'use client';
 
 import TabNavigation from '@llh/components/general/_component/TabNavigation';
-import { useAppSelector } from '@llh/redux/store';
-import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
-import { useState } from 'react';
-import AdminCardedTable from './cardedTable';
 import RequestCardedTable from './requests/cardedTable';
+import AdminCardedTable from './cardedTable';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { setadminTabValue } from '@llh/redux/slices/adminTab';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 
 export default function ManagementCardedTable() {
-    const permissionData = useAppSelector((state) => state.permission);
+    const { permission: permissionData, adminTab } = useAppSelector((state) => state);
     const canViewAdmin = findAction(ModuleKeys.admin, actionKeys.canView, permissionData);
 
-    console.log('can view admin', canViewAdmin);
+    const dispatch = useAppDispatch();
 
-    const [activeTab, setActiveTab] = useState('employee');
+    // const [activeTab, setActiveTab] = useState('employee');
+
+    const setActiveTab = (data: string) => {
+        dispatch(setadminTabValue({ activeTab: data }));
+    };
 
     const renderActiveView = () => {
-        switch (activeTab) {
+        switch (adminTab.activeTab) {
             case 'employee':
                 return <AdminCardedTable />;
             case 'requests':
@@ -30,7 +34,11 @@ export default function ManagementCardedTable() {
         <div className="w-full mx-auto  py-8">
             {canViewAdmin ? (
                 <>
-                    <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} tabs={['employee', 'requests']} />
+                    <TabNavigation
+                        activeTab={adminTab.activeTab}
+                        onTabChange={setActiveTab}
+                        tabs={['employee', 'requests']}
+                    />
                     {renderActiveView()}
                 </>
             ) : (

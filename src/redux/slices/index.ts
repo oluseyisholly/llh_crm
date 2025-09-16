@@ -8,6 +8,8 @@ import role from './role';
 import admin from './admin';
 import permission from './permission';
 import request from './request';
+import adminTab from './adminTab';
+
 
 
 
@@ -24,5 +26,6 @@ export default combineReducers({
     role,
     admin,
     permission,
-    request
+    request,
+    adminTab
 });
