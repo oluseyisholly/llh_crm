@@ -1,5 +1,5 @@
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@packages/table';
-import {  formatDateTime } from '@packages/utils/dateFormater';
+import { formatDateTime } from '@packages/utils/dateFormater';
 import { TransactionTableProps } from './types';
 import { formartToNaira } from '@llh/utils';
 import { useRouter } from 'next/navigation';
@@ -54,7 +54,7 @@ export default function TransactionLogsTable({ data }: TransactionTableProps) {
 
                                 <TableCell>{transaction?.subDistrict?.district}</TableCell>
                                 <TableCell>{formartToNaira(transaction.amount)}</TableCell>
-                                <TableCell>{<StatusBar variant={'recieved'} />}</TableCell>
+                                <TableCell>{<StatusBar variant={transaction.trxStatus} />}</TableCell>
                             </TableRow>
                         ))
                     )}
