@@ -93,7 +93,7 @@ export default function TransactionCardedTable({ agent, agentInvestorIds, displa
                             />
                         </div>
                         <div className="flex gap-4  items-center">
-                            <Filter selectedOption={''} handleSelectOptions={() => {}} />
+                            {/* <Filter selectedOption={''} handleSelectOptions={() => {}} /> */}
                             <CustomButton
                                 disabled={isLoadingExport}
                                 // onClick={() => handleManageRoles()}

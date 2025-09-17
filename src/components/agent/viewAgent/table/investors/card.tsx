@@ -94,7 +94,7 @@ export default function InvestorCardedTable({ agent }: InvestorCardedTableProps)
                             />
                         </div>
                         <div className="flex gap-4  items-center">
-                            <Filter selectedOption={''} handleSelectOptions={() => {}} />
+                            {/* <Filter selectedOption={''} handleSelectOptions={() => {}} /> */}
                             <CustomButton
                                 disabled={true}
                                 variant="outline"

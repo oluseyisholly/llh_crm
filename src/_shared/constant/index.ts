@@ -48,16 +48,17 @@ export const ADMIN_URLS = {
         download: 'download',
         permissions: 'roles/permissions'
     },
+
     AGENT: {
         index: 'admins/agents'
     },
+
     REQUEST: {
         index: 'requests',
         treat: 'requests/treat',
         decline: 'requests/decline',
         download: 'requests/download'
-
-    }
+      }
 };
 
 export const AUTH_TOKEN_KEY = process.env.NEXT_PUBLIC_STORAGE_KEY as string;

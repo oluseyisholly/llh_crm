@@ -15,6 +15,7 @@ export default function AdminTable({ data }: AdminTableProps) {
         dispatch(setadminDetails(role));
         router.push('/management/view');
     };
+    
 
     return (
         <>

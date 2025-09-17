@@ -69,7 +69,7 @@ export default function AdminCardedTable() {
                             />
                         </div>
                         <div className="flex gap-4  items-center">
-                            <Filter selectedOption={''} handleSelectOptions={() => {}} />
+                            {/* <Filter selectedOption={''} handleSelectOptions={() => {}} /> */}
 
                             {canViewRole && (
                                 <CustomButton
