@@ -43,9 +43,9 @@ interface InvestorTableProps {
     onShowcaseClose?: () => void;
     onViewInvestorDetails?: (investor) => void;
     setSearch: Dispatch<SetStateAction<string>>;
-    setFilter: Dispatch<SetStateAction<Record<string, any>>>;
-    filter: Record<string, any>;
-    onFilter: () => void;
+    setFilter?: Dispatch<SetStateAction<Record<string, any>>>;
+    filter?: Record<string, any>;
+    onFilter?: () => void;
 }
 
 export const InvestorTable = memo(function InvestorTable({
