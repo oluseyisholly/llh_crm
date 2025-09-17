@@ -1,18 +1,21 @@
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@packages/table';
 import { NoTableData } from '@llh/components/general/noDataTablestate';
-import { AdminTypes } from '@llh/_shared/namespace/admin';
-import { useAppDispatch } from '@llh/redux/store';
+import { TransactionNameSpace } from '@llh/_shared/namespace/transaction';
 import { useRouter } from 'next/navigation';
-import { setadminDetails } from '@llh/redux/slices/admin';
+import { formatDateTime } from '@packages/utils/dateFormater';
+import { formartToNaira } from '@llh/utils';
 
-export default function TransactionTable({ data }) {
-    const dispatch = useAppDispatch();
+interface TransactionTableProps {
+    data?: TransactionNameSpace.TransactionResponse[];
+}
+
+export default function TransactionTable({ data }: TransactionTableProps) {
     const router = useRouter();
 
-    const handleClick = (role: AdminTypes) => {
-        console.log('Clicked transaction:', role);
-        dispatch(setadminDetails(role));
-        router.push('/management/edit-employee');
+    const handleClick = (transaction: TransactionNameSpace.TransactionResponse) => {
+        console.log('Clicked transaction:', transaction);
+        // Navigate to transaction details page if needed
+        // router.push(`/transaction/${transaction.id}`);
     };
 
     return (
@@ -21,28 +24,32 @@ export default function TransactionTable({ data }) {
                 <TableCaption></TableCaption>
                 <TableHeader>
                     <TableRow className="bg-[rgba(248,255,255,1)]  *:leading-7">
-                        <TableHead>Agent Name</TableHead>
-                        <TableHead>Agent Code</TableHead>
-                        <TableHead className="">No Of Investors</TableHead>
-                        <TableHead className="">Total Transaction</TableHead>
-                        <TableHead className="">Total Commision</TableHead>
+                        <TableHead>Transaction ID</TableHead>
+                        <TableHead>Investor Name</TableHead>
+                        <TableHead>Amount</TableHead>
+                        <TableHead>Payment Status</TableHead>
+                        <TableHead>Transaction Status</TableHead>
+                        <TableHead>Date</TableHead>
+                        <TableHead>District</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {agentData.length === 0 ? (
+                    {!data || data.length === 0 ? (
                         <NoTableData />
                     ) : (
-                        agentData?.map((agent) => (
+                        data?.map((transaction) => (
                             <TableRow
-                                // onClick={() => handleClick(agent)}
-                                key={agent.id}
-                                className=" *:py-3 cursor-pointer"
+                                onClick={() => handleClick(transaction)}
+                                key={transaction.id}
+                                className="*:py-3 cursor-pointer"
                             >
-                                <TableCell>{agent.name}</TableCell>
-                                <TableCell> {agent.code}</TableCell>
-                                <TableCell>{agent.noofinvestors}</TableCell>
-                                <TableCell>{agent.totalTransaction}</TableCell>
-                                <TableCell>{agent.totalCommission}</TableCell>
+                                <TableCell>{transaction.trxId}</TableCell>
+                                <TableCell>{transaction.investor?.firstName} {transaction.investor?.lastName}</TableCell>
+                                <TableCell>{formartToNaira(transaction.amount)}</TableCell>
+                                <TableCell>{transaction.paymentStatus}</TableCell>
+                                <TableCell>{transaction.trxStatus}</TableCell>
+                                <TableCell>{transaction.createdAt ? formatDateTime(transaction.createdAt) : 'N/A'}</TableCell>
+                                <TableCell>{transaction.subDistrict?.district || 'N/A'}</TableCell>
                             </TableRow>
                         ))
                     )}
@@ -51,38 +58,3 @@ export default function TransactionTable({ data }) {
         </>
     );
 }
-
-const agentData = [
-    {
-        id: 1,
-        name: 'Joseph Ajayi',
-        code: 'JA975348567',
-        noofinvestors: 40,
-        totalTransaction: '₦20,200,000,000',
-        totalCommission: '₦20,200,000,000'
-    },
-    {
-        id: 2,
-        name: 'Joseph Ajayi',
-        code: 'JA975348567',
-        noofinvestors: 40,
-        totalTransaction: '₦20,200,000,000',
-        totalCommission: '₦20,200,000,000'
-    },
-    {
-        id: 3,
-        name: 'Joseph Ajayi',
-        code: 'JA975348567',
-        noofinvestors: 40,
-        totalTransaction: '₦20,200,000,000',
-        totalCommission: '₦20,200,000,000'
-    },
-    {
-        id: 4,
-        name: 'Joseph Ajayi',
-        code: 'JA975348567',
-        noofinvestors: 40,
-        totalTransaction: '₦20,200,000,000',
-        totalCommission: '₦20,200,000,000'
-    }
-];

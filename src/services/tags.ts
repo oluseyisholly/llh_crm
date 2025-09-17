@@ -5,5 +5,6 @@ export const investorTag = 'investor-tag';
 export const plotTag = 'plot-tag';
 export const transactionTag = 'transaction-tag';
 export const investorKYCTag = 'investor-kyc-tag';
+export const agentTag = 'agent-tag';
 
-export default [loggedInUserTag, roleTag, investorTag, plotTag, transactionTag];
+export default [loggedInUserTag, roleTag, investorTag, plotTag, transactionTag, agentTag];

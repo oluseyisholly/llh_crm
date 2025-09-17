@@ -6,9 +6,16 @@ export type AgentTypes = {
     id: string;
     lastName: string;
     firstName: string;
-    email: any;
-    phoneNumber?: string;
-    gender?: string;
+    email: string;
+    phoneNumber: string;
+    city?: string;
+    country?: string;
+    agentCode?: string;
+    role: string;
+    roleData: {
+        name: string;
+    };
     roleId: string;
-    password?: string;
+    createdAt: string;
+    isActive: boolean;
 };

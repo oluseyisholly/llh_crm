@@ -6,19 +6,27 @@ import InvestorCardedTable from './table/investors/card';
 import CommissionCardedTable from './table/comimssion/card';
 import { useState } from 'react';
 import AgentProfile from './profile';
+import { AgentTypes } from '@llh/_shared/namespace/agents';
 
-export default function ViewAgent() {
+interface ViewAgentProps {
+    agent?: AgentTypes;
+    agentInvestorIds?: string[];
+    displayTransactions?: any[];
+}
+
+export default function ViewAgent({ agent, agentInvestorIds, displayTransactions }: ViewAgentProps) {
     const [activeTab, setActiveTab] = useState('Profile');
+    
 
     const renderActiveView = () => {
         switch (activeTab) {
             case 'Profile':
-                return <AgentProfile />;
+                return <AgentProfile agent={agent} />;
             case 'Investors':
-                return <InvestorCardedTable />;
+                return <InvestorCardedTable agent={agent} />;
 
             case 'Transactions':
-                return <TransactionCardedTable />;
+                return <TransactionCardedTable agent={agent} agentInvestorIds={agentInvestorIds} displayTransactions={displayTransactions} />;
             case 'Commissions':
                 return <CommissionCardedTable />;
             default:
