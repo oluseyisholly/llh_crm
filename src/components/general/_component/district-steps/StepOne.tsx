@@ -53,7 +53,8 @@ export default function StepOne({ slug }: { slug: string }) {
         density: [] as string[],
         landPreference: [] as string[],
         totalSquareMeters: undefined as number | undefined,
-        images: [] as string[]
+		images: [] as string[],
+		status: '' as '' | 'active' | 'inactive'
     });
 
     // update local state when districtData changes
@@ -67,7 +68,8 @@ export default function StepOne({ slug }: { slug: string }) {
                 density: data.data.density || [],
                 landPreference: data.data.landPreference || [],
                 totalSquareMeters: data.data.totalSquareMeters,
-                images: data.data.images || []
+				images: data.data.images || [],
+				status: (data.data as any)?.status || ''
             });
         }
     }, [isLoading, data]);
@@ -140,6 +142,10 @@ export default function StepOne({ slug }: { slug: string }) {
             toast.error('Total square meters is required');
             return;
         }
+		if (!formValue.status) {
+			toast.error('Status is required');
+			return;
+		}
         if (formValue.density.length === 0) {
             toast.error('Density Type is required');
             return;
@@ -159,7 +165,7 @@ export default function StepOne({ slug }: { slug: string }) {
             density: formValue.density.filter((d) => d.trim()),
             landPreference: formValue.landPreference.filter((p) => p.trim()),
             landUse: formValue.landUse.filter((l) => l.trim()),
-            phaseId: phaseData?.id
+			phaseId: phaseData?.id
         };
 
         console.log('cleaned: ', cleanedFormValue);
@@ -189,8 +195,8 @@ export default function StepOne({ slug }: { slug: string }) {
                                 value={formValue.phase}
                                 onValueChange={(value) => setFormValue({ ...formValue, phase: value })}
                             >
-                                <SelectTrigger className="w-full py-[23px]">
-                                    <SelectValue className="placeholder:!text-[#979da6]" />
+					<SelectTrigger className="w-full py-[23px]">
+						<SelectValue className="placeholder:!text-[#979da6]" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <Fragment>
@@ -264,6 +270,32 @@ export default function StepOne({ slug }: { slug: string }) {
                                 Total Square Meters
                             </label>
                         </div>
+
+				{/* Status */}
+				<div className="relative">
+					<Select
+						value={formValue.status}
+						onValueChange={(value) => setFormValue({ ...formValue, status: value as 'active' | 'inactive' })}
+					>
+						<SelectTrigger className="w-full py-[23px]">
+							<SelectValue className="placeholder:!text-[#979da6]" />
+						</SelectTrigger>
+						<SelectContent>
+							<SelectItem value="active">Active</SelectItem>
+							<SelectItem value="inactive">Inactive</SelectItem>
+						</SelectContent>
+					</Select>
+					<label
+						className={`absolute left-4 transition-all duration-200 pointer-events-none ${
+							formValue.status
+								? 'top-1 text-xs text-gray-400'
+								: 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
+						}`}
+					>
+						Status
+					</label>
+					<ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+				</div>
                     </div>
                     <div className="grid grid-cols-1 gap-y-10 sm:grid-cols-2 mt-10 pt-10 border-t border-[#E1E7EC] ">
                         <div>
