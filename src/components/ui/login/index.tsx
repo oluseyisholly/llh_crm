@@ -10,10 +10,12 @@ import { toast } from 'sonner';
 import Image from 'next/image';
 import { setPermissionDetails } from '@llh/redux/slices/permission';
 import { useAppDispatch } from '@llh/redux/store';
+import { setLastLoggedInTime } from '@llh/redux/slices/auth';
+import { getLastLoggedInTime } from '@llh/utils';
 
 const LoginComponent = () => {
     const router = useRouter();
-    const dispatch = useAppDispatch()
+    const dispatch = useAppDispatch();
 
     const { signIn, signInResponse } = useAuth();
     const { isLoading: signInLoading } = signInResponse;
@@ -24,11 +26,11 @@ const LoginComponent = () => {
             options: { noSuccessMessage: true }
         }).then(async ({ data }: any) => {
             if (data?.data) {
-                // This should be remove later and ensure all query relies on http cookies
                 localStorage.setItem('llh-tk', data?.meta?.token);
-
                 dispatch(setPermissionDetails(data?.data?.roleData?.permission));
 
+                dispatch(setLastLoggedInTime(getLastLoggedInTime()));
+                
                 router.push('/home');
             } else {
                 toast.error('Email/Password is incorrect');
@@ -37,23 +39,41 @@ const LoginComponent = () => {
     };
 
     return (
-        <section className="flex items-center flex-col justify-center h-screen m">
+        <section className="flex flex-col items-center justify-center min-h-screen py-5 px-4">
             <Logo link="/auth/login" height={190} width={190} className="" />
 
-            <div className="flex flex-col items-center justify-between max-w-xl px-4 py-10">
-                <div className="flex sm:w-[510px] mx-auto flex-col flex-1 justify-center gap-6 w-full items-center h-full">
-                    <h1 className="text-4xl font-black">Login</h1>
-                    <p className="text-center md:w-[400px] text-[#5B5B5B] mx-auto">
+            <div className="flex flex-col items-center justify-between w-full max-w-xl px-4 py-10">
+                <div className="flex flex-col flex-1 justify-center gap-6 w-full items-center h-full">
+                    <h1 className="text-3xl md:text-4xl font-black">Login</h1>
+                    <p className="text-center text-sm md:text-base text-[#5B5B5B] max-w-md mx-auto">
                         Login into the admin account to manage land inventory, transactions, investors, and many more.
                     </p>
                     <SignInForm handleSignInSubmit={handleSignInSubmit} isLoading={signInLoading} />
                 </div>
             </div>
 
-            <div className={`flex justify-center items-center bottom-0 mt-10 gap-x-7`}>
-                <Image src="/images/prism-logo.svg" width={100} height={100} alt="prisma-logo" />
-                <Image src="/images/powered-by.svg" width={50} height={50} alt="prisma-logo" />
-                <Image src="/images/realEstate.svg" width={40} height={40} alt="prisma-logo" />
+            <div className="flex flex-wrap justify-center items-center gap-6">
+                <Image
+                    src="/images/prism-logo.svg"
+                    width={100}
+                    height={100}
+                    alt="prisma-logo"
+                    className="w-16 sm:w-20 md:w-24 h-auto"
+                />
+                <Image
+                    src="/images/powered-by.svg"
+                    width={50}
+                    height={50}
+                    alt="powered-by"
+                    className="w-10 sm:w-12 md:w-14 h-auto"
+                />
+                <Image
+                    src="/images/realEstate.svg"
+                    width={40}
+                    height={40}
+                    alt="real-estate"
+                    className="w-8 sm:w-10 md:w-12 h-auto"
+                />
             </div>
         </section>
     );

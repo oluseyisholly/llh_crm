@@ -99,7 +99,7 @@ export default function PropertiesView({
                     <label>Land Use</label>
                     <FilterDropdown
                         value={filters.landUse}
-                        options={['All', 'Office', 'Residential', 'Hotel', 'Retail']}
+                        options={['All', 'Office', 'Residential', 'Hospitality', 'Retail']}
                         placeholder="All"
                         onChange={(value) => onFilterChange('landUse', value, 'Properties')}
                     />
