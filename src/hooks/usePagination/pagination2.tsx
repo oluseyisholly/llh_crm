@@ -17,12 +17,12 @@ export const useGetPaginationQuery = (useFindQuery, args = {}) => {
         limit,
         next: cursor.next,
         prev: cursor.prev,
-        fromDate,
-        toDate,
+        // fromDate,
+        // toDate,
         ...args
     });
 
-    console.log(error)
+    console.log(data)
 
     const handlePageChange = ({ next, prev }: { next?: string; prev?: string; limit: number; page?: number }) => {
         if (next) {

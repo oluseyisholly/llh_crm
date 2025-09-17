@@ -66,7 +66,7 @@ export default function RoleCardedTable() {
                             />
                         </div>
                         <div className="flex gap-4 items-center">
-                            <Filter selectedOption={''} handleSelectOptions={() => {}} />
+                            {/* <Filter selectedOption={''} handleSelectOptions={() => {}} /> */}
                             {canAddRole && (
                                 <CustomButton
                                     disabled={isLoadingExport}

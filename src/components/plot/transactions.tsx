@@ -119,7 +119,7 @@ export default function Transactions() {
               onChange={() => {}}
               containerClass="w-[200px]"
             />
-            <Filter handleSelectOptions={() => {}} selectedOption={''}  />
+            {/* <Filter handleSelectOptions={() => {}} selectedOption={''}  /> */}
           </CardDescription>
         </CardHeader>
         <CardContent>

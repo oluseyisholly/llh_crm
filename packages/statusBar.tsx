@@ -15,9 +15,9 @@ export default function StatusBar({
             className2: 'bg-[#996C2F]'
         },
         failed: {
-            text: 'Recieved',
-            className: 'bg-green-100 text-green-800',
-            className2: 'bg-green-800'
+           text: 'Failed',
+            className: 'bg-[#FFE1E6] text-[#D62F4B]',
+            className2: 'bg-[#D62F4B]'
         },
         success: {
             text: 'success',
@@ -25,12 +25,12 @@ export default function StatusBar({
             className2: 'bg-green-800'
         },
         verified: {
-            text: 'success',
+            text: 'verified',
             className: 'bg-green-100 text-green-800',
             className2: 'bg-green-800'
         },
         'in-progress': {
-            text: 'Recieved',
+            text: 'In progress',
             className: 'bg-green-100 text-green-800',
             className2: 'bg-green-800'
         },

@@ -31,6 +31,8 @@ export default function TransactionsCardedTable() {
         handleSetFrom_ToDatae
     } = useGetPaginationQuery(useFindAllTransactionsQuery, { trxStatus: selectedOption });
 
+    console.log(data);
+
     const { handledownloadCSV, isLoading: isLoadingExport } = useDownloadCSVQuery(
         useLazyDownloadTransactionCSVQuery,
         search,
@@ -61,11 +63,11 @@ export default function TransactionsCardedTable() {
                             />
                         </div>
                         <div className="flex gap-4 items-center">
-                            <Filter
+                            {/* <Filter
                                 filterOptions={['pending', 'received', 'failed']}
                                 handleSelectOptions={handleSelectOptions}
                                 selectedOption={selectedOption}
-                            />
+                            /> */}
                             <CustomButton
                                 onClick={() => handledownloadCSV()}
                                 disabled={isLoadingExport}
