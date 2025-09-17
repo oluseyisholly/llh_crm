@@ -11,7 +11,7 @@ interface TotalTransactionValueProps {
 
 export default function TotalTransactionValue({ agent, totalTransactionValue }: TotalTransactionValueProps) {
     // Use the calculated total from filtered transactions, fallback to backend value
-    const totalTransactions = totalTransactionValue || agent?.totalTransactions || 0;
+    const totalTransactions = totalTransactionValue || Number(agent?.totalTransactions) || 0;
 
     return (
         <>

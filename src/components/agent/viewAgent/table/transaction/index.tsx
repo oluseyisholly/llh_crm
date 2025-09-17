@@ -45,7 +45,7 @@ export default function TransactionTable({ data }: TransactionTableProps) {
                             >
                                 <TableCell>{transaction.trxId}</TableCell>
                                 <TableCell>{transaction.investor?.firstName} {transaction.investor?.lastName}</TableCell>
-                                <TableCell>{formartToNaira(transaction.amount)}</TableCell>
+                                <TableCell>{formartToNaira(Number(transaction.amount))}</TableCell>
                                 <TableCell>{transaction.paymentStatus}</TableCell>
                                 <TableCell>{transaction.trxStatus}</TableCell>
                                 <TableCell>{transaction.createdAt ? formatDateTime(transaction.createdAt) : 'N/A'}</TableCell>
