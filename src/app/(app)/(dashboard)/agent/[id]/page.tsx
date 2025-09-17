@@ -17,17 +17,19 @@ import CustomLoader from '@llh/components/general/_component/Loader';
 const Admin = (): React.JSX.Element => {
     const params = useParams();
     const agentId = params.id as string;
-    
+
     // Fetch all agents data (no filtering on backend)
-    const { data: agentsData, isLoading, error } = useFindAllAgentsQuery({
-        limit: 1000  // Increase limit significantly to get all agents
+    const {
+        data: agentsData,
+        isLoading,
+        error
+    } = useFindAllAgentsQuery({
+        limit: 1000 // Increase limit significantly to get all agents
     });
-    
+
     // Filter on frontend to find the specific agent by ID or agentCode
-    const agent = agentsData?.data?.edges?.find(agent => 
-        agent.id === agentId || agent.agentCode === agentId
-    );
-    
+    const agent = agentsData?.data?.edges?.find((agent) => agent.id === agentId || agent.agentCode === agentId);
+
     // Fetch investors for this specific agent
     const { data: investorsData, isLoading: investorsLoading } = useFindAllInvestorsQuery({
         limit: 1000 // Get all investors to filter on frontend
@@ -35,28 +37,27 @@ const Admin = (): React.JSX.Element => {
 
     // Filter investors by the current agent ID
     // The investor.agent field should contain the agent ID
-    const filteredInvestors = investorsData?.data?.edges?.filter(investor => 
-        investor.agent === agent?.id
-    ) || [];
+    const filteredInvestors = investorsData?.data?.edges?.filter((investor) => investor.agent === agent?.id) || [];
 
     // Special case: If the agent is also an investor, include their own investor record
     // This handles cases where an agent has transactions as an investor
-    const agentAsInvestor = investorsData?.data?.edges?.find(investor => 
-        investor.firstName === agent?.firstName && 
-        investor.lastName === agent?.lastName &&
-        investor.email === agent?.email
+    const agentAsInvestor = investorsData?.data?.edges?.find(
+        (investor) =>
+            investor.firstName === agent?.firstName &&
+            investor.lastName === agent?.lastName &&
+            investor.email === agent?.email
     );
-    
-    if (agentAsInvestor && !filteredInvestors.find(inv => inv.id === agentAsInvestor.id)) {
+
+    if (agentAsInvestor && !filteredInvestors.find((inv) => inv.id === agentAsInvestor.id)) {
         filteredInvestors.push(agentAsInvestor);
     }
 
     // Get investor IDs for the current agent (for transaction filtering)
-    const agentInvestorIds = filteredInvestors.map(investor => investor.id);
+    const agentInvestorIds = filteredInvestors.map((investor) => investor.id);
 
     // Get investor count from filtered data (for consistency with investors tab)
     // Fallback to backend-calculated count if frontend filtering fails
-    const investorCount = filteredInvestors.length > 0 ? filteredInvestors.length : (agent?.noOfInvestors || 0);
+    const investorCount = filteredInvestors.length > 0 ? filteredInvestors.length : agent?.noOfInvestors || 0;
 
     // Calculate total transaction value from filtered transactions
     // We need to fetch transactions to calculate the sum
@@ -65,31 +66,32 @@ const Admin = (): React.JSX.Element => {
     });
 
     // Filter transactions by investors that belong to the current agent
-    const filteredTransactions = transactionsData?.data?.edges?.filter(transaction => 
-        agentInvestorIds.includes(transaction.investorId)
-    ) || [];
+    const filteredTransactions =
+        transactionsData?.data?.edges?.filter((transaction) => agentInvestorIds.includes(transaction.investorId)) || [];
 
     // Only show filtered transactions for this agent
     const displayTransactions = filteredTransactions;
-    
+
     // Temporary debug to see what's happening
     console.log('Agent-Investor Matching:', {
         agentName: `${agent?.firstName} ${agent?.lastName}`,
         agentEmail: agent?.email,
-        agentAsInvestor: agentAsInvestor ? {
-            id: agentAsInvestor.id,
-            name: `${agentAsInvestor.firstName} ${agentAsInvestor.lastName}`,
-            email: agentAsInvestor.email
-        } : null,
-        finalInvestorIds: filteredInvestors.map(inv => inv.id),
-        transactionInvestorIds: transactionsData?.data?.edges?.map(t => t.investorId),
+        agentAsInvestor: agentAsInvestor
+            ? {
+                  id: agentAsInvestor.id,
+                  name: `${agentAsInvestor.firstName} ${agentAsInvestor.lastName}`,
+                  email: agentAsInvestor.email
+              }
+            : null,
+        finalInvestorIds: filteredInvestors.map((inv) => inv.id),
+        transactionInvestorIds: transactionsData?.data?.edges?.map((t) => t.investorId),
         filteredTransactionsCount: filteredTransactions.length,
         // Debug: Check if Dare Aderemi exists in investor data
-        dareInInvestors: investorsData?.data?.edges?.find(inv => 
-            inv.firstName === 'Dare' && inv.lastName === 'Aderemi'
+        dareInInvestors: investorsData?.data?.edges?.find(
+            (inv) => inv.firstName === 'Dare' && inv.lastName === 'Aderemi'
         ),
         // Debug: Show first few investors to see data structure
-        sampleInvestors: investorsData?.data?.edges?.slice(0, 3).map(inv => ({
+        sampleInvestors: investorsData?.data?.edges?.slice(0, 3).map((inv) => ({
             id: inv.id,
             name: `${inv.firstName} ${inv.lastName}`,
             email: inv.email,
@@ -101,8 +103,7 @@ const Admin = (): React.JSX.Element => {
     const totalTransactionValue = filteredTransactions.reduce((sum, transaction) => {
         return sum + (parseFloat(transaction.amount) || 0);
     }, 0);
-    
-    
+
     if (isLoading) {
         return (
             <div className="w-full">
@@ -113,7 +114,7 @@ const Admin = (): React.JSX.Element => {
             </div>
         );
     }
-    
+
     if (error || !agent) {
         return (
             <div className="w-full">
@@ -121,16 +122,16 @@ const Admin = (): React.JSX.Element => {
                 <ContentBody>
                     <Card>
                         <CardContent className="p-6">
-                            <p>Agent with ID/Code "{agentId}" not found.</p>
+                            <p>Agent with ID/Code {agentId} not found.</p>
                         </CardContent>
                     </Card>
                 </ContentBody>
             </div>
         );
     }
-    
+
     const agentTitle = `${agent.firstName} ${agent.lastName || ''} ${agent.agentCode || ''}`.trim();
-    
+
     return (
         <div className="w-full ">
             <Header hasBack={true} title={agentTitle} />
@@ -157,7 +158,11 @@ const Admin = (): React.JSX.Element => {
                         </Card>
                     </div>
                 </section>
-                           <ViewAgent agent={agent} agentInvestorIds={agentInvestorIds} displayTransactions={displayTransactions} />
+                <ViewAgent
+                    agent={agent}
+                    agentInvestorIds={agentInvestorIds}
+                    displayTransactions={displayTransactions}
+                />
             </ContentBody>
         </div>
     );

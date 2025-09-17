@@ -18,4 +18,6 @@ export type AgentTypes = {
     roleId: string;
     createdAt: string;
     isActive: boolean;
+    totalCommission?: string;
+    totalTransactions?: string;
 };

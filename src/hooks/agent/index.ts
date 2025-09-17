@@ -12,7 +12,7 @@ interface UseAgentReturnType {
     getSingleAgent: ReturnType<typeof useGetSingleAgentQuery>;
     
     // Lazy queries
-    lazyGetAgents: ReturnType<typeof useLazyFindAllAgentsQuery>;
+    lazyGetAgents: any;
     
     // Data
     agentsData: any;
