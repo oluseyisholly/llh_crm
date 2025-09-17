@@ -3,6 +3,7 @@
 import { IPaymentTerms } from '@llh/_shared/namespace';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import BackButton from '@llh/components/general/backbutton';
+import { updateLastResponse, updateSubDistrictForm } from '@llh/redux/slices/plot';
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
 import { Input } from '@packages/ui';
@@ -13,15 +14,13 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { IoIosAdd } from 'react-icons/io';
 import { toast } from 'sonner';
-import { Offer } from '../types/offers';
 
 export default function StepTwo({ slug, id }: { slug: string; id: string | undefined }) {
-    const offerData = useAppSelector((state) => state.plot.offerResponse) as Offer;
-    // const [documentOffer, setDocumentOffer] = useState<typeof formatOfferDocument | null>(null)
     const router = useRouter();
-    // const [sendOrApproveOffer, { isLoading }] = useSendOrApproveOfferMutation();
-    // console.log({ offerData });
-    const subDistrictData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
+
+    const subDistrictForm = useAppSelector((state) => state.plot.subDistrictForm) as PlotNameSpace.ISubDistrict;
+    const existingSubdistrictData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
+    const subDistrictData = id ? existingSubdistrictData : subDistrictForm;
     const dispatch = useAppDispatch();
     // Create a type for internal use that includes ID
     type PaymentTermWithId = IPaymentTerms & { id: number };
@@ -29,7 +28,7 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
     // Initialize form values based on approval status
     const [formValues, setFormValues] = useState<PaymentTermWithId[]>(() => {
         // Use offerData paymentTerms if approval is "1", otherwise use subDistrictData paymentTerms
-        const initialTerms = id ? subDistrictData?.paymentTerms : [];
+        const initialTerms = subDistrictData?.paymentTerms || [];
         // If no terms exist, start with one empty term
         // Add IDs to each term for internal tracking
         return initialTerms.length > 0
@@ -181,27 +180,20 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
 
     // const [showModal, setShowModal] = useState(false);
 
+    console.log({ subDistrictData });
     const handleSubmit = () => {
         const paymentTerms = getPaymentTermsForBackend();
         //check if percentage > 100
         const totalPercentages = paymentTerms.reduce((acc, terms) => acc + parseInt(terms.percentage), 0);
-        // console.log({ offerData });
+
         if (totalPercentages < 100 || totalPercentages > 100)
             return toast.error('Total Percentages must be equal to 100');
 
-        // if (approval === '1') {
-        //     const updatedSubDistrictData: PlotNameSpace.ISubDistrict = {
-        //         ...subDistrictData,
-        //         paymentTerms
-        //     };
-        //     dispatch(updateLastResponse(updatedSubDistrictData));
-        // } else {
-        //     const updatedOfferData: Offer = {
-        //         ...offerData,
-        //         paymentTerms
-        //     };
-        //     dispatch(updateOffer(updatedOfferData));
-        // }
+        id
+            ? dispatch(updateLastResponse({ ...subDistrictData, paymentTerms }))
+            : dispatch(updateSubDistrictForm({ ...subDistrictData, paymentTerms }));
+
+        toast.success('Your plot details have been saved!');
         id ? router.push(`/plots/edit-plot/step-3?id=${id}`) : router.push(`/plots/add-plot/step-3`);
 
         // approval ? setShowModal(true) : submitOffer();

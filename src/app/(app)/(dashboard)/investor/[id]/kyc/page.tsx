@@ -13,6 +13,8 @@ import { toast } from 'sonner';
 import { getInvestor } from '@llh/queries/investor';
 import { LLHSelect } from '@packages/ui/select-new';
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogTrigger } from '@packages/ui';
+import { useAppSelector } from '@llh/redux/store';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 
 type VerificationStatus = 'Approve' | 'Pending' | 'Decline';
 
@@ -24,6 +26,9 @@ export default function Kyc() {
 
     const router = useRouter();
     const { id } = useParams();
+
+    const permissionData = useAppSelector((state) => state.permission);
+    const canEditInvestor = findAction(ModuleKeys.investor, actionKeys.canUpdate, permissionData);
 
     const { data } = useQuery(['investorKyc', id], () => getKYC(String(id)));
     const { data: investorData } = useQuery(['investor', id], () => getInvestor(String(id)));
@@ -184,44 +189,46 @@ export default function Kyc() {
                     </section>
 
                     {/* set verification status */}
-                    <section>
-                        <Form action={handleSubmit}>
-                            <LLHSelect
-                                label="Status"
-                                name="status"
-                                onChange={(e) => {
-                                    handleChange(e.target.value);
-                                }}
-                                value={verificationStatus}
-                                options={[
-                                    { label: 'Approve', value: 'approved' },
-                                    { label: 'Pending', value: 'pending' },
-                                    { label: 'Decline', value: 'declined' }
-                                ]}
-                            />
+                    {canEditInvestor && (
+                        <section>
+                            <Form action={handleSubmit}>
+                                <LLHSelect
+                                    label="Status"
+                                    name="status"
+                                    onChange={(e) => {
+                                        handleChange(e.target.value);
+                                    }}
+                                    value={verificationStatus}
+                                    options={[
+                                        { label: 'Approve', value: 'approved' },
+                                        { label: 'Pending', value: 'pending' },
+                                        { label: 'Decline', value: 'declined' }
+                                    ]}
+                                />
 
-                            {/* text field is declined */}
-                            {verificationStatus === 'declined' && (
-                                <div className="mt-5">
-                                    <p className="text-[16px]">Reason why?</p>
-                                    <textarea
-                                        name="declineReason"
-                                        defaultValue={data?.meta?.declineReason || ''}
-                                        className="border placeholder:text-[16px] placeholder:text-[rgba(82,89,100,1)] border-[rgba(0,128,128,1)] w-[200px] h-[80px] mt-4 rounded-[5px] resize-none p-2"
-                                        placeholder="Expired international passport"
-                                    ></textarea>
+                                {/* text field is declined */}
+                                {verificationStatus === 'declined' && (
+                                    <div className="mt-5">
+                                        <p className="text-[16px]">Reason why?</p>
+                                        <textarea
+                                            name="declineReason"
+                                            defaultValue={data?.meta?.declineReason || ''}
+                                            className="border placeholder:text-[16px] placeholder:text-[rgba(82,89,100,1)] border-[rgba(0,128,128,1)] w-[200px] h-[80px] mt-4 rounded-[5px] resize-none p-2"
+                                            placeholder="Expired international passport"
+                                        ></textarea>
+                                    </div>
+                                )}
+                                <div className="mt-3">
+                                    <button
+                                        type="submit"
+                                        className="bg-[rgba(0,128,128,1)] text-white w-[200px] border-2 p-2 h-[50px] rounded-[8px] cursor-pointer hover:opacity-85 transition-all"
+                                    >
+                                        {mutation.isLoading ? 'Submitting...' : 'Submit'}
+                                    </button>
                                 </div>
-                            )}
-                            <div className="mt-3">
-                                <button
-                                    type="submit"
-                                    className="bg-[rgba(0,128,128,1)] text-white w-[200px] border-2 p-2 h-[50px] rounded-[8px] cursor-pointer hover:opacity-85 transition-all"
-                                >
-                                    {mutation.isLoading ? 'Submitting...' : 'Submit'}
-                                </button>
-                            </div>
-                        </Form>
-                    </section>
+                            </Form>
+                        </section>
+                    )}
                 </div>
             </section>
         </div>

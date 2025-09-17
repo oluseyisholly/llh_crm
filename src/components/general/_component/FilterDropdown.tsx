@@ -1,10 +1,10 @@
 'use client';
+import { Phase } from '@llh/types/types';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
-import React from 'react';
 
 interface FilterDropdownProps {
     value: string;
-    options: string[];
+    options: string[] | Phase[];
     placeholder: string;
     onChange: (value: string) => void;
 }

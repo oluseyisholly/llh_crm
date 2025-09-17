@@ -139,19 +139,19 @@ const Admin = (): React.JSX.Element => {
                     <div className="flex border gap-[16px] border-gray-100 rounded-xl">
                         <Card className="w-full">
                             <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                <CardTitle className="text-[16px]">Investors</CardTitle>
+                                <CardTitle className="text-[16px] font-black">Investors</CardTitle>
                             </CardHeader>
                             <NoOfInvestors agent={agent} investorCount={investorCount} />
                         </Card>
                         <Card className="w-full">
                             <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                <CardTitle className="text-[16px]">Total Transaction Value </CardTitle>
+                                <CardTitle className="text-[16px]  font-black">Total Transaction Value </CardTitle>
                             </CardHeader>
                             <TotalTransactionValue agent={agent} totalTransactionValue={totalTransactionValue} />
                         </Card>
                         <Card className="w-full">
                             <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                <CardTitle className="text-[16px]">Total Commission Value</CardTitle>
+                                <CardTitle className="text-[16px]  font-black">Total Commission Value</CardTitle>
                             </CardHeader>
                             <TotalCommission agent={agent} />
                         </Card>

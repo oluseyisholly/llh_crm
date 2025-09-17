@@ -14,6 +14,7 @@ import { useFindAllTransactionsQuery } from '@llh/services';
 import { IconLoader2 } from '@tabler/icons-react';
 import { formatDate } from '@packages/utils/dateFormater';
 import { Pagination } from '@packages/ui';
+import { useState } from 'react';
 
 type Transactions = {
     id: string;
@@ -44,9 +45,14 @@ type PlotData = {
 };
 export default function Transactions({ data }: PlotData) {
     const router = useRouter();
+    const [filter, setFilter] = useState({});
     const { data: transactionsData, isLoading } = useFindAllTransactionsQuery({
         plotId: data?.data?.id
     });
+
+    const onFilter = () => {
+        console.log(filter);
+    }
 
     return (
         <div>
@@ -58,7 +64,7 @@ export default function Transactions({ data }: PlotData) {
                             <SearchInput placeholder="Search Transactions" value="" onChange={() => {}} type="text" />
                         </div>
                         <div className="flex items-center">
-                            <Filter handleSelectOptions={() => {}} selectedOption={''} />
+                            <Filter filter={filter} setFilter={setFilter} onFilter={onFilter}/>
                         </div>
                     </CardDescription>
                 </CardHeader>

@@ -32,7 +32,13 @@ export default function Previews({ file, handleFileUpload, removeFile, documentT
                             {isPDF || isCloudinaryPDF ? (
                                 <PDFPreview file={src} />
                             ) : (
-                                <Image src={src} alt="" width={40} height={30} className="w-50 h-40 rounded-[5px]" />
+                                <Image
+                                    src={src}
+                                    alt=""
+                                    width={40}
+                                    height={100}
+                                    className="w-50 h-full rounded-[5px] bg-cover bg-center"
+                                />
                             )}
 
                             <label htmlFor={`fileUpdate${index}`}>

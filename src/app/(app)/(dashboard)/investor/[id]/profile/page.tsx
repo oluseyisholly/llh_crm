@@ -20,11 +20,16 @@ import Image from 'next/image';
 import { cn } from '@llh/_shared/_utils/cn';
 import { useQuery } from 'react-query';
 import { getInvestor } from '@llh/queries/investor';
+import { useAppSelector } from '@llh/redux/store';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 
 export default function Profile() {
     const router = useRouter();
-
     const { id } = useParams();
+
+    const permissionData = useAppSelector((state) => state.permission);
+    const canEditInvestor = findAction(ModuleKeys.investor, actionKeys.canUpdate, permissionData);
+    const canDeleteInvestor = findAction(ModuleKeys.investor, actionKeys.canDelete, permissionData);
 
     const { deleteInvestor } = useInvestor({ id: id as string });
     const { data } = useQuery(['investor', id], () => getInvestor(id as string));
@@ -81,16 +86,18 @@ export default function Profile() {
                         </div>
                     </section>
                     <section>
-                        <Button
-                            onClick={() => {
-                                window.location.href = `/investor/${id}/edit?type=${
-                                    data?.meta?.name ? 'corporate' : 'individual'
-                                }`;
-                            }}
-                            className=" px-3 py-2 cursor-pointer text-Green_primary border-2 border-Green_primary rounded-[5px] bg-white"
-                        >
-                            Edit Profile
-                        </Button>
+                        {canEditInvestor && (
+                            <Button
+                                onClick={() => {
+                                    window.location.href = `/investor/${id}/edit?type=${
+                                        data?.meta?.name ? 'corporate' : 'individual'
+                                    }`;
+                                }}
+                                className=" px-3 py-2 cursor-pointer text-Green_primary border-2 border-Green_primary rounded-[5px] bg-white"
+                            >
+                                Edit Profile
+                            </Button>
+                        )}
                     </section>
                 </div>
                 <div className=" w-full mt-6 font-inter grid gap-y-[16px] sm:grid-cols-2 sm:gap-[24px]">
@@ -196,65 +203,67 @@ export default function Profile() {
                     </section>
                 </div>
 
-                <div className="flex gap-3 mt-10">
-                    <div>
-                        <AlertDialog>
-                            <AlertDialogTrigger className="bg-white text-Red_primary border-2 hover:bg-Red_primary hover:text-white cursor-pointer border-Red_primary w-[150px] h-[40px] rounded-[8px]">
-                                Delete
-                            </AlertDialogTrigger>
+                {canDeleteInvestor && (
+                    <div className="flex gap-3 mt-10">
+                        <div>
+                            <AlertDialog>
+                                <AlertDialogTrigger className="bg-white text-Red_primary border-2 hover:bg-Red_primary hover:text-white cursor-pointer border-Red_primary w-[150px] h-[40px] rounded-[8px]">
+                                    Delete
+                                </AlertDialogTrigger>
 
-                            <AlertDialogContent className="px-10 rounded-[2px]">
-                                <AlertDialogHeader className="items-center border-red-700 ">
-                                    <AlertDialogTitle className="text-center text-3xl w-[300px]">
-                                        Are you sure you want to delete this Investor record?
-                                    </AlertDialogTitle>
-                                    <AlertDialogDescription className="text-lg text-center">
-                                        You can’t undo this action.
-                                    </AlertDialogDescription>
-                                </AlertDialogHeader>
-                                <AlertDialogFooter className="items-center">
-                                    <div
-                                        onClick={onDelete}
-                                        className={cn(buttonVariants(), 'bg-Red_primary h-12 w-[150px]')}
-                                    >
-                                        Delete
-                                    </div>
-                                    <AlertDialogCancel onClick={() => {}} className="h-12 w-[150px]">
-                                        <div>Cancel</div>
-                                    </AlertDialogCancel>
-                                </AlertDialogFooter>
-                            </AlertDialogContent>
-                        </AlertDialog>
+                                <AlertDialogContent className="px-10 rounded-[2px]">
+                                    <AlertDialogHeader className="items-center border-red-700 ">
+                                        <AlertDialogTitle className="text-center text-3xl w-[300px]">
+                                            Are you sure you want to delete this Investor record?
+                                        </AlertDialogTitle>
+                                        <AlertDialogDescription className="text-lg text-center">
+                                            You can’t undo this action.
+                                        </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <AlertDialogFooter className="items-center">
+                                        <div
+                                            onClick={onDelete}
+                                            className={cn(buttonVariants(), 'bg-Red_primary h-12 w-[150px]')}
+                                        >
+                                            Delete
+                                        </div>
+                                        <AlertDialogCancel onClick={() => {}} className="h-12 w-[150px]">
+                                            <div>Cancel</div>
+                                        </AlertDialogCancel>
+                                    </AlertDialogFooter>
+                                </AlertDialogContent>
+                            </AlertDialog>
 
-                        <AlertDialog>
-                            <AlertDialogTrigger className="ml-5 cursor-pointer hover:bg-black hover:text-white bg-white text-black border-2 border-black w-[160px] h-[40px] rounded-[8px]">
-                                Deactivate
-                            </AlertDialogTrigger>
+                            <AlertDialog>
+                                <AlertDialogTrigger className="ml-5 cursor-pointer hover:bg-black hover:text-white bg-white text-black border-2 border-black w-[160px] h-[40px] rounded-[8px]">
+                                    Deactivate
+                                </AlertDialogTrigger>
 
-                            <AlertDialogContent className="px-10 rounded-[2px]">
-                                <AlertDialogHeader className="items-center border-red-700 ">
-                                    <AlertDialogTitle className="text-center text-3xl w-[300px]">
-                                        Are you sure you want to deactivate this Investor record?
-                                    </AlertDialogTitle>
-                                    <AlertDialogDescription className="text-lg text-center">
-                                        You can’t undo this action.
-                                    </AlertDialogDescription>
-                                </AlertDialogHeader>
-                                <AlertDialogFooter className="items-center">
-                                    <div
-                                        onClick={onDeactivate}
-                                        className={cn(buttonVariants(), 'bg-Red_primary h-12 w-[150px]')}
-                                    >
-                                        Deactivate
-                                    </div>
-                                    <AlertDialogCancel onClick={() => {}} className="h-12 w-[150px]">
-                                        <div>Cancel</div>
-                                    </AlertDialogCancel>
-                                </AlertDialogFooter>
-                            </AlertDialogContent>
-                        </AlertDialog>
+                                <AlertDialogContent className="px-10 rounded-[2px]">
+                                    <AlertDialogHeader className="items-center border-red-700 ">
+                                        <AlertDialogTitle className="text-center text-3xl w-[300px]">
+                                            Are you sure you want to deactivate this Investor record?
+                                        </AlertDialogTitle>
+                                        <AlertDialogDescription className="text-lg text-center">
+                                            You can’t undo this action.
+                                        </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <AlertDialogFooter className="items-center">
+                                        <div
+                                            onClick={onDeactivate}
+                                            className={cn(buttonVariants(), 'bg-Red_primary h-12 w-[150px]')}
+                                        >
+                                            Deactivate
+                                        </div>
+                                        <AlertDialogCancel onClick={() => {}} className="h-12 w-[150px]">
+                                            <div>Cancel</div>
+                                        </AlertDialogCancel>
+                                    </AlertDialogFooter>
+                                </AlertDialogContent>
+                            </AlertDialog>
+                        </div>
                     </div>
-                </div>
+                )}
             </section>
         </div>
     );

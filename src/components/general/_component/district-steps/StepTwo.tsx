@@ -1,26 +1,33 @@
 'use client';
 
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import Previews from '@llh/components/general/_component/Previews';
 import BackButton from '@llh/components/general/backbutton';
-import React, { useState } from 'react';
+import { clearDistrictForm } from '@llh/redux/slices/plot';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { useCreateDistrictMutation, useUpdateDistrictMutation } from '@llh/services';
+import { deleteFiles, processFiles, uploadMany } from '@packages/utils/fileProcessor';
+import { IconLoader2 } from '@tabler/icons-react';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
-import Previews from '@llh/components/general/_component/Previews';
-import { useAppDispatch, useAppSelector } from '@llh/redux/store';
-import { updateFormData } from '@llh/redux/slices/plot';
-import { deleteFiles, processFiles, uploadMany } from '@packages/utils/fileProcessor';
+import React, { useState } from 'react';
 import { toast } from 'sonner';
 
 export default function PlotStepTwo() {
     const searchParams = useSearchParams();
     const id = searchParams.get('id');
     console.log({ id });
-    const savedFormValues = useAppSelector((state) => state.plot.formData);
-    const plotToBeUpdatedValues = useAppSelector((state) => state.plot.lastResponse);
-    const currentPlotValues = id ? plotToBeUpdatedValues : savedFormValues;
+    // const savedFormValues = useAppSelector((state) => state.plot.formData);
+    const districtData = useAppSelector((state) => state.plot.districtForm) as PlotNameSpace.IDistrict;
+    console.log({ districtData });
+    // const currentPlotValues = id ? plotToBeUpdatedValues : savedFormValues;
 
-    const [file, setFile] = useState<File[] | string[]>(currentPlotValues?.images || []);
+    const [file, setFile] = useState<File[] | string[]>(districtData?.images || []);
     const router = useRouter();
     const dispatch = useAppDispatch();
+
+    const [updateDistrict, { isLoading }] = useUpdateDistrictMutation();
+    const [createDistrict, { isLoading: isLoadingCreation }] = useCreateDistrictMutation();
 
     const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>, _type?: string, index?: number) => {
         const fileList = e.target.files;
@@ -46,23 +53,30 @@ export default function PlotStepTwo() {
     };
 
     const handleSubmit = async () => {
-        const finalUrls = await processFiles({
-            currentFiles: file,
-            previousUrls: (currentPlotValues?.images as string[]) || [],
-            uploadMany,
-            onDelete: async (deletedUrls) => {
-                console.log('Deleted URLs:', deletedUrls);
-                return await deleteFiles(deletedUrls);
-            }
-        });
+        try {
+            const finalUrls = await processFiles({
+                currentFiles: file,
+                previousUrls: (districtData?.images as string[]) || [],
+                uploadMany,
+                onDelete: async (deletedUrls) => {
+                    console.log('Deleted URLs:', deletedUrls);
+                    return await deleteFiles(deletedUrls);
+                }
+            });
 
-        // Save to Redux
-        dispatch(updateFormData({ images: finalUrls }));
+            console.log('Final URLs:', finalUrls);
 
-        toast.success(id ? 'District updated successfully' : 'District created Successfully');
+            id
+                ? await updateDistrict({ id: id as string, images: finalUrls, ...districtData })
+                : await createDistrict({ images: finalUrls, ...districtData });
+            toast.success(id ? 'District updated successfully' : 'District created Successfully');
+            dispatch(clearDistrictForm());
 
-        router.push('/plots');
-        console.log('Final URLs:', finalUrls);
+            router.push('/plots');
+        } catch (error) {
+            toast.error('error updating the district. Please Try again!');
+            console.log({ error });
+        }
     };
 
     return (
@@ -106,7 +120,7 @@ export default function PlotStepTwo() {
                     onClick={handleSubmit}
                     className="w-40 hover:opacity-80 cursor-pointer bg-Green_primary text-[18px] py-2 mt-20 rounded-[5px] text-white"
                 >
-                    Continue
+                    {isLoading ? <IconLoader2 className="mr-2 h-10 w-10 animate-spin" /> : 'Submit'}
                 </button>
             </div>
         </div>

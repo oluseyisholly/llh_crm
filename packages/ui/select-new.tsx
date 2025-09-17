@@ -3,7 +3,7 @@ import { cn } from '@packages/utils/cn';
 import { ChevronDown } from 'lucide-react';
 import * as React from 'react';
 
-type Option = { value: string; label: string };
+type Option = { value: string; label: any };
 
 export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
     label: string;
