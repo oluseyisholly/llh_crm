@@ -10,6 +10,8 @@ import { useQuery } from 'react-query';
 import { fetchInvestor } from '@llh/queries/investor';
 import { useCallback, useEffect, useState } from 'react';
 import { debounce } from '@llh/hooks/debounce';
+import { useAppSelector } from '@llh/redux/store';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 
 type statProp = {
     id: string;
@@ -20,16 +22,21 @@ type statProp = {
 const Page = () => {
     const router = useRouter();
     const [search, setSearch] = useState('');
+    const [filter, setFilter] = useState({})
+    const [filterValues, setFilterValues] = useState({})
+
+    const permissionData = useAppSelector((state) => state.permission);
+    const canViewInvestor = findAction(ModuleKeys.investor, actionKeys.canView, permissionData);
 
     const { getInvestorCount, getInvestorCountLoading } = useInvestor({ callInvestorCount: true });
-
-    const { data, isLoading } = useQuery(['investors', search], () => fetchInvestor(search));
+    const { data, isLoading } = useQuery(['investors', search, filterValues], () => fetchInvestor(search, filterValues));
 
     const investors = data?.edges?.map((investor: InvestorNameSpace.Investor) => ({
         investorName: `${investor.firstName} ${investor.lastName}`,
         date: investor.createdAt,
         accountNumber: investor?.meta?.accountNumber,
         agentName: investor?.meta?.agentName,
+        offerStatus: investor?.meta?.offerStatus,
         accountType: investor?.meta?.name ? 'CP' : 'I',
         ...investor,
         phoneNumber: `${investor.meta?.countryCode || ''}${investor.phoneNumber}`,
@@ -37,9 +44,13 @@ const Page = () => {
     }));
 
     const onSearch = (value: string) => {
-        console.log(value);
         setSearch(value);
     };
+
+    console.log(filter);
+    const onFilter = () => {
+        setFilterValues(filter)
+    }
 
     const debouncedSearch = useCallback(debounce(onSearch, 500), []);
 
@@ -93,11 +104,14 @@ const Page = () => {
             <div className="">
                 <InvestorTable
                     setSearch={setSearch}
+                    setFilter={setFilter}
+                    filter={filter}
                     className="mt-[40px]"
-                    data={investors || []}
+                    data={canViewInvestor ? investors || [] : []}
                     onAddInvestor={handleOnAddInvestor}
                     onViewInvestorDetails={handleOnViewInvestor}
                     isLoading={isLoading}
+                    onFilter={onFilter}
                 />
             </div>
         </div>

@@ -7,6 +7,8 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 type PlotFormState = {
     formData: PlotNameSpace.Plot;
     lastResponse: PlotNameSpace.ISubDistrict | null;
+    subDistrictForm: PlotNameSpace.ISubDistrict | null;
+    districtForm: PlotNameSpace.IDistrict | null;
     offerResponse: Offer | null;
     districtId?: string;
     subDistrictId?: string;
@@ -37,11 +39,13 @@ const initialState: PlotFormState = {
     },
     lastResponse: null, // Initialize as null
     offerResponse: null, // Initialize as null
+    districtForm: null,
     districtId: '',
     subDistrictId: '',
     offerId: '',
     plotId: '',
-    activeTab: 'Inventory'
+    activeTab: 'Inventory',
+    subDistrictForm: null
 };
 
 export const plotFormSlice = createSlice({
@@ -60,6 +64,24 @@ export const plotFormSlice = createSlice({
                 ...action.payload // update with new values
             };
         },
+        setDistrictForm: (state, action: PayloadAction<PlotNameSpace.IDistrict>) => {
+            state.districtForm = action.payload;
+        },
+        updateDistrictForm: (state, action: PayloadAction<PlotNameSpace.IDistrict>) => {
+            state.districtForm = {
+                ...state.districtForm, // keep previous values if not overwritten
+                ...action.payload // update with new values
+            };
+        },
+        setSubDistrictForm: (state, action: PayloadAction<PlotNameSpace.ISubDistrict>) => {
+            state.subDistrictForm = action.payload;
+        },
+        updateSubDistrictForm: (state, action: PayloadAction<PlotNameSpace.ISubDistrict>) => {
+            state.subDistrictForm = {
+                ...state.subDistrictForm, // keep previous values if not overwritten
+                ...action.payload // update with new values
+            };
+        },
         setOfferResponse: (state, action: PayloadAction<Offer>) => {
             state.offerResponse = action.payload;
         },
@@ -74,6 +96,12 @@ export const plotFormSlice = createSlice({
         },
         clearOfferResponse: (state) => {
             state.offerResponse = null;
+        },
+        clearDistrictForm: (state) => {
+            state.districtForm = null;
+        },
+        clearSubDistrictForm: (state) => {
+            state.subDistrictForm = null;
         },
         resetForm: (state) => {
             state.formData = initialState.formData;
@@ -101,6 +129,12 @@ export const {
     updateOffer,
     setLastQueryResponse,
     setOfferResponse,
+    setDistrictForm,
+    updateDistrictForm,
+    clearDistrictForm,
+    setSubDistrictForm,
+    updateSubDistrictForm,
+    clearSubDistrictForm,
     clearOfferResponse,
     clearLastQueryResponse,
     resetForm,

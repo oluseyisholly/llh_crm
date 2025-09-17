@@ -82,7 +82,15 @@ export default function PropertiesView({
                     <label>District</label>
                     <FilterDropdown
                         value={filters.district as string}
-                        options={['All', 'Ikoyi Central', 'Community Hub', 'Town Greens', 'Marina Creek']}
+                        options={[
+                            'All',
+                            'Ikoyi Central',
+                            'Community Hub',
+                            'Town Greens',
+                            'Marina Creek',
+                            'Crystal Core',
+                            'Lagoon View'
+                        ]}
                         placeholder="All"
                         onChange={(value) => onFilterChange('district', value, 'Properties')}
                     />

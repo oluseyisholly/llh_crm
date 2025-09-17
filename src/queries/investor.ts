@@ -24,9 +24,9 @@ export const getInvestor = async (id: string) => {
   return data?.data;
 };
 
-export const fetchInvestor = async (search: string) => {
+export const fetchInvestor = async (search: string, filter: Record<string, string>) => {
   const { data } = await instance()
-    .get(`/investors`, { params: { ...(search && { search }) } })
+    .get(`/investors`, { params: { ...(search && { search }), ...filter } })
     .catch(next);
   return data?.data;
 };

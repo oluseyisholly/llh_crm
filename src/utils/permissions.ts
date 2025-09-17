@@ -6,22 +6,26 @@ export const ModuleKeys = {
     investor: 'Investor',
     role: 'Role',
     dashboard: 'Dashboard',
-    plot: 'Plot',
+    plot: 'Plots',
     audit: 'Audit',
     agent: 'Agent',
-    wallet: 'Wallet'
+    wallet: 'Wallet',
+    request: 'Request'
 };
 
 export const actionKeys = {
     canView: 'canView',
     canUpdate: 'canUpdate',
     canDelete: 'canDelete',
-    canCreate: 'canCreate'
+    canCreate: 'canCreate',
+    canTreat: 'canTreat'
 };
 
 export function findAction(moduleKey: string, actionKey: string, permissions: Permissions[]) {
     try {
-        const permission = permissions.find((item) => item.module == moduleKey);
+        const permission = permissions.find((item) => {
+            return item.module.toLowerCase() === moduleKey.toLowerCase();
+        });
         return permission?.permissions[actionKey];
     } catch (err) {
         return false;

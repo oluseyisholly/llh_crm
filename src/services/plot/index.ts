@@ -1,11 +1,13 @@
 /* eslint-disable @typescript-eslint/no-empty-object-type */
 import { api } from '@llh/_shared/api/app.api';
-import { ADMIN_URLS, GET, POST, PUT } from '@llh/_shared/constant';
+import { ADMIN_URLS, DELETE, GET, PATCH, POST, PUT } from '@llh/_shared/constant';
 import { ApiArrayResponse, ApiSingleResponse, plotQueryArgs } from '@llh/_shared/namespace';
 import { OfferNameSpace } from '@llh/_shared/namespace/offer';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { FetchArgs } from '@reduxjs/toolkit/query';
 import { plotTag } from '../tags';
+import { method } from 'lodash';
+import { Phase } from '@llh/types/types';
 
 const PLOT_URL = ADMIN_URLS.PLOT;
 
@@ -32,7 +34,7 @@ export const plotApi = api.injectEndpoints({
         getSingleDistrict: builder.query<ApiSingleResponse<PlotNameSpace.IDistrict>, plotQueryArgs>({
             query: (params: plotQueryArgs) => {
                 return {
-                    url: `${PLOT_URL.district}/${params?.id}`,
+                    url: `${PLOT_URL.district}/single/${params?.id}`,
                     method: GET
                 };
             },
@@ -55,6 +57,16 @@ export const plotApi = api.injectEndpoints({
                     url: `${PLOT_URL.district}`,
                     method: PUT,
                     body: payload
+                };
+            },
+            invalidatesTags: [plotTag]
+        }),
+        deleteDistrict: builder.mutation<ApiSingleResponse<PlotNameSpace.IDistrict>, plotQueryArgs>({
+            query: (payload) => {
+                // console.log(payload);
+                return {
+                    url: `${PLOT_URL.district}/${payload.id}`,
+                    method: DELETE
                 };
             },
             invalidatesTags: [plotTag]
@@ -98,6 +110,60 @@ export const plotApi = api.injectEndpoints({
                     url: `${PLOT_URL.sub_district}`,
                     method: PUT,
                     body: payload
+                };
+            },
+            invalidatesTags: [plotTag]
+        }),
+
+        //PHASE
+        getAllPhases: builder.query<ApiArrayResponse<Phase[]>, plotQueryArgs>({
+            query: (_params: plotQueryArgs) => {
+                // console.log('paramssssssss: ', params);
+                return {
+                    url: `${PLOT_URL.phase}/all`,
+                    method: GET
+                } as unknown as FetchArgs;
+            },
+            providesTags: [plotTag]
+        }),
+        // getSingleSubdistrict: builder.query<ApiSingleResponse<PlotNameSpace.IPhase>, plotQueryArgs>({
+        //     query: (params: plotQueryArgs) => {
+        //         // console.log({ params });
+        //         return {
+        //             url: `${PLOT_URL.phase}/single/${params?.id}`,
+        //             method: GET
+        //         };
+        //     },
+        //     providesTags: [plotTag]
+        // }),
+
+        createPhase: builder.mutation<ApiSingleResponse<Phase>, plotQueryArgs>({
+            query: (payload) => {
+                return {
+                    url: PLOT_URL.phase,
+                    method: POST,
+                    body: payload
+                };
+            },
+            invalidatesTags: [plotTag]
+        }),
+        updatePhase: builder.mutation<ApiSingleResponse<Phase>, plotQueryArgs>({
+            query: (payload) => {
+                // console.log(payload);
+                return {
+                    url: `${PLOT_URL.phase}`,
+                    method: PATCH,
+                    body: payload
+                };
+            },
+            invalidatesTags: [plotTag]
+        }),
+        deletePhase: builder.mutation<ApiSingleResponse<Phase>, plotQueryArgs>({
+            query: (payload) => {
+                // console.log(payload);
+                return {
+                    url: `${PLOT_URL.phase}/${payload.id}`,
+                    method: DELETE
                 };
             },
             invalidatesTags: [plotTag]
@@ -192,6 +258,11 @@ export const {
     useUpdateSubDistrictMutation,
     useGetTotalsQuery,
     useSendOrApproveOfferMutation,
+    useGetAllPhasesQuery,
+    useCreatePhaseMutation,
+    useUpdatePhaseMutation,
+    useDeletePhaseMutation,
+    useDeleteDistrictMutation,
     endpoints: {
         createDistrict,
         createSubDistrict,
@@ -208,6 +279,11 @@ export const {
         investorCreateRequest,
         investorAcceptsOffer,
         sendOrApproveOffer,
-        getTotals
+        getTotals,
+        createPhase,
+        getAllPhases,
+        updatePhase,
+        deletePhase,
+        deleteDistrict
     }
 } = plotApi;

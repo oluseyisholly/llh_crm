@@ -30,7 +30,7 @@ export default function TransactionLogsTable({ data }: TransactionTableProps) {
                         <TableHead className="">Investor Name</TableHead>
 
                         <TableHead>Account Nummber</TableHead>
-                        <TableHead>Districts</TableHead>
+                        <TableHead>Bank</TableHead>
                         <TableHead className="">Amount</TableHead>
                         <TableHead className="">Status</TableHead>
                     </TableRow>

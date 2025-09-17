@@ -1,14 +1,14 @@
 type Trigger<H> = H extends (...a: any) => readonly [infer T, any] ? T : never;
-type Result<H>  = H extends (...a: any) => readonly [any, infer R] ? R : never;
+type Result<H> = H extends (...a: any) => readonly [any, infer R] ? R : never;
 
 export type Dict<T = any> = Record<string, T>;
 
 export type NavLink = {
-  id: string;
-  title: string;
-  href: string;
-  icon: React.ReactNode;
-  moduleKey: string
+    id: string;
+    title: string;
+    href: string;
+    icon: React.ReactNode;
+    moduleKey: string;
 };
 
 type CountryOption = { label: string; value: string };
@@ -31,26 +31,32 @@ export type PropertyOption = {
 };
 
 interface DefaultAttributes {
-    id?: string
-    deletedAt?: string
-    createdAt?: string
-    updatedAt?: string
+    id?: string;
+    deletedAt?: string;
+    createdAt?: string;
+    updatedAt?: string;
+}
+
+interface Phase {
+    id: string;
+    title: string;
+    isEditing?: boolean; // only local UI state
 }
 
 interface IInvestor extends DefaultAttributes {
-    firstName: string
-    lastName: string
-    email: string
-    phoneNumber: string
-    password: string
-    isActive: boolean
-    city: string
-    country: string
-    agent: string
-    status: string
-    lastInteractionDate: Date
+    firstName: string;
+    lastName: string;
+    email: string;
+    phoneNumber: string;
+    password: string;
+    isActive: boolean;
+    city: string;
+    country: string;
+    agent: string;
+    status: string;
+    lastInteractionDate: Date;
     verified: boolean;
-    meta: Record<string, any>
+    meta: Record<string, any>;
 }
 
 interface INotification extends DefaultAttributes {
@@ -58,21 +64,21 @@ interface INotification extends DefaultAttributes {
     investor: string;
     read: boolean;
     action: string; // offer sent, offer approved
-    actionId: string // transactionId, offerId, etc
-    actionTye: "offer" | "transaction"
-    admin: string /// admin id
+    actionId: string; // transactionId, offerId, etc
+    actionTye: 'offer' | 'transaction';
+    admin: string; /// admin id
 }
 
 interface IPurchasedPlot extends DefaultAttributes {
-    offerId: string
-    status: string // paid-fully, paid-half
-    landSerialNo: string
-    pricePerSqm: number
-    dateSold: string
-    discountAdded: number
-    totalPurchasePrice: number
-    investorId: string
-    offer?: Partial<IOffer>
-    investor?: Partial<IInvestor>
-    image: string
+    offerId: string;
+    status: string; // paid-fully, paid-half
+    landSerialNo: string;
+    pricePerSqm: number;
+    dateSold: string;
+    discountAdded: number;
+    totalPurchasePrice: number;
+    investorId: string;
+    offer?: Partial<IOffer>;
+    investor?: Partial<IInvestor>;
+    image: string;
 }

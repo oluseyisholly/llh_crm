@@ -51,14 +51,14 @@ export const navigationOptions: NavLink[] = [
         title: 'Audit Logs',
         href: `/audit-logs`,
         icon: <FileText size={20} />,
-        moduleKey: 'none'
+        moduleKey: ModuleKeys.audit
     },
     {
         id: '8',
         title: 'Management',
         href: `/management`,
         icon: <Settings size={20} />,
-        moduleKey: ModuleKeys.admin
+        moduleKey: 'none'
     }
 ];
 

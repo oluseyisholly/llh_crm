@@ -43,13 +43,13 @@ export const investorTableColumns = (
         filterFn: (row, columnId, filterValue) =>
             String(row.getValue(columnId)).toLowerCase().includes(filterValue.toLowerCase())
     },
-    {
-        accessorKey: 'email',
-        header: ({ column }) => <DataTableColumnHeader column={column} title="Email Address" />,
-        enableSorting: false,
-        filterFn: (row, columnId, filterValue) =>
-            String(row.getValue(columnId)).toLowerCase().includes(filterValue.toLowerCase())
-    },
+    // {
+    //     accessorKey: 'email',
+    //     header: ({ column }) => <DataTableColumnHeader column={column} title="Email Address" />,
+    //     enableSorting: false,
+    //     filterFn: (row, columnId, filterValue) =>
+    //         String(row.getValue(columnId)).toLowerCase().includes(filterValue.toLowerCase())
+    // },
     {
         accessorKey: 'phoneNumber',
         header: ({ column }) => <DataTableColumnHeader column={column} title="Phone Number" />,
@@ -71,6 +71,57 @@ export const investorTableColumns = (
         header: ({ column }) => <DataTableColumnHeader column={column} title="Agent" />,
         enableSorting: false,
         cell: ({ row }) => <div>{row.getValue('agentName')}</div>
+    },
+    {
+        accessorKey: 'offerStatus',
+        header: ({ column }) => <DataTableColumnHeader column={column} title="Offer Status" />,
+        enableSorting: false,
+        cell: ({ row }) => {
+            return (
+                <div
+                    className={`flex rounded-[50px] gap-2 px-2  py-[2px] items-center ${
+                        row.getValue('status') === 'NA'
+                            ? 'bg-[#E1E7EC] w-[44px]'
+                            : row.getValue('status') === 'default'
+                            ? 'bg-[#FFF0DC] w-[59px] capitalize'
+                            : row.getValue('status') === 'approved'
+                            ? 'bg-[#CCE6E6] w-[72px]'
+                            : row.getValue('status') === 'paid-part'
+                            ? 'bg-[#C9D8FF] w-[68px]'
+                            : ''
+                    }`}
+                >
+                    <div
+                        className={`w-[5px] h-[5px] rounded-full ${
+                            row.getValue('status') === 'NA'
+                                ? 'bg-[#525964]'
+                                : row.getValue('status') === 'default'
+                                ? 'bg-[#996C2F] capitalize'
+                                : row.getValue('status') === 'paid-fully'
+                                ? 'bg-[#006666]'
+                                : row.getValue('status') === 'paid-part'
+                                ? 'bg-[#495F99]'
+                                : ''
+                        }`}
+                    ></div>
+                    <div
+                        className={`${
+                            row.getValue('status') === 'NA'
+                                ? 'text-[#525964]'
+                                : row.getValue('status') === 'default'
+                                ? 'text-[#996C2F] capitalize'
+                                : row.getValue('status') === 'paid-fully'
+                                ? 'text-[#006666]'
+                                : row.getValue('status') === 'paid-part'
+                                ? 'text-[#495F99]'
+                                : ''
+                        } text-[10px] leading-[20px]`}
+                    >
+                        {row.getValue('status')}
+                    </div>
+                </div>
+            );
+        }
     },
     {
         accessorKey: 'status',

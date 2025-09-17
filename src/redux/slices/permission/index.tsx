@@ -12,11 +12,11 @@ export const permissionSlice = createSlice({
     reducers: {
         setPermissionDetails: (state, action: PayloadAction<Permissions[]>) => {
             return action.payload;
-        }
+        },
 
-        // reset: (state) => {
-        //     Object.assign(state, initialState);
-        // }
+        reset: (state) => {
+            Object.assign(state, initialState);
+        }
     }
 });
 

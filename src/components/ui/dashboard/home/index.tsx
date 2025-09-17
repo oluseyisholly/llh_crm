@@ -6,12 +6,12 @@ import React from 'react';
 import { useAuth } from '@llh/hooks';
 import { useQuery } from 'react-query';
 import { IconLoader2 } from '@tabler/icons-react';
-import { LLHSelect } from '@packages/ui/select-new';
 import { getDashboard } from '@llh/queries/transaction';
 import { formatCurrency } from '@llh/_shared/_utils/currency';
 import Transactions from '@llh/components/general/transactions';
 import LineGraph from '@llh/components/_shared/Graphs/LineGraph';
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/ui';
+import CustomDateRangePicker from '@llh/components/general/dateRangePicker';
 
 const HomePage = () => {
     const { authData } = useAuth();
@@ -99,18 +99,8 @@ const HomePage = () => {
                 <div className="p-5 bg-white mb-7 w-full border-[1px] border-[#E1E7EC] rounded-[8px]">
                     <div className="flex justify-between">
                         <h3 className="text-[24px] font-semibold">Analytics</h3>
-                        <div className="w-[150px]">
-                            <LLHSelect
-                                label="Filter"
-                                name="filter"
-                                placeholder="Filter"
-                                options={[
-                                    { label: 'Daily', value: '1' },
-                                    { label: 'Weekly', value: '7' },
-                                    { label: 'Monthly', value: '30' },
-                                    { label: 'Yearly', value: '365' }
-                                ]}
-                            />
+                        <div className="w-[200px]">
+                            <CustomDateRangePicker onChange={(e) => console.log(e)} showLabel={false} />
                         </div>
                     </div>
 
