@@ -53,7 +53,9 @@ export const ADMIN_URLS = {
         treat: 'requests/treat',
         decline: 'requests/decline',
         download: 'requests/download'
-
+      },
+    AGENT: {
+        index: 'admins/agents'
     }
 };
 

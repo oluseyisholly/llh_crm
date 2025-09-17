@@ -1,20 +1,18 @@
 'use client';
 
-import { useGetBalance } from '@llh/hooks/wallet/api';
 import { CardContent } from '@packages/ui';
-import CustomLoader from '@llh/components/general/_component/Loader';
+import { AgentTypes } from '@llh/_shared/namespace/agents';
 
-export default function NoOfInvestors() {
-    const { data, isLoading } = useGetBalance();
+interface NoOfInvestorsProps {
+    agent?: AgentTypes;
+    investorCount?: number; // Accept investor count as prop
+}
 
+export default function NoOfInvestors({ agent, investorCount = 0 }: NoOfInvestorsProps) {
     return (
         <>
             <CardContent>
-                {isLoading ? (
-                    <CustomLoader className={'justify-start'} />
-                ) : (
-                    <div className="text-[32px]  font-bold">{data ? data.totalBalance : 0}</div>
-                )}
+                <div className="text-[32px] font-bold">{investorCount}</div>
             </CardContent>
         </>
     );

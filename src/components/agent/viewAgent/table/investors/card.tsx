@@ -7,15 +7,29 @@ import { Card, CardContent, CardDescription, CardHeader } from '@packages/ui';
 import CustomLoader from '../../../../general/_component/Loader';
 import Pagination2 from '../../../../general/_component/pagination2';
 import { CustomButton } from '../../../../general/_component/CustomButton';
-import { useFindAllAdminQuery, useLazyDownloadAdminCSVQuery } from '@llh/services/admin';
+import { useFindAllInvestorsQuery } from '@llh/services/investor';
 import { useGetPaginationQuery } from '@llh/hooks/usePagination/pagination2';
 import { DateRange } from 'react-day-picker';
 import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 import Filter from '../../../../general/fliter';
 import InvestorTable from './index';
+import { AgentTypes } from '@llh/_shared/namespace/agents';
 
-export default function InvestorCardedTable() {
+interface InvestorCardedTableProps {
+    agent?: AgentTypes;
+}
+
+export default function InvestorCardedTable({ agent }: InvestorCardedTableProps) {
     const router = useRouter();
+
+    // Create a custom query function that fetches all investors
+    const useFilteredInvestorsQuery = (params: any) => {
+        return useFindAllInvestorsQuery({
+            ...params,
+            limit: 1000 // Get all investors to filter on frontend
+        });
+    };
 
     const {
         data,
@@ -28,35 +42,52 @@ export default function InvestorCardedTable() {
         handleSetFrom_ToDatae,
         fromDate,
         toDate
-    } = useGetPaginationQuery(useFindAllAdminQuery);
+    } = useGetPaginationQuery(useFilteredInvestorsQuery);
 
-    const { handledownloadCSV, isLoading: isLoadingExport } = useDownloadCSVQuery(
-        useLazyDownloadAdminCSVQuery,
-        search,
-        fromDate,
-        toDate
-    );
+    // Filter investors by the current agent ID
+    const filteredInvestors = data?.edges?.filter(investor => 
+        investor.agent === agent?.id
+    ) || [];
+
+    // Create filtered data structure for the table
+    const displayData = {
+        ...data,
+        edges: filteredInvestors,
+        totalCount: filteredInvestors.length
+    };
+
+    // Debug logging
+    console.log('InvestorCardedTable Debug:', {
+        agentId: agent?.id,
+        allInvestors: data?.edges?.length,
+        filteredInvestors: filteredInvestors.length,
+        filteredInvestorsData: filteredInvestors,
+        allInvestorsData: data?.edges?.map(inv => ({ id: inv.id, agent: inv.agent, name: `${inv.firstName} ${inv.lastName}` }))
+    });
+
+    // For now, disable CSV export for filtered investors
+    // const { handledownloadCSV, isLoading: isLoadingExport } = useDownloadCSVQuery(
+    //     useLazyDownloadAdminCSVQuery,
+    //     search,
+    //     fromDate,
+    //     toDate
+    // );
+    const isLoadingExport = false;
 
     const handleDateChange = (e: DateRange) => {
         handleSetFrom_ToDatae(e.from as Date, e.to as Date);
     };
 
-    const handleManageRoles = () => {
-        router.push('/management/role');
-    };
-
-    const handleAddEmployee = () => {
-        router.push('/management/add-employee');
-    };
+    // Removed unused functions
 
     return (
         <div>
             <Card>
                 <CardHeader className="grid gap-5">
-                    <CardDescription className="flex items-center justify-between flex-wrap-reverse gap-3 pt-4">
+                    <div className="flex items-center justify-between flex-wrap-reverse gap-3 pt-4">
                         <div className="w-60">
                             <SearchInput
-                                placeholder="Search employee"
+                                placeholder="Search investors"
                                 value={search}
                                 onChange={(e) => handleSearch(e.target.value)}
                                 type="text"
@@ -65,8 +96,7 @@ export default function InvestorCardedTable() {
                         <div className="flex gap-4  items-center">
                             {/* <Filter selectedOption={''} handleSelectOptions={() => {}} /> */}
                             <CustomButton
-                                disabled={isLoadingExport}
-                                // onClick={() => handleManageRoles()}
+                                disabled={true}
                                 variant="outline"
                             >
                                 Export
@@ -81,19 +111,19 @@ export default function InvestorCardedTable() {
                                 variant={'range'}
                             /> */}
                         </div>
-                    </CardDescription>
+                    </div>
                 </CardHeader>
                 <CardContent>
-                    {isLoading ? <CustomLoader /> : <InvestorTable data={data?.edges} />}
+                    {isLoading ? <CustomLoader /> : <InvestorTable data={displayData?.edges} />}
                     <Pagination2
                         currentPage={currentPage}
                         limit={limit}
-                        totalItems={data?.totalCount}
+                        totalItems={displayData?.totalCount}
                         onPageChange={handlePageChange}
-                        nextCursor={data?.pageInfo?.endCursor}
-                        prevCursor={data?.pageInfo?.startCursor}
-                        hasNextPage={data?.pageInfo?.hasNextPage}
-                        hasPrevPage={data?.pageInfo?.hasPreviousPage}
+                        nextCursor={displayData?.pageInfo?.endCursor}
+                        prevCursor={displayData?.pageInfo?.startCursor}
+                        hasNextPage={displayData?.pageInfo?.hasNextPage}
+                        hasPrevPage={displayData?.pageInfo?.hasPreviousPage}
                         isLoading={isLoading}
                     />
                 </CardContent>

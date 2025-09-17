@@ -1,18 +1,22 @@
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@packages/table';
 import { NoTableData } from '@llh/components/general/noDataTablestate';
-import { AdminTypes } from '@llh/_shared/namespace/admin';
+import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
 import { useAppDispatch } from '@llh/redux/store';
 import { useRouter } from 'next/navigation';
-import { setadminDetails } from '@llh/redux/slices/admin';
+import { formatDateTime } from '@packages/utils/dateFormater';
 
-export default function InvestorTable({ data }) {
+interface InvestorTableProps {
+    data?: InvestorNameSpace.Investor[];
+}
+
+export default function InvestorTable({ data }: InvestorTableProps) {
     const dispatch = useAppDispatch();
     const router = useRouter();
 
-    const handleClick = (role: AdminTypes) => {
-        console.log('Clicked transaction:', role);
-        dispatch(setadminDetails(role));
-        router.push('/management/edit-employee');
+    const handleClick = (investor: InvestorNameSpace.Investor) => {
+        console.log('Clicked investor:', investor);
+        // Navigate to investor details page
+        router.push(`/investor/${investor.id}`);
     };
 
     return (
@@ -30,22 +34,21 @@ export default function InvestorTable({ data }) {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {agentData.length === 0 ? (
+                    {!data || data.length === 0 ? (
                         <NoTableData />
                     ) : (
-                        agentData?.map((agent) => (
+                        data?.map((investor) => (
                             <TableRow
-                                // onClick={() => handleClick(agent)}
-                                key={agent.id}
-                                className=" *:py-3 cursor-pointer"
+                                onClick={() => handleClick(investor)}
+                                key={investor.id}
+                                className="*:py-3 cursor-pointer"
                             >
-                                <TableCell>{agent.name}</TableCell>
-                                <TableCell> {agent.email}</TableCell>
-                                <TableCell>{agent.date}</TableCell>
-                                <TableCell>{agent.phoneNumber}</TableCell>
-
-                                <TableCell>{agent.accountNumber}</TableCell>
-                                <TableCell>{agent.paymentStatus}</TableCell>
+                                <TableCell>{investor.firstName} {investor.lastName}</TableCell>
+                                <TableCell>{investor.email}</TableCell>
+                                <TableCell>{investor.createdAt ? formatDateTime(investor.createdAt) : 'N/A'}</TableCell>
+                                <TableCell>{investor.phoneNumber}</TableCell>
+                                <TableCell>{investor.meta?.accountNumber || 'N/A'}</TableCell>
+                                <TableCell>{investor.status || 'N/A'}</TableCell>
                             </TableRow>
                         ))
                     )}
@@ -54,42 +57,3 @@ export default function InvestorTable({ data }) {
         </>
     );
 }
-
-const agentData = [
-    {
-        id: 1,
-        name: 'Joseph Ajayi',
-        email: 'JA975348567',
-        date: 'Jan 11, 2050',
-        phoneNumber: '+2348088049907',
-        accountNumber: '0243658709',
-        paymentStatus: 'default'
-    },
-    {
-        id: 2,
-        name: 'Joseph Ajayi',
-        email: 'JA975348567',
-        date: 'Jan 11, 2050',
-        phoneNumber: '+2348088049907',
-        accountNumber: '0243658709',
-        paymentStatus: 'default'
-    },
-    {
-        id: 3,
-        name: 'Joseph Ajayi',
-        email: 'JA975348567',
-        date: 'Jan 11, 2050',
-        phoneNumber: '+2348088049907',
-        accountNumber: '0243658709',
-        paymentStatus: 'default'
-    },
-    {
-        id: 4,
-        name: 'Joseph Ajayi',
-        email: 'JA975348567',
-        date: 'Jan 11, 2050',
-        phoneNumber: '+2348088049907',
-        accountNumber: '0243658709',
-        paymentStatus: 'default'
-    }
-];

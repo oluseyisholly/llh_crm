@@ -1,21 +1,22 @@
 'use client';
 
-import { useGetBalance } from '@llh/hooks/wallet/api';
 import { CardContent } from '@packages/ui';
-import CustomLoader from '@llh/components/general/_component/Loader';
 import { formartToNaira } from '@llh/utils';
+import { AgentTypes } from '@llh/_shared/namespace/agents';
 
-export default function TotalTransactionValue() {
-    const { data, isLoading } = useGetBalance();
+interface TotalTransactionValueProps {
+    agent?: AgentTypes;
+    totalTransactionValue?: number;
+}
+
+export default function TotalTransactionValue({ agent, totalTransactionValue }: TotalTransactionValueProps) {
+    // Use the calculated total from filtered transactions, fallback to backend value
+    const totalTransactions = totalTransactionValue || agent?.totalTransactions || 0;
 
     return (
         <>
             <CardContent>
-                {isLoading ? (
-                    <CustomLoader className={'justify-start'} />
-                ) : (
-                    <div className="text-[32px]  font-bold">{formartToNaira(data ? data.totalBalance : 0)}</div>
-                )}
+                <div className="text-[32px] font-bold">{formartToNaira(totalTransactions)}</div>
             </CardContent>
         </>
     );
