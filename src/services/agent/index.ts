@@ -9,7 +9,7 @@ const { AGENT } = ADMIN_URLS;
 
 export const agentApi = api.injectEndpoints({
     endpoints: (builder) => ({
-        findAllAgents: builder.query<ApiArrayPagination<AgentTypes>, QueryArgs>({
+        findAllAgents: builder.query<any, QueryArgs>({
             query: (params: QueryArgs) => {
                 const url = AGENT.index;
                 console.log('Agent Service Debug:', {

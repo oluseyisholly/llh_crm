@@ -14,7 +14,7 @@ export default function TotalCommission({ agent }: TotalCommissionProps) {
     return (
         <>
             <CardContent>
-                <div className="text-[32px] font-bold">{formartToNaira(totalCommission)}</div>
+                <div className="text-[32px] font-bold">{formartToNaira(Number(totalCommission))}</div>
             </CardContent>
         </>
     );
