@@ -39,7 +39,7 @@ export default function InventoryView({ filters, onFilterChange }: InventoryView
         isError: isErrorDistricts,
         isFetching: isFetchDistricts
     } = useGetAllDistrictsQuery({
-        phase: filters.phase || 'Phase 1'
+        phase: filters.phase && filters.phase !== 'All' ? filters.phase : undefined
     });
 
     const router = useRouter();
@@ -67,15 +67,17 @@ export default function InventoryView({ filters, onFilterChange }: InventoryView
                 <div className="w-[200px]">
                     <FilterDropdown
                         value={filters.phase}
-                        options={[...phases]
+                        options={['All',
+                            ...[...phases]
                             .sort((a, b) => {
                                 // Extract the number from the title, fallback to 0 if not found
                                 const numA = parseInt(a.title.match(/\d+/)?.[0] || '0', 10);
                                 const numB = parseInt(b.title.match(/\d+/)?.[0] || '0', 10);
                                 return numA - numB;
                             })
-                            .map((p) => p.title)}
-                        placeholder="Phase 1"
+                            .map((p) => p.title)
+                        ]}
+                        placeholder="All"
                         onChange={(value) => onFilterChange('phase', value, 'Inventory')}
                     />
                 </div>

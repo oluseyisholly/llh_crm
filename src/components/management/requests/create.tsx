@@ -53,7 +53,7 @@ const AddRequestForm = () => {
                         label="Description"
                         value={formData.description}
                         onChange={handleChange}
-                        className="space-y-2 w-full"
+                        className="space-y-2 w-full bg-white"
                         name="description"
                     />
                 </div>

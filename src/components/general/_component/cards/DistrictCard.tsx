@@ -14,13 +14,21 @@ interface DistrictCardProps {
 export default function DistrictCard({ district, onClick, onDelete }: DistrictCardProps) {
     const permissionData = useAppSelector((state) => state.permission);
     const canDeleteAdmin = findAction(ModuleKeys.plot, actionKeys.canDelete, permissionData);
+    const isInactive = String((district as any)?.status || '').toLowerCase() === 'inactive';
     return (
         <div
-            onClick={onClick}
-            className="relative bg-white rounded-lg shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition-shadow"
+            onClick={isInactive ? undefined : onClick}
+            className={`relative bg-white rounded-lg shadow-md overflow-hidden ${
+                isInactive ? 'cursor-not-allowed opacity-60 pointer-events-none' : 'cursor-pointer hover:shadow-lg'
+            } transition-shadow`}
         >
             <div className="relative h-48">
-                <Image src={'/images/property-big.png'} alt={district.name} fill className="object-cover" />
+                <Image
+                    src={'/images/property-big.png'}
+                    alt={district.name}
+                    fill
+                    className={`object-cover ${isInactive ? 'grayscale' : ''}`}
+                />
             </div>
             <div className="flex justify-between pr-4">
                 <div className="p-4">
