@@ -17,10 +17,10 @@ export default function DistrictCard({ district, onClick, onDelete }: DistrictCa
     const isInactive = String((district as any)?.status || '').toLowerCase() === 'inactive';
     return (
         <div
-            onClick={isInactive ? undefined : onClick}
+            onClick={onClick}
             className={`relative bg-white rounded-lg shadow-md overflow-hidden ${
-                isInactive ? 'cursor-not-allowed opacity-60 pointer-events-none' : 'cursor-pointer hover:shadow-lg'
-            } transition-shadow`}
+                isInactive ? 'cursor-not-allowed opacity-60 ' : ' hover:shadow-lg'
+            } transition-shadow cursor-pointer`}
         >
             <div className="relative h-48">
                 <Image

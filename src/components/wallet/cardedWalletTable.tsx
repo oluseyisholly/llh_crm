@@ -63,11 +63,7 @@ export default function TransactionsCardedTable() {
                             />
                         </div>
                         <div className="flex gap-4 items-center">
-                            {/* <Filter
-                                filterOptions={['pending', 'received', 'failed']}
-                                handleSelectOptions={handleSelectOptions}
-                                selectedOption={selectedOption}
-                            /> */}
+                            {/* <Filter /> */}
                             <CustomButton
                                 onClick={() => handledownloadCSV()}
                                 disabled={isLoadingExport}

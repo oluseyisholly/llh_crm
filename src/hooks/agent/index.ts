@@ -30,6 +30,7 @@ export const useAgent = ({ callAgents = false, params }: UseAgentProps = {}): Us
     const getSingleAgent = useGetSingleAgentQuery({ id: '' }, {
         skip: true // Skip by default, will be triggered manually
     });
+    
 
     return {
         getAgents,
