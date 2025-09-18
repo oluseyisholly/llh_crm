@@ -85,8 +85,8 @@ export default function OffersTable({
                 return [
                     ...baseColumns,
                     { key: 'No. of Plots', label: 'Plots', width: 'w-20' },
-                    { key: 'squareMetre', label: 'Square Metre', width: 'w-28' },
-                    { key: 'due', label: 'Due', width: 'w-48' },
+                    { key: 'squareMetre', label: 'Size (SQM)', width: 'w-28' },
+                    { key: 'due', label: 'Payment Due', width: 'w-48' },
                     { key: 'actions', label: '', width: 'w-32' }
                 ];
             default:
@@ -326,7 +326,7 @@ export default function OffersTable({
                             {getColumns().map((column) => (
                                 <th
                                     key={column.key}
-                                    className={`px-6 py-3 text-left text-base font-semibold text-[#212934] tracking-wider ${
+                                    className={`px-6 py-3 text-left text-[12px] font-medium text-[#212934] tracking-wider whitespace-nowrap ${
                                         column.width || ''
                                     }`}
                                 >
