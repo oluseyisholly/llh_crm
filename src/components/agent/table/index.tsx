@@ -16,6 +16,8 @@ export default function AgentTable({ data }) {
         }
     };
 
+    const formatNaira = (amount: number) => `₦${(amount || 0).toLocaleString('en-NG')}`;
+
     return (
         <>
             <Table>
@@ -33,19 +35,23 @@ export default function AgentTable({ data }) {
                     {!data || data.length === 0 ? (
                         <NoTableData />
                     ) : (
-                        data?.map((agent) => (
-                            <TableRow
-                                onClick={() => handleClick(agent)}
-                                key={agent.id}
-                                className=" *:py-3 cursor-pointer"
-                            >
-                                <TableCell>{agent.firstName}</TableCell>
-                                <TableCell>{agent.agentCode || 'N/A'}</TableCell>
-                                <TableCell>{agent.noOfInvestors || 0}</TableCell>
-                                <TableCell>₦{agent.totalTransactions || 0}</TableCell>
-                                <TableCell>₦{agent.totalCommission || 0}</TableCell>
-                            </TableRow>
-                        ))
+                        data?.map((agent) => {
+                            const total = Number(agent.totalTransactions) || 0;
+                            const commission = total * 0.05; // 5%
+                            return (
+                                <TableRow
+                                    onClick={() => handleClick(agent)}
+                                    key={agent.id}
+                                    className=" *:py-3 cursor-pointer"
+                                >
+                                    <TableCell>{agent.firstName}</TableCell>
+                                    <TableCell>{agent.agentCode || 'N/A'}</TableCell>
+                                    <TableCell>{agent.noOfInvestors || 0}</TableCell>
+                                    <TableCell>{formatNaira(total)}</TableCell>
+                                    <TableCell>{formatNaira(commission)}</TableCell>
+                                </TableRow>
+                            );
+                        })
                     )}
                 </TableBody>
             </Table>

@@ -37,6 +37,6 @@ export interface UpdatePasswordRequestType {
 }
 
 export interface ChangePasswordRequestType {
-    payload: { currentPassword: string; password: string };
+    payload: { currentPassword: string; newPassword: string };
     options?: OptionType;
 }

@@ -1,5 +1,6 @@
 import { RoleRequest } from '@llh/_shared/namespace/role';
 
+// Updated AdminTypes to include password change fields
 export type AdminTableProps = {
     data: AdminTypes[];
 };
@@ -14,6 +15,8 @@ export type AdminTypes = {
     gender?: string;
     roleId: string;
     password?: string;
+    currentPassword?: string;
+    newPassword?: string;
     meta?: any;
     countryCode: string;
 };

@@ -9,7 +9,8 @@ interface TotalCommissionProps {
 }
 
 export default function TotalCommission({ agent }: TotalCommissionProps) {
-    const totalCommission = agent?.totalCommission || 0;
+    const totalTransactions = Number(agent?.totalTransactions) || 0;
+    const totalCommission = totalTransactions * 0.05; // 5%
 
     return (
         <>
