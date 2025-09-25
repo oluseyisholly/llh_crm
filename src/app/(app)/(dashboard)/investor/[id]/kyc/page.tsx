@@ -27,7 +27,7 @@ export default function Kyc() {
     const router = useRouter();
     const { id } = useParams();
 
-    const permissionData = useAppSelector((state) => state.permission);F
+    const permissionData = useAppSelector((state) => state.permission)
     const canEditInvestor = findAction(ModuleKeys.investor, actionKeys.canUpdate, permissionData);
 
     const { data } = useQuery(['investorKyc', id], () => getKYC(String(id)));
