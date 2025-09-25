@@ -116,6 +116,7 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
             })
         );
         toast.success('Your offer details have been saved!');
+        console.log(approval)
         const url = approval ? `/plots/create-offer/step-2?approval=1` : `/plots/create-offer/step-3`;
         router.push(url);
     };

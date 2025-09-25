@@ -63,7 +63,7 @@ export default function TransactionsCardedTable() {
                             />
                         </div>
                         <div className="flex gap-4 items-center">
-                            {/* <Filter /> */}
+                            <Filter />
                             <CustomButton
                                 onClick={() => handledownloadCSV()}
                                 disabled={isLoadingExport}

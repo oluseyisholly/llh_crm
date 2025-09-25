@@ -49,8 +49,12 @@ export async function downloadResponseHandler(response: Response) {
     return { blob, response };
 }
 
-export function getLastLoggedInTime(): string {
-    const date = new Date();
+export function getLastLoggedInTime(_date): string {
+
+    console.log(_date);
+
+    const date = _date ? new Date(_date) : new Date();
+
     const day = String(date.getDate()).padStart(2, '0');
     const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
     const month = months[date.getMonth()];
@@ -68,3 +72,49 @@ export const gender = [
     { id: 'male', name: 'Male' },
     { id: 'female', name: 'Female' }
 ];
+
+export const requestTypeArrayOptions = [
+    {
+        value: 'customer',
+        label: 'customer'
+    },
+    {
+        value: 'agent',
+        label: 'agent'
+    },
+    {
+        value: 'employee',
+        label: 'employee'
+    },
+    {
+        value: 'inventory',
+        label: 'inventory'
+    }
+];
+
+export const requestTypeOptionsArrayOptions = [
+    {
+        value: 'update',
+        label: 'Update'
+    },
+    {
+        value: 'create',
+        label: 'Creation'
+    },
+    {
+        value: 'delete',
+        label: 'Deletion'
+    },
+    {
+        value: 'approve',
+        label: 'Approval'
+    }
+];
+
+export const findRequestType = (value: string | undefined) => {
+    return requestTypeArrayOptions.find((item) => item.value === value)?.label || '';
+};
+
+export const findRequestTypeOption = (value: string | undefined) => {
+    return requestTypeOptionsArrayOptions.find((item) => item.value === value)?.label || '';
+};
