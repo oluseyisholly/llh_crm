@@ -19,5 +19,7 @@ export default async function Page({ params, searchParams }: { params: Params; s
 
     console.log({ approval });
 
-    return slug === 'add-plots' || 'edit-plots' ? <PlotStepThree id={id} /> : <OfferStepThree approval={approval} />;
+    
+
+    return (slug === 'add-plots') || (slug === 'edit-plots') ? <PlotStepThree id={id} /> : <OfferStepThree approval={approval} />;
 }

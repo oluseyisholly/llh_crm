@@ -17,7 +17,7 @@ export const initialState = {
     sessionToken: null,
     isAdmin: false,
     isOwner: false,
-    lastLoggedIn: getLastLoggedInTime()
+    lastLoggedIn: ''
 } as InitialStateType;
 
 const AUTH_KEY = 'auth';
