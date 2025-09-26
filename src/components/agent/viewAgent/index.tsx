@@ -28,7 +28,7 @@ export default function ViewAgent({ agent, agentInvestorIds, displayTransactions
             case 'Transactions':
                 return <TransactionCardedTable agent={agent} agentInvestorIds={agentInvestorIds} displayTransactions={displayTransactions} />;
             case 'Commissions':
-                return <CommissionCardedTable />;
+                return <CommissionCardedTable data={displayTransactions} />;
             default:
                 return null;
         }

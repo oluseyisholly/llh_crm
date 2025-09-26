@@ -1,7 +1,7 @@
 import { ChangePasswordRequestType } from './auth.d';
 import { api } from '@llh/_shared/api/app.api';
 import { AuthResponseType, ForgotPasswordRequestType, SignInRequestType, UpdatePasswordRequestType } from './auth';
-import { ADMIN_URLS, POST, PUT } from '@llh/_shared/constant';
+import { ADMIN_URLS, POST, PUT, PATCH } from '@llh/_shared/constant';
 import { Dict } from '@packages/types';
 
 const AUTH_URL = ADMIN_URLS.AUTH;
@@ -49,7 +49,7 @@ export const authApi = api?.injectEndpoints({
             query: ({ payload }) => {
                 return {
                     url: AUTH_URL.changePasswordUrl,
-                    method: POST,
+                    method: PATCH,
                     body: payload
                 };
             }
