@@ -10,6 +10,7 @@ import useApiRequests from '@llh/hooks/requests';
 import StatusBar from '@packages/statusBar';
 import { useRouter } from 'next/navigation';
 import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
+import { findRequestType, findRequestTypeOption } from '@llh/utils';
 
 export default function ViewRequestDetails() {
     const data = useAppSelector((state) => state.request);
@@ -20,7 +21,18 @@ export default function ViewRequestDetails() {
     // const permissionData = useAppSelector((state) => state.permission);
     // const canTreatRequest = findAction(ModuleKeys.request, actionKeys.canTreat, permissionData);
 
-    const { id, description, admin, createdAt, status, declineDescription, adminId } = data;
+    const {
+        id,
+        description,
+        admin,
+        createdAt,
+        status,
+        declineDescription,
+        adminId,
+        requestType,
+        requestTypeOption,
+        name
+    } = data;
 
     const { handleTreatRequest, isTreatLoading } = useApiRequests({
         formData: data
@@ -39,6 +51,18 @@ export default function ViewRequestDetails() {
                         <p className="text-[20px] font-[500]">{`${admin?.firstName || 'N/A'} ${
                             admin?.lastName || ''
                         }`}</p>{' '}
+                    </div>
+
+                    <div className="mb-8">
+                        <Label className="text-black/50">Name of Customer/Client</Label>
+                        <p className="text-[20px] font-[500]">{name || 'N/A'}</p>
+                    </div>
+
+                    <div className="mb-8">
+                        <Label className="text-black/50">Request Type</Label>
+                        <p className="text-[20px] font-[500]">{`${findRequestType(requestType)} ${findRequestTypeOption(
+                            requestTypeOption
+                        )}`}</p>
                     </div>
 
                     <div className="mb-8">

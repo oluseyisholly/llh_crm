@@ -26,10 +26,10 @@ const LoginComponent = () => {
             options: { noSuccessMessage: true }
         }).then(async ({ data }: any) => {
             if (data?.data) {
+                
                 localStorage.setItem('llh-tk', data?.meta?.token);
                 dispatch(setPermissionDetails(data?.data?.roleData?.permission));
-
-                dispatch(setLastLoggedInTime(getLastLoggedInTime()));
+                dispatch(setLastLoggedInTime(getLastLoggedInTime(data?.meta?.lastLoggedIn)));
                 
                 const isDefaultPassword = (data?.meta && (data as any)?.meta?.isDefaultPassword) || (data?.data as any)?.meta?.isDefaultPassword;
                 

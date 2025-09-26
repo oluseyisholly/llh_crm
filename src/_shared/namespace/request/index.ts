@@ -1,4 +1,4 @@
-import { ApiRequest, AppObject } from "..";
+import { ApiRequest, AppObject } from '..';
 
 export type RequestTableProps = {
     data: RequestsType[];
@@ -9,18 +9,19 @@ export interface RequestsType extends AppObject {
     name: string;
     status: string;
     description: string;
+    requestType: string;
+    requestTypeOption: string;
     declineDescription?: string;
     admin?: AdminData | null;
     adminId?: string;
-    roleId?: string
-    role?: RoleData
-};
+    roleId?: string;
+    role?: RoleData;
+}
 
 type AdminData = {
     firstName: string;
     lastName: string;
 };
-
 
 type RoleData = {
     name: string;
@@ -29,4 +30,3 @@ type RoleData = {
 export interface RequestsTypeExtended extends ApiRequest {
     payload?: RequestsType;
 }
-

@@ -26,20 +26,75 @@ const AddRequestForm = () => {
         label: item.name
     }));
 
+    const requestTypeArrayOptions = [
+        {
+            value: 'customer',
+            label: 'customer'
+        },
+        {
+            value: 'agent',
+            label: 'agent'
+        },
+        {
+            value: 'employee',
+            label: 'employee'
+        },
+        {
+            value: 'inventory',
+            label: 'inventory'
+        }
+    ];
+
+    const requestTypeOptionsArrayOptions = [
+        {
+            value: 'update',
+            label: 'Update'
+        },
+        {
+            value: 'create',
+            label: 'Creation'
+        },
+        {
+            value: 'delete',
+            label: 'Deletion'
+        },
+        {
+            value: 'approve',
+            label: 'Approval'
+        }
+    ];
+
     return (
         <div className={`grid grid-cols-2  gap-[16px] pb-[10px]`}>
             <div className="flex flex-col gap-[24px] justify-between h-full max-w-[400px]">
                 <div className="flex flex-col gap-[24px]">
-                    {/* <Input
+                    <Input
                         type="text"
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
-                        placeholder=" Name"
-                        label="Name"
+                        placeholder=""
+                        label="Name Of Customer/Client"
                         className="space-y-2 w-full"
-                    /> */}
-
+                    />
+                    <LLHSelect
+                        label="Request Type"
+                        name="requestType"
+                        onChange={handleChange}
+                        value={formData.requestType}
+                        className="space-y-2 w-full"
+                        // defaultValue={data?.country}
+                        options={requestTypeArrayOptions}
+                    />
+                    <LLHSelect
+                        label="Request Type Options"
+                        name="requestTypeOption"
+                        onChange={handleChange}
+                        value={formData.requestTypeOption}
+                        className="space-y-2 w-full"
+                        // defaultValue={data?.country}
+                        options={requestTypeOptionsArrayOptions}
+                    />
                     <LLHSelect
                         label="Role"
                         name="roleId"
