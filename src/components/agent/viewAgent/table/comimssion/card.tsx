@@ -1,101 +1,63 @@
 'use client';
 
-import SearchInput from '@llh/components/search-input';
-import { useDownloadCSVQuery } from '@llh/hooks/useDownloadCSV';
-import { Card, CardContent, CardDescription, CardHeader } from '@packages/ui';
-// import Pagination from '../../../../general/_component/Pagination';
-import CustomLoader from '../../../../general/_component/Loader';
-import Pagination2 from '../../../../general/_component/pagination2';
-import { CustomButton } from '../../../../general/_component/CustomButton';
-import { useFindAllAdminQuery, useLazyDownloadAdminCSVQuery } from '@llh/services/admin';
-import { useGetPaginationQuery } from '@llh/hooks/usePagination/pagination2';
-import { DateRange } from 'react-day-picker';
-import { useRouter } from 'next/navigation';
-import Filter from '../../../../general/fliter';
+import { Card, CardContent, CardHeader } from '@packages/ui';
 import CommissionTable from './index';
+import { TransactionNameSpace } from '@llh/_shared/namespace/transaction';
+import { useMemo, useState } from 'react';
+import SearchInput from '@llh/components/search-input';
+import { CustomButton } from '../../../../general/_component/CustomButton';
 
-export default function CommissionCardedTable() {
-    const router = useRouter();
+export default function CommissionCardedTable({ data }: { data?: TransactionNameSpace.TransactionResponse[] }) {
+    const [query, setQuery] = useState('');
 
-    const {
-        data,
-        currentPage,
-        search,
-        handleSearch,
-        limit,
-        handlePageChange,
-        isLoading,
-        handleSetFrom_ToDatae,
-        fromDate,
-        toDate
-    } = useGetPaginationQuery(useFindAllAdminQuery);
+    const filtered = useMemo(() => {
+        if (!data || !query.trim()) return data || [];
+        const q = query.trim().toLowerCase();
+        return (data || []).filter((t) => {
+            const name = `${t?.investor?.firstName || ''} ${t?.investor?.lastName || ''}`.toLowerCase();
+            return (
+                (t?.trxId || '').toLowerCase().includes(q) ||
+                name.includes(q) ||
+                (t?.subDistrict?.district || '').toLowerCase().includes(q)
+            );
+        });
+    }, [data, query]);
 
-    const { handledownloadCSV, isLoading: isLoadingExport } = useDownloadCSVQuery(
-        useLazyDownloadAdminCSVQuery,
-        search,
-        fromDate,
-        toDate
-    );
-
-    const handleDateChange = (e: DateRange) => {
-        handleSetFrom_ToDatae(e.from as Date, e.to as Date);
-    };
-
-    const handleManageRoles = () => {
-        router.push('/management/role');
-    };
-
-    const handleAddEmployee = () => {
-        router.push('/management/add-employee');
+    const handleExport = () => {
+        const rows = [
+            ['Transaction ID', 'Investor Name', 'Commission (5%)', 'Payment Status', 'Transaction Status', 'Date', 'District'],
+            ...filtered.map((t) => [
+                t?.trxId || '',
+                `${t?.investor?.firstName || ''} ${t?.investor?.lastName || ''}`.trim(),
+                ((Number(t?.amount) || 0) * 0.05).toString(),
+                t?.paymentStatus || '',
+                t?.trxStatus || '',
+                t?.createdAt || '',
+                t?.subDistrict?.district || '',
+            ]),
+        ];
+        const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'commissions.csv';
+        a.click();
+        URL.revokeObjectURL(url);
     };
 
     return (
         <div>
             <Card>
-                <CardHeader className="grid gap-5">
-                    <CardDescription className="flex items-center justify-between flex-wrap-reverse gap-3 pt-4">
-                        <div className="w-60">
-                            <SearchInput
-                                placeholder="Search employee"
-                                value={search}
-                                onChange={(e) => handleSearch(e.target.value)}
-                                type="text"
-                            />
-                        </div>
-                        <div className="flex gap-4  items-center">
-                            {/* <Filter selectedOption={''} handleSelectOptions={() => {}} /> */}
-                            <CustomButton
-                                disabled={isLoadingExport}
-                                // onClick={() => handleManageRoles()}
-                                variant="outline"
-                            >
-                                Export
-                            </CustomButton>
-
-                            {/* <Calendar22
-                                showIcon={true}
-                                className="flex justify-between w-32"
-                                htmlFor=""
-                                placeholder="Date"
-                                onValueChange={(e) => handleDateChange(e as DateRange)}
-                                variant={'range'}
-                            /> */}
-                        </div>
-                    </CardDescription>
-                </CardHeader>
+                <CardHeader className="grid gap-5" />
+                <div className="px-6 pb-2 flex items-center justify-between gap-3 flex-wrap">
+                    <div className="w-60">
+                        <SearchInput placeholder="Search" value={query} onChange={(e) => setQuery(e.target.value)} type="text" />
+                    </div>
+                    <CustomButton variant="outline" onClick={handleExport}>Export</CustomButton>
+                </div>
                 <CardContent>
-                    {isLoading ? <CustomLoader /> : <CommissionTable data={data?.edges} />}
-                    <Pagination2
-                        currentPage={currentPage}
-                        limit={limit}
-                        totalItems={data?.totalCount}
-                        onPageChange={handlePageChange}
-                        nextCursor={data?.pageInfo?.endCursor}
-                        prevCursor={data?.pageInfo?.startCursor}
-                        hasNextPage={data?.pageInfo?.hasNextPage}
-                        hasPrevPage={data?.pageInfo?.hasPreviousPage}
-                        isLoading={isLoading}
-                    />
+                    <CommissionTable data={filtered} />
                 </CardContent>
             </Card>
         </div>

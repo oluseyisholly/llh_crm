@@ -1,19 +1,14 @@
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@packages/table';
 import { NoTableData } from '@llh/components/general/noDataTablestate';
-import { AdminTypes } from '@llh/_shared/namespace/admin';
-import { useAppDispatch } from '@llh/redux/store';
-import { useRouter } from 'next/navigation';
-import { setadminDetails } from '@llh/redux/slices/admin';
+import { TransactionNameSpace } from '@llh/_shared/namespace/transaction';
+import { formartToNaira } from '@llh/utils';
 
-export default function CommissionTable({ data }) {
-    const dispatch = useAppDispatch();
-    const router = useRouter();
+interface CommissionTableProps {
+    data?: TransactionNameSpace.TransactionResponse[];
+}
 
-    const handleClick = (role: AdminTypes) => {
-        console.log('Clicked transaction:', role);
-        dispatch(setadminDetails(role));
-        router.push('/management/edit-employee');
-    };
+export default function CommissionTable({ data }: CommissionTableProps) {
+    const formatNaira = (amount: number) => formartToNaira(Number(amount || 0));
 
     return (
         <>
@@ -21,69 +16,39 @@ export default function CommissionTable({ data }) {
                 <TableCaption></TableCaption>
                 <TableHeader>
                     <TableRow className="bg-[rgba(248,255,255,1)]  *:leading-7">
-                        <TableHead>Agent Name</TableHead>
-                        <TableHead>Agent Code</TableHead>
-                        <TableHead className="">No Of Investors</TableHead>
-                        <TableHead className="">Total Transaction</TableHead>
-                        <TableHead className="">Total Commision</TableHead>
+                        <TableHead>Transaction ID</TableHead>
+                        <TableHead>Investor Name</TableHead>
+                        <TableHead>Commission (5%)</TableHead>
+                        <TableHead>Payment Status</TableHead>
+                        <TableHead>Transaction Status</TableHead>
+                        <TableHead>Date</TableHead>
+                        <TableHead>District</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {agentData.length === 0 ? (
+                    {!data || data.length === 0 ? (
                         <NoTableData />
                     ) : (
-                        agentData?.map((agent) => (
-                            <TableRow
-                                // onClick={() => handleClick(agent)}
-                                key={agent.id}
-                                className=" *:py-3 cursor-pointer"
-                            >
-                                <TableCell>{agent.name}</TableCell>
-                                <TableCell> {agent.code}</TableCell>
-                                <TableCell>{agent.noofinvestors}</TableCell>
-                                <TableCell>{agent.totalTransaction}</TableCell>
-
-                                <TableCell>{agent.totalCommission}</TableCell>
-                            </TableRow>
-                        ))
+                        data?.map((trx) => {
+                            const amount = Number(trx?.amount) || 0;
+                            const commission = amount * 0.05; // 5%
+                            return (
+                                <TableRow key={trx?.id} className="*:py-3">
+                                    <TableCell>{trx?.trxId}</TableCell>
+                                    <TableCell>
+                                        {trx?.investor?.firstName} {trx?.investor?.lastName}
+                                    </TableCell>
+                                    <TableCell>{formatNaira(commission)}</TableCell>
+                                    <TableCell>{trx?.paymentStatus}</TableCell>
+                                    <TableCell>{trx?.trxStatus}</TableCell>
+                                    <TableCell>{trx?.createdAt ? trx.createdAt.toLocaleString() : 'N/A'}</TableCell>
+                                    <TableCell>{trx?.subDistrict?.district || 'N/A'}</TableCell>
+                                </TableRow>
+                            );
+                        })
                     )}
                 </TableBody>
             </Table>
         </>
     );
 }
-
-const agentData = [
-    {
-        id: 1,
-        name: 'Joseph Ajayi',
-        code: 'JA975348567',
-        noofinvestors: 40,
-        totalTransaction: '₦20,200,000,000',
-        totalCommission: '₦20,200,000,000'
-    },
-    {
-        id: 2,
-        name: 'Joseph Ajayi',
-        code: 'JA975348567',
-        noofinvestors: 40,
-        totalTransaction: '₦20,200,000,000',
-        totalCommission: '₦20,200,000,000'
-    },
-    {
-        id: 3,
-        name: 'Joseph Ajayi',
-        code: 'JA975348567',
-        noofinvestors: 40,
-        totalTransaction: '₦20,200,000,000',
-        totalCommission: '₦20,200,000,000'
-    },
-    {
-        id: 4,
-        name: 'Joseph Ajayi',
-        code: 'JA975348567',
-        noofinvestors: 40,
-        totalTransaction: '₦20,200,000,000',
-        totalCommission: '₦20,200,000,000'
-    }
-];
