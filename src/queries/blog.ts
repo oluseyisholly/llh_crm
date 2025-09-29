@@ -13,6 +13,13 @@ export const updateBlog = async (values: Partial<IBlog>) => {
     return data?.data;
 };
 
+export const deleteBlogPost = async (values: Partial<IBlog>) => {
+    const id = values.id;
+    delete values.id;
+    const { data } = await instance().delete(`/blogs/${id}`).catch(next);
+    return data?.data;
+};
+
 export const fetchBlog = async (id?: string) => {
     const { data } = await instance().get('/blogs', { params: { id } }).catch(next);
     return data?.data;

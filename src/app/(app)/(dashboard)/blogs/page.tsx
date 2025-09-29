@@ -8,7 +8,7 @@ import { useQuery } from 'react-query'
 
 const Page = () => {
     const router = useRouter();
-    const { data } = useQuery('blogs', () => fetchBlog());
+    const { data, isLoading } = useQuery('blogs', () => fetchBlog());
 
   return (
     <div className="min-h-screen px-[5px]  lg:px-[70px] ">
@@ -18,7 +18,7 @@ const Page = () => {
             </div>
 
             <div className="">
-                <BlogTable isLoading={false} data={data?.edges || []} />
+                <BlogTable isLoading={isLoading} data={data?.edges || []} />
             </div>
         </div>
   )

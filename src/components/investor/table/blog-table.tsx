@@ -17,6 +17,9 @@ import {
 import { IconLoader2 } from '@tabler/icons-react';
 import { DataTable, DataTablePagination } from '@llh/components/_shared';
 import { blogTableColumns } from './blog-column';
+import { useMutation } from 'react-query';
+import { deleteBlogPost } from '@llh/queries/blog';
+import { toast } from 'sonner';
 
 interface BlogTableProps {
     className?: string;
@@ -32,7 +35,17 @@ export const BlogTable = memo(function BlogTable({ className, data, isLoading }:
     const [sorting, setSorting] = useState<SortingState>([]);
     const [globalFilter, setGlobalFilter] = useState('');
 
-    const columns = useMemo(() => blogTableColumns(), []);
+    const mutation = useMutation(deleteBlogPost, {
+        onSuccess: () => {
+            toast.success("Blog Post deleted successfully");
+            window.location.reload();
+        },
+        onError: (e: Error) => {
+            toast.error(e.message);
+        }
+    })
+
+    const columns = useMemo(() => blogTableColumns(mutation), []);
 
     const table = useReactTable({
         data,
