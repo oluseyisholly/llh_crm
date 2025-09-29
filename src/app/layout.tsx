@@ -1,6 +1,8 @@
 import './globals.css';
 import Providers from './provider';
 import { aptos } from '@llh/fonts/aptos';
+import 'froala-editor/css/froala_style.min.css';
+import 'froala-editor/css/froala_editor.pkgd.min.css';
 
 // const geistSans = Geist({
 //     variable: '--font-geist-sans',

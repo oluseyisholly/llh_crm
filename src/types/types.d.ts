@@ -82,3 +82,11 @@ interface IPurchasedPlot extends DefaultAttributes {
     investor?: Partial<IInvestor>;
     image: string;
 }
+
+interface IBlog extends DefaultAttributes {
+    title: string
+    content: string;
+    author?: string;
+    adminId?: string;
+    status: "draft" | "published" | string
+}
