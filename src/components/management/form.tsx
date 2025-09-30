@@ -23,7 +23,7 @@ const ManagementForm = ({ _data }) => {
         roleId: '',
         phoneNumber: '',
         gender: '',
-        password: undefined,
+        password: '',
         countryCode: '',
         currentPassword: '',
         newPassword: ''
