@@ -10,7 +10,8 @@ export const ModuleKeys = {
     audit: 'Audit',
     agent: 'Agent',
     wallet: 'Wallet',
-    request: 'Request'
+    request: 'Request',
+    blog: 'Blog',
 };
 
 export const actionKeys = {

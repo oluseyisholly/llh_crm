@@ -8,35 +8,89 @@ import CustomLoader from '../general/_component/Loader';
 import Pagination2 from '../general/_component/pagination2';
 import { CustomButton } from '../general/_component/CustomButton';
 import { useFindAllAgentsQuery } from '@llh/services/agent';
-import { useGetPaginationQuery } from '@llh/hooks/usePagination/pagination2';
 import { DateRange } from 'react-day-picker';
 import { useRouter } from 'next/navigation';
 import Filter from '../general/fliter';
 import AgentTable from './table';
+import { useMemo, useState } from 'react';
+import {
+    useReactTable,
+    getCoreRowModel,
+    getPaginationRowModel,
+    getFilteredRowModel
+} from '@tanstack/react-table';
 
 export default function AgentCardedTable() {
     const router = useRouter();
+    const [search, setSearch] = useState('');
 
-    const {
-        data,
-        currentPage,
-        search,
-        handleSearch,
-        limit,
-        handlePageChange,
-        isLoading,
-        handleSetFrom_ToDatae,
-        fromDate,
-        toDate
-    } = useGetPaginationQuery(useFindAllAgentsQuery);
+    // Fetch all agents (client-side pagination)
+    const { data: agentsResponse, isLoading } = useFindAllAgentsQuery({ limit: 1000 });
+    
+    const allAgents = useMemo(() => agentsResponse?.data?.edges || [], [agentsResponse]);
+    
+    // Setup TanStack table for pagination
+    const table = useReactTable({
+        data: allAgents,
+        columns: [], // We don't use columns since we have custom AgentTable component
+        state: {
+            globalFilter: search
+        },
+        onGlobalFilterChange: setSearch,
+        getCoreRowModel: getCoreRowModel(),
+        getFilteredRowModel: getFilteredRowModel(),
+        getPaginationRowModel: getPaginationRowModel(),
+        globalFilterFn: (row, columnId, filterValue) => {
+            const agent = row.original as any;
+            const searchLower = filterValue.toLowerCase();
+            return (
+                agent.firstName?.toLowerCase().includes(searchLower) ||
+                agent.lastName?.toLowerCase().includes(searchLower) ||
+                agent.email?.toLowerCase().includes(searchLower) ||
+                agent.agentCode?.toLowerCase().includes(searchLower)
+            );
+        },
+        initialState: {
+            pagination: {
+                pageSize: 10
+            }
+        }
+    });
 
-    // Note: CSV download functionality would need to be implemented for agents
-    // const { handledownloadCSV, isLoading: isLoadingExport } = useDownloadCSVQuery(
-    //     useLazyDownloadAdminCSVQuery,
-    //     search,
-    //     fromDate,
-    //     toDate
-    // );
+    // Adapt TanStack pagination for Pagination2 component
+    const currentPage = table.getState().pagination.pageIndex + 1;
+    const limit = table.getState().pagination.pageSize;
+    const paginatedData = table.getRowModel().rows.map(row => row.original);
+    const totalCount = table.getFilteredRowModel().rows.length;
+
+    const data = {
+        edges: paginatedData,
+        totalCount,
+        pageInfo: {
+            hasNextPage: table.getCanNextPage(),
+            hasPreviousPage: table.getCanPreviousPage(),
+            startCursor: table.getCanPreviousPage() ? 'prev' : null,
+            endCursor: table.getCanNextPage() ? 'next' : null
+        }
+    };
+
+    const handlePageChange = ({ next, prev }: any) => {
+        console.log('handlePageChange called:', { next, prev });
+        if (next && table.getCanNextPage()) {
+            table.nextPage();
+        } else if (prev && table.getCanPreviousPage()) {
+            table.previousPage();
+        }
+    };
+
+    const handleSearch = (value: string) => {
+        setSearch(value);
+        table.setPageIndex(0); // Reset to page 1 on search
+    };
+
+    const handleSetFrom_ToDatae = (from: Date, to: Date) => {
+        // Not implemented yet
+    };
 
     const handleDateChange = (e: DateRange) => {
         handleSetFrom_ToDatae(e.from as Date, e.to as Date);

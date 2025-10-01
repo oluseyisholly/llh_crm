@@ -30,7 +30,11 @@ export const useCountryStateSelectors = ({
 
     useEffect(() => {
         const codes = countryData.map((country) => country.phonecode);
-        setPhoneCodes(codes);
+        const filteredArray = codes.map(code => Number(code)).filter(code => code)
+        const uniqueCodes = [...new Set(filteredArray)];
+
+        const sortedCodes = uniqueCodes.sort((a,b) => Number(a) - Number(b)).filter(code => code !== 234);
+        setPhoneCodes(["234", ...sortedCodes.map(code => code.toString())]);
     }, [countryData]);
 
     useEffect(() => {

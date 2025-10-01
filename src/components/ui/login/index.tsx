@@ -30,8 +30,17 @@ const LoginComponent = () => {
                 localStorage.setItem('llh-tk', data?.meta?.token);
                 dispatch(setPermissionDetails(data?.data?.roleData?.permission));
                 dispatch(setLastLoggedInTime(getLastLoggedInTime(data?.meta?.lastLoggedIn)));
-
-                router.push('/home');
+                
+                const isDefaultPassword = (data?.meta && (data as any)?.meta?.isDefaultPassword) || (data?.data as any)?.meta?.isDefaultPassword;
+                
+                if (isDefaultPassword) {
+                    try { localStorage.setItem('llh-default-pw', '1'); } catch {}
+                    toast.warning('Please change your default password before continuing.');
+                    router.push('/auth/change-password');
+                } else {
+                    try { localStorage.removeItem('llh-default-pw'); } catch {}
+                    router.push('/home');
+                }
             } else {
                 toast.error('Email/Password is incorrect');
             }
