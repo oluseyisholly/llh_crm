@@ -1,0 +1,124 @@
+.modal-wrapper {
+  padding: 24px;
+  overflow-y: auto;
+  max-height: 70vh;
+}
+
+.document-container {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 32px;
+  margin: 0 auto;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.document-header {
+  border: 2px solid #333;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.header-left {
+  font-weight: bold;
+  color: #0066cc;
+}
+
+.header-right {
+  font-size: 14px;
+  text-align: right;
+}
+
+.date,
+.investor-info div,
+.salutation span,
+.property-details span {
+  color: #cc0000;
+}
+
+.salutation {
+  margin-top: 24px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.offer-title {
+  font-weight: bold;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 16px;
+  text-decoration: underline;
+}
+
+.intro {
+  font-size: 14px;
+  margin-bottom: 24px;
+  text-align: justify;
+}
+
+.property-details .row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 16px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.label {
+  font-weight: bold;
+}
+
+.highlighted {
+  color: #cc0000;
+}
+
+.terms {
+  margin-top: 24px;
+}
+
+.terms-header {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.terms-header input {
+  margin-right: 8px;
+}
+
+.terms ol {
+  font-size: 12px;
+  margin-left: 16px;
+}
+
+.terms li {
+  margin-bottom: 8px;
+}
+
+.signatures {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.signature-box {
+  font-size: 14px;
+}
+
+.signature-line {
+  border-bottom: 1px solid #999;
+  margin-bottom: 8px;
+  padding-bottom: 32px;
+}
+
+.signature-title {
+  font-weight: bold;
+}

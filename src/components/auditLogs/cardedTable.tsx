@@ -12,20 +12,17 @@ import { useFindAllAuditLogsQuery, useLazyDownloadCSVQuery } from '@llh/services
 import { Calendar22 } from '@packages/date-picker2';
 import { useGetPaginationQuery } from '@llh/hooks/usePagination/pagination2';
 import { DateRange } from 'react-day-picker';
+import Filter from '../general/fliter';
+import { useState } from 'react';
 
 export default function AuditLogsCardedTable() {
-    const {
-        data,
-        currentPage,
-        search,
-        handleSearch,
-        limit,
-        handlePageChange,
-        isLoading,
-        handleSetFrom_ToDatae,
-        fromDate,
-        toDate
-    } = useGetPaginationQuery(useFindAllAuditLogsQuery);
+    const [filter, setFilter] = useState<Record<string, any>>({});
+    const [args, setArgs] = useState<Record<string, any>>({});
+
+    console.log(filter);
+
+    const { data, currentPage, search, handleSearch, limit, handlePageChange, isLoading, fromDate, toDate } =
+        useGetPaginationQuery(useFindAllAuditLogsQuery, { fromDate: args.startDate, toDate: args.endDate });
 
     const { handledownloadCSV, isLoading: isLoadingExport } = useDownloadCSVQuery(
         useLazyDownloadCSVQuery,
@@ -34,8 +31,12 @@ export default function AuditLogsCardedTable() {
         toDate
     );
 
-    const handleDateChange = (e: DateRange) => {
-        handleSetFrom_ToDatae(e.from as Date, e.to as Date);
+    // const handleDateChange = (e: DateRange) => {
+    //     handleSetFrom_ToDatae(e.from as Date, e.to as Date);
+    // };
+
+    const onFilter = () => {
+        setArgs({ ...filter });
     };
 
     return (
@@ -52,6 +53,7 @@ export default function AuditLogsCardedTable() {
                             />
                         </div>
                         <div className="flex gap-4  items-center">
+                            <Filter setFilter={setFilter} filter={filter} onFilter={onFilter} />
                             <CustomButton
                                 disabled={isLoadingExport}
                                 onClick={() => handledownloadCSV()}
@@ -60,14 +62,14 @@ export default function AuditLogsCardedTable() {
                                 Export
                             </CustomButton>
 
-                            <Calendar22
+                            {/* <Calendar22
                                 showIcon={true}
                                 className="flex justify-between w-32"
                                 htmlFor=""
                                 placeholder="Date"
                                 onValueChange={(e) => handleDateChange(e as DateRange)}
                                 variant={'range'}
-                            />
+                            /> */}
                         </div>
                     </CardDescription>
                 </CardHeader>
