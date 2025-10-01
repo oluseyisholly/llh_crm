@@ -61,18 +61,10 @@ export default function Filter({ setFilter, filter, onFilter }: FilterProps) {
                             defaultEndDate={filter?.endDate ? filter.endDate : null}
                             defaultStartDate={filter?.startDate ? filter.startDate : null}
                         />
-                        <Input
-                            label="Amount"
-                            placeholder="Amount"
-                            value={filter?.amount}
-                            onChange={(val) =>
-                                setFilter && setFilter((prev) => ({ ...prev, amount: val.target.value }))
-                            }
-                        />
 
-                        <RangeInput name='Amount'/>
+                        {/* <RangeInput name="Amount" /> */}
 
-                        <LLHSelect
+                        {/* <LLHSelect
                             label="Status"
                             placeholder="Status"
                             options={[
@@ -84,17 +76,17 @@ export default function Filter({ setFilter, filter, onFilter }: FilterProps) {
                             onChange={(val) =>
                                 setFilter && setFilter((prev) => ({ ...prev, trxStatus: val.target.value }))
                             }
-                        />
+                        /> */}
 
-                        <LLHSelect
+                        {/* <LLHSelect
                             label="Phase"
                             placeholder="Phase"
                             options={[{ label: 'Phase 1', value: 'phase 1' }]}
                             value={filter?.offerStatus}
                             onChange={(val) => setFilter && setFilter((prev) => ({ ...prev, phase: val.target.value }))}
-                        />
+                        /> */}
 
-                        <LLHSelect
+                        {/* <LLHSelect
                             label="District"
                             placeholder="District"
                             options={[{ label: 'Town Greens', value: 'Town Greens' }]}
@@ -102,9 +94,9 @@ export default function Filter({ setFilter, filter, onFilter }: FilterProps) {
                             onChange={(val) =>
                                 setFilter && setFilter((prev) => ({ ...prev, district: val.target.value }))
                             }
-                        />
+                        /> */}
 
-                        <LLHSelect
+                        {/* <LLHSelect
                             label="Land Use"
                             placeholder="Land Use"
                             options={[{ label: 'Town Greens', value: 'Town Greens' }]}
@@ -112,8 +104,8 @@ export default function Filter({ setFilter, filter, onFilter }: FilterProps) {
                             onChange={(val) =>
                                 setFilter && setFilter((prev) => ({ ...prev, landUse: val.target.value }))
                             }
-                        />
-
+                        /> */}
+                        {/* 
                         <LLHSelect
                             label="Density"
                             placeholder="Density"
@@ -122,9 +114,9 @@ export default function Filter({ setFilter, filter, onFilter }: FilterProps) {
                             onChange={(val) =>
                                 setFilter && setFilter((prev) => ({ ...prev, density: val.target.value }))
                             }
-                        />
+                        /> */}
 
-                        <LLHSelect
+                        {/* <LLHSelect
                             label="Preference"
                             placeholder="Preference"
                             options={[{ label: 'Town Greens', value: 'Town Greens' }]}
@@ -132,7 +124,7 @@ export default function Filter({ setFilter, filter, onFilter }: FilterProps) {
                             onChange={(val) =>
                                 setFilter && setFilter((prev) => ({ ...prev, preference: val.target.value }))
                             }
-                        />
+                        /> */}
                         <div className="w-full">
                             <AlertDialogCancel
                                 className={cn(buttonVariants(), 'bg-[#008080] h-12 w-full')}

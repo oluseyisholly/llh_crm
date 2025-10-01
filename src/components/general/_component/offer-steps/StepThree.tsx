@@ -14,11 +14,15 @@ import { Trash2 } from 'lucide-react';
 import Form from 'next/form';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { IoIosAdd } from 'react-icons/io';
 import { toast } from 'sonner';
 import OfferDocumentModal from '../../modal/OfferDocumentModal';
 import { Offer } from '../types/offers';
+import { formatOfferDocument } from '@packages/utils/tableDataTransformer';
+import { IOfferDocumentData } from '../types/property';
+import OfferPDF from '../../modal/offerDocumentCopy';
+import { pdf } from '@react-pdf/renderer';
 
 export default function OfferStepThree({ approval }: { approval: string | undefined }) {
     const offerData = useAppSelector((state) => state.plot.offerResponse) as Offer;
@@ -30,6 +34,12 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
     const dispatch = useAppDispatch();
     // Create a type for internal use that includes ID
     type PaymentTermWithId = IPaymentTerms & { id: number };
+    // console.log({ documentData });
+    const [localUrl, setLocalUrl] = useState<string>();
+
+    const _offerData = useMemo<Partial<IOfferDocumentData>>(() => {
+        return offerData ? formatOfferDocument(offerData) : {};
+    }, [offerData]);
 
     // Initialize form values based on approval status
     const [formValues, setFormValues] = useState<PaymentTermWithId[]>(() => {
@@ -135,7 +145,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         return result as OfferNameSpace.IOffer;
     };
 
-    const submitOffer = async () => {
+    const submitOffer = async (uploadurl: string = '') => {
         const paymentTermsForBackend = getPaymentTermsForBackend();
         // Merge the data
 
@@ -146,7 +156,8 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                       ...offerData,
                       paymentTerms: paymentTermsForBackend,
                       id: offerData.id,
-                      pricePerSqm: offerData.pricePerSqm ?? subDistrictData.pricePerSqm
+                      pricePerSqm: offerData.pricePerSqm ?? subDistrictData.pricePerSqm,
+                      offerDocument: uploadurl
                   }
                 : {
                       ...offerData,
@@ -158,6 +169,8 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
 
         // Extract only the fields that belong to OfferCreationType
         const offerCreationData = extractOfferCreationFields(mergedData);
+
+        console.log('offer creation datas', offerCreationData);
 
         try {
             const data = await sendOrApproveOffer({
@@ -180,13 +193,13 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         }
     };
 
-    const handleSend = async () => {
-        await submitOffer();
+    const handleSend = async (uploadurl: string) => {
+        await submitOffer(uploadurl);
     };
 
     const [showModal, setShowModal] = useState(false);
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         const paymentTerms = getPaymentTermsForBackend();
         //check if percentage > 100
         const totalPercentages = paymentTerms.reduce((acc, terms) => acc + parseInt(terms.percentage), 0);
@@ -198,6 +211,10 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                 ...subDistrictData,
                 paymentTerms
             };
+            const blob = await pdf(<OfferPDF offerData={_offerData} />).toBlob();
+            const url = URL.createObjectURL(blob);
+
+            setLocalUrl(url);
             dispatch(updateLastResponse(updatedSubDistrictData));
         } else {
             const updatedOfferData: Offer = {
@@ -302,6 +319,8 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                     onClose={() => setShowModal(false)}
                     onEdit={handleEdit}
                     onSend={handleSend}
+                    offerData={_offerData}
+                    localUrl={localUrl as string}
                 />
             )}
         </div>
