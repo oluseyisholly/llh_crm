@@ -24,6 +24,7 @@ export default function Page() {
     const [model, setModel] = useState('');
     const [title, setTitle] = useState('');
     const [status, setStatus] = useState('');
+    const [notification, setNotification] = useState('');
     const [file, setFile] = useState('');
 
     const { data } = useQuery(['single-blog', id], () => fetchBlog(id || ''), { enabled: !!id });
@@ -62,7 +63,8 @@ export default function Page() {
             title,
             file,
             content: model,
-            status: status || 'draft'
+            status: status || 'draft',
+            ...(notification && { notification })
         };
 
         mutation.mutate(data);
@@ -133,6 +135,18 @@ export default function Page() {
                     ]}
                     onChange={(e) => setStatus(e.target.value)}
                 />
+
+                {status === "published" &&
+                <LLHSelect
+                    label="Notification"
+                    value={notification}
+                    placeholder="Status"
+                    options={[
+                        { label: 'SMS', value: 'sms' },
+                        { label: 'Email', value: 'email' }
+                    ]}
+                    onChange={(e) => setNotification(e.target.value)}
+                />}
             </div>
 
             <Button
