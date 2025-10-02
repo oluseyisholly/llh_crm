@@ -58,6 +58,16 @@ const LoginComponent = () => {
                         Login into the admin account to manage land inventory, transactions, investors, and many more.
                     </p>
                     <SignInForm handleSignInSubmit={handleSignInSubmit} isLoading={signInLoading} />
+                    
+                    <div className="text-center mt-4">
+                        <span className="text-gray-600">Don&apos;t have an account? </span>
+                        <a
+                            href="/auth/signup"
+                            className="text-[#008080] font-semibold hover:underline"
+                        >
+                            Sign up
+                        </a>
+                    </div>
                 </div>
             </div>
 

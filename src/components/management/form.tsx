@@ -86,33 +86,37 @@ const ManagementForm = ({ _data }) => {
     const getPasswordStrength = (password: string) => {
         if (!password) return { label: '', color: '' };
 
+        const hasUpperCase = /[A-Z]/.test(password);
+        const hasLowerCase = /[a-z]/.test(password);
         const hasNumber = /\d/.test(password);
         const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
         const isLongEnough = password.length >= 8;
 
         let score = 0;
         if (isLongEnough) score++;
+        if (hasUpperCase) score++;
+        if (hasLowerCase) score++;
         if (hasNumber) score++;
         if (hasSpecial) score++;
 
+        const isValid = isLongEnough && hasUpperCase && hasLowerCase && hasNumber && hasSpecial;
+
         if (passwordChangeMode) {
-            setNewPasswordIsGood(score >= 2);
+            setNewPasswordIsGood(isValid);
         } else {
-            setPasswordisGood(score >= 2);
+            setPasswordisGood(isValid);
         }
 
-        switch (score) {
-            case 0:
-                return { label: 'Password is too weak', color: 'text-red-500' };
-            case 1:
-                return { label: 'Password is weak', color: 'text-orange-500' };
-            case 2:
-                return { label: 'Password is fair', color: 'text-yellow-500' };
-            case 3:
-                return { label: 'Password is strong', color: 'text-green-500' };
-            default:
-                return { label: '', color: '' };
+        if (score < 3) {
+            return { label: 'Password is too weak', color: 'text-red-500' };
+        } else if (score === 3) {
+            return { label: 'Password is weak', color: 'text-orange-500' };
+        } else if (score === 4) {
+            return { label: 'Password is fair', color: 'text-yellow-500' };
+        } else if (score === 5) {
+            return { label: 'Password is strong', color: 'text-green-500' };
         }
+        return { label: '', color: '' };
     };
 
     const handlePasswordChange = async () => {
