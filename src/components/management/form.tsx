@@ -277,15 +277,27 @@ const ManagementForm = ({ _data }) => {
                 <div className="pt-[40px]">
                     <CustomButton
                         disabled={(() => {
+                            if (_data) {
+                                return (
+                                    isCreateLoading ||
+                                    isLoading ||
+                                    !formData.roleId
+                                )
+                            }
+                            
                             const selectedRole = roleOptions.find(role => role.value === formData.roleId)
                             const label = selectedRole?.label?.toLowerCase() || ''
                             const isPasswordOptional = label.includes('agent') || label.includes('super admin')
-                            const requirePassword = !!!_data && !isPasswordOptional
+                            
+                            
+                            const passwordFieldShown = !!!_data && formData.roleId && !isPasswordOptional
+                            const requirePassword = passwordFieldShown && !passwordIsGood
+                            
                             return (
                                 isCreateLoading ||
                                 isLoading ||
                                 !formData.roleId ||
-                                (requirePassword && !passwordIsGood)
+                                requirePassword
                             )
                         })()}
                         variant={'primary'}

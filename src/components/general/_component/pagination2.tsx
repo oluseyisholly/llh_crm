@@ -44,9 +44,7 @@ export default function Pagination2({
 
     return (
         <div className="flex justify-between items-center ">
-            <p className="text-[14px] text-[#6A758A]">{`showing ${currentPage} of ${totalPages} page${
-                totalPages > 1 ? 's' : ''
-            }`}</p>
+            <p className="text-[14px] text-[#6A758A]">{`Page ${currentPage} of ${totalPages}`}</p>
 
             <div className="flex items-center space-x-2">
                 <button

@@ -5,33 +5,42 @@ import { DateRange } from 'react-day-picker';
 
 export const useGetPaginationQuery = (useFindQuery, args = {}) => {
     const [currentPage, setCurrentPage] = useState(1);
-    const [limit, setLimit] = useState(15);
+    const [limit, setLimit] = useState(10);
     const [search, setSearch] = useState('');
-    const [cursor, setCusor] = useState<any>({ next: '', prev: '' });
+    const [cursorStack, setCursorStack] = useState<Array<{ next?: string; prev?: string }>>([{}]);
     const [fromDate, setFromDate] = useState<string>();
     const [toDate, setToDate] = useState<string>();
     const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
 
+    const currentCursor = cursorStack[cursorStack.length - 1] || {};
+
     const { data, isFetching: isLoading, error, isError } = useFindQuery({
         search,
         limit,
-        next: cursor.next,
-        prev: cursor.prev,
+        ...currentCursor,
         // fromDate,
         // toDate,
         ...args
     });
 
-    console.log(data)
+    console.log('Pagination Debug:', { 
+        data: data?.data, 
+        currentPage,
+        cursorStack,
+        currentCursor,
+        hasNextPage: data?.data?.pageInfo?.hasNextPage,
+        hasPrevPage: data?.data?.pageInfo?.hasPreviousPage
+    })
 
     const handlePageChange = ({ next, prev }: { next?: string; prev?: string; limit: number; page?: number }) => {
         if (next) {
-            setCurrentPage((prev) => prev + 1);
-            setCusor({ next, prev: '' });
-        }
-        if (prev) {
-            setCurrentPage((prev) => (prev > 1 ? prev - 1 : 1));
-            setCusor({ next: '', prev });
+            // Going forward: push new cursor to stack
+            setCurrentPage((p) => p + 1);
+            setCursorStack((stack) => [...stack, { next }]);
+        } else if (prev) {
+            // Going backward: pop from stack
+            setCurrentPage((p) => Math.max(1, p - 1));
+            setCursorStack((stack) => stack.length > 1 ? stack.slice(0, -1) : stack);
         }
     };
 
@@ -47,13 +56,20 @@ export const useGetPaginationQuery = (useFindQuery, args = {}) => {
 
     const handleSearch = (newSearch: string) => {
         setSearch(newSearch);
+        setCurrentPage(1);
+        setCursorStack([{}]);
     };
 
+    // Reset to page 1 if we somehow get out of sync (e.g., no data but page > 1)
+    const actualData = data?.data || { edges: [], pageInfo: {} };
+    const hasData = (actualData.edges || []).length > 0;
+    const effectivePage = !hasData && currentPage > 1 && !isLoading ? 1 : currentPage;
+
     return {
-        data: data?.data || { edges: [] },
+        data: actualData,
         isLoading,
         isError: false,
-        currentPage,
+        currentPage: effectivePage,
         handlePageChange,
         handleLimit,
         handleSearch,

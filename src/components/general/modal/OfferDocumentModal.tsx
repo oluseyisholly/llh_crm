@@ -5,24 +5,33 @@ import { useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Offer } from '../_component/types/offers';
 import { IOfferDocumentData } from '../_component/types/property';
+import { uploadToCloudinary } from '@llh/_shared/_utils/upload';
+import { blobToFile, downloadfile, generatePDFBlob, sanitizeColors } from '@llh/utils';
+import { pdf, PDFDownloadLink } from '@react-pdf/renderer';
+import OfferPDF from './offerDocumentCopy';
 
 export interface IOfferDocumentProps {
     isOpen: boolean;
     onClose: () => void;
     onEdit?: () => void;
-    onSend?: (offerData: any) => void;
+    onSend?: (uploadurl: any) => void;
     preview?: boolean;
+    offerData?: Partial<IOfferDocumentData>;
+    localUrl?: string
 }
 
-export default function OfferDocumentModal({ preview, isOpen, onClose, onEdit, onSend }: IOfferDocumentProps) {
+export default function OfferDocumentModal({
+    preview,
+    isOpen,
+    onClose,
+    onEdit,
+    offerData,
+    onSend,
+    localUrl
+}: IOfferDocumentProps) {
     const documentRef = useRef<HTMLDivElement>(null);
     const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
-    const documentData = useAppSelector((state) => state.plot.offerResponse) as Offer;
     // console.log({ documentData });
-
-    const offerData = useMemo<Partial<IOfferDocumentData>>(() => {
-        return documentData ? formatOfferDocument(documentData) : {};
-    }, [documentData]);
 
     if (!isOpen) return null;
 
@@ -36,7 +45,7 @@ export default function OfferDocumentModal({ preview, isOpen, onClose, onEdit, o
          <!DOCTYPE html>
           <html>
             <head>
-              <title>Offer Document - ${offerData.offerNumber}</title>
+              <title>Offer Document - ${offerData?.offerNumber}</title>
               <meta charset="UTF-8">
               <style>
                 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -126,21 +135,47 @@ export default function OfferDocumentModal({ preview, isOpen, onClose, onEdit, o
     const handleSendOffer = async () => {
         setIsGeneratingPDF(true);
 
-        // Simulate PDF generation and sending
-        setTimeout(() => {
+        try {
+            if (documentRef.current) {
+                // sanitizeColors(documentRef.current);
+
+                // console.log(documentRef.current);
+
+                // 1. Generate PDF Blob
+                // const pdfBlob = await generatePDFBlob(documentRef.current);
+
+                const blob = await pdf(<OfferPDF offerData={offerData} />).toBlob();
+
+                // console.log(pdfBlob)
+
+                // 2. Convert Blob → File
+                // const pdfFile = blobToFile(blob, `OfferDocument_${Date.now()}.pdf`);
+
+                downloadfile(blob, `OfferDocument_${Date.now()}.pdf`);
+
+                // console.log('document', pdfFile);
+
+                // const offerFileUrl = await uploadToCloudinary(pdfFile);
+
+                // console.log(offerFileUrl);
+
+                // if (onSend) onSend(offerFileUrl);
+
+                toast.success('Offer document has been uploaded & sent successfully!');
+                // onClose();
+            }
+        } catch (err) {
+            console.error(err);
+            toast.error('Failed to generate or upload PDF.');
+        } finally {
             setIsGeneratingPDF(false);
-
-            if (onSend) onSend(offerData);
-
-            //send email to the investor telling him to go check out the form on their dashboard
-            toast.success('Offer document has been sent successfully!');
-            // alert('Offer document ?has been sent successfully!');
-            onClose();
-        }, 2000);
+        }
     };
 
+    console.log(localUrl)
+
     return (
-        <div className="fixed inset-0 bg-black/90 bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black/90 bg-opacity-50 flex items-center justify-center z-50 p-4 legacy-pdf">
             <div className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-hidden">
                 {/* Modal Header */}
                 <div className="flex items-center justify-between p-4 border-b">
@@ -149,239 +184,24 @@ export default function OfferDocumentModal({ preview, isOpen, onClose, onEdit, o
                         <X className="h-6 w-6" />
                     </button>
                 </div>
-
                 {/* Document Content */}
-                <div className="p-6 overflow-y-auto max-h-[70vh]">
-                    <div
-                        ref={documentRef}
-                        className="bg-white border border-gray-200 p-8 max-w-3xl mx-auto shadow-sm"
-                        style={{ minHeight: '800px' }}
-                    >
-                        {/* Company Header */}
-                        <div className="border-2 border-gray-800 p-6 mb-6">
-                            <div className="flex justify-between items-start mb-4">
-                                <div>
-                                    <div className="text-blue-600 font-bold">INTENAL USE</div>
-                                </div>
-                                <div className="text-right">
-                                    <div className="text-sm">Subject to Contract</div>
-                                </div>
-                            </div>
+                <div className="p-6 overflow-y-auto">
+                    <iframe
+                        src={localUrl ? localUrl : "https://res.cloudinary.com/donlini/image/upload/v1755412451/misau/qjn2bwheuulx7rrow0mm.pdf"}
+                        width="100%"
+                        height={'400vh'}
+                        style={{ border: 'none' }}
+                    />
 
-                            <div className="text-sm mb-4">
-                                <div className="text-red-600">{offerData.date || new Date().toLocaleDateString('en-GB')}</div>
-                            </div>
-
-                            <div className="text-sm space-y-1">
-                                <div className="text-red-600">{offerData.investorName || 'N/A'}</div>
-                                {offerData.address && <div className="text-red-600">offerData.address</div>}
-                            </div>
-
-                            <div className="mt-6 mb-4">
-                                <div className="text-sm">
-                                    Dear{' '}
-                                    <span className="text-red-600">
-                                        {(offerData.gender === 'male' || !offerData.gender) ? 'Sir' : 'Madam'}
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div className="font-bold text-sm text-center mb-4 underline">
-                                LETTER OF OFFER FOR LAND IN {offerData.district?.toUpperCase()}, LAGOS
-                            </div>
-
-                            <div className="text-sm mb-6 text-justify">
-                                Further to your recent enquiry, Lagos Lagoon Highway Real Estate Limited (LLHLRE) is
-                                pleased to offer you land in the above real estate development (off plan), on the
-                                following terms and conditions. Please note that this offer is valid for 14 days from
-                                the date of this letter.
-                            </div>
-
-                            {/* Property Details Table */}
-                            <div className="space-y-4">
-                                <div className="grid grid-cols-3 gap-4 text-sm">
-                                    <div className="font-bold">PROPERTY SIZE:</div>
-                                    <div className="col-span-2">
-                                        A plot of land measuring approximately{' '}
-                                        <span className="text-red-600">{offerData.totals?.totalSqm?.toLocaleString() || 'N/A'}</span> square meters
-                                    </div>
-                                </div>
-
-                                <div className="grid grid-cols-3 gap-4 text-sm">
-                                    <div className="font-bold">PROPERTY TYPE:</div>
-                                    <div className="col-span-2">
-                                        <span className="text-red-600">{offerData.landUse || 'N/A'}</span>
-                                    </div>
-                                </div>
-
-                                <div className="grid grid-cols-3 gap-4 text-sm">
-                                    <div className="font-bold">DESCRIPTION OF PROPERTY:</div>
-                                    <div className="col-span-2">
-                                        A <span className="text-red-600">{offerData.landPreference || 'standard'}</span> view plot,
-                                        serviced with power, water, sewage, drainage and telecommunications systems upon
-                                        completion of the development.
-                                    </div>
-                                </div>
-
-                                <div className="grid grid-cols-3 gap-4 text-sm">
-                                    <div className="font-bold">ZONING:</div>
-                                    <div className="col-span-2">
-                                        <span className="text-red-600">{offerData.density || 'N/A'}</span> density
-                                    </div>
-                                </div>
-
-                                <div className="grid grid-cols-3 gap-4 text-sm">
-                                    <div className="font-bold">TITLE:</div>
-                                    <div className="col-span-2">Deed of Sublease for 99 years, less one day</div>
-                                </div>
-
-                                <div className="grid grid-cols-3 gap-4 text-sm">
-                                    <div className="font-bold text-red-600">
-                                        {offerData.discount ? `${offerData.discount}%` : '%'} DISCOUNTED LAND PRICE:
-                                    </div>
-                                    <div className="col-span-2">
-                                        <span className="text-red-600">
-                                            ₦{offerData.totals?.landPrice?.toLocaleString() || 'N/A'}
-                                        </span>{' '}
-                                        per square meter, totaling{' '}
-                                        <span className="text-red-600">
-                                            ₦{offerData.totals?.totalPrice?.toLocaleString() || 'N/A'} (
-                                            {offerData.totals?.totalPriceInWords || 'N/A'})
-                                        </span>{' '}
-                                        Naira Only) for the Property.
-                                    </div>
-                                </div>
-
-                                {/* <div className="grid grid-cols-3 gap-4 text-sm">
-                                    <div></div>
-                                    <div className="font-bold">PRICE:</div>
-                                    <div></div>
-                                </div> */}
-
-                                <div className="grid grid-cols-3 gap-4 text-sm">
-                                    <div className="font-bold">FEES:</div>
-                                    <div className="col-span-2">
-                                        5% of the land price, plus VAT, being{' '}
-                                        <span className="text-red-600">
-                                            ₦{offerData.totals?.discountAmount?.toLocaleString() || 'N/A'} (
-                                            {offerData.totals?.discountAmountInWords || 'N/A'})
-                                        </span>{' '}
-                                        Naira Only) including VAT.
-                                    </div>
-                                </div>
-
-                                <div className="grid grid-cols-3 gap-4 text-sm">
-                                    <div className="font-bold">TOTAL PURCHASE PRICE:</div>
-                                    <div className="col-span-2">
-                                        <span className="text-red-600">
-                                            ₦{offerData.totals?.totalPrice?.toLocaleString() || 'N/A'} (
-                                            {offerData.totals?.totalPriceInWords || 'N/A'})
-                                        </span>{' '}
-                                        Naira Only)
-                                    </div>
-                                </div>
-                                {/* Payment Terms */}
-                                <div className="grid grid-cols-3 gap-4 text-sm">
-                                    <div className="font-bold">PAYMENT TERMS:</div>
-                                    <div className="col-span-2">
-                                        Payment shall be made in several installments as outlined in the attached
-                                        payment schedule.
-                                    </div>
-                                </div>
-
-                                <div className="grid grid-cols-3 gap-4 text-sm">
-                                    <div className="font-bold">ACCOUNT DETAILS:</div>
-                                    <div className="col-span-2">
-                                        <div>ACCOUNT NAME: Lagos Lagoon Highway Real Estate Limited</div>
-                                        <div>BANK NAME: Wema Bank</div>
-                                        <div>ACCOUNT NUMBER: 0125389950 (Naira)</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Checkbox and Terms */}
-                            <div className="mt-6">
-                                <div className="flex items-start mb-2">
-                                    <input type="checkbox" className="mt-1 mr-2" />
-                                    <div className="font-bold text-sm">Other Terms and conditions</div>
-                                </div>
-
-                                <ol className="text-xs space-y-2 ml-4">
-                                    <li>
-                                        1. Only payments made into the above account(s) shall be acknowledged or
-                                        accepted by LLHLRE as payment towards the Total Purchase Price of the Property.
-                                    </li>
-                                    <li>
-                                        2. In the event of a default of the payment terms at any time, LLHLRE reserves
-                                        the right to withdraw the offer or amend the Purchase Price of the Property.
-                                    </li>
-                                    <li>
-                                        3. In the event of a default, or upon receipt of an application for a refund, an
-                                        amount not less than 25% of the total amount paid shall be forfeited and shall
-                                        be retained by LLHLRE. The balance shall be refunded to you after a SALE of the
-                                        plot by LLHLRE.
-                                    </li>
-                                    <li>
-                                        4. The Property is being purchased off plan, pending the completion of the
-                                        development, and the actual plot size of the Property may vary marginally
-                                        (+/-1%) from the sizes quoted in this Letter of Offer.
-                                    </li>
-                                    <li>
-                                        5. This offer is subject to the availability of the Property at the time of
-                                        payment. Upon payment of the first installment of the Total Purchase Price,
-                                        LLHLRE shall provide you with a Property Letter of Allocation.
-                                    </li>
-                                </ol>
-                            </div>
-                            {/* Signature Section */}
-                            <div className="mt-12 grid grid-cols-2 gap-8">
-                                <div>
-                                    <div className="border-b border-gray-400 mb-2 pb-8"></div>
-                                    <div className="text-sm">
-                                        <div className="font-semibold">ABC REALESTATE</div>
-                                        <div>Authorized Signatory</div>
-                                        <div>Date: ________________</div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div className="border-b border-gray-400 mb-2 pb-8"></div>
-                                    <div className="text-sm">
-                                        <div className="font-semibold">CLIENT ACCEPTANCE</div>
-                                        <div>Signature</div>
-                                        <div>Date: ________________</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Terms and Conditions */}
-                        {/* <div className="mb-6">
-                            <div className="font-semibold mb-3">TERMS AND CONDITIONS:</div>
-                            <ol className="text-sm space-y-1 pl-4">
-                                <li>This offer is valid for 30 days from the date stated above.</li>
-                                <li>
-                                    This purchase is subject to the final documentation and acknowledgment as accepted
-                                    in CLEARLY defined purchase terms.
-                                </li>
-                                <li>The final payment must be made within the agreed terms stated above.</li>
-                                <li>
-                                    All documentation fees, stamp duty charges, and legal fees are included in the
-                                    purchase price.
-                                </li>
-                                <li>
-                                    Survey plans, Certificate of Occupancy, and other relevant documents will be
-                                    processed upon full payment.
-                                </li>
-                                <li>
-                                    The land is sold on a "Where is, As is" basis and the purchaser is deemed to have
-                                    inspected the property.
-                                </li>
-                                <li>This offer is subject to acceptance within the validity period stated above.</li>
-                            </ol>
-                        </div> */}
-                    </div>
+                    {/* <Worker workerUrl="https://unpkg.com/pdfjs-dist@5.3.93/build/pdf.worker.mjs">
+                        <Viewer
+                            fileUrl={
+                                'https://res.cloudinary.com/donlini/image/upload/v1755412451/misau/qjn2bwheuulx7rrow0mm.pdf'
+                            }
+                            plugins={[defaultLayoutPluginInstance]}
+                        />
+                    </Worker> */}
                 </div>
-
                 {/* Modal Footer */}
                 <div className="flex items-center justify-center gap-4 p-4 border-t bg-gray-50">
                     <button

@@ -36,7 +36,13 @@ export default function useCreateUpdateDeleteAdmin({ formData, isUpdate = false 
                 ? await updateAdmin({
                       payload: {countryCode, firstName, lastName, email, gender, phoneNumber, password, roleId, id }
                   }).unwrap()
-                : await createAdmin({ payload: formData }).unwrap();
+                : await createAdmin({ 
+                      payload: {
+                          ...formData,
+                          // Only include password if it's not undefined/empty
+                          ...(password && password.trim() !== '' ? { password } : {})
+                      }
+                  }).unwrap();
 
             router.push('/management');
 
