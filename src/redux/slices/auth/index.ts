@@ -38,6 +38,10 @@ export const authSlice = createSlice({
         },
         setLastLoggedInTime: (state, action: PayloadAction<string>) => {
             state.lastLoggedIn = action.payload;
+        },
+        setAuthData: (state, action: PayloadAction<Dict>) => {
+            state.authData = action.payload;
+            state.sessionToken = localStorage.getItem('llh-tk');
         }
     },
 
@@ -52,6 +56,6 @@ export const authSlice = createSlice({
     }
 });
 
-export const { logout, isOwner, setLastLoggedInTime } = authSlice.actions;
+export const { logout, isOwner, setLastLoggedInTime, setAuthData } = authSlice.actions;
 
 export default authSlice.reducer;

@@ -7,27 +7,30 @@ import { PasswordInput } from '@llh/components/_shared';
 import { Button } from '@packages/ui';
 import { IconLoader2 } from '@tabler/icons-react';
 import { useChangePasswordMutation } from '@llh/services/auth';
+import { validatePassword } from '@llh/utils/passwordValidation';
 
 const ChangePasswordComponent = () => {
     const [form, setForm] = useState({ currentPassword: '', newPassword: '' });
+    const [passwordError, setPasswordError] = useState<string>('');
     const [changePassword, changePasswordResponse] = useChangePasswordMutation();
 
     const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
-    };
-
-    const isStrong = (pwd: string) => {
-        if (!pwd) return false;
-        const hasNumber = /\d/.test(pwd);
-        const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(pwd);
-        return pwd.length >= 8 && (hasNumber || hasSpecial);
+        
+        // Validate new password on change
+        if (e.target.name === 'newPassword') {
+            const validation = validatePassword(e.target.value);
+            setPasswordError(validation.isValid ? '' : validation.message);
+        }
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!form.currentPassword || !form.newPassword) return;
-        if (!isStrong(form.newPassword)) {
-            toast.error('New password must be at least 8 chars and include numbers or symbols.');
+        
+        const validation = validatePassword(form.newPassword);
+        if (!validation.isValid) {
+            toast.error(validation.message);
             return;
         }
         try {
@@ -40,7 +43,8 @@ const ChangePasswordComponent = () => {
         }
     };
 
-    const disabled = changePasswordResponse?.isLoading || !form.currentPassword || !isStrong(form.newPassword);
+    const validation = validatePassword(form.newPassword);
+    const disabled = changePasswordResponse?.isLoading || !form.currentPassword || !validation.isValid || !!passwordError;
 
     return (
         <section className="flex flex-col items-center justify-center min-h-screen py-5 px-4">
@@ -60,14 +64,25 @@ const ChangePasswordComponent = () => {
                             onChange={onChange}
                             className="h-17"
                         />
-                        <PasswordInput
-                            label="New Password"
-                            name="newPassword"
-                            placeholder="New password"
-                            value={form.newPassword}
-                            onChange={onChange}
-                            className="h-17"
-                        />
+                        <div>
+                            <PasswordInput
+                                label="New Password"
+                                name="newPassword"
+                                placeholder="New password"
+                                value={form.newPassword}
+                                onChange={onChange}
+                                className="h-17"
+                            />
+                            {passwordError && <p className="text-sm text-red-500 mt-1">{passwordError}</p>}
+                            {!passwordError && form.newPassword && validation.isValid && (
+                                <p className="text-sm text-green-600 mt-1">✓ Password is strong</p>
+                            )}
+                            {!form.newPassword && (
+                                <p className="text-sm text-gray-500 mt-1">
+                                    Password must contain: 8+ characters, uppercase, lowercase, number, and special character
+                                </p>
+                            )}
+                        </div>
                         <Button className="bg-Green_primary w-full" disabled={disabled}>
                             {changePasswordResponse?.isLoading ? (
                                 <IconLoader2 className="w-4 h-4 ml-2 animate-spin" />
