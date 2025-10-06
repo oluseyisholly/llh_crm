@@ -48,10 +48,16 @@ export const formatOffers = (apiData: ApiArrayResponse<OfferNameSpace.IOffer[]>)
         plotDetails: offer.plotDetails,
         offerDate: offer.offerDate,
         pricePerSqm: offer.pricePerSqm,
-        paymentTerms: offer.paymentTerms,
+        paymentTerms: offer.paymentTerms
+            ? offer.paymentTerms.map((term) => ({
+                  ...term,
+                  termValue: term.termValue !== undefined ? term.termValue : null
+              }))
+            : [],
         discountAdded: offer.discountAdded,
         totalPurchasedPrice: offer.totalPurchasedPrice,
         numberOfPlots: offer.numberOfPlots,
+        offerDocument: offer.offerDocument as string,
         sqmState: offer.sqmState as string
         // dueDate: offer.dueDate,
     }));
@@ -61,7 +67,7 @@ export const formatOfferDocument = (offer: Offer): Partial<IOfferDocumentData> =
     // const offer = incomingData.data;
     const discountAmount = offer.discountAdded || 0;
     const totalPrice = offer.totalPurchasedPrice || 0;
-    
+
     return {
         district: offer.district || 'N/A',
         landUse: offer.landUse || 'N/A',
@@ -85,7 +91,9 @@ export const formatOfferDocument = (offer: Offer): Partial<IOfferDocumentData> =
         },
         offerNumber: offer.id || 'N/A',
         validUntil: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toLocaleDateString('en-GB'),
-        date: offer.offerDate ? new Date(offer.offerDate).toLocaleDateString('en-GB') : new Date().toLocaleDateString('en-GB'),
+        date: offer.offerDate
+            ? new Date(offer.offerDate).toLocaleDateString('en-GB')
+            : new Date().toLocaleDateString('en-GB'),
         paymentTerms: offer.paymentTerms || []
     };
 };

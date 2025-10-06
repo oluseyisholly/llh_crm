@@ -23,6 +23,7 @@ import { formatOfferDocument } from '@packages/utils/tableDataTransformer';
 import { IOfferDocumentData } from '../types/property';
 import OfferPDF from '../../modal/offerDocumentCopy';
 import { pdf } from '@react-pdf/renderer';
+import { findTermDataByTermValue, termsData } from '@llh/utils';
 
 export default function OfferStepThree({ approval }: { approval: string | undefined }) {
     const offerData = useAppSelector((state) => state.plot.offerResponse) as Offer;
@@ -47,10 +48,20 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         const initialTerms = approval === '1' ? offerData?.paymentTerms || [] : subDistrictData?.paymentTerms || [];
         // If no terms exist, start with one empty term
         // Add IDs to each term for internal tracking
+
+        console.log(initialTerms)
+
         return initialTerms.length > 0
-            ? initialTerms.map((term) => ({ ...term, id: Date.now() + Math.random() }))
-            : [{ percentage: '', term: '', id: Date.now() + Math.random() }];
+            ? initialTerms.map((term) => ({
+                  ...term,
+                  id: Date.now() + Math.random(),
+                  termValue: term?.termValue  ? term?.termValue : 0,
+                  term: term.termValue !== undefined ? String(term.termValue === null ? 'null' : term.termValue) : term.term
+              }))
+            : [{ percentage: '', term: '', id: Date.now() + Math.random(), termValue: 0 }];
     });
+
+    console.log(formValues)
 
     const handleInputChange = (id: number, field: keyof IPaymentTerms, value: string) => {
         if (field === 'percentage') {
@@ -74,14 +85,11 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
     // Usage in your component:
 
     const handleAddTerm = () => {
-        setFormValues([
-            ...formValues,
-            {
-                percentage: '',
-                term: '',
-                id: Date.now() + Math.random()
-            }
-        ]);
+        return formValues.map(({ id, ...rest }) => ({
+            ...rest,
+            termValue: rest.term === 'null' ? null : Number(rest.term),
+            term: findTermDataByTermValue(termsData, rest.term)?.term as string
+        }));
     };
 
     const handleRemoveTerm = (id: number) => {
@@ -91,7 +99,11 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
 
     // Function to get the data without IDs for submission to backend
     const getPaymentTermsForBackend = (): IPaymentTerms[] => {
-        return formValues.map(({ id, ...rest }) => rest);
+        return formValues.map(({ id, ...rest }) => ({
+            ...rest,
+            termValue: rest.term === 'null' ? null : Number(rest.term),
+            term: findTermDataByTermValue(termsData, rest.term)?.term as string
+        }));
     };
 
     const handleEdit = () => {
@@ -270,9 +282,9 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                                 <SelectValue placeholder="Select Terms" />
                             </SelectTrigger>
                             <SelectContent>
-                                {terms.map((data, i) => (
-                                    <SelectItem className="cursor-pointer" value={data} key={i}>
-                                        {data}
+                                {termsData.map((data, i) => (
+                                    <SelectItem className="cursor-pointer" value={data.termValue} key={i}>
+                                        {data.term}
                                     </SelectItem>
                                 ))}
                             </SelectContent>
@@ -326,20 +338,4 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         </div>
     );
 }
-const terms: string[] = [
-    'Initial deposit',
-    '1 months from reclaimation start date',
-    '2 months from reclaimation start date',
-    '3 months from reclaimation start date',
-    '4 months from reclaimation start date',
-    '5 months from reclaimation start date',
-    '6 months from reclaimation start date',
-    '7 months from reclaimation start date',
-    '8 months from reclaimation start date',
-    '9 months from reclaimation start date',
-    '10 months from reclaimation start date',
-    '11 months from reclaimation start date',
-    '12 months from reclaimation start date',
-    '18 months from reclaimation start date',
-    'on handover of land'
-];
+

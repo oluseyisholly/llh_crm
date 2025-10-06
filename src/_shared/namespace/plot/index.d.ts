@@ -61,6 +61,7 @@ export namespace PlotNameSpace {
             percentage: string;
             term: string;
             isPaid?: boolean;
+            termValue?: number | null
         }[];
         pricePerSqm: number;
 

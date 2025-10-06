@@ -225,3 +225,75 @@ export const findRequestType = (value: string | undefined) => {
 export const findRequestTypeOption = (value: string | undefined) => {
     return requestTypeOptionsArrayOptions.find((item) => item.value === value)?.label || '';
 };
+
+export const termsData: TermOptionType[] = [
+    {
+        term: 'Initial deposit',
+        termValue: '0'
+    },
+    {
+        term: '1 month',
+        termValue: '1'
+    },
+    {
+        term: '2 months',
+        termValue: '2'
+    },
+    {
+        term: '3 months',
+        termValue: '3'
+    },
+    {
+        term: '4 months',
+        termValue: '4'
+    },
+    {
+        term: '5 months',
+        termValue: '5'
+    },
+    {
+        term: '6 months',
+        termValue: '6'
+    },
+    {
+        term: '7 months',
+        termValue: '7'
+    },
+    {
+        term: '8 months',
+        termValue: '8'
+    },
+    {
+        term: '9 months',
+        termValue: '9'
+    },
+    {
+        term: '10 months',
+        termValue: '10'
+    },
+    {
+        term: '11 months',
+        termValue: '11'
+    },
+    {
+        term: '12 months',
+        termValue: '12'
+    },
+    {
+        term: '18 months',
+        termValue: '18'
+    },
+    {
+        term: 'on handover of land',
+        termValue: 'null'
+    }
+];
+
+type TermOptionType = {
+    term: string;
+    termValue: string;
+};
+
+export const findTermDataByTermValue = (termsData: TermOptionType[], termValue: string) => {
+    return termsData.find((item) => item.termValue === termValue);
+};
