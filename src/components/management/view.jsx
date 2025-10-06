@@ -8,17 +8,26 @@ import { AlertDialogTrigger } from "@packages/alert-dialog";
 import CustomAlert from "../general/_component/CustomAlert";
 import useCreateUpdateDeleteAdmin from "@llh/hooks/admin/useCreateUpdateDeleteAdmin";
 import { actionKeys, findAction, ModuleKeys } from "@llh/utils/permissions";
+import { useQuery } from "react-query";
+import { getAgentOnboarding } from "@llh/queries/agentOnboarding";
 
 export default function ViewEmployeeDetails() {
-  const { admin: data, permission: permissionData } = useAppSelector(
+  const { admin: adminData, permission: permissionData, auth } = useAppSelector(
     (state) => state
   );
+
+  // Check if we're viewing own profile or another employee's profile
+  // If adminData.id matches current user's id, or if adminData is empty, show current user
+  const currentUser = auth.authData;
+  const isViewingOwnProfile = !adminData?.id || adminData?.id === currentUser?.id;
+  const data = isViewingOwnProfile ? currentUser : adminData;
 
   const canDeleteAdmin = findAction(
     ModuleKeys.admin,
     actionKeys.canDelete,
     permissionData
   );
+
 
   const {
     id,
@@ -47,6 +56,19 @@ export default function ViewEmployeeDetails() {
   } = useCreateUpdateDeleteAdmin({
     formData: data,
   });
+
+  // Check if the current user is an agent
+  const userRoleName = roleData?.name || '';
+  const isAgent = userRoleName.toLowerCase().includes('agent');
+
+  // Fetch agent onboarding data only if viewing own profile and user is an agent
+  const { data: onboardingData, isLoading: onboardingLoading } = useQuery(
+    ['agentOnboarding', id],
+    getAgentOnboarding,
+    {
+      enabled: isAgent && isViewingOwnProfile, // Only fetch if viewing own profile and user is an agent
+    }
+  );
 
   console.log(openDeActivate);
 
@@ -103,6 +125,8 @@ export default function ViewEmployeeDetails() {
           </div>
         </div>
       </div>
+
+
       {canDeleteAdmin && (
         <div className="flex gap-[16px] pt-[20px]">
           <AlertDialog open={openDelete} onOpenChange={setOpenDelete}>
@@ -141,6 +165,219 @@ export default function ViewEmployeeDetails() {
               isLoading={isDeActivateLoading}
             />
           </AlertDialog>
+        </div>
+      )}
+
+      {/* Agent Onboarding Details - Only show when viewing own profile */}
+      {isAgent && isViewingOwnProfile && (
+        <div className="mt-12 border-t pt-8">
+          <h3 className="text-2xl font-semibold mb-6 text-[#1B1E21]">Agent Onboarding Details</h3>
+          
+          {onboardingLoading ? (
+            <div className="text-center py-8">
+              <p className="text-gray-500">Loading onboarding details...</p>
+            </div>
+          ) : onboardingData ? (
+            <div className="space-y-8">
+              {/* Company Information */}
+              {(onboardingData.companyName || onboardingData.address || onboardingData.tin) && (
+                <div className="bg-gray-50 p-6 rounded-lg">
+                  <h4 className="font-semibold mb-4 text-lg text-blue-600">Company Information</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {onboardingData.companyName && (
+                      <div>
+                        <Label className="text-black/50">Company Name</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.companyName}</p>
+                      </div>
+                    )}
+                    {onboardingData.address && (
+                      <div>
+                        <Label className="text-black/50">Address</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.address}</p>
+                      </div>
+                    )}
+                    {onboardingData.tin && (
+                      <div>
+                        <Label className="text-black/50">TIN</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.tin}</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Director 1 Details */}
+              {onboardingData.director1FullName && (
+                <div className="bg-gray-50 p-6 rounded-lg">
+                  <h4 className="font-semibold mb-4 text-lg text-blue-600">Director 1</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-black/50">Full Name</Label>
+                      <p className="text-[18px] font-[500]">{onboardingData.director1FullName}</p>
+                    </div>
+                    {onboardingData.director1Bvn && (
+                      <div>
+                        <Label className="text-black/50">BVN</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.director1Bvn}</p>
+                      </div>
+                    )}
+                    {onboardingData.director1ResidentialAddress && (
+                      <div>
+                        <Label className="text-black/50">Residential Address</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.director1ResidentialAddress}</p>
+                      </div>
+                    )}
+                    {onboardingData.director1CorrespondenceAddress && (
+                      <div>
+                        <Label className="text-black/50">Correspondence Address</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.director1CorrespondenceAddress}</p>
+                      </div>
+                    )}
+                    {onboardingData.director1BankName && (
+                      <div>
+                        <Label className="text-black/50">Bank Name</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.director1BankName}</p>
+                      </div>
+                    )}
+                    {onboardingData.director1AccountNumber && (
+                      <div>
+                        <Label className="text-black/50">Account Number</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.director1AccountNumber}</p>
+                      </div>
+                    )}
+                    {onboardingData.director1AccountHolderName && (
+                      <div>
+                        <Label className="text-black/50">Account Holder Name</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.director1AccountHolderName}</p>
+                      </div>
+                    )}
+                  </div>
+                  {onboardingData.director1Documents && onboardingData.director1Documents.length > 0 && (
+                    <div className="mt-4">
+                      <Label className="text-black/50">Documents</Label>
+                      <div className="flex flex-wrap gap-2 mt-2">
+                        {onboardingData.director1Documents.map((doc, idx) => (
+                          <a
+                            key={idx}
+                            href={doc.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-3 py-1 bg-blue-100 text-blue-600 rounded-md text-sm hover:bg-blue-200"
+                          >
+                            {doc.name || `Document ${idx + 1}`}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Director 2 Details */}
+              {onboardingData.director2FullName && (
+                <div className="bg-gray-50 p-6 rounded-lg">
+                  <h4 className="font-semibold mb-4 text-lg text-blue-600">Director 2</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-black/50">Full Name</Label>
+                      <p className="text-[18px] font-[500]">{onboardingData.director2FullName}</p>
+                    </div>
+                    {onboardingData.director2Bvn && (
+                      <div>
+                        <Label className="text-black/50">BVN</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.director2Bvn}</p>
+                      </div>
+                    )}
+                    {onboardingData.director2ResidentialAddress && (
+                      <div>
+                        <Label className="text-black/50">Residential Address</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.director2ResidentialAddress}</p>
+                      </div>
+                    )}
+                    {onboardingData.director2CorrespondenceAddress && (
+                      <div>
+                        <Label className="text-black/50">Correspondence Address</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.director2CorrespondenceAddress}</p>
+                      </div>
+                    )}
+                    {onboardingData.director2BankName && (
+                      <div>
+                        <Label className="text-black/50">Bank Name</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.director2BankName}</p>
+                      </div>
+                    )}
+                    {onboardingData.director2AccountNumber && (
+                      <div>
+                        <Label className="text-black/50">Account Number</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.director2AccountNumber}</p>
+                      </div>
+                    )}
+                    {onboardingData.director2AccountHolderName && (
+                      <div>
+                        <Label className="text-black/50">Account Holder Name</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.director2AccountHolderName}</p>
+                      </div>
+                    )}
+                  </div>
+                  {onboardingData.director2Documents && onboardingData.director2Documents.length > 0 && (
+                    <div className="mt-4">
+                      <Label className="text-black/50">Documents</Label>
+                      <div className="flex flex-wrap gap-2 mt-2">
+                        {onboardingData.director2Documents.map((doc, idx) => (
+                          <a
+                            key={idx}
+                            href={doc.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-3 py-1 bg-blue-100 text-blue-600 rounded-md text-sm hover:bg-blue-200"
+                          >
+                            {doc.name || `Document ${idx + 1}`}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Onboarding Status */}
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-semibold mb-4 text-lg text-blue-600">Onboarding Status</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label className="text-black/50">Status</Label>
+                    <p className="text-[18px] font-[500] capitalize">
+                      <span className={`px-3 py-1 rounded-full text-sm ${
+                        onboardingData.status === 'completed' 
+                          ? 'bg-green-100 text-green-700' 
+                          : onboardingData.status === 'pending'
+                          ? 'bg-yellow-100 text-yellow-700'
+                          : 'bg-gray-100 text-gray-700'
+                      }`}>
+                        {onboardingData.status || 'N/A'}
+                      </span>
+                    </p>
+                  </div>
+                  {onboardingData.createdAt && (
+                    <div>
+                      <Label className="text-black/50">Started On</Label>
+                      <p className="text-[18px] font-[500]">{formatDateTime(onboardingData.createdAt)}</p>
+                    </div>
+                  )}
+                  {onboardingData.updatedAt && (
+                    <div>
+                      <Label className="text-black/50">Last Updated</Label>
+                      <p className="text-[18px] font-[500]">{formatDateTime(onboardingData.updatedAt)}</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="text-center py-8 bg-gray-50 rounded-lg">
+              <p className="text-gray-500">No onboarding details found.</p>
+            </div>
+          )}
         </div>
       )}
     </div>

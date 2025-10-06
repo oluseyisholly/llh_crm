@@ -10,11 +10,17 @@ export const Progress: React.FC<ProgressProps> = ({ current, total }) => {
     const percentage = Math.max(0, Math.min(100, Math.round((current / total) * 100)));
     let title = '';
     if (current === 1) {
-        title = 'Director (1) information';
+        title = 'Director 1 Information';
     } else if (current === 2) {
-        title = 'Bank Details';
+        title = 'Director 1 Bank Details';
     } else if (current === 3) {
-        title = 'Director (1) Document';
+        title = 'Director 1 Documents';
+    } else if (current === 4) {
+        title = 'Director 2 Information';
+    } else if (current === 5) {
+        title = 'Director 2 Bank Details';
+    } else if (current === 6) {
+        title = 'Director 2 Documents';
     }
     return (
         <div className="w-full">

@@ -23,6 +23,23 @@ export const agentApi = api.injectEndpoints({
                     params
                 } as unknown as FetchArgs;
             },
+            transformResponse: (response: any) => {
+                // Filter to show only agents using roleData.name
+                if (response?.data?.edges) {
+                    const filteredEdges = response.data.edges.filter((admin: any) => 
+                        admin.roleData?.name === 'Agent'
+                    );
+                    return {
+                        ...response,
+                        data: {
+                            ...response.data,
+                            edges: filteredEdges,
+                            totalCount: filteredEdges.length
+                        }
+                    };
+                }
+                return response;
+            },
             providesTags: [agentTag]
         }),
         getSingleAgent: builder.query<{ data: AgentTypes }, { id: string }>({

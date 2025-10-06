@@ -10,3 +10,5 @@ export const getAgentKyc = async () => {
     return data?.data;
 };
 
+
+
