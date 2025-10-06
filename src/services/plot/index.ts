@@ -5,7 +5,7 @@ import { ApiArrayResponse, ApiSingleResponse, plotQueryArgs } from '@llh/_shared
 import { OfferNameSpace } from '@llh/_shared/namespace/offer';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { FetchArgs } from '@reduxjs/toolkit/query';
-import { plotTag } from '../tags';
+import { OfferTag, plotTag } from '../tags';
 import { method } from 'lodash';
 import { Phase } from '@llh/types/types';
 
@@ -195,7 +195,7 @@ export const plotApi = api.injectEndpoints({
                     url: `${PLOT_URL.offer}/investors/all`,
                     params
                 } as unknown as FetchArgs),
-            providesTags: [plotTag]
+            providesTags: [OfferTag]
         }),
         getSingleInvestorOffers: builder.query<ApiSingleResponse<OfferNameSpace.IOffer>, plotQueryArgs>({
             query: (params: plotQueryArgs) => ({
@@ -232,7 +232,7 @@ export const plotApi = api.injectEndpoints({
                     body: payload
                 };
             },
-            invalidatesTags: [plotTag]
+            invalidatesTags: [OfferTag]
         })
     })
 });

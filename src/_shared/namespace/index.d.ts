@@ -9,6 +9,7 @@ export interface IPaymentTerms {
     percentage: string;
     term: string;
     isPaid?: boolean;
+    termValue: number | null;
 }
 
 export interface Option {

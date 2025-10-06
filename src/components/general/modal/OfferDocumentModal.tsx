@@ -9,6 +9,7 @@ import { uploadToCloudinary } from '@llh/_shared/_utils/upload';
 import { blobToFile, downloadfile, generatePDFBlob, sanitizeColors } from '@llh/utils';
 import { pdf, PDFDownloadLink } from '@react-pdf/renderer';
 import OfferPDF from './offerDocumentCopy';
+import { SubDistrict } from '@llh/components/wallet/table/types';
 
 export interface IOfferDocumentProps {
     isOpen: boolean;
@@ -16,8 +17,8 @@ export interface IOfferDocumentProps {
     onEdit?: () => void;
     onSend?: (uploadurl: any) => void;
     preview?: boolean;
-    offerData?: Partial<IOfferDocumentData>;
-    localUrl?: string
+    offerData?: Partial<IOfferDocumentData & SubDistrict>;
+    localUrl?: string;
 }
 
 export default function OfferDocumentModal({
@@ -31,7 +32,6 @@ export default function OfferDocumentModal({
 }: IOfferDocumentProps) {
     const documentRef = useRef<HTMLDivElement>(null);
     const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
-    // console.log({ documentData });
 
     if (!isOpen) return null;
 
@@ -136,34 +136,21 @@ export default function OfferDocumentModal({
         setIsGeneratingPDF(true);
 
         try {
-            if (documentRef.current) {
-                // sanitizeColors(documentRef.current);
+            const blob = await pdf(<OfferPDF offerData={offerData} />).toBlob();
 
-                // console.log(documentRef.current);
 
-                // 1. Generate PDF Blob
-                // const pdfBlob = await generatePDFBlob(documentRef.current);
+            // 2. Convert Blob → File
+            const pdfFile = blobToFile(blob, `OfferDocument_${Date.now()}.pdf`);
 
-                const blob = await pdf(<OfferPDF offerData={offerData} />).toBlob();
+            // downloadfile(blob, `OfferDocument_${Date.now()}.pdf`);
 
-                // console.log(pdfBlob)
+            const offerFileUrl = await uploadToCloudinary(pdfFile, true);
 
-                // 2. Convert Blob → File
-                // const pdfFile = blobToFile(blob, `OfferDocument_${Date.now()}.pdf`);
 
-                downloadfile(blob, `OfferDocument_${Date.now()}.pdf`);
+            if (onSend) onSend(offerFileUrl);
 
-                // console.log('document', pdfFile);
-
-                // const offerFileUrl = await uploadToCloudinary(pdfFile);
-
-                // console.log(offerFileUrl);
-
-                // if (onSend) onSend(offerFileUrl);
-
-                toast.success('Offer document has been uploaded & sent successfully!');
-                // onClose();
-            }
+            toast.success('Offer document has been uploaded & sent successfully!');
+            onClose();
         } catch (err) {
             console.error(err);
             toast.error('Failed to generate or upload PDF.');
@@ -171,8 +158,6 @@ export default function OfferDocumentModal({
             setIsGeneratingPDF(false);
         }
     };
-
-    console.log(localUrl)
 
     return (
         <div className="fixed inset-0 bg-black/90 bg-opacity-50 flex items-center justify-center z-50 p-4 legacy-pdf">
@@ -187,20 +172,11 @@ export default function OfferDocumentModal({
                 {/* Document Content */}
                 <div className="p-6 overflow-y-auto">
                     <iframe
-                        src={localUrl ? localUrl : "https://res.cloudinary.com/donlini/image/upload/v1755412451/misau/qjn2bwheuulx7rrow0mm.pdf"}
+                        src={localUrl ? localUrl : offerData?.offerDocument}
                         width="100%"
                         height={'400vh'}
                         style={{ border: 'none' }}
                     />
-
-                    {/* <Worker workerUrl="https://unpkg.com/pdfjs-dist@5.3.93/build/pdf.worker.mjs">
-                        <Viewer
-                            fileUrl={
-                                'https://res.cloudinary.com/donlini/image/upload/v1755412451/misau/qjn2bwheuulx7rrow0mm.pdf'
-                            }
-                            plugins={[defaultLayoutPluginInstance]}
-                        />
-                    </Worker> */}
                 </div>
                 {/* Modal Footer */}
                 <div className="flex items-center justify-center gap-4 p-4 border-t bg-gray-50">

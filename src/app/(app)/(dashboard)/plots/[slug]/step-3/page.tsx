@@ -21,5 +21,5 @@ export default async function Page({ params, searchParams }: { params: Params; s
 
     
 
-    return (slug === 'add-plots') || (slug === 'edit-plots') ? <PlotStepThree id={id} /> : <OfferStepThree approval={approval} />;
+    return ((slug === 'add-plot') || (slug === 'edit-plot')) ? <PlotStepThree id={id} /> : <OfferStepThree approval={approval} />;
 }

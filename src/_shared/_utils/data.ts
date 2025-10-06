@@ -108,148 +108,148 @@ export const districts: District[] = [
     { id: '4', name: 'Marina Creek', totalPlots: 208, totalSqm: 262, image: '/images/property-big.png' }
 ];
 
-export const Plots: PlotNameSpace.Plot[] = [
-    {
-        id: '1',
-        phase: 'Phase 1',
-        district: 'Ikoyi Central',
-        landUse: 'Office',
-        density: 'High',
-        landPreference: 'Standard',
-        numberOfPlots: 14,
-        sizeSqm: 620.0,
-        pricePerPlot: 10000000.0,
-        reclaimationStartDate: '2025-08-08T15:30:00.000Z',
-        completionDate: '2025-08-08T15:30:00.000Z',
-        constructionStartDate: '2025-08-08T15:30:00.000Z',
-        description: 'This is testing description of a plot being uploaded',
-        images: ['https://res.cloudinary.com/donlini/image/upload/v1755507255/misau/o904ipmwyq0inqusozlb.jpg'],
-        publicDocuments: ['http://testing.com', 'http://beautiful.IMG92lsidi.png'],
-        offerDocuments: ['testing offer document'],
-        paymentTerms: [
-            {
-                term: 'slkdf;lskdj',
-                percentage: '10%'
-            },
-            {
-                term: 's;alkdjf;lk',
-                percentage: '20%'
-            }
-        ],
-        status: 'available',
-        createdAt: '2025-08-09T02:31:54.933Z',
-        updatedAt: '2025-08-09T02:31:54.933Z',
-        deletedAt: null,
-        investor: {
-            name: 'Wisdom Peters'
-        }
-    },
-    {
-        id: '2',
-        phase: 'Phase 1',
-        district: 'Community Hub',
-        landUse: 'Residential',
-        density: 'High',
-        landPreference: 'Lagoon View',
-        numberOfPlots: 14,
-        sizeSqm: 620.0,
-        pricePerPlot: 10000000.0,
-        reclaimationStartDate: '2025-08-08T15:30:00.000Z',
-        completionDate: '2025-08-08T15:30:00.000Z',
-        constructionStartDate: '2025-08-08T15:30:00.000Z',
-        description: 'This is testing description of a plot being uploaded',
-        images: ['https://res.cloudinary.com/donlini/image/upload/v1755507255/misau/o904ipmwyq0inqusozlb.jpg'],
-        publicDocuments: ['http://testing.com', 'http://beautiful.IMG92lsidi.png'],
-        offerDocuments: ['testing offer document'],
-        paymentTerms: [
-            {
-                term: 'slkdf;lskdj',
-                percentage: '10%'
-            },
-            {
-                term: 's;alkdjf;lk',
-                percentage: '20%'
-            }
-        ],
-        status: 'available',
-        createdAt: '2025-08-09T02:31:54.933Z',
-        updatedAt: '2025-08-09T02:31:54.933Z',
-        deletedAt: null,
-        investor: {
-            name: 'Wisdom Peters'
-        }
-    },
-    {
-        id: '3',
-        phase: 'Phase 1',
-        district: 'Town Greens',
-        landUse: 'Townhouses',
-        density: 'High',
-        landPreference: 'Standard',
-        numberOfPlots: 14,
-        sizeSqm: 620.0,
-        pricePerPlot: 10000000.0,
-        reclaimationStartDate: '2025-08-08T15:30:00.000Z',
-        completionDate: '2025-08-08T15:30:00.000Z',
-        constructionStartDate: '2025-08-08T15:30:00.000Z',
-        description: 'This is testing description of a plot being uploaded',
-        images: ['https://res.cloudinary.com/donlini/image/upload/v1755507255/misau/o904ipmwyq0inqusozlb.jpg'],
-        publicDocuments: ['http://testing.com', 'http://beautiful.IMG92lsidi.png'],
-        offerDocuments: ['testing offer document'],
-        paymentTerms: [
-            {
-                term: 'slkdf;lskdj',
-                percentage: '10%'
-            },
-            {
-                term: 's;alkdjf;lk',
-                percentage: '20%'
-            }
-        ],
-        status: 'available',
-        createdAt: '2025-08-09T02:31:54.933Z',
-        updatedAt: '2025-08-09T02:31:54.933Z',
-        deletedAt: null,
-        investor: {
-            name: 'Damilare-Daniel'
-        }
-    },
-    {
-        id: '4',
-        phase: 'Phase 1',
-        district: 'Ikoyi Central',
-        landUse: 'Office',
-        density: 'High',
-        landPreference: 'Lagoon View',
-        numberOfPlots: 14,
-        sizeSqm: 620.0,
-        pricePerPlot: 10000000.0,
-        reclaimationStartDate: '2025-08-08T15:30:00.000Z',
-        completionDate: '2025-08-08T15:30:00.000Z',
-        constructionStartDate: '2025-08-08T15:30:00.000Z',
-        description: 'This is testing description of a plot being uploaded',
-        images: ['https://res.cloudinary.com/donlini/image/upload/v1755507255/misau/o904ipmwyq0inqusozlb.jpg'],
-        publicDocuments: ['http://testing.com', 'http://beautiful.IMG92lsidi.png'],
-        offerDocuments: ['testing offer document'],
-        paymentTerms: [
-            {
-                term: 'slkdf;lskdj',
-                percentage: '10%'
-            },
-            {
-                term: 's;alkdjf;lk',
-                percentage: '20%'
-            }
-        ],
-        status: 'available',
-        createdAt: '2025-08-09T02:31:54.933Z',
-        updatedAt: '2025-08-09T02:31:54.933Z',
-        deletedAt: null,
-        investor: {
-            name: 'Funmi'
-        }
-    }
-];
+// export const Plots: PlotNameSpace.Plot[] = [
+//     {
+//         id: '1',
+//         phase: 'Phase 1',
+//         district: 'Ikoyi Central',
+//         landUse: 'Office',
+//         density: 'High',
+//         landPreference: 'Standard',
+//         numberOfPlots: 14,
+//         sizeSqm: 620.0,
+//         pricePerPlot: 10000000.0,
+//         reclaimationStartDate: '2025-08-08T15:30:00.000Z',
+//         completionDate: '2025-08-08T15:30:00.000Z',
+//         constructionStartDate: '2025-08-08T15:30:00.000Z',
+//         description: 'This is testing description of a plot being uploaded',
+//         images: ['https://res.cloudinary.com/donlini/image/upload/v1755507255/misau/o904ipmwyq0inqusozlb.jpg'],
+//         publicDocuments: ['http://testing.com', 'http://beautiful.IMG92lsidi.png'],
+//         offerDocuments: ['testing offer document'],
+//         paymentTerms: [
+//             {
+//                 term: 'slkdf;lskdj',
+//                 percentage: '10%'
+//             },
+//             {
+//                 term: 's;alkdjf;lk',
+//                 percentage: '20%'
+//             }
+//         ],
+//         status: 'available',
+//         createdAt: '2025-08-09T02:31:54.933Z',
+//         updatedAt: '2025-08-09T02:31:54.933Z',
+//         deletedAt: null,
+//         investor: {
+//             name: 'Wisdom Peters'
+//         }
+//     },
+//     {
+//         id: '2',
+//         phase: 'Phase 1',
+//         district: 'Community Hub',
+//         landUse: 'Residential',
+//         density: 'High',
+//         landPreference: 'Lagoon View',
+//         numberOfPlots: 14,
+//         sizeSqm: 620.0,
+//         pricePerPlot: 10000000.0,
+//         reclaimationStartDate: '2025-08-08T15:30:00.000Z',
+//         completionDate: '2025-08-08T15:30:00.000Z',
+//         constructionStartDate: '2025-08-08T15:30:00.000Z',
+//         description: 'This is testing description of a plot being uploaded',
+//         images: ['https://res.cloudinary.com/donlini/image/upload/v1755507255/misau/o904ipmwyq0inqusozlb.jpg'],
+//         publicDocuments: ['http://testing.com', 'http://beautiful.IMG92lsidi.png'],
+//         offerDocuments: ['testing offer document'],
+//         paymentTerms: [
+//             {
+//                 term: 'slkdf;lskdj',
+//                 percentage: '10%'
+//             },
+//             {
+//                 term: 's;alkdjf;lk',
+//                 percentage: '20%'
+//             }
+//         ],
+//         status: 'available',
+//         createdAt: '2025-08-09T02:31:54.933Z',
+//         updatedAt: '2025-08-09T02:31:54.933Z',
+//         deletedAt: null,
+//         investor: {
+//             name: 'Wisdom Peters'
+//         }
+//     },
+//     {
+//         id: '3',
+//         phase: 'Phase 1',
+//         district: 'Town Greens',
+//         landUse: 'Townhouses',
+//         density: 'High',
+//         landPreference: 'Standard',
+//         numberOfPlots: 14,
+//         sizeSqm: 620.0,
+//         pricePerPlot: 10000000.0,
+//         reclaimationStartDate: '2025-08-08T15:30:00.000Z',
+//         completionDate: '2025-08-08T15:30:00.000Z',
+//         constructionStartDate: '2025-08-08T15:30:00.000Z',
+//         description: 'This is testing description of a plot being uploaded',
+//         images: ['https://res.cloudinary.com/donlini/image/upload/v1755507255/misau/o904ipmwyq0inqusozlb.jpg'],
+//         publicDocuments: ['http://testing.com', 'http://beautiful.IMG92lsidi.png'],
+//         offerDocuments: ['testing offer document'],
+//         paymentTerms: [
+//             {
+//                 term: 'slkdf;lskdj',
+//                 percentage: '10%'
+//             },
+//             {
+//                 term: 's;alkdjf;lk',
+//                 percentage: '20%'
+//             }
+//         ],
+//         status: 'available',
+//         createdAt: '2025-08-09T02:31:54.933Z',
+//         updatedAt: '2025-08-09T02:31:54.933Z',
+//         deletedAt: null,
+//         investor: {
+//             name: 'Damilare-Daniel'
+//         }
+//     },
+//     {
+//         id: '4',
+//         phase: 'Phase 1',
+//         district: 'Ikoyi Central',
+//         landUse: 'Office',
+//         density: 'High',
+//         landPreference: 'Lagoon View',
+//         numberOfPlots: 14,
+//         sizeSqm: 620.0,
+//         pricePerPlot: 10000000.0,
+//         reclaimationStartDate: '2025-08-08T15:30:00.000Z',
+//         completionDate: '2025-08-08T15:30:00.000Z',
+//         constructionStartDate: '2025-08-08T15:30:00.000Z',
+//         description: 'This is testing description of a plot being uploaded',
+//         images: ['https://res.cloudinary.com/donlini/image/upload/v1755507255/misau/o904ipmwyq0inqusozlb.jpg'],
+//         publicDocuments: ['http://testing.com', 'http://beautiful.IMG92lsidi.png'],
+//         offerDocuments: ['testing offer document'],
+//         paymentTerms: [
+//             {
+//                 term: 'slkdf;lskdj',
+//                 percentage: '10%'
+//             },
+//             {
+//                 term: 's;alkdjf;lk',
+//                 percentage: '20%'
+//             }
+//         ],
+//         status: 'available',
+//         createdAt: '2025-08-09T02:31:54.933Z',
+//         updatedAt: '2025-08-09T02:31:54.933Z',
+//         deletedAt: null,
+//         investor: {
+//             name: 'Funmi'
+//         }
+//     }
+// ];
 
 export const mockOffers: Offer[] = [
     // {
@@ -311,33 +311,33 @@ export const mockOffers: Offer[] = [
     // }
 ];
 
-export const OfferDocumentData: IOfferDocumentData = {
-    // Sample data - replace with actual form data
-    investorName: 'John Doe',
-    investorEmail: 'john.doe@email.com',
-    phone: '+234 801 234 5678',
-    address: '123 Victoria Island, Lagos State',
-    plots: [
-        { sqmType: '625sqm', numberOfPlots: 2 },
-        { sqmType: '1000sqm', numberOfPlots: 1 }
-    ],
-    discount: 5,
-    totals: {
-        totalSqm: 2250,
-        landPrice: 4275000,
-        fees: 213750,
-        discountAmount: 213750,
-        discountAmountInWords: 'Two Hundred Thirteen Thousand Seven Hundred Fifty Naira',
-        totalPrice: 4275000,
-        perSquareMeter: 2240003,
-        totalPriceInWords: 'Four Million Two Hundred Seventy-Five Thousand Naira'
-    },
-    offerNumber: 'OFF-2024-001',
-    date: new Date().toLocaleDateString('en-GB'),
-    validUntil: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toLocaleDateString('en-GB'),
-    density: 'High',
-    landUse: 'Residential',
-    // location: 'Victoria Island, Lagos',
-    gender: 'male',
-    landPreference: 'Standard'
-};
+// export const OfferDocumentData: IOfferDocumentData = {
+//     // Sample data - replace with actual form data
+//     investorName: 'John Doe',
+//     investorEmail: 'john.doe@email.com',
+//     phone: '+234 801 234 5678',
+//     address: '123 Victoria Island, Lagos State',
+//     plots: [
+//         { sqmType: '625sqm', numberOfPlots: 2 },
+//         { sqmType: '1000sqm', numberOfPlots: 1 }
+//     ],
+//     discount: 5,
+//     totals: {
+//         totalSqm: 2250,
+//         landPrice: 4275000,
+//         fees: 213750,
+//         discountAmount: 213750,
+//         discountAmountInWords: 'Two Hundred Thirteen Thousand Seven Hundred Fifty Naira',
+//         totalPrice: 4275000,
+//         perSquareMeter: 2240003,
+//         totalPriceInWords: 'Four Million Two Hundred Seventy-Five Thousand Naira'
+//     },
+//     offerNumber: 'OFF-2024-001',
+//     date: new Date().toLocaleDateString('en-GB'),
+//     validUntil: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toLocaleDateString('en-GB'),
+//     density: 'High',
+//     landUse: 'Residential',
+//     // location: 'Victoria Island, Lagos',
+//     gender: 'male',
+//     landPreference: 'Standard'
+// };

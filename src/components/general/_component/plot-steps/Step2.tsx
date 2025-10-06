@@ -5,6 +5,7 @@ import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import BackButton from '@llh/components/general/backbutton';
 import { updateLastResponse, updateSubDistrictForm } from '@llh/redux/slices/plot';
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { findTermDataByTermValue, termsData } from '@llh/utils';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
 import { Input } from '@packages/ui';
 import { Trash2 } from 'lucide-react';
@@ -31,9 +32,15 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
         const initialTerms = subDistrictData?.paymentTerms || [];
         // If no terms exist, start with one empty term
         // Add IDs to each term for internal tracking
+
         return initialTerms.length > 0
-            ? initialTerms.map((term) => ({ ...term, id: Date.now() + Math.random() }))
-            : [{ percentage: '', term: '', id: Date.now() + Math.random() }];
+            ? initialTerms.map((term) => ({
+                  ...term,
+                  id: Date.now() + Math.random(),
+                  termValue: term?.termValue ? term?.termValue : 0,
+                  term: term.termValue !== undefined  ? String(term.termValue === null ? 'null' : term.termValue) : term.term
+              }))
+            : [{ percentage: '', term: '', id: Date.now() + Math.random(), termValue: 0 }];
     });
 
     const handleInputChange = (id: number, field: keyof IPaymentTerms, value: string) => {
@@ -63,7 +70,8 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
             {
                 percentage: '',
                 term: '',
-                id: Date.now() + Math.random()
+                id: Date.now() + Math.random(),
+                termValue: 0
             }
         ]);
     };
@@ -75,7 +83,11 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
 
     // Function to get the data without IDs for submission to backend
     const getPaymentTermsForBackend = (): IPaymentTerms[] => {
-        return formValues.map(({ id, ...rest }) => rest);
+        return formValues.map(({ id, ...rest }) => ({
+            ...rest,
+            termValue: rest.term === 'null' ? null : Number(rest.term),
+            term: findTermDataByTermValue(termsData, rest.term)?.term as string
+        }));
     };
 
     // const handleEdit = () => {
@@ -241,9 +253,9 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
                                 <SelectValue placeholder="Select Terms" />
                             </SelectTrigger>
                             <SelectContent>
-                                {terms.map((data, i) => (
-                                    <SelectItem className="cursor-pointer" value={data} key={i}>
-                                        {data}
+                                {termsData.map((data, i) => (
+                                    <SelectItem className="cursor-pointer" value={data.termValue} key={i}>
+                                        {data.term}
                                     </SelectItem>
                                 ))}
                             </SelectContent>
@@ -296,20 +308,3 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
         </div>
     );
 }
-const terms: string[] = [
-    'Initial deposit',
-    '1 months from reclaimation start date',
-    '2 months from reclaimation start date',
-    '3 months from reclaimation start date',
-    '4 months from reclaimation start date',
-    '5 months from reclaimation start date',
-    '6 months from reclaimation start date',
-    '7 months from reclaimation start date',
-    '8 months from reclaimation start date',
-    '9 months from reclaimation start date',
-    '10 months from reclaimation start date',
-    '11 months from reclaimation start date',
-    '12 months from reclaimation start date',
-    '18 months from reclaimation start date',
-    'on handover of land'
-];

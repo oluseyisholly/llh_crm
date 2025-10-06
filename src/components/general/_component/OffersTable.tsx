@@ -37,6 +37,7 @@ export default function OffersTable({
     const [searchQuery, setSearchQuery] = useState('');
     const [allOffers, setAllOffers] = useState<Offer[]>([]);
     const [showModal, setShowModal] = useState(false);
+    const [offerData, setOfferData] = useState<Offer | null>(null);
 
     // When offers change and we're not loading, update the state
     useEffect(() => {
@@ -121,6 +122,8 @@ export default function OffersTable({
             case 'accepted':
                 console.log('Viewing accepted offer:', offer);
                 dispatch(setOfferResponse(offer));
+
+                setOfferData(offer);
                 setShowModal(true);
                 break;
             default:
@@ -231,6 +234,8 @@ export default function OffersTable({
                 return offer.landPreference || '';
             case 'plots':
                 return offer?.numberOfPlots;
+            case 'offerDocument':
+                return offer?.offerDocument;
             case 'squareMetre':
                 return Number(offer.totalSizeSqm).toLocaleString();
             case 'due':
@@ -424,7 +429,14 @@ export default function OffersTable({
                 </div>
             </div>
 
-            {showModal && <OfferDocumentModal preview={true} isOpen={showModal} onClose={() => setShowModal(false)} />}
+            {showModal && (
+                <OfferDocumentModal
+                    offerData={offerData as any}
+                    preview={true}
+                    isOpen={showModal}
+                    onClose={() => setShowModal(false)}
+                />
+            )}
         </div>
     );
 }
