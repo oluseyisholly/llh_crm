@@ -60,7 +60,7 @@ const LoginComponent = () => {
                     <SignInForm handleSignInSubmit={handleSignInSubmit} isLoading={signInLoading} />
                     
                     <div className="text-center mt-4">
-                        <span className="text-gray-600">Don&apos;t have an account? </span>
+                        <span className="text-gray-600">Sign up as an Agent </span>
                         <a
                             href="/auth/signup"
                             className="text-[#008080] font-semibold hover:underline"

@@ -49,7 +49,7 @@ export const DirectorDocumentForm: React.FC<DirectorDocumentFormProps> = ({ setS
             onSuccess: () => {
                 setLoading(false);
                 toast.success('Onboarding completed successfully');
-                window.location.href = '/dashboard';
+                window.location.href = '/home';
             },
             onError: (error: Error) => {
                 setLoading(false);
