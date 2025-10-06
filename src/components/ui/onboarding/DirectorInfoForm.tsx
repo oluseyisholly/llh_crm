@@ -12,7 +12,7 @@ interface DirectorInfoFormProps {
 }
 
 interface DirectorInfoData {
-    directorFullName: string;
+    director1FullName: string;
     enterYourBvn: string;
     residentialAddress: string;
     correspondenceAddress: string;
@@ -20,7 +20,7 @@ interface DirectorInfoData {
 
 export const DirectorInfoForm: React.FC<DirectorInfoFormProps> = ({ setStep }) => {
     const [form, setForm] = useState<DirectorInfoData>({
-        directorFullName: '',
+        director1FullName: '',
         enterYourBvn: '',
         residentialAddress: '',
         correspondenceAddress: ''
@@ -35,7 +35,7 @@ export const DirectorInfoForm: React.FC<DirectorInfoFormProps> = ({ setStep }) =
 
     const validate = () => {
         const e: Partial<Record<keyof DirectorInfoData, string>> = {};
-        if (!form.directorFullName.trim()) e.directorFullName = 'Required';
+        if (!form.director1FullName.trim()) e.director1FullName = 'Required';
         if (!form.enterYourBvn.trim()) e.enterYourBvn = 'Required';
         else if (!/^\d{11}$/.test(form.enterYourBvn)) e.enterYourBvn = 'BVN must be 11 digits';
         if (!form.residentialAddress.trim()) e.residentialAddress = 'Required';
@@ -47,10 +47,12 @@ export const DirectorInfoForm: React.FC<DirectorInfoFormProps> = ({ setStep }) =
     const mutation = useMutation(
         async (data: DirectorInfoData) => {
             const payload = {
-                directorFullName: data.directorFullName,
-                bvn: data.enterYourBvn,
-                residentialAddress: data.residentialAddress,
-                correspondenceAddress: data.correspondenceAddress
+                director1: {
+                    fullName: data.director1FullName,
+                    bvn: data.enterYourBvn,
+                    residentialAddress: data.residentialAddress,
+                    correspondenceAddress: data.correspondenceAddress
+                }
             };
             return await createOrUpdateAgentOnboarding(payload);
         },
@@ -90,10 +92,10 @@ export const DirectorInfoForm: React.FC<DirectorInfoFormProps> = ({ setStep }) =
             <Input
                 label="Full Name"
                 placeholder="Olu Martins"
-                value={form.directorFullName}
-                onChange={(e) => update('directorFullName', e.target.value)}
+                value={form.director1FullName}
+                onChange={(e) => update('director1FullName', e.target.value)}
             />
-            {errors.directorFullName && <p className="text-sm text-red-500 -mt-2">{errors.directorFullName}</p>}
+            {errors.director1FullName && <p className="text-sm text-red-500 -mt-2">{errors.director1FullName}</p>}
 
             <div>
                 <Input
