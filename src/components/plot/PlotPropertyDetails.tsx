@@ -80,7 +80,7 @@ export default function PlotProperty({ id }: { id: string }) {
                 <>
                     <div className="mt-9 relative">
                         <Image
-                            src={'/images/property-big.png'}
+                            src={plot?.offer?.images?.[0] ?? '/images/property-big.png'}
                             alt=""
                             width={1000}
                             height={360}

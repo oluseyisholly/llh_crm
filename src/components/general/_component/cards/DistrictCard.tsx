@@ -24,7 +24,7 @@ export default function DistrictCard({ district, onClick, onDelete }: DistrictCa
         >
             <div className="relative h-48">
                 <Image
-                    src={'/images/property-big.png'}
+                    src={district?.images?.[0] ?? '/images/property-big.png'}
                     alt={district.name}
                     fill
                     className={`object-cover ${isInactive ? 'grayscale' : ''}`}

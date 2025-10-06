@@ -1,5 +1,6 @@
 'use client';
 
+import { uploadToCloudinary } from '@llh/_shared/_utils/upload';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import Previews from '@llh/components/general/_component/Previews';
 import BackButton from '@llh/components/general/backbutton';
@@ -53,18 +54,20 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
 
     const handleSubmit = async () => {
         try {
-            const finalUrls = await processFiles({
-                currentFiles: file,
-                previousUrls: (subDistrictData?.images as string[]) || [],
-                uploadMany,
-                onDelete: async (deletedUrls) => {
-                    console.log('Deleted URLs:', deletedUrls);
-                    return await deleteFiles(deletedUrls);
-                }
-            });
+            // const finalUrls = await processFiles({
+            //     currentFiles: file,
+            //     previousUrls: (subDistrictData?.images as string[]) || [],
+            //     uploadMany,
+            //     onDelete: async (deletedUrls) => {
+            //         console.log('Deleted URLs:', deletedUrls);
+            //         return await deleteFiles(deletedUrls);
+            //     }
+            // });
 
-            const update = { ...subDistrictData, id: id as string, images: finalUrls };
-            const create = { ...subDistrictData, images: finalUrls, soldPlots: 0, status: 'available' };
+            const cloudinaryUrl = await uploadToCloudinary(file[0] as File);
+
+            const update = { ...subDistrictData, id: id as string, images: [cloudinaryUrl] };
+            const create = { ...subDistrictData, images: [cloudinaryUrl], soldPlots: 0, status: 'available' };
 
             const result = id
                 ? await updateSubDistrict(update as any).unwrap()

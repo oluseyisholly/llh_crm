@@ -1,5 +1,6 @@
 'use client';
 
+import { uploadToCloudinary } from '@llh/_shared/_utils/upload';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import Previews from '@llh/components/general/_component/Previews';
 import BackButton from '@llh/components/general/backbutton';
@@ -19,7 +20,6 @@ export default function PlotStepTwo() {
     console.log({ id });
     // const savedFormValues = useAppSelector((state) => state.plot.formData);
     const districtData = useAppSelector((state) => state.plot.districtForm) as PlotNameSpace.IDistrict;
-    console.log({ districtData });
     // const currentPlotValues = id ? plotToBeUpdatedValues : savedFormValues;
 
     const [file, setFile] = useState<File[] | string[]>(districtData?.images || []);
@@ -54,25 +54,29 @@ export default function PlotStepTwo() {
 
     const handleSubmit = async () => {
         try {
-            const finalUrls = await processFiles({
-                currentFiles: file,
-                previousUrls: (districtData?.images as string[]) || [],
-                uploadMany,
-                onDelete: async (deletedUrls) => {
-                    console.log('Deleted URLs:', deletedUrls);
-                    return await deleteFiles(deletedUrls);
-                }
-            });
+            // const finalUrls = await processFiles({
+            //     currentFiles: file,
+            //     previousUrls: (districtData?.images as string[]) || [],
+            //     uploadMany,
+            //     onDelete: async (deletedUrls) => {
+            //         console.log('Deleted URLs:', deletedUrls);
+            //         return await deleteFiles(deletedUrls);
+            //     }
+            // });
 
-            console.log('Final URLs:', finalUrls);
+
+            const cloudinaryUrl = await uploadToCloudinary(file[0] as File);
+
+
+            // console.log('Final URLs:', finalUrls);
 
             id
-                ? await updateDistrict({ id: id as string, images: finalUrls, ...districtData })
-                : await createDistrict({ images: finalUrls, ...districtData });
+                ? await updateDistrict({ id: id as string, images: [cloudinaryUrl], ...districtData })
+                : await createDistrict({ images: [cloudinaryUrl], ...districtData });
             toast.success(id ? 'District updated successfully' : 'District created Successfully');
             dispatch(clearDistrictForm());
 
-            router.push('/plots');
+            // router.push('/plots');
         } catch (error) {
             toast.error('error updating the district. Please Try again!');
             console.log({ error });
