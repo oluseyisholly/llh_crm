@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Input } from '@packages/ui';
 import { Button } from '@packages/ui';
 import { Checkbox } from '@packages/ui';
+import { PasswordInput } from '@llh/components/_shared/PasswordInput';
 import { useMutation } from 'react-query';
 import { createAgent } from '@llh/queries/agent';
 import { toast } from 'sonner';
@@ -212,9 +213,8 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                 />
 
                 <div>
-                    <Input
+                    <PasswordInput
                         label="Password"
-                        type="password"
                         placeholder="****************"
                         value={formData.password}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => 

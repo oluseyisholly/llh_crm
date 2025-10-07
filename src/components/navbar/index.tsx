@@ -10,6 +10,7 @@ import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { useGetSingleAdmin } from '@llh/hooks/admin/getAdmin';
 import { setadminDetails } from '@llh/redux/slices/admin';
 import { useRouter } from 'next/navigation';
+import { toast } from 'sonner';
 
 const Navbar = ({}: { isOpen: boolean; mdScreen: boolean }) => {
     const queryClient = useQueryClient();
@@ -26,11 +27,19 @@ const Navbar = ({}: { isOpen: boolean; mdScreen: boolean }) => {
 
     const handleRoutetoProfile = async () => {
         try {
+            console.log('Profile clicked, authData:', authData);
+            if (!authData?.id) {
+                console.error('No user ID found');
+                toast.error('Unable to load profile. Please try again.');
+                return;
+            }
             const adminData = await handleGetSingleAdmin();
+            console.log('Admin data fetched:', adminData);
             dispatch(setadminDetails(adminData));
             router.push('/management/view');
         } catch (error) {
-            console.log(error);
+            console.error('Error routing to profile:', error);
+            toast.error('Unable to load profile. Please try again.');
         }
     };
 
