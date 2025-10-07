@@ -61,17 +61,34 @@ export const Director2DocumentForm: React.FC<Director2DocumentFormProps> = ({ se
                                 'Content-Type': 'application/json',
                             },
                         }).then(() => {
-                            window.location.href = '/home';
+                            // Clear token and redirect to login
+                            localStorage.removeItem('llh-tk');
+                            toast.success('Onboarding completed! Please login again.');
+                            setTimeout(() => {
+                                window.location.href = '/auth/login';
+                            }, 1500);
                         }).catch((error) => {
                             console.log('Agent onboarding completion call failed:', error);
-                            window.location.href = '/home';
+                            // Still redirect to login even if completion call fails
+                            localStorage.removeItem('llh-tk');
+                            setTimeout(() => {
+                                window.location.href = '/auth/login';
+                            }, 1500);
                         });
                     } else {
-                        window.location.href = '/home';
+                        // No token, redirect to login
+                        localStorage.removeItem('llh-tk');
+                        setTimeout(() => {
+                            window.location.href = '/auth/login';
+                        }, 1500);
                     }
                 } catch (error) {
                     console.log('Agent onboarding completion call failed:', error);
-                    window.location.href = '/home';
+                    // Redirect to login on error
+                    localStorage.removeItem('llh-tk');
+                    setTimeout(() => {
+                        window.location.href = '/auth/login';
+                    }, 1500);
                 }
             },
             onError: (error: Error) => {

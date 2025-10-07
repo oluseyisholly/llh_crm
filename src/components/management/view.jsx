@@ -28,6 +28,16 @@ export default function ViewEmployeeDetails() {
     permissionData
   );
 
+  // Handle loading state when data is not yet available
+  if (!data) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="text-center">
+          <p className="text-gray-500">Loading employee details...</p>
+        </div>
+      </div>
+    );
+  }
 
   const {
     id,
@@ -218,7 +228,9 @@ export default function ViewEmployeeDetails() {
                     {onboardingData.director1Bvn && (
                       <div>
                         <Label className="text-black/50">BVN</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.director1Bvn}</p>
+                        <p className="text-[18px] font-[500]">
+                          {'*'.repeat(Math.max(0, String(onboardingData.director1Bvn).length - 4))}{String(onboardingData.director1Bvn).slice(-4)}
+                        </p>
                       </div>
                     )}
                     {onboardingData.director1ResidentialAddress && (
@@ -285,7 +297,9 @@ export default function ViewEmployeeDetails() {
                     {onboardingData.director2Bvn && (
                       <div>
                         <Label className="text-black/50">BVN</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.director2Bvn}</p>
+                        <p className="text-[18px] font-[500]">
+                          {'*'.repeat(Math.max(0, String(onboardingData.director2Bvn).length - 4))}{String(onboardingData.director2Bvn).slice(-4)}
+                        </p>
                       </div>
                     )}
                     {onboardingData.director2ResidentialAddress && (
