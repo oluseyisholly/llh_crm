@@ -84,9 +84,22 @@ interface IPurchasedPlot extends DefaultAttributes {
 }
 
 interface IBlog extends DefaultAttributes {
-    title: string
+    title: string;
     content: string;
     author?: string;
     adminId?: string;
-    status: "draft" | "published" | string
+    status: 'draft' | 'published' | string;
+}
+
+interface APIResponse {
+    edges: any[];
+    pageInfo: {
+        hasNextPage: boolean;
+        hasPreviousPage: boolean;
+        startCursor: string | null;
+        endCursor: string | null;
+    };
+    totalCount: number;
+
+    onChange?: (section: "prev" | "next", value: string) => void
 }

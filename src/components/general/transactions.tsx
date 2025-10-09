@@ -47,12 +47,13 @@ export default function Transactions({ data }: PlotData) {
     const router = useRouter();
     const [filter, setFilter] = useState({});
     const { data: transactionsData, isLoading } = useFindAllTransactionsQuery({
-        plotId: data?.data?.id
+        plotId: data?.data?.id,
+        ...(data?.data?.investorId && { investorId: data?.data?.investorId })
     });
 
     const onFilter = () => {
         console.log(filter);
-    }
+    };
 
     return (
         <div>
@@ -64,7 +65,7 @@ export default function Transactions({ data }: PlotData) {
                             <SearchInput placeholder="Search Transactions" value="" onChange={() => {}} type="text" />
                         </div>
                         <div className="flex items-center">
-                            <Filter filter={filter} setFilter={setFilter} onFilter={onFilter}/>
+                            <Filter filter={filter} setFilter={setFilter} onFilter={onFilter} />
                         </div>
                     </CardDescription>
                 </CardHeader>
@@ -104,28 +105,12 @@ export default function Transactions({ data }: PlotData) {
                                         <TableCell className="">{tran?.plot?.district}</TableCell>
                                         <TableCell className="font-medium">{tran?.amount}</TableCell>
                                         <TableCell className="font-medium">
-                                            {/* received */}
-                                            {tran?.trxStatus === 'received' && (
-                                                <Badge className="w-[80px] h-[25px] flex items-center justify-center bg-[rgba(228,243,225,1)] text-[rgba(70,137,57,1)] rounded-full">
-                                                    <div className="w-2 h-2 rounded-full bg-[rgba(70,137,57,1)]"></div>
-                                                    <p className="capitalize">{tran?.trxStatus}</p>
-                                                </Badge>
-                                            )}
-                                            {/* pending */}
-                                            {tran?.trxStatus === 'pending' && (
-                                                <Badge className="w-[80px] h-[25px] flex items-center justify-center bg-[rgba(255,240,219,1)] text-[rgba(153,90,6,1)] rounded-full">
-                                                    <div className="w-2 h-2 rounded-full bg-[rgba(153,90,6,1)]"></div>
-                                                    <p className="capitalize">{tran?.trxStatus}</p>
-                                                </Badge>
-                                            )}
-
-                                            {/* failed */}
-                                            {tran?.trxStatus === 'failed' && (
-                                                <Badge className="w-[80px] h-[25px] flex items-center justify-center bg-[rgba(255,225,230,1)] text-[rgba(214,47,75,1)] rounded-full">
-                                                    <div className="w-2 h-2 rounded-full bg-[rgba(214,47,75,1)]"></div>
-                                                    <p className="capitalize">{tran?.trxStatus}</p>
-                                                </Badge>
-                                            )}
+                                            <Badge className={`w-[80px] h-[25px] flex items-center justify-center ${
+                                                tran?.trxStatus === "pending" ? "bg-[rgba(255,240,219,1)] text-[rgba(153,90,6,1)]" : tran.trxStatus === "failed" ? "bg-[rgba(255,225,230,1)] text-[rgba(214,47,75,1)]" : 'bg-[rgba(228,243,225,1)] text-[rgba(70,137,57,1)]'
+                                            } rounded-full`}>
+                                                <div className={`w-2 h-2 rounded-full ${tran?.trxStatus === "pending" ? "bg-[rgba(153,90,6,1)]" : tran.trxStatus === "failed" ? "bg-[rgba(214,47,75,1)]" : 'bg-[rgba(70,137,57,1)]'}`}></div>
+                                                <p className="capitalize">{tran?.trxStatus}</p>
+                                            </Badge>
                                         </TableCell>
                                     </TableRow>
                                 ))}

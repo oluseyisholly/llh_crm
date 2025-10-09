@@ -6,16 +6,13 @@ import { useRouter, useParams } from 'next/navigation';
 import TabsNav from '@llh/components/_shared/TabsNav';
 import { getInvestor } from '@llh/queries/investor';
 import { useQuery } from 'react-query';
-import { fetchTransaction } from '@llh/queries/transaction';
 
 export default function Page() {
     const router = useRouter();
 
     const { id } = useParams();
-    const { data } = useQuery(['investor', id], () => getInvestor(id as string));
-    const { data: transactionData } = useQuery(['transactions', id], () => fetchTransaction(id as string));
+    const { data } = useQuery(['investor', id], () => getInvestor(id as string), { enabled: !!id });
 
-    console.log(transactionData);
 
     return (
         <div className="">
@@ -36,7 +33,7 @@ export default function Page() {
                 <TabsNav id={id as string} />
 
                 <div className="mt-[26px]">
-                    <Transactions data={data || ([] as any)} />
+                    <Transactions data={{ data: { investorId: String(id)} } as any} />
                 </div>
             </section>
         </div>
