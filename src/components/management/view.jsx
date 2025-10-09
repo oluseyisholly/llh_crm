@@ -10,11 +10,14 @@ import useCreateUpdateDeleteAdmin from "@llh/hooks/admin/useCreateUpdateDeleteAd
 import { actionKeys, findAction, ModuleKeys } from "@llh/utils/permissions";
 import { useQuery } from "react-query";
 import { getAgentOnboarding } from "@llh/queries/agentOnboarding";
+import { useState } from "react";
+import { toast } from "sonner";
 
 export default function ViewEmployeeDetails() {
   const { admin: adminData, permission: permissionData, auth } = useAppSelector(
     (state) => state
   );
+  const [copied, setCopied] = useState(false);
 
   // Check if we're viewing own profile or another employee's profile
   // If adminData.id matches current user's id, or if adminData is empty, show current user
@@ -52,6 +55,7 @@ export default function ViewEmployeeDetails() {
     roleData,
     createdAt,
     isActive,
+    agentCode,
   } = data;
 
   const {
@@ -81,6 +85,36 @@ export default function ViewEmployeeDetails() {
   );
 
   console.log(openDeActivate);
+
+  // Generate referral link with agent code
+  const referralLink = agentCode 
+    ? `https://monkfish-app-27ebq.ondigitalocean.app/auth/signup?ref=${agentCode}`
+    : null;
+
+  // Debug logging
+  console.log('ViewEmployeeDetails Debug:', {
+    isAgent,
+    isViewingOwnProfile,
+    agentCode,
+    referralLink,
+    roleData,
+    data,
+    fullData: data,
+    agentCodeFromData: data?.agentCode,
+    allKeys: data ? Object.keys(data) : 'no data'
+  });
+
+  const handleCopyReferralLink = () => {
+    if (referralLink) {
+      navigator.clipboard.writeText(referralLink).then(() => {
+        setCopied(true);
+        toast.success('Referral link copied to clipboard!');
+        setTimeout(() => setCopied(false), 2000);
+      }).catch(() => {
+        toast.error('Failed to copy link');
+      });
+    }
+  };
 
   return (
     <div>
@@ -124,6 +158,13 @@ export default function ViewEmployeeDetails() {
             <p className="text-[20px] font-[500]">{roleData?.name}</p>
           </div>
 
+          {agentCode && (
+            <div className="mb-8">
+              <Label className="text-black/50">Agent Code</Label>
+              <p className="text-[20px] font-[500]">{agentCode}</p>
+            </div>
+          )}
+
           <div className="mb-8">
             <Label className="text-black/50">Gender</Label>
             <p className="text-[20px] font-[500] capitalize">{gender}</p>
@@ -135,6 +176,41 @@ export default function ViewEmployeeDetails() {
           </div>
         </div>
       </div>
+
+      {/* Referral Link Section - Only show for agents viewing their own profile */}
+      {isAgent && isViewingOwnProfile && referralLink && (
+        <div className="mb-8 mt-8 border-t pt-8">
+          <Label className="text-black/50 mb-2">Referral Link</Label>
+          <div className="flex items-center gap-2 mt-2">
+            <div className="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-3">
+              <p className="text-sm text-gray-700 break-all">{referralLink}</p>
+            </div>
+            <button
+              onClick={handleCopyReferralLink}
+              className="px-4 py-3 bg-[#008080] hover:bg-[#006666] text-white rounded-lg transition-colors flex items-center gap-2 whitespace-nowrap"
+            >
+              {copied ? (
+                <>
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  Copied!
+                </>
+              ) : (
+                <>
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  Copy
+                </>
+              )}
+            </button>
+          </div>
+          <p className="text-sm text-gray-500 mt-2">
+            Share this link with investors. When they sign up using this link, they'll be automatically assigned to you.
+          </p>
+        </div>
+      )}
 
 
       {canDeleteAdmin && (
