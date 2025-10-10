@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 'use client';
 
 import Payment from '@llh/components/general/payment';
@@ -138,7 +139,9 @@ export default function DisplayPlot({ id }: { id: string }) {
             {isViewing === 'Investors' && (
                 <InvestorTable
                     setSearch={setSearch}
-                    data={investorsData && investorsData !== undefined ? investorsData.data.edges : []}
+                    // data={investorsData && investorsData !== undefined ? investorsData.data.edges : []}
+                    // @ts-ignore
+                    data={investorsData || { data: {} }}
                     isLoading={isLoading}
                 />
             )}
