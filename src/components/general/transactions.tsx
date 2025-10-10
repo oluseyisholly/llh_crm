@@ -15,6 +15,7 @@ import { IconLoader2 } from '@tabler/icons-react';
 import { formatDate } from '@packages/utils/dateFormater';
 import { Pagination } from '@packages/ui';
 import { useState } from 'react';
+import { formatCurrency } from '@llh/_shared/_utils/currency';
 
 type Transactions = {
     id: string;
@@ -102,8 +103,8 @@ export default function Transactions({ data }: PlotData) {
                                             {`${tran?.investor?.firstName} ${tran?.investor?.lastName}`}
                                         </TableCell>
                                         <TableCell>{tran?.meta?.accountNumber}</TableCell>
-                                        <TableCell className="">{tran?.plot?.district}</TableCell>
-                                        <TableCell className="font-medium">{tran?.amount}</TableCell>
+                                        <TableCell className="">{tran?.subDistrict?.district}</TableCell>
+                                        <TableCell className="font-medium">{formatCurrency(Number(tran?.amount || 0))}</TableCell>
                                         <TableCell className="font-medium">
                                             <Badge className={`w-[80px] h-[25px] flex items-center justify-center ${
                                                 tran?.trxStatus === "pending" ? "bg-[rgba(255,240,219,1)] text-[rgba(153,90,6,1)]" : tran.trxStatus === "failed" ? "bg-[rgba(255,225,230,1)] text-[rgba(214,47,75,1)]" : 'bg-[rgba(228,243,225,1)] text-[rgba(70,137,57,1)]'
