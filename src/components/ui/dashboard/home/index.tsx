@@ -7,7 +7,7 @@ import { useAuth } from '@llh/hooks';
 import { useQuery } from 'react-query';
 import { IconLoader2 } from '@tabler/icons-react';
 import { getDashboard } from '@llh/queries/transaction';
-import { formatCurrency } from '@llh/_shared/_utils/currency';
+import { AggregatrAmount, formatCurrency } from '@llh/_shared/_utils/currency';
 import Transactions from '@llh/components/general/transactions';
 import LineGraph from '@llh/components/_shared/Graphs/LineGraph';
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/ui';
@@ -38,7 +38,7 @@ const HomePage = () => {
             icon: '/images/dashboard-icon-3.svg',
             title: 'Total Transactions',
             link: '/wallet',
-            total: formatCurrency(data?.totalTransaction || 0)
+            total: AggregatrAmount(data?.totalTransaction || 0)
         },
         {
             id: '4',

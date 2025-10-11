@@ -52,7 +52,7 @@ export default function TransactionLogsTable({ data }: TransactionTableProps) {
                                 </TableCell>
                                 <TableCell>{(transaction?.meta as any)?.accountNumber || 'NA'}</TableCell>
 
-                                <TableCell>{transaction?.subDistrict?.district}</TableCell>
+                                <TableCell>{transaction?.meta?.bank || transaction?.meta?.bankName || 'Wema'}</TableCell>
                                 <TableCell>{formartToNaira(transaction.amount)}</TableCell>
                                 <TableCell>{<StatusBar variant={transaction.trxStatus} />}</TableCell>
                             </TableRow>

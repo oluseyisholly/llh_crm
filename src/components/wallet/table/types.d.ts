@@ -12,7 +12,7 @@ interface TransactionTypes {
     paymentStatus: string;
     paymentMethod: string;
     hasFullyPaid: boolean;
-    meta: null;
+    meta: Record<string, any>;
     createdAt: string;
     updatedAt: string;
     deletedAt: null;

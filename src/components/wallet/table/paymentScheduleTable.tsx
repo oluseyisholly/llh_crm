@@ -1,23 +1,14 @@
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@packages/table';
 import {  formatDateTime } from '@packages/utils/dateFormater';
-import { TransactionTableProps } from './types';
 import { formartToNaira } from '@llh/utils';
-import { useRouter } from 'next/navigation';
-import StatusBar from '@packages/statusBar';
-import { useAppDispatch } from '@llh/redux/store';
-import { setTransactionDetails } from '@llh/redux/slices/transaction';
-import { TransactionNameSpace } from '@llh/_shared/namespace/transaction';
 import { NoTableData } from '@llh/components/general/noDataTablestate';
+import { IPayment } from '@llh/types/types';
 
-export default function PaymentScheduleTable({ data }: TransactionTableProps) {
-    const router = useRouter();
-    const dispatch = useAppDispatch();
+type Props = {
+    data: IPayment[]
+}
 
-    const handleClick = (transaction: TransactionNameSpace.TransactionTypes) => {
-        console.log('Clicked transaction:', transaction);
-        dispatch(setTransactionDetails(transaction));
-        router.push('/wallet/view-transaction');
-    };
+export default function PaymentScheduleTable({ data }: Props) {
 
     return (
         <>
@@ -39,24 +30,27 @@ export default function PaymentScheduleTable({ data }: TransactionTableProps) {
                     {data.length === 0 ? (
                         <NoTableData />
                     ) : (
-                        data?.map((transaction) => (
+                        data?.map((transaction) => {
+                            const paymentTerms = transaction?.paymentTerms;
+                            const currentPayment = paymentTerms?.length ? paymentTerms?.find(term => !term.isPaid) : paymentTerms as any
+                            const amountDue = Number(transaction.totalPurchasePrice) * Number(currentPayment?.percentage || 0)
+                            return(
                             <TableRow
-                                onClick={() => handleClick(transaction)}
                                 key={transaction.id}
                                 className=" *:py-3 cursor-pointer"
                             >
-                                <TableCell>{formatDateTime(transaction?.createdAt as string)} </TableCell>
-                                <TableCell>{transaction?.trxId} </TableCell>
+                                <TableCell>{transaction?.firstName} {transaction?.lastName} </TableCell>
+                                <TableCell>{transaction?.landSerialNo} </TableCell>
                                 <TableCell>
-                                    {`${transaction?.investor?.firstName} ${transaction?.investor?.lastName}`}
+                                    {2000}
                                 </TableCell>
-                                <TableCell>{(transaction?.meta as any)?.accountNumber || 'NA'}</TableCell>
+                                <TableCell>{formartToNaira(transaction?.amountPaid || 0)}</TableCell>
 
-                                <TableCell>{transaction?.subDistrict?.district}</TableCell>
-                                <TableCell>{formartToNaira(transaction.amount)}</TableCell>
-                                <TableCell>{<StatusBar variant={'recieved'} />}</TableCell>
+                                <TableCell>{formartToNaira(amountDue|| 0)}</TableCell>
+                                <TableCell>{formartToNaira(amountDue)}</TableCell>
+                                <TableCell>{formatDateTime(currentPayment?.dueDate)}</TableCell>
                             </TableRow>
-                        ))
+                        )})
                     )}
                 </TableBody>
             </Table>

@@ -22,7 +22,7 @@ export namespace TransactionNameSpace {
         paymentStatus: string;
         paymentMethod: string;
         hasFullyPaid: boolean;
-        meta: null;
+        meta: Record<string, any>;
         investor?: Investor | null;
         subDistrict?: SubDistrict | null;
     }

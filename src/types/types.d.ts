@@ -91,6 +91,26 @@ interface IBlog extends DefaultAttributes {
     status: 'draft' | 'published' | string;
 }
 
+interface IPayment extends DefaultAttributes {
+    firstName: string;
+    lastName: string;
+    landSerialNo: string;
+    plotId: string
+    investorId: string
+    subDistrictId: string
+    amountToPay: number
+    amountPaid: number
+    amountLeft: number
+    transactions: string[]
+    totalPurchasePrice: number
+    paymentTerms: {
+        percentage: string
+        term: string
+        isPaid?: boolean
+        dueDate: Date;
+    }[]
+    meta: Record<string, any>
+}
 interface APIResponse {
     edges: any[];
     pageInfo: {
@@ -103,3 +123,5 @@ interface APIResponse {
 
     onChange?: (section: "prev" | "next", value: string) => void
 }
+
+
