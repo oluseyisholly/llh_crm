@@ -14,7 +14,6 @@ export default function InvestorTable({ data }: InvestorTableProps) {
     const router = useRouter();
 
     const handleClick = (investor: InvestorNameSpace.Investor) => {
-        console.log('Clicked investor:', investor);
         // Navigate to investor details page
         router.push(`/investor/${investor.id}`);
     };
