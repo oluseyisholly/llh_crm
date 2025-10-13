@@ -13,79 +13,66 @@ import { useRouter } from 'next/navigation';
 import Filter from '../general/fliter';
 import AgentTable from './table';
 import { useMemo, useState } from 'react';
-import {
-    useReactTable,
-    getCoreRowModel,
-    getPaginationRowModel,
-    getFilteredRowModel
-} from '@tanstack/react-table';
 
 export default function AgentCardedTable() {
     const router = useRouter();
     const [search, setSearch] = useState('');
 
-    // Fetch all agents (client-side pagination)
-    const { data: agentsResponse, isLoading } = useFindAllAgentsQuery({ limit: 1000 });
+    // Fetch ALL agents for client-side search and pagination
+    const { data: agentsResponse, isLoading } = useFindAllAgentsQuery({ limit: 9999 });
     
     const allAgents = useMemo(() => agentsResponse?.data?.edges || [], [agentsResponse]);
     
-    // Setup TanStack table for pagination
-    const table = useReactTable({
-        data: allAgents,
-        columns: [], // We don't use columns since we have custom AgentTable component
-        state: {
-            globalFilter: search
-        },
-        onGlobalFilterChange: setSearch,
-        getCoreRowModel: getCoreRowModel(),
-        getFilteredRowModel: getFilteredRowModel(),
-        getPaginationRowModel: getPaginationRowModel(),
-        globalFilterFn: (row, columnId, filterValue) => {
-            const agent = row.original as any;
-            const searchLower = filterValue.toLowerCase();
+    // Client-side filtered agents based on search
+    const filteredAgents = useMemo(() => {
+        if (!search.trim()) {
+            return allAgents;
+        }
+        
+        const searchLower = search.toLowerCase();
+        return allAgents.filter((agent: any) => {
+            const fullName = `${agent.firstName || ''} ${agent.lastName || ''}`.trim().toLowerCase();
+            const email = (agent.email || '').toLowerCase();
+            const agentCode = (agent.agentCode || '').toLowerCase();
+            const phoneNumber = (agent.phoneNumber || '').toLowerCase();
+            const companyName = (agent.companyName || '').toLowerCase();
+            
             return (
+                fullName.includes(searchLower) ||
                 agent.firstName?.toLowerCase().includes(searchLower) ||
                 agent.lastName?.toLowerCase().includes(searchLower) ||
-                agent.email?.toLowerCase().includes(searchLower) ||
-                agent.agentCode?.toLowerCase().includes(searchLower)
+                email.includes(searchLower) ||
+                phoneNumber.includes(searchLower) ||
+                agentCode.includes(searchLower) ||
+                companyName.includes(searchLower) ||
+                (agent.isActive ? 'active' : 'inactive').includes(searchLower) ||
+                (agent.roleData?.name || '').toLowerCase().includes(searchLower)
             );
-        },
-        initialState: {
-            pagination: {
-                pageSize: 10
-            }
-        }
-    });
+        });
+    }, [allAgents, search]);
+    
+    // Client-side pagination state
+    const [currentPage, setCurrentPage] = useState(1);
+    const pageSize = 10;
+    
+    // Calculate pagination for filtered results
+    const totalPages = Math.ceil(filteredAgents.length / pageSize);
+    const startIndex = (currentPage - 1) * pageSize;
+    const endIndex = startIndex + pageSize;
+    const paginatedAgents = filteredAgents.slice(startIndex, endIndex);
 
-    // Adapt TanStack pagination for Pagination2 component
-    const currentPage = table.getState().pagination.pageIndex + 1;
-    const limit = table.getState().pagination.pageSize;
-    const paginatedData = table.getRowModel().rows.map(row => row.original);
-    const totalCount = table.getFilteredRowModel().rows.length;
-
-    const data = {
-        edges: paginatedData,
-        totalCount,
-        pageInfo: {
-            hasNextPage: table.getCanNextPage(),
-            hasPreviousPage: table.getCanPreviousPage(),
-            startCursor: table.getCanPreviousPage() ? 'prev' : null,
-            endCursor: table.getCanNextPage() ? 'next' : null
-        }
+    // Reset to page 1 when search changes
+    const handleSearch = (value: string) => {
+        setSearch(value);
+        setCurrentPage(1);
     };
 
     const handlePageChange = ({ next, prev }: any) => {
-        console.log('handlePageChange called:', { next, prev });
-        if (next && table.getCanNextPage()) {
-            table.nextPage();
-        } else if (prev && table.getCanPreviousPage()) {
-            table.previousPage();
+        if (prev && currentPage > 1) {
+            setCurrentPage(currentPage - 1);
+        } else if (next && currentPage < totalPages) {
+            setCurrentPage(currentPage + 1);
         }
-    };
-
-    const handleSearch = (value: string) => {
-        setSearch(value);
-        table.setPageIndex(0); // Reset to page 1 on search
     };
 
     const handleSetFrom_ToDatae = (from: Date, to: Date) => {
@@ -133,7 +120,7 @@ export default function AgentCardedTable() {
                     <div className="flex items-center justify-between flex-wrap-reverse gap-3 pt-4">
                         <div className="w-60">
                             <SearchInput
-                                placeholder="Search agents"
+                                placeholder="Search by name, agent code, company, email..."
                                 value={search}
                                 onChange={(e) => handleSearch(e.target.value)}
                                 type="text"
@@ -161,16 +148,16 @@ export default function AgentCardedTable() {
                     </div>
                 </CardHeader>
                 <CardContent>
-                    {isLoading ? <CustomLoader /> : <AgentTable data={data?.edges} />}
+                    {isLoading ? <CustomLoader /> : <AgentTable data={paginatedAgents} />}
                     <Pagination2
                         currentPage={currentPage}
-                        limit={limit}
-                        totalItems={data?.totalCount}
+                        limit={pageSize}
+                        totalItems={filteredAgents.length}
                         onPageChange={handlePageChange}
-                        nextCursor={data?.pageInfo?.endCursor}
-                        prevCursor={data?.pageInfo?.startCursor}
-                        hasNextPage={data?.pageInfo?.hasNextPage}
-                        hasPrevPage={data?.pageInfo?.hasPreviousPage}
+                        nextCursor={currentPage < totalPages ? 'next' : null}
+                        prevCursor={currentPage > 1 ? 'prev' : null}
+                        hasNextPage={currentPage < totalPages}
+                        hasPrevPage={currentPage > 1}
                         isLoading={isLoading}
                     />
                 </CardContent>
