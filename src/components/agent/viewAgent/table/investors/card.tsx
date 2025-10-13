@@ -44,9 +44,10 @@ export default function InvestorCardedTable({ agent }: InvestorCardedTableProps)
         toDate
     } = useGetPaginationQuery(useFilteredInvestorsQuery);
 
-    // Filter investors by the current agent ID
+    // Filter investors by the current agent ID or agent code
+    // Check both investor.agent (ID) and investor.agentCodefk (agent code)
     const filteredInvestors = data?.edges?.filter(investor => 
-        investor.agent === agent?.id
+        investor.agent === agent?.id || investor.agentCodefk === agent?.agentCode
     ) || [];
 
     // Create filtered data structure for the table

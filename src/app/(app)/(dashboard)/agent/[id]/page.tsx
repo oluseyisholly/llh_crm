@@ -35,9 +35,11 @@ const Admin = (): React.JSX.Element => {
         limit: 1000 // Get all investors to filter on frontend
     });
 
-    // Filter investors by the current agent ID
-    // The investor.agent field should contain the agent ID
-    const filteredInvestors = investorsData?.data?.edges?.filter((investor) => investor.agent === agent?.id) || [];
+    // Filter investors by the current agent ID or agent code
+    // Check both investor.agent (ID) and investor.agentCodefk (agent code)
+    const filteredInvestors = investorsData?.data?.edges?.filter((investor) => 
+        investor.agent === agent?.id || investor.agentCodefk === agent?.agentCode
+    ) || [];
 
     // Special case: If the agent is also an investor, include their own investor record
     // This handles cases where an agent has transactions as an investor
