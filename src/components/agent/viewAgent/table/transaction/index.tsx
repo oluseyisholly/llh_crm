@@ -13,7 +13,6 @@ export default function TransactionTable({ data }: TransactionTableProps) {
     const router = useRouter();
 
     const handleClick = (transaction: TransactionNameSpace.TransactionResponse) => {
-        console.log('Clicked transaction:', transaction);
         // Navigate to transaction details page if needed
         // router.push(`/transaction/${transaction.id}`);
     };

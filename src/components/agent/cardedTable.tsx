@@ -92,7 +92,7 @@ export default function AgentCardedTable() {
     };
 
     const handleExport = () => {
-        const rows = (data?.edges || []).map((agent: any) => ({
+        const rows = filteredAgents.map((agent: any) => ({
             'Agent Name': agent.firstName,
             'Agent Code': agent.agentCode || 'N/A',
             'No Of Investors': agent.noOfInvestors || '0',

@@ -37,13 +37,6 @@ export default function TransactionCardedTable({ agent, agentInvestorIds, displa
     );
     const totalCount = transactions.length;
     
-    // Debug: Log what transactions we're actually using
-    console.log('Transaction Card - Data Source:', {
-        allTransactions: allTransactions.length,
-        agentInvestorIds: agentInvestorIds?.length || 0,
-        filteredTransactions: transactions.length,
-        transactions: transactions
-    });
     const pageInfo = transactionsData?.data?.pageInfo || {
         hasNextPage: false,
         hasPreviousPage: false,
@@ -65,19 +58,6 @@ export default function TransactionCardedTable({ agent, agentInvestorIds, displa
     const partiallyPaidCount = transactions.filter(t => t.paymentStatus === 'partially-paid').length;
     const pendingCount = transactions.filter(t => t.paymentStatus === 'pending').length;
 
-    // Debug logging
-    console.log('Transaction Card Debug:', {
-        agentId: agent?.id,
-        agentInvestorIds,
-        allTransactions: allTransactions.length,
-        filteredTransactions: transactions.length,
-        totalAmount,
-        fullyPaidCount,
-        partiallyPaidCount,
-        pendingCount,
-        sampleTransaction: transactions[0],
-        sampleAllTransaction: allTransactions[0]
-    });
 
     return (
         <div>

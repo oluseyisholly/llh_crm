@@ -50,7 +50,6 @@ export default function AgentTable({ data }) {
     const router = useRouter();
 
     const handleClick = (agent: any) => {
-        console.log('Clicked agent:', agent);
         if (agent.id) {
             router.push(`/agent/${agent.id}`);
         }

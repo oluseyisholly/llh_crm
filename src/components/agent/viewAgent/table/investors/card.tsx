@@ -56,15 +56,6 @@ export default function InvestorCardedTable({ agent }: InvestorCardedTableProps)
         totalCount: filteredInvestors.length
     };
 
-    // Debug logging
-    console.log('InvestorCardedTable Debug:', {
-        agentId: agent?.id,
-        allInvestors: data?.edges?.length,
-        filteredInvestors: filteredInvestors.length,
-        filteredInvestorsData: filteredInvestors,
-        allInvestorsData: data?.edges?.map(inv => ({ id: inv.id, agent: inv.agent, name: `${inv.firstName} ${inv.lastName}` }))
-    });
-
     // For now, disable CSV export for filtered investors
     // const { handledownloadCSV, isLoading: isLoadingExport } = useDownloadCSVQuery(
     //     useLazyDownloadAdminCSVQuery,

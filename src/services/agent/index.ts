@@ -12,12 +12,6 @@ export const agentApi = api.injectEndpoints({
         findAllAgents: builder.query<any, QueryArgs>({
             query: (params: QueryArgs) => {
                 const url = AGENT.index;
-                console.log('Agent Service Debug:', {
-                    AGENT_INDEX: AGENT.index,
-                    url: url,
-                    params: params,
-                    fullUrl: `${process.env.NEXT_PUBLIC_API_BASE_URL}/${url}?limit=${params.limit}`
-                });
                 return {
                     url: url,
                     params
