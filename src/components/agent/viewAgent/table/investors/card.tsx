@@ -70,6 +70,41 @@ export default function InvestorCardedTable({ agent }: InvestorCardedTableProps)
         handleSetFrom_ToDatae(e.from as Date, e.to as Date);
     };
 
+    const handleExport = () => {
+        try {
+            const rows = filteredInvestors.map((inv) => ({
+                firstName: inv.firstName || '',
+                lastName: inv.lastName || '',
+                email: inv.email || '',
+                phoneNumber: inv.phoneNumber || '',
+                accountNumber: inv.meta?.accountNumber || '',
+                status: inv.status || '',
+                createdAt: inv.createdAt || '',
+            }));
+
+            const headers = Object.keys(rows[0] || {
+                firstName: '', lastName: '', email: '', phoneNumber: '', accountNumber: '', status: '', createdAt: ''
+            });
+
+            const csv = [
+                headers.join(','),
+                ...rows.map((r) => headers.map((h) => String((r as any)[h]).replaceAll('"', '""')).map(v => `"${v}"`).join(','))
+            ].join('\n');
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'investors.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        } catch (e) {
+            console.error('Export failed', e);
+        }
+    };
+
     // Removed unused functions
 
     return (
@@ -87,10 +122,7 @@ export default function InvestorCardedTable({ agent }: InvestorCardedTableProps)
                         </div>
                         <div className="flex gap-4  items-center">
                             {/* <Filter selectedOption={''} handleSelectOptions={() => {}} /> */}
-                            <CustomButton
-                                disabled={true}
-                                variant="outline"
-                            >
+                            <CustomButton onClick={handleExport} variant="outline">
                                 Export
                             </CustomButton>
 

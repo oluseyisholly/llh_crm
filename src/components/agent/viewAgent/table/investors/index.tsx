@@ -1,7 +1,7 @@
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@packages/table';
 import { NoTableData } from '@llh/components/general/noDataTablestate';
 import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
-import { useAppDispatch } from '@llh/redux/store';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { useRouter } from 'next/navigation';
 import { formatDateTime } from '@packages/utils/dateFormater';
 
@@ -12,9 +12,12 @@ interface InvestorTableProps {
 export default function InvestorTable({ data }: InvestorTableProps) {
     const dispatch = useAppDispatch();
     const router = useRouter();
+    const { auth } = useAppSelector((state) => state);
+    const roleName = (auth?.authData?.roleData?.name || '').toLowerCase();
+    const isAgent = roleName.includes('agent');
 
     const handleClick = (investor: InvestorNameSpace.Investor) => {
-        // Navigate to investor details page
+        if (isAgent) return; // disable navigation for agents
         router.push(`/investor/${investor.id}`);
     };
 
@@ -40,7 +43,7 @@ export default function InvestorTable({ data }: InvestorTableProps) {
                             <TableRow
                                 onClick={() => handleClick(investor)}
                                 key={investor.id}
-                                className="*:py-3 cursor-pointer"
+                                className={`*:py-3 ${isAgent ? '' : 'cursor-pointer'}`}
                             >
                                 <TableCell>{investor.firstName} {investor.lastName}</TableCell>
                                 <TableCell>{investor.email}</TableCell>

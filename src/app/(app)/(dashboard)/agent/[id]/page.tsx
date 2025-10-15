@@ -166,7 +166,7 @@ const Admin = (): React.JSX.Element => {
 
     return (
         <div className="w-full ">
-            <Header hasBack={true} title={agentTitle} />
+            <Header hasBack={!isSelf} title={agentTitle} />
             <ContentBody>
                 <section className=" my-7">
                     <div className="flex border gap-[16px] border-gray-100 rounded-xl">
