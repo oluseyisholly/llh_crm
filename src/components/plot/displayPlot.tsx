@@ -13,6 +13,7 @@ import BackButton from '../general/backbutton';
 import TransactionTable from '../investor/table/transaction-table';
 import { useRouter } from 'next/navigation';
 import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
+import { IPaymentTerms } from '@llh/_shared/namespace';
 
 type View = 'Property Details' | 'Transactions' | 'Payment' | 'Investors';
 
@@ -73,7 +74,7 @@ export default function DisplayPlot({ id }: { id: string }) {
             </div>
             <div className="mt-9 relative">
                 <Image
-                    src={'/images/property-big.png'}
+                    src={data?.images[0] || '/images/property-big.png'}
                     alt=""
                     width={1000}
                     height={360}
@@ -134,7 +135,12 @@ export default function DisplayPlot({ id }: { id: string }) {
             {isViewing === 'Property Details' && (
                 <PropertyDetails data={data} propertyType={data?.districtId ? 'SubDistrict' : 'PurchasedPlot'} />
             )}
-            {isViewing === 'Payment' && <Payment />}
+            {isViewing === 'Payment' && (
+                <Payment
+                    propertyType={data?.districtId ? 'SubDistrict' : 'PurchasedPlot'}
+                    paymentTerms={data?.paymentTerms as IPaymentTerms[]}
+                />
+            )}
             {isViewing === 'Transactions' && <TransactionTable data={transactions} isLoading={isLoadingTransactions} />}
             {isViewing === 'Investors' && (
                 <InvestorTable

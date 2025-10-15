@@ -169,7 +169,7 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
                             .map((prop, i) => {
                                 console.log(`${prop} value: `, formValue[prop]);
                                 return (
-                                    <div className="relative" key={i}>
+                                    <div className="relative bg-white " key={i}>
                                         <Select
                                             key={i}
                                             value={formValue[prop] || subDistrictData?.[prop] || ''}
@@ -210,7 +210,7 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
                             })}
 
                         {/* price of plots */}
-                        <div className=" relative">
+                        <div className=" bg-white relative">
                             <Input
                                 value={
                                     formValue.pricePerSqm?.toLocaleString() ||
@@ -334,7 +334,7 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
                             return (
                                 <div
                                     key={i}
-                                    className="relative border rounded-sm border-black/10 cursor-pointer"
+                                    className="relative border rounded-sm border-black/10 cursor-pointer  bg-white"
                                     onClick={() => setOpenCalendarIndex(i)}
                                 >
                                     <Image
@@ -404,10 +404,10 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
                             (type, index) => (
                                 <div
                                     key={`plotType-${index}`}
-                                    className="relative max-w-[300px] flex items-center gap-2 mb-6"
+                                    className="relative max-w-[300px] flex items-center gap-2 mb-6 "
                                 >
                                     <div className="relative flex-1">
-                                        <div className="flex border rounded items-center pr-10">
+                                        <div className="flex border rounded items-center pr-10 bg-white">
                                             <Input
                                                 type="text"
                                                 placeholder=""

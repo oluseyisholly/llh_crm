@@ -6,11 +6,22 @@ export interface AppObject {
     isActive?: boolean;
 }
 export interface IPaymentTerms {
-    percentage: string;
-    term: string;
-    isPaid?: boolean;
+    term: string ;
     termValue: number | null;
+    percentage: string;
+    dueDate?: string;
+    isPaid?: boolean;
+    amount?: number;
 }
+
+export type PaymentTermType = {
+    term: string;
+    termValue: number;
+    percentage: string;
+    dueDate?: string;
+    isPaid?: boolean;
+    amount?: number;
+};
 
 export interface Option {
     noErrMessage?: boolean;
@@ -118,3 +129,12 @@ export interface Pagination {
     onChange: (page: number, pageSize: number) => void;
     showSizeChanger?: boolean;
 }
+
+export type PaymentTermType = {
+    term: string;
+    termValue: number;
+    percentage: string;
+    dueDate?: string;
+    isPaid?: boolean;
+    amount?: number;
+};

@@ -232,55 +232,55 @@ export const termsData: TermOptionType[] = [
         termValue: '0'
     },
     {
-        term: '1 month',
+        term: 'Month 1',
         termValue: '1'
     },
     {
-        term: '2 months',
+        term: 'Month 2',
         termValue: '2'
     },
     {
-        term: '3 months',
+        term: 'Month 3',
         termValue: '3'
     },
     {
-        term: '4 months',
+        term: 'Month 4',
         termValue: '4'
     },
     {
-        term: '5 months',
+        term: 'Month 5',
         termValue: '5'
     },
     {
-        term: '6 months',
+        term: 'Month 6',
         termValue: '6'
     },
     {
-        term: '7 months',
+        term: 'Month 7',
         termValue: '7'
     },
     {
-        term: '8 months',
+        term: 'Month 8',
         termValue: '8'
     },
     {
-        term: '9 months',
+        term: 'Month 9',
         termValue: '9'
     },
     {
-        term: '10 months',
+        term: 'Month 10',
         termValue: '10'
     },
     {
-        term: '11 months',
+        term: 'Month 11 ',
         termValue: '11'
     },
     {
-        term: '12 months',
+        term: 'Month 12 ',
         termValue: '12'
     },
     {
-        term: '18 months',
+        term: 'Month 18 ',
         termValue: '18'
     },
     {

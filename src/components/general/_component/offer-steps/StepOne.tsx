@@ -167,7 +167,7 @@ export default function StepOne() {
                     </div>
 
                     {/* Dates + description */}
-                    <div className="flex flex-col w-full gap-5">
+                    <div className="flex flex-col w-full gap-5 ">
                         {dates.map((property, i) => {
                             const field =
                                 property === 'Reclaimation Start Date'
@@ -186,7 +186,7 @@ export default function StepOne() {
                             return (
                                 <div
                                     key={i}
-                                    className="relative border rounded-sm border-black/10 cursor-pointer"
+                                    className="relative border rounded-sm border-black/10 cursor-pointer bg-white"
                                     onClick={() => setOpenCalendarIndex(i)}
                                 >
                                     <Image

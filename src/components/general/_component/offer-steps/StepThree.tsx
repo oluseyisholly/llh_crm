@@ -61,7 +61,6 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
             : [{ percentage: '', term: '', id: Date.now() + Math.random(), termValue: 0 }];
     });
 
-    console.log(formValues)
 
     const handleInputChange = (id: number, field: keyof IPaymentTerms, value: string) => {
         if (field === 'percentage') {
@@ -87,7 +86,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
     const handleAddTerm = () => {
         return formValues.map(({ id, ...rest }) => ({
             ...rest,
-            termValue: rest.term === 'null' ? null : Number(rest.term),
+            termValue: rest.term === 'null' ? 0 : Number(rest.term),
             term: findTermDataByTermValue(termsData, rest.term)?.term as string
         }));
     };
@@ -102,7 +101,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         return formValues.map(({ id, ...rest }) => ({
             ...rest,
             termValue: rest.term === 'null' ? null : Number(rest.term),
-            term: findTermDataByTermValue(termsData, rest.term)?.term as string
+            term: findTermDataByTermValue(termsData, rest?.term)?.term as string
         }));
     };
 
@@ -255,8 +254,8 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                         key={term.id}
                         className="grid grid-cols-1 sm:grid-cols-[200px_1fr_auto] gap-3 sm:gap-5 sm:pr-30 mb-7 sm:mb-5 items-center"
                     >
-                        <div className="w-full py-4 border rounded-md flex items-center px-4 justify-between">
-                            <div className="relative w-full">
+                        <div className="w-full py-4 border rounded-md flex items-center px-4 justify-between bg-white">
+                            <div className="relative w-full ">
                                 <Input
                                     value={term.percentage}
                                     onChange={(e) => handleInputChange(term.id, 'percentage', e.target.value)}

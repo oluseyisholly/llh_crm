@@ -99,7 +99,7 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
                 <input id="fileInput" hidden type="file" accept="image/*" multiple onChange={handleFileUpload} />
 
                 <div className="w-full max-w-[420px] ">
-                    <div className="border border-dashed h-[200px] mb-4 border-[#B8C4CE]  flex flex-col justify-center items-center p-5 text-center rounded-[5px]">
+                    <div className="border bg-white border-dashed h-[200px] mb-4 border-[#B8C4CE]  flex flex-col justify-center items-center p-5 text-center rounded-[5px]">
                         <Image src={'/images/upload.svg'} alt="upload document" width={30} height={30} />
                         <div>
                             <span className="text-[12px] ">Upload Land Properties photo</span>{' '}

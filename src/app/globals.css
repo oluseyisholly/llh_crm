@@ -249,3 +249,22 @@ html {
 .legacy-pdf .hover\:bg-teal-700:hover {
     background-color: #0f766e !important;
 }
+
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='number'],
+input[type='search'],
+input[type='url'],
+.select-inputz,
+textarea {
+    background-color: white !important;
+}
+
+button[data-slot='select-trigger'] {
+    background-color: white !important;
+}
+
+select {
+    background-color: white !important;
+}
