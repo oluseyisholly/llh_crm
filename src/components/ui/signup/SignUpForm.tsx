@@ -253,7 +253,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                         onCheckedChange={(checked) => updateFormData('agreeToTerms', checked)}
                     />
                     <label className="text-sm text-gray-600 leading-relaxed">
-                        I agree to the <Link href="/terms-and-conditions" className="text-[#008080] font-semibold hover:underline">Terms & Condition</Link> and <Link href="/privacy-policy" className="text-[#008080] font-semibold hover:underline">Privacy Policy</Link> of the LLHLRE Prism platform
+                        I agree to the <Link href="/legal/terms" className="text-[#008080] font-semibold hover:underline">Terms & Conditions</Link> and <Link href="/legal/privacy" className="text-[#008080] font-semibold hover:underline">Privacy Policy</Link> of the LLHLRE Prism platform
                     </label>
                 </div>
 
