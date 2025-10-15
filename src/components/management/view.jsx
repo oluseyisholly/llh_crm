@@ -71,18 +71,41 @@ export default function ViewEmployeeDetails() {
     formData: data,
   });
 
-  // Check if the current user is an agent
+  // Check roles for both current user and viewed profile
   const userRoleName = roleData?.name || '';
   const isAgent = userRoleName.toLowerCase().includes('agent');
+  const viewedRoleName = (data?.roleData?.name || '').toLowerCase();
+  const isViewingAnAgent = viewedRoleName.includes('agent');
 
-  // Fetch agent onboarding data only if viewing own profile and user is an agent
-  const { data: onboardingData, isLoading: onboardingLoading } = useQuery(
-    ['agentOnboarding', id],
+  // Fetch agent onboarding data for self (agent viewing own profile)
+  const { data: selfOnboardingData, isLoading: selfOnboardingLoading } = useQuery(
+    ['agentOnboardingSelf', id],
     getAgentOnboarding,
     {
-      enabled: isAgent && isViewingOwnProfile, // Only fetch if viewing own profile and user is an agent
+      enabled: isAgent && isViewingOwnProfile,
     }
   );
+
+  // Fetch agent onboarding data for the viewed agent when current user is admin viewing an agent
+  const { data: viewedOnboardingData, isLoading: viewedOnboardingLoading } = useQuery(
+    ['agentOnboardingViewed', data?.id],
+    async () => {
+      if (!data?.id) return null;
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/agent-onboarding?agentId=${data.id}`, {
+        headers: {
+          'Authorization': `Bearer ${localStorage.getItem('llh-tk')}`,
+        },
+      });
+      const result = await response.json();
+      return result?.data;
+    },
+    {
+      enabled: !isViewingOwnProfile && isViewingAnAgent && !!data?.id,
+    }
+  );
+
+  const onboardingLoading = selfOnboardingLoading || viewedOnboardingLoading;
+  const onboardingData = isViewingOwnProfile ? selfOnboardingData : viewedOnboardingData;
 
   console.log(openDeActivate);
 
@@ -129,7 +152,7 @@ export default function ViewEmployeeDetails() {
 
           <div className="mb-8">
             <Label className="text-black/50">Phone Number</Label>
-            <p className="text-[20px] font-[500]">{`${countryCode}${phoneNumber}`}</p>
+            <p className="text-[20px] font-[500]">{`${phoneNumber}`}</p>
           </div>
 
           <div className="mb-8">
@@ -266,7 +289,7 @@ export default function ViewEmployeeDetails() {
           ) : onboardingData ? (
             <div className="space-y-8">
               {/* Company Information */}
-              {(onboardingData.companyName || onboardingData.address || onboardingData.tin) && (
+              {(onboardingData.companyName || onboardingData.address || onboardingData.tin || onboardingData.lasreraCertificateNumber) && (
                 <div className="bg-gray-50 p-6 rounded-lg">
                   <h4 className="font-semibold mb-4 text-lg text-blue-600">Company Information</h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -286,6 +309,39 @@ export default function ViewEmployeeDetails() {
                       <div>
                         <Label className="text-black/50">TIN</Label>
                         <p className="text-[18px] font-[500]">{onboardingData.tin}</p>
+                      </div>
+                    )}
+                    {onboardingData.lasreraCertificateNumber && (
+                      <div>
+                        <Label className="text-black/50">LASRERA Certificate Number</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.lasreraCertificateNumber}</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Company Bank Details (single set) */}
+              {onboardingData?.meta?.companyBank && (
+                <div className="bg-gray-50 p-6 rounded-lg">
+                  <h4 className="font-semibold mb-4 text-lg text-blue-600">Company Bank Details</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {onboardingData.meta.companyBank.bankName && (
+                      <div>
+                        <Label className="text-black/50">Bank Name</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.meta.companyBank.bankName}</p>
+                      </div>
+                    )}
+                    {onboardingData.meta.companyBank.accountNumber && (
+                      <div>
+                        <Label className="text-black/50">Account Number</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.meta.companyBank.accountNumber}</p>
+                      </div>
+                    )}
+                    {onboardingData.meta.companyBank.accountHolderName && (
+                      <div>
+                        <Label className="text-black/50">Account Holder Name</Label>
+                        <p className="text-[18px] font-[500]">{onboardingData.meta.companyBank.accountHolderName}</p>
                       </div>
                     )}
                   </div>
@@ -319,24 +375,6 @@ export default function ViewEmployeeDetails() {
                       <div>
                         <Label className="text-black/50">Correspondence Address</Label>
                         <p className="text-[18px] font-[500]">{onboardingData.director1CorrespondenceAddress}</p>
-                      </div>
-                    )}
-                    {onboardingData.director1BankName && (
-                      <div>
-                        <Label className="text-black/50">Bank Name</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.director1BankName}</p>
-                      </div>
-                    )}
-                    {onboardingData.director1AccountNumber && (
-                      <div>
-                        <Label className="text-black/50">Account Number</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.director1AccountNumber}</p>
-                      </div>
-                    )}
-                    {onboardingData.director1AccountHolderName && (
-                      <div>
-                        <Label className="text-black/50">Account Holder Name</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.director1AccountHolderName}</p>
                       </div>
                     )}
                   </div>
@@ -390,24 +428,6 @@ export default function ViewEmployeeDetails() {
                         <p className="text-[18px] font-[500]">{onboardingData.director2CorrespondenceAddress}</p>
                       </div>
                     )}
-                    {onboardingData.director2BankName && (
-                      <div>
-                        <Label className="text-black/50">Bank Name</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.director2BankName}</p>
-                      </div>
-                    )}
-                    {onboardingData.director2AccountNumber && (
-                      <div>
-                        <Label className="text-black/50">Account Number</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.director2AccountNumber}</p>
-                      </div>
-                    )}
-                    {onboardingData.director2AccountHolderName && (
-                      <div>
-                        <Label className="text-black/50">Account Holder Name</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.director2AccountHolderName}</p>
-                      </div>
-                    )}
                   </div>
                   {onboardingData.director2Documents && onboardingData.director2Documents.length > 0 && (
                     <div className="mt-4">
@@ -427,6 +447,26 @@ export default function ViewEmployeeDetails() {
                       </div>
                     </div>
                   )}
+                </div>
+              )}
+
+              {/* General Documents (CAC, LASSERA, Passports) */}
+              {Array.isArray(onboardingData?.documents) && onboardingData.documents.length > 0 && (
+                <div className="bg-gray-50 p-6 rounded-lg">
+                  <h4 className="font-semibold mb-4 text-lg text-blue-600">Documents</h4>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {onboardingData.documents.map((doc, idx) => (
+                      <a
+                        key={idx}
+                        href={doc.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-1 bg-blue-100 text-blue-600 rounded-md text-sm hover:bg-blue-200"
+                      >
+                        {doc.name || doc.type || `Document ${idx + 1}`}
+                      </a>
+                    ))}
+                  </div>
                 </div>
               )}
 

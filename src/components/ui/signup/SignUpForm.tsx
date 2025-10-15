@@ -11,6 +11,7 @@ import { IconLoader2 } from '@tabler/icons-react';
 import { validatePassword } from '@llh/utils/passwordValidation';
 import { LLHSelect } from '@packages/ui/select-new';
 import { useCountryStateSelectors } from '@llh/components/_shared/containers/country-select/country';
+import Link from 'next/link';
 
 interface SignUpFormProps {
     onLoginPress: () => void;
@@ -20,6 +21,7 @@ interface SignUpData {
     firstName: string;
     lastName: string;
     companyName: string;
+    lasreraCertificateNumber?: string;
     email: string;
     phoneNumber: string;
     countryCode: string;
@@ -34,6 +36,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
         firstName: '',
         lastName: '',
         companyName: '',
+        lasreraCertificateNumber: '',
         email: '',
         phoneNumber: '',
         countryCode: '+234',
@@ -96,7 +99,8 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
             countryCode: formData.countryCode,
             companyName: formData.companyName,
             address: formData.address,
-            tin: formData.tin
+            tin: formData.tin,
+            lasreraCertificateNumber: formData.lasreraCertificateNumber
         };
         
         mutation.mutate(payload as any);
@@ -151,6 +155,15 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                     value={formData.companyName}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => 
                         updateFormData('companyName', e.target.value)
+                    }
+                />
+
+                <Input
+                    label="LASRERA Certificate Number"
+                    placeholder="e.g. LASRERA/RC/123456"
+                    value={formData.lasreraCertificateNumber || ''}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => 
+                        updateFormData('lasreraCertificateNumber', e.target.value)
                     }
                 />
 
@@ -240,7 +253,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                         onCheckedChange={(checked) => updateFormData('agreeToTerms', checked)}
                     />
                     <label className="text-sm text-gray-600 leading-relaxed">
-                        I agree to the Terms & Condition and Privacy Policy of the Ikoyi Lagoons platform
+                        I agree to the <Link href="/legal/terms" className="text-[#008080] font-semibold hover:underline">Terms & Conditions</Link> and <Link href="/legal/privacy" className="text-[#008080] font-semibold hover:underline">Privacy Policy</Link> of the LLHLRE Prism platform
                     </label>
                 </div>
 

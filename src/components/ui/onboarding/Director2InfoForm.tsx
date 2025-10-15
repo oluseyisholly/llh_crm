@@ -85,7 +85,7 @@ export const Director2InfoForm: React.FC<Director2InfoFormProps> = ({ setStep })
             <div className="bg-[#E4ECFF] p-4 rounded-lg mb-6 flex items-center gap-2">
                 <img src="/images/security-safe.svg" width={50} height={50} alt="Security Safe" />
                 <p className="text-[14px] text-[#1B1E21]">
-                    Your data is safe with us — protected by advanced security measures and strict privacy standards.
+                    Your documents are encrypted and kept strictly confidential. They will only be used to verify your identity in line with regulatory requirements.
                 </p>
             </div>
 
@@ -139,5 +139,7 @@ export const Director2InfoForm: React.FC<Director2InfoFormProps> = ({ setStep })
         </form>
     );
 };
+
+
 
 

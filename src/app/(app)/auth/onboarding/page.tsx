@@ -4,17 +4,22 @@ import Image from 'next/image';
 import { 
     OnboardingCard, 
     DirectorInfoForm, 
-    Director1BankDetailsForm,
-    Director1DocumentForm,
     Director2InfoForm, 
-    Director2BankDetailsForm,
-    Director2DocumentForm
+    BankDetailsForm,
+    DirectorDocumentForm
 } from '@llh/components/ui/onboarding';
 import { Logo } from '@llh/components/logo';
 
 export default function OnboardingPage() {
     const [step, setStep] = useState(1);
-    const totalSteps = 6;
+    const totalSteps = 4;
+    const subtitle = step === 1
+        ? 'Director (1) Information'
+        : step === 2
+        ? 'Director (2) Information'
+        : step === 3
+        ? 'Company Bank Details'
+        : 'Company Documents';
 
     return (
         <div className="min-h-screen bg-gray-50 relative">
@@ -23,13 +28,11 @@ export default function OnboardingPage() {
             </div>
 
             <div className="py-10 pt-24">
-                <OnboardingCard title="Onboarding" subtitle={''} step={step} totalSteps={totalSteps}>
+                <OnboardingCard title="Complete Onboarding" subtitle={subtitle} step={step} totalSteps={totalSteps}>
                     {step === 1 && <DirectorInfoForm setStep={setStep} />}
-                    {step === 2 && <Director1BankDetailsForm setStep={setStep} />}
-                    {step === 3 && <Director1DocumentForm setStep={setStep} />}
-                    {step === 4 && <Director2InfoForm setStep={setStep} />}
-                    {step === 5 && <Director2BankDetailsForm setStep={setStep} />}
-                    {step === 6 && <Director2DocumentForm setStep={setStep} />}
+                    {step === 2 && <Director2InfoForm setStep={setStep} />}
+                    {step === 3 && <BankDetailsForm setStep={setStep} />}
+                    {step === 4 && <DirectorDocumentForm setStep={setStep} />}
                 </OnboardingCard>
             </div>
         </div>

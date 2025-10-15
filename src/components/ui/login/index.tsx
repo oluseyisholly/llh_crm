@@ -30,6 +30,25 @@ const LoginComponent = () => {
                 localStorage.setItem('llh-tk', data?.meta?.token);
                 dispatch(setPermissionDetails(data?.data?.roleData?.permission));
                 dispatch(setLastLoggedInTime(getLastLoggedInTime(data?.meta?.lastLoggedIn)));
+                const roleName = (data?.data?.roleData?.name || '').toLowerCase();
+                const isAgent = roleName.includes('agent');
+                // Persist minimal auth data for role-based UI
+                try {
+                    const authPayload: any = {
+                        id: data?.data?.id,
+                        firstName: data?.data?.firstName,
+                        lastName: data?.data?.lastName,
+                        email: data?.data?.email,
+                        agentCode: data?.data?.agentCode,
+                        type: isAgent ? 'agent' : 'admin',
+                        roleData: data?.data?.roleData,
+                    };
+                    // Store alongside token consumers; app may also rehydrate via jwt on refresh
+                    localStorage.setItem('llh-auth', JSON.stringify(authPayload));
+                    // Set cookies for middleware redirects
+                    document.cookie = `llh-role=${isAgent ? 'agent' : 'admin'}; path=/`;
+                    document.cookie = `llh-id=${data?.data?.id}; path=/`;
+                } catch {}
                 
                 const isDefaultPassword = (data?.meta && (data as any)?.meta?.isDefaultPassword) || (data?.data as any)?.meta?.isDefaultPassword;
                 
@@ -39,7 +58,8 @@ const LoginComponent = () => {
                     router.push('/auth/change-password');
                 } else {
                     try { localStorage.removeItem('llh-default-pw'); } catch {}
-                    router.push('/home');
+                    const agentId = data?.data?.id;
+                    router.push(isAgent && agentId ? `/agent/${agentId}` : '/home');
                 }
             } else {
                 toast.error('Email/Password is incorrect');
@@ -55,7 +75,7 @@ const LoginComponent = () => {
                 <div className="flex flex-col flex-1 justify-center gap-6 w-full items-center h-full">
                     <h1 className="text-3xl md:text-4xl font-black">Login</h1>
                     <p className="text-center text-sm md:text-base text-[#5B5B5B] max-w-md mx-auto">
-                        Login into the admin account to manage land inventory, transactions, investors, and many more.
+                        Login to manage transactions and more.
                     </p>
                     <SignInForm handleSignInSubmit={handleSignInSubmit} isLoading={signInLoading} />
                     

@@ -3,6 +3,7 @@ import StatusBar from '@packages/statusBar';
 import { Label } from '@packages/ui';
 import { AgentTypes } from '@llh/_shared/namespace/agents';
 import { useState } from 'react';
+import { useQuery } from 'react-query';
 import { toast } from 'sonner';
 
 interface AgentProfileProps {
@@ -11,6 +12,24 @@ interface AgentProfileProps {
 
 export default function AgentProfile({ agent }: AgentProfileProps) {
     const [copied, setCopied] = useState(false);
+
+    // When viewed by a super admin, fetch the agent's onboarding to show documents on profile
+    const { data: onboardingData } = useQuery(
+        ['agentOnboardingProfile', agent?.id],
+        async () => {
+            if (!agent?.id) return null;
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/agent-onboarding?agentId=${agent.id}`, {
+                headers: {
+                    'Authorization': `Bearer ${typeof window !== 'undefined' ? localStorage.getItem('llh-tk') : ''}`,
+                },
+            });
+            const result = await response.json();
+            return result?.data;
+        },
+        {
+            enabled: !!agent?.id,
+        }
+    );
 
     if (!agent) {
         return (
@@ -99,6 +118,26 @@ export default function AgentProfile({ agent }: AgentProfileProps) {
                             </p>
                         </div>
                     )}
+
+            {/* Onboarding Documents (visible when available) */}
+            {Array.isArray(onboardingData?.documents) && onboardingData.documents.length > 0 && (
+                <div className="mb-8">
+                    <Label className="text-black/50 mb-2">Onboarding Documents</Label>
+                    <div className="flex flex-wrap gap-2 mt-2">
+                        {onboardingData.documents.map((doc: any, idx: number) => (
+                            <a
+                                key={idx}
+                                href={doc.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-3 py-1 bg-blue-100 text-blue-600 rounded-md text-sm hover:bg-blue-200"
+                            >
+                                {doc.name || doc.type || `Document ${idx + 1}`}
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            )}
                 </div>
             </div>
         </div>
