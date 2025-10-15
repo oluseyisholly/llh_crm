@@ -10,5 +10,14 @@ export const getAgentOnboarding = async () => {
     return data?.data;
 };
 
+export const getAgentOnboardingByAgentId = async (agentId: string) => {
+    const { data } = await instance()
+        .get(`/agent-onboarding`, { params: { agentId } })
+        .catch(next);
+    return data?.data;
+};
+
+
+
 
 

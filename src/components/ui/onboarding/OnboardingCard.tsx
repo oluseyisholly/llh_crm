@@ -13,7 +13,7 @@ interface OnboardingCardProps {
 }
 
 export const OnboardingCard: React.FC<OnboardingCardProps> = ({
-    title = 'Onboarding',
+    title = 'Complete Onboarding',
     subtitle = 'Personal information',
     step,
     totalSteps,
@@ -25,14 +25,19 @@ export const OnboardingCard: React.FC<OnboardingCardProps> = ({
         <div className={isInSettings ? "max-w-[360px]" : "max-w-[360px] mx-auto"}>
             {!isInSettings && (
                 <div className="mb-6">
-                    <h1 className="text-3xl font-bold text-gray-900 mb-1">{title}</h1>
-                    <p className="text-gray-600">{subtitle}</p>
+                    <h1 className="text-3xl font-bold text-gray-900 mb-3">{title}</h1>
                 </div>
             )}
 
-            <div className={isInSettings ? "mb-3" : "mb-6"}>
+            <div className={isInSettings ? "mb-1" : "mb-3"}>
                 <Progress current={step} total={totalSteps} />
             </div>
+
+            {!isInSettings && (
+                <div className="mb-4">
+                    <p className="text-lg font-semibold text-gray-900">{subtitle}</p>
+                </div>
+            )}
 
             {children}
 

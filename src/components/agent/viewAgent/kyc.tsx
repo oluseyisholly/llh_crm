@@ -2,6 +2,7 @@
 
 import { Label } from "@packages/ui";
 import { useQuery } from "react-query";
+import { getAgentOnboarding, getAgentOnboardingByAgentId } from "@llh/queries/agentOnboarding";
 import { AgentTypes } from '@llh/_shared/namespace/agents';
 
 interface AgentKYCProps {
@@ -9,18 +10,17 @@ interface AgentKYCProps {
 }
 
 export default function AgentKYC({ agent }: AgentKYCProps) {
-    // Fetch agent onboarding data using the agent's ID
+    // If viewing own profile as agent, use existing onboarding endpoint
+    // If super admin viewing an agent, use explicit agentId param endpoint
     const { data: onboardingData, isLoading: onboardingLoading } = useQuery(
         ['agentOnboarding', agent?.id],
         async () => {
             if (!agent?.id) return null;
-            const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/agent-onboarding?agentId=${agent.id}`, {
-                headers: {
-                    'Authorization': `Bearer ${localStorage.getItem('llh-tk')}`,
-                },
-            });
-            const result = await response.json();
-            return result?.data;
+            // Try param-based first to support admin viewing agents
+            const byId = await getAgentOnboardingByAgentId(agent.id);
+            if (byId) return byId;
+            // Fallback to self endpoint (for agent viewing own profile)
+            return await getAgentOnboarding();
         },
         {
             enabled: !!agent?.id,
@@ -57,7 +57,7 @@ export default function AgentKYC({ agent }: AgentKYCProps) {
     return (
         <div className="space-y-8 mt-8">
             {/* Company Information */}
-            {(onboardingData.companyName || onboardingData.address || onboardingData.tin) && (
+            {(onboardingData.companyName || onboardingData.address || onboardingData.tin || onboardingData.lasreraCertificateNumber) && (
                 <div className="bg-white p-6 rounded-lg border border-gray-200">
                     <h4 className="font-semibold mb-4 text-lg text-blue-600">Company Information</h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -77,6 +77,39 @@ export default function AgentKYC({ agent }: AgentKYCProps) {
                             <div>
                                 <Label className="text-black/50">TIN</Label>
                                 <p className="text-[18px] font-[500]">{onboardingData.tin}</p>
+                            </div>
+                        )}
+                        {onboardingData.lasreraCertificateNumber && (
+                            <div>
+                                <Label className="text-black/50">LASRERA Certificate Number</Label>
+                                <p className="text-[18px] font-[500]">{onboardingData.lasreraCertificateNumber}</p>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            )}
+
+            {/* Company Bank Details */}
+            {onboardingData.meta?.companyBank && (
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                    <h4 className="font-semibold mb-4 text-lg text-blue-600">Company Bank Details</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {onboardingData.meta.companyBank.bankName && (
+                            <div>
+                                <Label className="text-black/50">Bank Name</Label>
+                                <p className="text-[18px] font-[500]">{onboardingData.meta.companyBank.bankName}</p>
+                            </div>
+                        )}
+                        {onboardingData.meta.companyBank.accountNumber && (
+                            <div>
+                                <Label className="text-black/50">Account Number</Label>
+                                <p className="text-[18px] font-[500]">{onboardingData.meta.companyBank.accountNumber}</p>
+                            </div>
+                        )}
+                        {onboardingData.meta.companyBank.accountHolderName && (
+                            <div>
+                                <Label className="text-black/50">Account Holder Name</Label>
+                                <p className="text-[18px] font-[500]">{onboardingData.meta.companyBank.accountHolderName}</p>
                             </div>
                         )}
                     </div>
@@ -112,43 +145,7 @@ export default function AgentKYC({ agent }: AgentKYCProps) {
                                 <p className="text-[18px] font-[500]">{onboardingData.director1CorrespondenceAddress}</p>
                             </div>
                         )}
-                        {onboardingData.director1BankName && (
-                            <div>
-                                <Label className="text-black/50">Bank Name</Label>
-                                <p className="text-[18px] font-[500]">{onboardingData.director1BankName}</p>
-                            </div>
-                        )}
-                        {onboardingData.director1AccountNumber && (
-                            <div>
-                                <Label className="text-black/50">Account Number</Label>
-                                <p className="text-[18px] font-[500]">{onboardingData.director1AccountNumber}</p>
-                            </div>
-                        )}
-                        {onboardingData.director1AccountHolderName && (
-                            <div>
-                                <Label className="text-black/50">Account Holder Name</Label>
-                                <p className="text-[18px] font-[500]">{onboardingData.director1AccountHolderName}</p>
-                            </div>
-                        )}
                     </div>
-                    {onboardingData.director1Documents && onboardingData.director1Documents.length > 0 && (
-                        <div className="mt-4">
-                            <Label className="text-black/50">Documents</Label>
-                            <div className="flex flex-wrap gap-2 mt-2">
-                                {onboardingData.director1Documents.map((doc: any, idx: number) => (
-                                    <a
-                                        key={idx}
-                                        href={doc.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="px-3 py-1 bg-blue-100 text-blue-600 rounded-md text-sm hover:bg-blue-200"
-                                    >
-                                        {doc.name || `Document ${idx + 1}`}
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-                    )}
                 </div>
             )}
 
@@ -181,43 +178,27 @@ export default function AgentKYC({ agent }: AgentKYCProps) {
                                 <p className="text-[18px] font-[500]">{onboardingData.director2CorrespondenceAddress}</p>
                             </div>
                         )}
-                        {onboardingData.director2BankName && (
-                            <div>
-                                <Label className="text-black/50">Bank Name</Label>
-                                <p className="text-[18px] font-[500]">{onboardingData.director2BankName}</p>
-                            </div>
-                        )}
-                        {onboardingData.director2AccountNumber && (
-                            <div>
-                                <Label className="text-black/50">Account Number</Label>
-                                <p className="text-[18px] font-[500]">{onboardingData.director2AccountNumber}</p>
-                            </div>
-                        )}
-                        {onboardingData.director2AccountHolderName && (
-                            <div>
-                                <Label className="text-black/50">Account Holder Name</Label>
-                                <p className="text-[18px] font-[500]">{onboardingData.director2AccountHolderName}</p>
-                            </div>
-                        )}
                     </div>
-                    {onboardingData.director2Documents && onboardingData.director2Documents.length > 0 && (
-                        <div className="mt-4">
-                            <Label className="text-black/50">Documents</Label>
-                            <div className="flex flex-wrap gap-2 mt-2">
-                                {onboardingData.director2Documents.map((doc: any, idx: number) => (
-                                    <a
-                                        key={idx}
-                                        href={doc.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="px-3 py-1 bg-blue-100 text-blue-600 rounded-md text-sm hover:bg-blue-200"
-                                    >
-                                        {doc.name || `Document ${idx + 1}`}
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-                    )}
+                </div>
+            )}
+
+            {/* Documents */}
+            {Array.isArray(onboardingData.documents) && onboardingData.documents.length > 0 && (
+                <div className="bg-white p-6 rounded-lg border border-gray-200">
+                    <h4 className="font-semibold mb-4 text-lg text-blue-600">Documents</h4>
+                    <div className="flex flex-wrap gap-2 mt-2">
+                        {onboardingData.documents.map((doc: any, idx: number) => (
+                            <a
+                                key={idx}
+                                href={doc.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-3 py-1 bg-blue-100 text-blue-600 rounded-md text-sm hover:bg-blue-200"
+                            >
+                                {doc.name || doc.type || `Document ${idx + 1}`}
+                            </a>
+                        ))}
+                    </div>
                 </div>
             )}
 
@@ -256,4 +237,6 @@ export default function AgentKYC({ agent }: AgentKYCProps) {
         </div>
     );
 }
+
+
 

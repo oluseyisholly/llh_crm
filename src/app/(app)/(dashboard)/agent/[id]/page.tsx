@@ -13,10 +13,40 @@ import { useFindAllInvestorsQuery } from '@llh/services/investor';
 import { useFindAllTransactionsQuery } from '@llh/services/transaction';
 import { useParams } from 'next/navigation';
 import CustomLoader from '@llh/components/general/_component/Loader';
+import { useAppSelector } from '@llh/redux/store';
+import { useEffect, useState } from 'react';
 
 const Admin = (): React.JSX.Element => {
     const params = useParams();
     const agentId = params.id as string;
+    const { auth } = useAppSelector((state) => state);
+    const roleName = (auth?.authData?.roleData?.name || '').toLowerCase();
+    const isAgent = roleName.includes('agent');
+    const isSelf = isAgent && auth?.authData?.id === agentId;
+    const [selfAgent, setSelfAgent] = useState<any | null>(null);
+    const [selfLoading, setSelfLoading] = useState<boolean>(false);
+
+    // If the viewer is an agent viewing their own page, fetch their profile directly
+    useEffect(() => {
+        const loadSelf = async () => {
+            if (!isSelf) return;
+            setSelfLoading(true);
+            try {
+                const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+                const token = typeof window !== 'undefined' ? localStorage.getItem('llh-tk') : null;
+                const res = await fetch(`${apiBaseUrl}/admins/${agentId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const json = await res.json();
+                setSelfAgent(json?.data || null);
+            } catch {
+                setSelfAgent(null);
+            } finally {
+                setSelfLoading(false);
+            }
+        };
+        loadSelf();
+    }, [isSelf, agentId]);
 
     // Fetch all agents data (no filtering on backend)
     const {
@@ -28,7 +58,7 @@ const Admin = (): React.JSX.Element => {
     });
 
     // Filter on frontend to find the specific agent by ID or agentCode
-    const agent = agentsData?.data?.edges?.find((agent) => agent.id === agentId || agent.agentCode === agentId);
+    const agent = isSelf ? selfAgent : agentsData?.data?.edges?.find((agent) => agent.id === agentId || agent.agentCode === agentId);
 
     // Fetch investors for this specific agent
     const { data: investorsData, isLoading: investorsLoading } = useFindAllInvestorsQuery({
@@ -106,7 +136,7 @@ const Admin = (): React.JSX.Element => {
         return sum + (parseFloat(transaction.amount) || 0);
     }, 0);
 
-    if (isLoading) {
+    if ((isSelf && selfLoading) || (!isSelf && isLoading)) {
         return (
             <div className="w-full">
                 <Header hasBack={true} title="Loading..." />
@@ -117,7 +147,7 @@ const Admin = (): React.JSX.Element => {
         );
     }
 
-    if (error || !agent) {
+    if ((!isSelf && (error || !agent)) || (isSelf && !agent)) {
         return (
             <div className="w-full">
                 <Header hasBack={true} title="Agent Not Found" />

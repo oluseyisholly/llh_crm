@@ -31,14 +31,15 @@ export const createAgent = async (values: any) => {
         meta: {
             companyName: values.companyName,
             address: values.address,
-            tin: values.tin
+            tin: values.tin,
+            lasreraCertificateNumber: values.lasreraCertificateNumber || undefined
         }
     };
 
     console.log('Creating agent with payload:', payload);
     const { data } = await instance().post('/admins', payload).catch((err) => {
-        console.error('Agent creation error:', err);
-        throw err;
+        const message = err?.response?.data?.message || 'Unable to create account';
+        throw new Error(message);
     });
     console.log('Agent created successfully:', data);
     return data?.data;

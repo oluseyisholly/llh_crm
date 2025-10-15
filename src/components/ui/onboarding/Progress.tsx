@@ -8,20 +8,7 @@ interface ProgressProps {
 
 export const Progress: React.FC<ProgressProps> = ({ current, total }) => {
     const percentage = Math.max(0, Math.min(100, Math.round((current / total) * 100)));
-    let title = '';
-    if (current === 1) {
-        title = 'Director 1 Information';
-    } else if (current === 2) {
-        title = 'Director 1 Bank Details';
-    } else if (current === 3) {
-        title = 'Director 1 Documents';
-    } else if (current === 4) {
-        title = 'Director 2 Information';
-    } else if (current === 5) {
-        title = 'Director 2 Bank Details';
-    } else if (current === 6) {
-        title = 'Director 2 Documents';
-    }
+    // Title is now rendered by OnboardingCard below the progress bar.
     return (
         <div className="w-full">
             <div className="flex items-center gap-3 mb-2">
@@ -37,7 +24,6 @@ export const Progress: React.FC<ProgressProps> = ({ current, total }) => {
                     {current} of {total}
                 </span>
             </div>
-            <div className="text-[#1B1E21] font-semibold">{title}</div>
         </div>
     );
 };
