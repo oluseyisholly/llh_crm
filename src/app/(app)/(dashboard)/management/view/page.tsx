@@ -15,8 +15,8 @@ const View = (): React.JSX.Element => {
             <Header
                 hasBack={true}
                 title={isAgent ? 'Agent Details' : 'Employee Details'}
-                pageUrl={'/management/edit-employee'}
-                buttonName={'Edit Profile'}
+                pageUrl={isAgent ? undefined : '/management/edit-employee'}
+                buttonName={isAgent ? undefined : 'Edit Profile'}
             />
             <ContentBody>
                 <ViewEmployeeDetails />
