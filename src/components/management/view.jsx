@@ -106,6 +106,7 @@ export default function ViewEmployeeDetails() {
 
   const onboardingLoading = selfOnboardingLoading || viewedOnboardingLoading;
   const onboardingData = isViewingOwnProfile ? selfOnboardingData : viewedOnboardingData;
+  const lasreraFromMeta = (data && data.meta && data.meta.lasreraCertificateNumber) || null;
 
   console.log(openDeActivate);
 
@@ -137,6 +138,22 @@ export default function ViewEmployeeDetails() {
         toast.error('Failed to copy link');
       });
     }
+  };
+
+  const getDocumentLabel = (doc) => {
+    if (doc?.name) {
+      try {
+        return String(doc.name).replace(/LASS?ERA/gi, 'LASRERA');
+      } catch {
+        return doc.name;
+      }
+    }
+    const type = (doc?.type || '').toLowerCase();
+    if (type === 'proof-of-lassera') return 'Proof of LASRERA Registration';
+    if (type === 'cac-status-report') return 'CAC Status Report';
+    if (type === 'passport-data-page-director1') return 'Passport data page (Director 1)';
+    if (type === 'passport-data-page-director2') return 'Passport data page (Director 2)';
+    return doc?.type || 'Document';
   };
 
   return (
@@ -277,8 +294,8 @@ export default function ViewEmployeeDetails() {
         </div>
       )}
 
-      {/* Agent Onboarding Details - Only show when viewing own profile */}
-      {isAgent && isViewingOwnProfile && (
+      {/* Agent Onboarding Details - show for agents viewing own profile or admins viewing an agent */}
+      {(isViewingAnAgent || (isAgent && isViewingOwnProfile)) && (
         <div className="mt-12 border-t pt-8">
           <h3 className="text-2xl font-semibold mb-6 text-[#1B1E21]">Agent Onboarding Details</h3>
           
@@ -289,7 +306,13 @@ export default function ViewEmployeeDetails() {
           ) : onboardingData ? (
             <div className="space-y-8">
               {/* Company Information */}
-              {(onboardingData.companyName || onboardingData.address || onboardingData.tin || onboardingData.lasreraCertificateNumber) && (
+              {(
+                onboardingData.companyName ||
+                onboardingData.address ||
+                onboardingData.tin ||
+                onboardingData.lasreraCertificateNumber !== undefined ||
+                lasreraFromMeta !== null
+              ) && (
                 <div className="bg-gray-50 p-6 rounded-lg">
                   <h4 className="font-semibold mb-4 text-lg text-blue-600">Company Information</h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -311,12 +334,10 @@ export default function ViewEmployeeDetails() {
                         <p className="text-[18px] font-[500]">{onboardingData.tin}</p>
                       </div>
                     )}
-                    {onboardingData.lasreraCertificateNumber && (
-                      <div>
-                        <Label className="text-black/50">LASRERA Certificate Number</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.lasreraCertificateNumber}</p>
-                      </div>
-                    )}
+                    <div>
+                      <Label className="text-black/50">LASRERA Certificate Number</Label>
+                      <p className="text-[18px] font-[500]">{onboardingData.lasreraCertificateNumber || lasreraFromMeta || 'N/A'}</p>
+                    </div>
                   </div>
                 </div>
               )}
@@ -390,7 +411,7 @@ export default function ViewEmployeeDetails() {
                             rel="noopener noreferrer"
                             className="px-3 py-1 bg-blue-100 text-blue-600 rounded-md text-sm hover:bg-blue-200"
                           >
-                            {doc.name || `Document ${idx + 1}`}
+                            {getDocumentLabel(doc)}
                           </a>
                         ))}
                       </div>
@@ -441,7 +462,7 @@ export default function ViewEmployeeDetails() {
                             rel="noopener noreferrer"
                             className="px-3 py-1 bg-blue-100 text-blue-600 rounded-md text-sm hover:bg-blue-200"
                           >
-                            {doc.name || `Document ${idx + 1}`}
+                            {getDocumentLabel(doc)}
                           </a>
                         ))}
                       </div>
@@ -463,7 +484,7 @@ export default function ViewEmployeeDetails() {
                         rel="noopener noreferrer"
                         className="px-3 py-1 bg-blue-100 text-blue-600 rounded-md text-sm hover:bg-blue-200"
                       >
-                        {doc.name || doc.type || `Document ${idx + 1}`}
+                        {getDocumentLabel(doc)}
                       </a>
                     ))}
                   </div>

@@ -3,6 +3,7 @@ import StatusBar from '@packages/statusBar';
 import { Label } from '@packages/ui';
 import { AgentTypes } from '@llh/_shared/namespace/agents';
 import { useState } from 'react';
+import { useAppSelector } from '@llh/redux/store';
 import { useQuery } from 'react-query';
 import { toast } from 'sonner';
 
@@ -12,6 +13,10 @@ interface AgentProfileProps {
 
 export default function AgentProfile({ agent }: AgentProfileProps) {
     const [copied, setCopied] = useState(false);
+    const { auth } = useAppSelector((state) => state);
+    const roleName = (auth?.authData?.roleData?.name || '').toLowerCase();
+    const isAgent = roleName.includes('agent');
+    const lasreraFromMeta = (agent as any)?.meta?.lasreraCertificateNumber || null;
 
     // When viewed by a super admin, fetch the agent's onboarding to show documents on profile
     const { data: onboardingData } = useQuery(
@@ -79,6 +84,13 @@ export default function AgentProfile({ agent }: AgentProfileProps) {
                         <p className="text-[20px] font-[500]">{agent.agentCode || 'N/A'}</p>
                     </div>
 
+                    {(onboardingData?.lasreraCertificateNumber || lasreraFromMeta) && (
+                        <div className="mb-8">
+                            <Label className="text-black/50">LASRERA Certificate Number</Label>
+                            <p className="text-[20px] font-[500]">{onboardingData?.lasreraCertificateNumber || lasreraFromMeta}</p>
+                        </div>
+                    )}
+
                     <div className="mb-8 flex flex-col gap-2">
                         <Label className="text-black/50">Status</Label>
                         <StatusBar variant={agent.isActive ? "verified" : "pending"} />
@@ -119,8 +131,8 @@ export default function AgentProfile({ agent }: AgentProfileProps) {
                         </div>
                     )}
 
-            {/* Onboarding Documents (visible when available) */}
-            {Array.isArray(onboardingData?.documents) && onboardingData.documents.length > 0 && (
+            {/* Onboarding Documents (visible when available) - hidden for agents viewing self */}
+            {(!isAgent) && Array.isArray(onboardingData?.documents) && onboardingData.documents.length > 0 && (
                 <div className="mb-8">
                     <Label className="text-black/50 mb-2">Onboarding Documents</Label>
                     <div className="flex flex-wrap gap-2 mt-2">
