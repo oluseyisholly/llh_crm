@@ -76,7 +76,7 @@ export default function Page() {
                 <div className="flex items-center gap-3 mt-10 cursor-pointer">
                     {/* Label makes image & text clickable */}
                     <label htmlFor="file-upload" className="flex items-center gap-3 cursor-pointer">
-                        <div className={`${file ? 'p-2' : 'flex justify-center items-center'} h-[180px] w-[300px] border-dashed border-[2px] border-Blue_primary`}>
+                        <div className={`${file ? 'p-2' : 'flex justify-center items-center'} h-[180px] w-[300px] border-dashed border-[2px] border-Blue_primary bg-white`}>
                             {!file ? (
                                 <PlusIcon />
                             ) : (

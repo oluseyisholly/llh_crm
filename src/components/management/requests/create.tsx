@@ -77,6 +77,15 @@ const AddRequestForm = () => {
                         label="Name Of Customer/Client"
                         className="space-y-2 w-full"
                     />
+                    <Input
+                        type="text"
+                        name="customerId"
+                        value={formData.customerId}
+                        onChange={handleChange}
+                        placeholder=""
+                        label="Customer Id"
+                        className="space-y-2 w-full"
+                    />
                     <LLHSelect
                         label="Request Type"
                         name="requestType"

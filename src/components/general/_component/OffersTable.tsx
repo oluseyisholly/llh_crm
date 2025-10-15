@@ -17,7 +17,7 @@ import { ActionButton, Offer, TableColumn } from './types/offers';
 interface OffersTableProps {
     offers: Offer[];
     isLoading: boolean;
-    isError: boolean;
+    isError?: boolean;
     activeTab: OfferNameSpace.OfferStatus;
     onTabChange: (tab: OfferNameSpace.OfferStatus) => void;
     onSearch: (query: string) => void;
@@ -35,18 +35,16 @@ export default function OffersTable({
 }: OffersTableProps) {
     const [currentPage, setCurrentPage] = useState(1);
     const [searchQuery, setSearchQuery] = useState('');
-    const [allOffers, setAllOffers] = useState<Offer[]>([]);
+    // const [allOffers, setAllOffers] = useState<Offer[]>([]);
     const [showModal, setShowModal] = useState(false);
     const [offerData, setOfferData] = useState<Offer | null>(null);
 
     // When offers change and we're not loading, update the state
-    useEffect(() => {
-        if (!isLoading && offers) {
-            setAllOffers(offers);
-        }
-    }, [isLoading, offers]);
-
-    const [getInvestorsOffer, {}] = useLazyGetAllInvestorsOffersQuery();
+    // useEffect(() => {
+    //     if (!isLoading && offers) {
+    //         setAllOffers(offers);
+    //     }
+    // }, [isLoading, offers]);
 
     const dispatch = useAppDispatch();
 
@@ -85,7 +83,7 @@ export default function OffersTable({
             case 'accepted':
                 return [
                     ...baseColumns,
-                    { key: 'No. of Plots', label: 'Plots', width: 'w-20' },
+                    { key: 'plots', label: 'Plots', width: 'w-20' },
                     { key: 'squareMetre', label: 'Size (SQM)', width: 'w-28' },
                     { key: 'due', label: 'Payment Due', width: 'w-48' },
                     { key: 'actions', label: '', width: 'w-32' }
@@ -137,7 +135,7 @@ export default function OffersTable({
             case 'request':
                 return [
                     {
-                        label: 'Send Offer',
+                        label: 'Review Offer',
                         variant: 'primary',
                         onClick: (offer) => handleButtonAction(offer, 'request')
                     }
@@ -190,28 +188,28 @@ export default function OffersTable({
     };
 
     // Filter offers by active tab
-    const filteredOffers = allOffers.filter((offer) => {
-        if (activeTab === 'accepted') {
-            // console.log('sqmState: ', offer.sqmState);
-            return offer.status === activeTab && offer.sqmState === 'reserved';
-        }
+    // const filteredOffers = offers.filter((offer) => {
+    //     if (activeTab === 'accepted') {
+    //         // console.log('sqmState: ', offer.sqmState);
+    //         return offer.status === activeTab && offer.sqmState === 'reserved';
+    //     }
 
-        return offer.status === activeTab;
-    });
+    //     return offer.status === activeTab;
+    // });
 
-    // Apply search filter
-    const searchFilteredOffers = filteredOffers.filter(
-        (offer) =>
-            // const investorName = `${offer.investor?.firstName} ${offer.investor?.lastName}`
-            (offer.investorName && offer.investorName.toLowerCase().includes(searchQuery.toLowerCase())) ||
-            (offer.district && offer.district.toLowerCase().includes(searchQuery.toLowerCase())) ||
-            (offer.landUse && offer.landUse.toLowerCase().includes(searchQuery.toLowerCase()))
-    );
+    // // Apply search filter
+    // const searchFilteredOffers = filteredOffers.filter(
+    //     (offer) =>
+    //         // const investorName = `${offer.investor?.firstName} ${offer.investor?.lastName}`
+    //         (offer.investorName && offer.investorName.toLowerCase().includes(searchQuery.toLowerCase())) ||
+    //         (offer.district && offer.district.toLowerCase().includes(searchQuery.toLowerCase())) ||
+    //         (offer.landUse && offer.landUse.toLowerCase().includes(searchQuery.toLowerCase()))
+    // );
 
-    // Pagination
-    const totalPages = Math.ceil(searchFilteredOffers.length / itemsPerPage);
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    const paginatedOffers = searchFilteredOffers.slice(startIndex, startIndex + itemsPerPage);
+    // // Pagination
+    // const totalPages = Math.ceil(searchFilteredOffers.length / itemsPerPage);
+    // const startIndex = (currentPage - 1) * itemsPerPage;
+    // const paginatedOffers = searchFilteredOffers.slice(startIndex, startIndex + itemsPerPage);
     // console.log({ offers });
     // Format due date
     const formatDue = (offer: Offer) => {
@@ -302,7 +300,7 @@ export default function OffersTable({
 
             {/* Tabs */}
             <div className=" mb-6">
-                <div className="flex space-x-8 overflow-scroll">
+                <div className="flex space-x-8 ">
                     {tabs.map((tab) => (
                         <button
                             key={tab.key}
@@ -323,8 +321,8 @@ export default function OffersTable({
             </div>
 
             {/* Table */}
-            <div className="overflow-hidden rounded-lg overflow-x-scroll">
-                <table className="min-w-full divide-y divide-gray-200 border-b overflow-x-scroll">
+            <div className="overflow-hidden rounded-lg overflow-x-auto">
+                <table className="min-w-full divide-y divide-gray-200 border-b ">
                     {/* Header */}
                     <thead className="bg-gray-50">
                         <tr>
@@ -349,8 +347,8 @@ export default function OffersTable({
                                     <IconLoader2 className="mx-auto h-10 w-10 animate-spin text-gray-500" />
                                 </td>
                             </tr>
-                        ) : paginatedOffers.length > 0 ? (
-                            paginatedOffers.map((offer) => (
+                        ) : offers.length > 0 ? (
+                            offers.map((offer) => (
                                 <tr key={offer.id} className="hover:bg-gray-50">
                                     {getColumns().map((column) => (
                                         <td
@@ -377,13 +375,12 @@ export default function OffersTable({
             </div>
 
             {/* Results Info and Pagination */}
-            <div className="flex justify-between items-center mt-6">
+            {/* <div className="flex justify-between items-center mt-6">
                 <div className="text-sm text-gray-600">
                     Showing {startIndex + 1} of {searchFilteredOffers.length} result
                     {searchFilteredOffers.length !== 1 ? 's' : ''}
                 </div>
 
-                {/* Pagination */}
                 <div className="flex items-center space-x-2">
                     <button
                         onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
@@ -427,7 +424,7 @@ export default function OffersTable({
                         <ChevronRight size={16} />
                     </button>
                 </div>
-            </div>
+            </div> */}
 
             {showModal && (
                 <OfferDocumentModal

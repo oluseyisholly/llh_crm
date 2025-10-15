@@ -35,6 +35,7 @@ export namespace PlotNameSpace {
         phaseId: string;
         landUse: string[];
         landPreference: string[];
+        description?: string;
         density: string[];
         images?: string[];
     }
@@ -57,12 +58,7 @@ export namespace PlotNameSpace {
         reclaimationStartDate: string;
         completionDate: string;
         constructionStartDate: string;
-        paymentTerms: {
-            percentage: string;
-            term: string;
-            isPaid?: boolean;
-            termValue?: number | null;
-        }[];
+        paymentTerms: IPaymentTerms[];
         pricePerSqm: number;
 
         deletedAt?: string;

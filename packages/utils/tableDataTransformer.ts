@@ -31,9 +31,9 @@ export const formatTransactions = (
     }));
 };
 
-export const formatOffers = (apiData: ApiArrayResponse<OfferNameSpace.IOffer[]>): Offer[] => {
+export const formatOffers = (apiData: OfferNameSpace.IOffer[]): Offer[] => {
     // console.log('offer: ', apiData?.data?.edges);
-    return apiData.data.edges.map((offer) => ({
+    return apiData.map((offer) => ({
         id: offer.id,
         district: offer.district,
         landUse: offer.landUse,
@@ -51,7 +51,7 @@ export const formatOffers = (apiData: ApiArrayResponse<OfferNameSpace.IOffer[]>)
         paymentTerms: offer.paymentTerms
             ? offer.paymentTerms.map((term) => ({
                   ...term,
-                  termValue: term.termValue !== undefined ? term.termValue : null
+                  termValue: term.termValue !== undefined ? term.termValue : 0
               }))
             : [],
         discountAdded: offer.discountAdded,

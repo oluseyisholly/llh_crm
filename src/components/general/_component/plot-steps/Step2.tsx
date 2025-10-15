@@ -38,7 +38,10 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
                   ...term,
                   id: Date.now() + Math.random(),
                   termValue: term?.termValue ? term?.termValue : 0,
-                  term: term.termValue !== undefined  ? String(term.termValue === null ? 'null' : term.termValue) : term.term
+                  term:
+                      term.termValue !== undefined
+                          ? String(term.termValue === null ? 'null' : term.termValue)
+                          : term.term
               }))
             : [{ percentage: '', term: '', id: Date.now() + Math.random(), termValue: 0 }];
     });
@@ -198,8 +201,7 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
         //check if percentage > 100
         const totalPercentages = paymentTerms.reduce((acc, terms) => acc + parseInt(terms.percentage), 0);
 
-        if (totalPercentages < 100 || totalPercentages > 100)
-            return toast.error('Total Percentages must be equal to 100');
+        if (totalPercentages !== 100) return toast.error('Total Percentages must be equal to 100');
 
         id
             ? dispatch(updateLastResponse({ ...subDistrictData, paymentTerms }))
@@ -226,7 +228,7 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
                         key={term.id}
                         className="grid grid-cols-1 sm:grid-cols-[200px_1fr_auto] gap-3 sm:gap-5 sm:pr-30 mb-7 sm:mb-5 items-center"
                     >
-                        <div className="w-full border rounded-md flex items-center px-4 justify-between">
+                        <div className="w-full border rounded-md flex items-center px-4 justify-between  bg-white ">
                             <div className="relative w-full">
                                 <Input
                                     value={term.percentage}
@@ -248,18 +250,23 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
                             <Image src={'/images/percentage-square.png'} alt="percentage" width={20} height={20} />
                         </div>
 
-                        <Select value={term.term} onValueChange={(value) => handleInputChange(term.id, 'term', value)}>
-                            <SelectTrigger className="w-full !py-7 cursor-pointer !h-max max-w-[480px] sm:min-w-[250px] relative">
-                                <SelectValue placeholder="Select Terms" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                {termsData.map((data, i) => (
-                                    <SelectItem className="cursor-pointer" value={data.termValue} key={i}>
-                                        {data.term}
-                                    </SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
+                        <div >
+                            <Select
+                                value={term.term}
+                                onValueChange={(value) => handleInputChange(term.id, 'term', value)}
+                            >
+                                <SelectTrigger className="w-full !py-7 cursor-pointer !h-max max-w-[480px] sm:min-w-[250px] relative">
+                                    <SelectValue placeholder="Select Terms" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {termsData.map((data, i) => (
+                                        <SelectItem className="cursor-pointer" value={data.termValue} key={i}>
+                                            {data.term}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </div>
 
                         {/* Delete button for extra terms */}
                         {formValues.length > 1 && (

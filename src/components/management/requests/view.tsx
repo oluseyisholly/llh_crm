@@ -31,7 +31,8 @@ export default function ViewRequestDetails() {
         adminId,
         requestType,
         requestTypeOption,
-        name
+        name,
+        customerId
     } = data;
 
     const { handleTreatRequest, isTreatLoading } = useApiRequests({
@@ -56,6 +57,10 @@ export default function ViewRequestDetails() {
                     <div className="mb-8">
                         <Label className="text-black/50">Name of Customer/Client</Label>
                         <p className="text-[20px] font-[500]">{name || 'N/A'}</p>
+                    </div>
+                     <div className="mb-8">
+                        <Label className="text-black/50">Customer Id</Label>
+                        <p className="text-[20px] font-[500]">{customerId || 'N/A'}</p>
                     </div>
 
                     <div className="mb-8">
