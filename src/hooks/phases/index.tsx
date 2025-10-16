@@ -3,7 +3,7 @@ import { useGetAllPhasesQuery } from '@llh/services';
 import { Phase } from '@llh/types/types';
 
 type ComponentProps = {
-    isLoading: Boolean;
+    isLoading: boolean;
     _data: Phase[];
 };
 
