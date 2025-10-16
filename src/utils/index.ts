@@ -1,3 +1,5 @@
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { Phase } from '@llh/types/types';
 import html2pdf from 'html2pdf.js';
 
 export const generatePDFBlob = async (element: HTMLElement) => {
@@ -296,4 +298,20 @@ type TermOptionType = {
 
 export const findTermDataByTermValue = (termsData: TermOptionType[], termValue: string) => {
     return termsData.find((item) => item.termValue === termValue);
+};
+
+
+
+export const handlePhaseSelectMapping = (data: Phase[]) => {
+    return data.map((phase) => ({
+        title: phase.title,
+        id: phase.id
+    }));
+};
+
+export const handleDistrictSelectMapping = (data: PlotNameSpace.IDistrict[]) => {
+    return data.map((district) => ({
+        title: district.name,
+        id: district.id
+    }));
 };

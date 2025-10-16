@@ -49,18 +49,20 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         // If no terms exist, start with one empty term
         // Add IDs to each term for internal tracking
 
-        console.log(initialTerms)
+        console.log(initialTerms);
 
         return initialTerms.length > 0
             ? initialTerms.map((term) => ({
                   ...term,
                   id: Date.now() + Math.random(),
-                  termValue: term?.termValue  ? term?.termValue : 0,
-                  term: term.termValue !== undefined ? String(term.termValue === null ? 'null' : term.termValue) : term.term
+                  termValue: term?.termValue ? term?.termValue : 0,
+                  term:
+                      term.termValue !== undefined
+                          ? String(term.termValue === null ? 'null' : term.termValue)
+                          : term.term
               }))
             : [{ percentage: '', term: '', id: Date.now() + Math.random(), termValue: 0 }];
     });
-
 
     const handleInputChange = (id: number, field: keyof IPaymentTerms, value: string) => {
         if (field === 'percentage') {
@@ -215,7 +217,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         //check if percentage > 100
         const totalPercentages = paymentTerms.reduce((acc, terms) => acc + parseInt(terms.percentage), 0);
         // console.log({ offerData });
-        if (totalPercentages < 100 || totalPercentages > 100) return console.log({ totalPercentages });
+        if (totalPercentages !== 100) return toast.error('Total Percentages must be equal to 100');
 
         if (approval === '1') {
             const updatedSubDistrictData: PlotNameSpace.ISubDistrict = {
@@ -337,4 +339,3 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         </div>
     );
 }
-

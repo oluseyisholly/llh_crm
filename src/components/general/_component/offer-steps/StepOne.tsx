@@ -4,7 +4,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import Form from 'next/form';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { PropertyOption } from '../types/property';
 
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
@@ -16,6 +16,7 @@ import { Input } from '@packages/input';
 import { Textarea } from '@packages/textarea';
 import { ChevronDown } from 'lucide-react';
 import { toast } from 'sonner';
+import { useGetSingleDistrictQuery } from '@llh/services';
 
 export type ModifiedPropertyOption = Omit<PropertyOption, 'sizeSqm'> & {
     landPreference: string[];
@@ -25,18 +26,35 @@ const dates: string[] = ['Reclaimation Start Date', 'Completion', 'Construction 
 
 export default function StepOne() {
     const router = useRouter();
+    const [districtValue, setDistrictValue] = useState({
+        // phase: [] as string[],
+        landUse: [] as string[],
+        density: [] as string[],
+        landPreference: [] as string[]
+    });
 
     const dispatch = useAppDispatch();
     const offerData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
+    const { data: districtData, isLoading: loadingDistrictData } = useGetSingleDistrictQuery({
+        id: offerData.districtId
+    });
 
-    const modifiedPropertyOption: ModifiedPropertyOption = {
-        phase: ['Phase 1', 'Phase 2', 'Phase 3'],
-        district: ['Community Hub', 'Lagoon Views', 'Ikoyi Central', 'Towns Greens', 'Crystal Core', 'Marina Creek'],
-        landUse: ['Office', 'Restaurant', 'Retail'],
-        density: ['High', 'Low', 'Medium'],
-        landPreference: ['Standard', 'Exclusive', 'Lagoon View']
-    };
+
+   
     // console.log({ offerData });
+
+    useEffect(() => {
+        if (!loadingDistrictData && districtData?.data) {
+            // console.log({ data });
+            setDistrictValue({
+                // name: districtData.data.name || '',
+                // phase: [districtData.data.phase],
+                landUse: districtData.data.landUse || [],
+                density: districtData.data.density || [],
+                landPreference: districtData.data.landPreference || []
+            });
+        }
+    }, [loadingDistrictData]);
 
     const [openCalendarIndex, setOpenCalendarIndex] = useState<number | null>(null);
 
@@ -96,7 +114,41 @@ export default function StepOne() {
                 >
                     {/* Select fields */}
                     <div className="flex flex-col w-full gap-5">
-                        {Object.keys(modifiedPropertyOption).map((prop, i) => (
+                        <div className="relative">
+                            <Input
+                                value={formValue.phase?.toLocaleString() || ''}
+                                className="w-full py-[23px] placeholder:text-[#979da6]"
+                                type="text"
+                            />
+                            <label
+                                className={`absolute left-4 transition-all duration-200 pointer-events-none ${
+                                    formValue.pricePerSqm
+                                        ? 'top-1 text-xs text-gray-400'
+                                        : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
+                                }`}
+                            >
+                                Phase
+                            </label>
+                        </div>
+
+                        <div className="relative">
+                            <Input
+                                value={formValue.district?.toLocaleString() || ''}
+                                className="w-full py-[23px] placeholder:text-[#979da6]"
+                                type="text"
+                            />
+                            <label
+                                className={`absolute left-4 transition-all duration-200 pointer-events-none ${
+                                    formValue.pricePerSqm
+                                        ? 'top-1 text-xs text-gray-400'
+                                        : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
+                                }`}
+                            >
+                                District
+                            </label>
+                        </div>
+
+                        {Object.keys(districtValue).map((prop, i) => (
                             <div className="relative" key={i}>
                                 <Select
                                     key={i}
@@ -107,7 +159,7 @@ export default function StepOne() {
                                         <SelectValue className="placeholder:!text-[#979da6]" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        {modifiedPropertyOption[prop].map((value: string, index: number) => (
+                                        {districtValue[prop].map((value: string, index: number) => (
                                             <Fragment key={index}>
                                                 <SelectItem value={value}>{value}</SelectItem>
                                             </Fragment>
