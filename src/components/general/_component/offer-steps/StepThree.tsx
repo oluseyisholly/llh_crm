@@ -86,11 +86,15 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
     // Usage in your component:
 
     const handleAddTerm = () => {
-        return formValues.map(({ id, ...rest }) => ({
-            ...rest,
-            termValue: rest.term === 'null' ? 0 : Number(rest.term),
-            term: findTermDataByTermValue(termsData, rest.term)?.term as string
-        }));
+        setFormValues([
+            ...formValues,
+            {
+                percentage: '',
+                term: '',
+                id: Date.now() + Math.random(),
+                termValue: 0
+            }
+        ]);
     };
 
     const handleRemoveTerm = (id: number) => {
