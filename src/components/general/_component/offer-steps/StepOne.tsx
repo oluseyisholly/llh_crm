@@ -26,6 +26,7 @@ const dates: string[] = ['Reclaimation Start Date', 'Completion', 'Construction 
 
 export default function StepOne() {
     const router = useRouter();
+    
     const [districtValue, setDistrictValue] = useState({
         // phase: [] as string[],
         landUse: [] as string[],
