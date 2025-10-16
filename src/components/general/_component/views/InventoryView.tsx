@@ -13,6 +13,8 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '
 import { Button } from '@packages/button';
 import { IconLoader2 } from '@tabler/icons-react';
 import { Phase } from '@llh/types/types';
+import { useGetAllPhases } from '@llh/hooks/phases';
+import { handlePhaseSelectMapping } from '@llh/utils';
 
 interface InventoryViewProps {
     filters: Filters;
@@ -20,16 +22,12 @@ interface InventoryViewProps {
 }
 
 export default function InventoryView({ filters, onFilterChange }: InventoryViewProps) {
-    const { data, isLoading, isError, isFetching, refetch } = useGetAllPhasesQuery({});
     const [deleteDistrict, { isLoading: deleteLoading }] = useDeleteDistrictMutation({});
+    const { _data: phasesData } = useGetAllPhases();
+
     const [phases, setPhases] = useState<Phase[]>([]);
     const [districtToDelete, setDistrictToDelete] = useState<PlotNameSpace.IDistrict | null>(null);
 
-    useEffect(() => {
-        if (!isLoading && data) {
-            setPhases(data.data.edges);
-        }
-    }, [data, isLoading]);
     // console.log({ phases });
 
     const dispatch = useAppDispatch();
@@ -53,7 +51,6 @@ export default function InventoryView({ filters, onFilterChange }: InventoryView
         if (!districtToDelete) return;
         try {
             await deleteDistrict({ id: districtToDelete.id }).unwrap();
-            await refetch();
             setDistrictToDelete(null);
         } catch (err) {
             console.error('Failed to delete district', err);
@@ -67,18 +64,10 @@ export default function InventoryView({ filters, onFilterChange }: InventoryView
                 <div className="w-[200px]">
                     <FilterDropdown
                         value={filters.phase}
-                        options={['All',
-                            ...[...phases]
-                            .sort((a, b) => {
-                                // Extract the number from the title, fallback to 0 if not found
-                                const numA = parseInt(a.title.match(/\d+/)?.[0] || '0', 10);
-                                const numB = parseInt(b.title.match(/\d+/)?.[0] || '0', 10);
-                                return numA - numB;
-                            })
-                            .map((p) => p.title)
-                        ]}
+                        options={handlePhaseSelectMapping(phasesData)}
                         placeholder="All"
                         onChange={(value) => onFilterChange('phase', value, 'Inventory')}
+                        isFilterOptionsString={false}
                     />
                 </div>
             </div>

@@ -10,13 +10,39 @@ import BackButton from '../../backbutton';
 import FilterDropdown from '../FilterDropdown';
 import SubDistrictCard from '../cards/subDistrictCard';
 import { Filters, SubDistrictViewProps } from '../types/property';
+import { useGetSingleDistrictQuery } from '@llh/services';
 
 export default function SubDistrictView({ districtId, properties, isLoading, slug }: SubDistrictViewProps) {
     const [subdistrict, setSubDistrict] = useState<PlotNameSpace.ISubDistrict[]>([]);
+    const [districtValue, setDistrictValue] = useState({
+        // phase: [] as string[],
+        landUse: [] as string[],
+        density: [] as string[],
+        landPreference: [] as string[]
+    });
     const dispatch = useAppDispatch();
     const permissionData = useAppSelector((state) => state.permission);
     const canCreatePlot = findAction(ModuleKeys.plot, actionKeys.canCreate, permissionData);
     const canUpdatePlot = findAction(ModuleKeys.plot, actionKeys.canUpdate, permissionData);
+
+    const { data: districtData, isLoading: loadingDistrictData } = useGetSingleDistrictQuery({
+        id: districtId
+    });
+
+    console.log(districtId);
+
+    useEffect(() => {
+        if (!loadingDistrictData && districtData?.data) {
+            // console.log({ data });
+            setDistrictValue({
+                // name: districtData.data.name || '',
+                // phase: [districtData.data.phase],
+                landUse: districtData.data.landUse || [],
+                density: districtData.data.density || [],
+                landPreference: districtData.data.landPreference || []
+            });
+        }
+    }, [loadingDistrictData]);
 
     useEffect(() => {
         if (isLoading) {
@@ -104,7 +130,7 @@ export default function SubDistrictView({ districtId, properties, isLoading, slu
                     <label>Land Use</label>
                     <FilterDropdown
                         value={filters.landUse}
-                        options={['All', 'Office', 'Residential', 'Hotel', 'Retail']}
+                        options={districtValue.landUse}
                         placeholder="All"
                         onChange={(value) => onFilterChange('landUse', value)}
                     />
@@ -113,7 +139,7 @@ export default function SubDistrictView({ districtId, properties, isLoading, slu
                     <label>Density</label>
                     <FilterDropdown
                         value={filters.density}
-                        options={['All', 'High', 'Medium', 'Low']}
+                        options={districtValue.density}
                         placeholder="All"
                         onChange={(value) => onFilterChange('density', value)}
                     />
@@ -122,7 +148,7 @@ export default function SubDistrictView({ districtId, properties, isLoading, slu
                     <label>View</label>
                     <FilterDropdown
                         value={filters.preference}
-                        options={['All', 'Standard', 'Lagoon', 'Park', 'Waterfront']}
+                        options={districtValue.landPreference}
                         placeholder="All"
                         onChange={(value) => onFilterChange('preference', value)}
                     />

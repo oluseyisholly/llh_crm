@@ -14,6 +14,14 @@ export interface IPaymentTerms {
     amount?: number;
 }
 
+export interface PhaseTypes {
+    id: string;
+    title: string;
+    createdAt: string;
+    updatedAt: string;
+    deletedAt: null;
+}
+
 export type PaymentTermType = {
     term: string;
     termValue: number;

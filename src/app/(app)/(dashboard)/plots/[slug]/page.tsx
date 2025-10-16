@@ -14,9 +14,11 @@ export default function SubDistrictPage() {
     const formattedSlug = slug.split('-').join(' ');
 
     const { districtId } = useAppSelector((state) => state.plot);
-    
+
+    console.log(districtId);
+
     const { data, isLoading, isError } = useGetAllSubDistrictsQuery({
-        districtId: districtId || 'bd28a76e-699a-4a87-98fd-cdfad4a86650'
+        districtId: districtId
     });
 
     return slug === 'manage-phase' ? (
