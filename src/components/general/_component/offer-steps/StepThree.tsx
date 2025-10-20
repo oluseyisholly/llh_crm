@@ -32,6 +32,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
     const [sendOrApproveOffer, { isLoading }] = useSendOrApproveOfferMutation();
     // console.log({ offerData });
     const subDistrictData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
+    const [submitState, setSubmitState] = useState(false);
     const dispatch = useAppDispatch();
     // Create a type for internal use that includes ID
     type PaymentTermWithId = IPaymentTerms & { id: number };
@@ -217,6 +218,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
     const [showModal, setShowModal] = useState(false);
 
     const handleSubmit = async () => {
+        setSubmitState(true);
         const paymentTerms = getPaymentTermsForBackend();
         //check if percentage > 100
         const totalPercentages = paymentTerms.reduce((acc, terms) => acc + parseInt(terms.percentage), 0);
@@ -241,6 +243,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
             dispatch(updateOffer(updatedOfferData));
         }
         approval ? setShowModal(true) : submitOffer();
+        setSubmitState(false);
     };
 
     return (
@@ -324,6 +327,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
             <div>
                 <button
                     onClick={handleSubmit}
+                    disabled={submitState}
                     type="button"
                     className="w-35 text-white bg-Green_primary text-[16px] py-[10] mt-40 rounded-[8px] flex justify-center cursor-pointer hover:opacity-80"
                 >
