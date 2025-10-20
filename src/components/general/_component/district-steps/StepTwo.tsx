@@ -64,19 +64,16 @@ export default function PlotStepTwo() {
             //     }
             // });
 
+            const cloudinaryUrl = file[0] ? await uploadToCloudinary(file[0] as File) : '';
 
-            const cloudinaryUrl = await uploadToCloudinary(file[0] as File);
-
-
-            // console.log('Final URLs:', finalUrls);
 
             id
-                ? await updateDistrict({ id: id as string, images: [cloudinaryUrl], ...districtData })
-                : await createDistrict({ images: [cloudinaryUrl], ...districtData });
+                ? await updateDistrict({ id: id as string, ...districtData, images: [cloudinaryUrl] })
+                : await createDistrict({ ...districtData, images: [cloudinaryUrl] });
             toast.success(id ? 'District updated successfully' : 'District created Successfully');
             dispatch(clearDistrictForm());
 
-            // router.push('/plots');
+            router.push('/plots');
         } catch (error) {
             toast.error('error updating the district. Please Try again!');
             console.log({ error });

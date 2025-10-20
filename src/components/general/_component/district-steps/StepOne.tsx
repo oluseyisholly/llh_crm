@@ -28,8 +28,6 @@ export default function StepOne({ slug }: { slug: string }) {
     const router = useRouter();
     const searchParams = useSearchParams();
     const id = searchParams.get('id');
-    console.log({ id });
-    console.log('district slug: ', slug);
     const dispatch = useAppDispatch();
     // const offerData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
     const { data: phaseData, isLoading: isLoadingPhase } = useGetAllPhasesQuery({});
@@ -38,7 +36,7 @@ export default function StepOne({ slug }: { slug: string }) {
     useEffect(() => {
         if (!isLoadingPhase && phaseData) {
             // ✅ Data is ready here
-            console.log('Phase data:', phaseData);
+
             setPhase(phaseData.data.edges);
         }
     }, [isLoadingPhase, phaseData]);
@@ -62,7 +60,7 @@ export default function StepOne({ slug }: { slug: string }) {
     // update local state when districtData changes
     useEffect(() => {
         if (!isLoading && data?.data) {
-            console.log({ data });
+            console.log(data?.data);
             setFormValue({
                 name: data.data.name || '',
                 phase: data.data.phase || '',
@@ -71,7 +69,7 @@ export default function StepOne({ slug }: { slug: string }) {
                 landPreference: data.data.landPreference || [],
                 totalSquareMeters: data.data.totalSquareMeters,
                 images: data.data.images || [],
-                status: (data.data as any)?.status || '',
+                status: data.data.status as any,
                 description: data?.data?.description || ''
             });
         }
@@ -117,6 +115,8 @@ export default function StepOne({ slug }: { slug: string }) {
     const addPreferenceField = () => {
         setFormValue((prev) => ({ ...prev, landPreference: [...prev.landPreference, ''] }));
     };
+
+    console.log(formValue);
 
     const removePreferenceField = (index: number) => {
         setFormValue((prev) => ({
@@ -171,8 +171,6 @@ export default function StepOne({ slug }: { slug: string }) {
             phaseId: phaseData?.id
         };
 
-        console.log('cleaned: ', cleanedFormValue);
-
         dispatch(updateDistrictForm(cleanedFormValue as any));
         toast.success('Your details have been saved!');
         id ? router.push(`/plots/update-district/step-2?id=${id}`) : router.push(`/plots/create-district/step-2`);
@@ -185,17 +183,13 @@ export default function StepOne({ slug }: { slug: string }) {
             <div className="mt-9">
                 <p className="text-[12px] font-semibold">1 / 2: District Details</p>
 
-                <Form
-                    action={(data: FormData) => {
-                        // console.log(data.get('qualities'));
-                    }}
-                    className=""
-                >
+                <Form action={(data: FormData) => {}} className="">
                     {/* Select fields */}
                     <div className="grid gap-5 *:w-full *:max-w-[300px] mt-5 grid-col-1 sm:grid-cols-2">
                         <div className="relative">
                             <Select
                                 value={formValue.phase}
+                                key={formValue.phase}
                                 onValueChange={(value) => setFormValue({ ...formValue, phase: value })}
                             >
                                 <SelectTrigger className="w-full py-[23px]">
@@ -278,6 +272,7 @@ export default function StepOne({ slug }: { slug: string }) {
                         <div className="relative">
                             <Select
                                 value={formValue.status}
+                                key={formValue.status}
                                 onValueChange={(value) =>
                                     setFormValue({ ...formValue, status: value as 'active' | 'inactive' })
                                 }
