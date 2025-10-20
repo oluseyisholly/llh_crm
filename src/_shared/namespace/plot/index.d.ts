@@ -38,6 +38,7 @@ export namespace PlotNameSpace {
         landPreference: string[];
         description?: string;
         density: string[];
+        status?: string;
         images?: string[];
     }
 
