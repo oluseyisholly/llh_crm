@@ -27,6 +27,7 @@ const dates: string[] = ['Reclaimation Start Date', 'Completion', 'Construction 
 export default function StepOne({ slug }: { slug: string }) {
     const router = useRouter();
     const searchParams = useSearchParams();
+    const [submitState, setSubmitState] = useState(false);
     const id = searchParams.get('id');
     const dispatch = useAppDispatch();
     // const offerData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
@@ -133,6 +134,7 @@ export default function StepOne({ slug }: { slug: string }) {
 
     // -------- SUBMIT --------
     const handleSubmit = () => {
+        setSubmitState(true);
         if (!formValue.name.trim()) {
             toast.error('District title is required');
             return;
@@ -174,6 +176,8 @@ export default function StepOne({ slug }: { slug: string }) {
         dispatch(updateDistrictForm(cleanedFormValue as any));
         toast.success('Your details have been saved!');
         id ? router.push(`/plots/update-district/step-2?id=${id}`) : router.push(`/plots/create-district/step-2`);
+
+        setSubmitState(false);
     };
 
     return (
@@ -451,6 +455,7 @@ export default function StepOne({ slug }: { slug: string }) {
                     </div>
                     <button
                         onClick={handleSubmit}
+                        disabled={submitState}
                         className="hover:opacity-80 cursor-pointer w-40 bg-Green_primary text-[18px] py-2 mt-20 rounded-[5px] text-white"
                     >
                         Continue

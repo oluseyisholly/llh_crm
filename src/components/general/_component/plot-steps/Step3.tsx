@@ -21,6 +21,7 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
     const existingSubdistrictData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
     const subDistrictData = id ? existingSubdistrictData : subDistrictForm;
     // console.log({ subDistrictData });
+    const [submitState, setSubmitState] = useState(false);
 
     const [file, setFile] = useState<File[] | string[]>(id ? subDistrictData?.images || [] : []);
     const router = useRouter();
@@ -54,6 +55,7 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
 
     const handleSubmit = async () => {
         try {
+            setSubmitState(true);
             // const finalUrls = await processFiles({
             //     currentFiles: file,
             //     previousUrls: (subDistrictData?.images as string[]) || [],
@@ -84,6 +86,8 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
             toast.error('error updating the district. Please Try again!');
             console.log({ error });
         }
+
+        setSubmitState(false);
     };
 
     return (
@@ -125,6 +129,7 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
             <div>
                 <button
                     onClick={handleSubmit}
+                    disabled={submitState}
                     className="w-40 hover:opacity-80 cursor-pointer bg-Green_primary text-[18px] py-2 mt-20 rounded-[5px] text-white"
                 >
                     {isLoading || isLoadingCreation ? (
