@@ -51,7 +51,7 @@ const Page = () => {
     const debouncedSearch = useCallback(debounce(onSearch, 500), []);
 
     useEffect(() => {
-        debouncedSearch(search);
+        if (search) debouncedSearch(search);
     }, [search, debouncedSearch]);
 
     const handleOnAddInvestor = () => {
@@ -59,7 +59,8 @@ const Page = () => {
     };
 
     const handleOnViewInvestor = (investor: InvestorNameSpace.Investor) => {
-        router.push(`/investor/${investor.id}/profile`);
+        // router.push(`/investor/${investor.id}/profile`);
+        window.location.href = `/investor/${investor.id}/profile`;
     };
 
     const investorsStat: statProp[] = [

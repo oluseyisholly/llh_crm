@@ -22,14 +22,6 @@ const baseQuery = (baseUrl: string) =>
                 apiKey: process.env.NEXT_PUBLIC_API_KEY ? 'present' : 'missing'
             });
             
-            // Always set Authorization header if token exists
-            if (finalToken) {
-                headers.set('Authorization', `Bearer ${finalToken}`);
-                console.log('Authorization header set:', `Bearer ${finalToken.substring(0, 10)}...`);
-            } else {
-                console.log('No token found anywhere - Authorization header NOT set');
-            }
-            
             // Set API key header
             if (process.env.NEXT_PUBLIC_API_KEY) {
                 headers.set('X-API-KEY', process.env.NEXT_PUBLIC_API_KEY);
@@ -37,8 +29,6 @@ const baseQuery = (baseUrl: string) =>
             }
             
             // Log all headers being sent
-            console.log('Headers being sent:', Object.fromEntries(headers.entries()));
-            
             return headers;
         },
         paramsSerializer: (params) =>
@@ -50,12 +40,6 @@ const baseQuery = (baseUrl: string) =>
 
 export const baseQueryWithResponse =
     (baseUrl: string) => async (args: FetchArgs, api: BaseQueryApi, extraOptions: Dict) => {
-        console.log('Base Query Args:', {
-            url: args.url,
-            method: args.method || 'GET',
-            params: args.params,
-            fullUrl: `${baseUrl}/${args.url}`
-        });
         
         const { data, error } = await baseQuery(baseUrl)(args, api, extraOptions);
         const { meta, data: authData } = (data as any) || {};

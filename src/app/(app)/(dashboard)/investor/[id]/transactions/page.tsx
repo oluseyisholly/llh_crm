@@ -13,7 +13,6 @@ export default function Page() {
     const { id } = useParams();
     const { data } = useQuery(['investor', id], () => getInvestor(id as string), { enabled: !!id });
 
-
     return (
         <div className="">
             <section className="max-w-[1153px] mx-auto min-h-[85px] px-4 [@media(min-width:680px)]:pl-[45px] sm:pl-[78px]">
