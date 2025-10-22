@@ -22,40 +22,36 @@ type statProp = {
 const Page = () => {
     const router = useRouter();
     const [search, setSearch] = useState('');
-    const [filter, setFilter] = useState({})
-    const [filterValues, setFilterValues] = useState({})
+    const [filter, setFilter] = useState({});
+    const [filterValues, setFilterValues] = useState({});
+    const [prev, setPrev] = useState("");
+    const [nextPage, setNextPage] = useState("");
 
     const permissionData = useAppSelector((state) => state.permission);
     const canViewInvestor = findAction(ModuleKeys.investor, actionKeys.canView, permissionData);
 
     const { getInvestorCount, getInvestorCountLoading } = useInvestor({ callInvestorCount: true });
-    const { data, isLoading } = useQuery(['investors', search, filterValues], () => fetchInvestor(search, filterValues));
+    const { data, isLoading } = useQuery(['investors', search, filterValues, prev, nextPage], () =>
+        fetchInvestor(search, filterValues, prev, nextPage)
+    );
 
-    const investors = data?.edges?.map((investor: InvestorNameSpace.Investor) => ({
-        investorName: `${investor.firstName} ${investor.lastName}`,
-        date: investor.createdAt,
-        accountNumber: investor?.meta?.accountNumber,
-        agentName: investor?.agentAs ? `${investor.agentAs.firstName} ${investor.agentAs.lastName}` : investor?.meta?.agentName || 'Not Assigned',
-        offerStatus: investor?.meta?.offerStatus,
-        accountType: investor?.meta?.name ? 'CP' : 'I',
-        ...investor,
-        phoneNumber: `${investor.meta?.countryCode || ''}${investor.phoneNumber}`,
-        status: investor.status || 'NA'
-    }));
+    const onPaginate = (section: 'prev' | 'next', value: string) => {
+        if (section === 'prev') return setPrev(value);
+        if (section === 'next') return setNextPage(value);
+    }
 
     const onSearch = (value: string) => {
         setSearch(value);
     };
 
-    console.log(filter);
     const onFilter = () => {
-        setFilterValues(filter)
-    }
+        setFilterValues(filter);
+    };
 
     const debouncedSearch = useCallback(debounce(onSearch, 500), []);
 
     useEffect(() => {
-        debouncedSearch(search);
+        if (search) debouncedSearch(search);
     }, [search, debouncedSearch]);
 
     const handleOnAddInvestor = () => {
@@ -63,7 +59,8 @@ const Page = () => {
     };
 
     const handleOnViewInvestor = (investor: InvestorNameSpace.Investor) => {
-        router.push(`/investor/${investor.id}/profile`);
+        // router.push(`/investor/${investor.id}/profile`);
+        window.location.href = `/investor/${investor.id}/profile`;
     };
 
     const investorsStat: statProp[] = [
@@ -107,11 +104,12 @@ const Page = () => {
                     setFilter={setFilter}
                     filter={filter}
                     className="mt-[40px]"
-                    data={canViewInvestor ? investors || [] : []}
+                    data={canViewInvestor ? data || { data: {} } : { data: {} }}
                     onAddInvestor={handleOnAddInvestor}
                     onViewInvestorDetails={handleOnViewInvestor}
                     isLoading={isLoading}
                     onFilter={onFilter}
+                    onPaginate={onPaginate}
                 />
             </div>
         </div>

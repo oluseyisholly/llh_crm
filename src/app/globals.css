@@ -209,3 +209,62 @@ html {
         @apply bg-background text-foreground;
     }
 }
+
+.legacy-pdf {
+    --tw-bg-opacity: 1;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+.legacy-pdf .text-blue-600 {
+    color: #2563eb !important;
+}
+.legacy-pdf .text-red-600 {
+    color: #dc2626 !important;
+}
+.legacy-pdf .text-gray-400 {
+    color: #9ca3af !important;
+}
+.legacy-pdf .text-gray-600 {
+    color: #4b5563 !important;
+}
+.legacy-pdf .text-gray-700 {
+    color: #374151 !important;
+}
+.legacy-pdf .text-gray-800 {
+    color: #1f2937 !important;
+}
+.legacy-pdf .bg-gray-50 {
+    background-color: #f9fafb !important;
+}
+.legacy-pdf .border-gray-200 {
+    border-color: #e5e7eb !important;
+}
+.legacy-pdf .border-gray-800 {
+    border-color: #1f2937 !important;
+}
+.legacy-pdf .bg-teal-600 {
+    background-color: #0d9488 !important;
+}
+.legacy-pdf .hover\:bg-teal-700:hover {
+    background-color: #0f766e !important;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='number'],
+input[type='search'],
+input[type='url'],
+.select-inputz,
+textarea {
+    background-color: white !important;
+}
+
+button[data-slot='select-trigger'] {
+    background-color: white !important;
+}
+
+select {
+    background-color: white !important;
+}

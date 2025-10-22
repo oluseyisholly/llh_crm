@@ -13,3 +13,10 @@ export const getDashboard = async () => {
     .catch(next);
   return data?.data;
 };
+
+export const fetchPayment = async (page: number, search: string) => {
+  const { data } = await instance()
+    .get(`/payments/all`, { params: { page, ...(search && { search }) } })
+    .catch(next);
+  return data?.data;
+};

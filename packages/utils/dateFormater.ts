@@ -19,7 +19,7 @@ export function formatDateTime(inputDate, relativeThresholdHours = 24) {
 
     // Validate input date
     if (isNaN(date.getTime())) {
-        return 'Invalid Date';
+        return 'N/A';
     }
 
     // Calculate time difference in milliseconds
@@ -27,7 +27,7 @@ export function formatDateTime(inputDate, relativeThresholdHours = 24) {
     const diffSeconds = Math.floor(diffMs / 1000);
     const diffMinutes = Math.floor(diffSeconds / 60);
     const diffHours = Math.floor(diffMinutes / 60);
-    const diffDays = Math.floor(diffHours / 24);
+    // const diffDays = Math.floor(diffHours / 24);
 
     // If within the relative threshold (e.g., 24 hours), return relative time
     if (diffHours < relativeThresholdHours) {

@@ -1,5 +1,6 @@
 'use client';
 
+import { uploadToCloudinary } from '@llh/_shared/_utils/upload';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import Previews from '@llh/components/general/_component/Previews';
 import BackButton from '@llh/components/general/backbutton';
@@ -19,7 +20,6 @@ export default function PlotStepTwo() {
     console.log({ id });
     // const savedFormValues = useAppSelector((state) => state.plot.formData);
     const districtData = useAppSelector((state) => state.plot.districtForm) as PlotNameSpace.IDistrict;
-    console.log({ districtData });
     // const currentPlotValues = id ? plotToBeUpdatedValues : savedFormValues;
 
     const [file, setFile] = useState<File[] | string[]>(districtData?.images || []);
@@ -54,21 +54,22 @@ export default function PlotStepTwo() {
 
     const handleSubmit = async () => {
         try {
-            const finalUrls = await processFiles({
-                currentFiles: file,
-                previousUrls: (districtData?.images as string[]) || [],
-                uploadMany,
-                onDelete: async (deletedUrls) => {
-                    console.log('Deleted URLs:', deletedUrls);
-                    return await deleteFiles(deletedUrls);
-                }
-            });
+            // const finalUrls = await processFiles({
+            //     currentFiles: file,
+            //     previousUrls: (districtData?.images as string[]) || [],
+            //     uploadMany,
+            //     onDelete: async (deletedUrls) => {
+            //         console.log('Deleted URLs:', deletedUrls);
+            //         return await deleteFiles(deletedUrls);
+            //     }
+            // });
 
-            console.log('Final URLs:', finalUrls);
+            const cloudinaryUrl = file[0] ? await uploadToCloudinary(file[0] as File) : '';
+
 
             id
-                ? await updateDistrict({ id: id as string, images: finalUrls, ...districtData })
-                : await createDistrict({ images: finalUrls, ...districtData });
+                ? await updateDistrict({ id: id as string, ...districtData, images: [cloudinaryUrl] })
+                : await createDistrict({ ...districtData, images: [cloudinaryUrl] });
             toast.success(id ? 'District updated successfully' : 'District created Successfully');
             dispatch(clearDistrictForm());
 
@@ -92,7 +93,7 @@ export default function PlotStepTwo() {
                 <input id="fileInput" hidden type="file" accept="image/*" multiple onChange={handleFileUpload} />
 
                 <div className="w-full max-w-[420px] ">
-                    <div className="border border-dashed h-[200px] mb-4 border-[#B8C4CE]  flex flex-col justify-center items-center p-5 text-center rounded-[5px]">
+                    <div className="border border-dashed bg-white h-[200px] mb-4 border-[#B8C4CE]  flex flex-col justify-center items-center p-5 text-center rounded-[5px]">
                         <Image src={'/images/upload.svg'} alt="upload document" width={30} height={30} />
                         <div>
                             <span className="text-[12px] ">Upload district photos</span>{' '}

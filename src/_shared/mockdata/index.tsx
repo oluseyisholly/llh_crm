@@ -2,9 +2,9 @@
 
 import { NavLink, PropertyOption, StatProp } from '@llh/types/types';
 import { ModuleKeys } from '@llh/utils/permissions';
-import { Home, Users, Map, Wallet, FileText, Settings } from 'lucide-react';
+import { Home, Users, Map, Wallet, FileText, Settings, BookAIcon } from 'lucide-react';
 import Image from 'next/image';
-import Agent from '@/public/images/Agent.svg';
+// import Agent from '@/public/images/Agent.svg';
 
 export const navigationOptions: NavLink[] = [
     {
@@ -41,6 +41,13 @@ export const navigationOptions: NavLink[] = [
         href: `/agent`,
         icon: <Image src="/images/Agent.svg" alt="Agent" width={20} height={20} />,
         moduleKey: ModuleKeys.agent
+    },
+    {
+        id: '6',
+        title: 'Blogs',
+        href: `/blogs`,
+        icon: <BookAIcon size={20} />,
+        moduleKey: ModuleKeys.blog
     },
     // {
     //     id: '6',

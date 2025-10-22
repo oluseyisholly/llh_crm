@@ -25,7 +25,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
         >
             {/* Image */}
             <div className="relative w-40  flex-shrink-0 rounded-bl-xl overflow-hidden">
-                <Image src={'/images/property-big.png'} alt={property.landUse} fill className="object-cover" />
+                <Image src={property?.images[0] ?? '/images/property-big.png'} alt={property.landUse} fill className="object-cover" />
             </div>
 
             {/* Content */}

@@ -13,7 +13,7 @@ const initialState: TransactionNameSpace.TransactionTypes = {
     paymentStatus: '',
     paymentMethod: '',
     hasFullyPaid: false,
-    meta: null,
+    meta: {},
     investor: null,
     subDistrict: null
 };

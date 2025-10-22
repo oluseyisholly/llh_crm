@@ -101,4 +101,5 @@ export interface IOfferDocumentData {
     gender: string;
     district?: string;
     paymentTerms?: IPaymentTerms[];
+    offerDocument: string;
 }

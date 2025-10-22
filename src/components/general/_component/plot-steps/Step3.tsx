@@ -1,5 +1,6 @@
 'use client';
 
+import { uploadToCloudinary } from '@llh/_shared/_utils/upload';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import Previews from '@llh/components/general/_component/Previews';
 import BackButton from '@llh/components/general/backbutton';
@@ -20,6 +21,7 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
     const existingSubdistrictData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
     const subDistrictData = id ? existingSubdistrictData : subDistrictForm;
     // console.log({ subDistrictData });
+    const [submitState, setSubmitState] = useState(false);
 
     const [file, setFile] = useState<File[] | string[]>(id ? subDistrictData?.images || [] : []);
     const router = useRouter();
@@ -53,18 +55,21 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
 
     const handleSubmit = async () => {
         try {
-            const finalUrls = await processFiles({
-                currentFiles: file,
-                previousUrls: (subDistrictData?.images as string[]) || [],
-                uploadMany,
-                onDelete: async (deletedUrls) => {
-                    console.log('Deleted URLs:', deletedUrls);
-                    return await deleteFiles(deletedUrls);
-                }
-            });
+            setSubmitState(true);
+            // const finalUrls = await processFiles({
+            //     currentFiles: file,
+            //     previousUrls: (subDistrictData?.images as string[]) || [],
+            //     uploadMany,
+            //     onDelete: async (deletedUrls) => {
+            //         console.log('Deleted URLs:', deletedUrls);
+            //         return await deleteFiles(deletedUrls);
+            //     }
+            // });
 
-            const update = { ...subDistrictData, id: id as string, images: finalUrls };
-            const create = { ...subDistrictData, images: finalUrls, soldPlots: 0, status: 'available' };
+            const cloudinaryUrl = await uploadToCloudinary(file[0] as File);
+
+            const update = { ...subDistrictData, id: id as string, images: [cloudinaryUrl] };
+            const create = { ...subDistrictData, images: [cloudinaryUrl], soldPlots: 0, status: 'available' };
 
             const result = id
                 ? await updateSubDistrict(update as any).unwrap()
@@ -81,6 +86,8 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
             toast.error('error updating the district. Please Try again!');
             console.log({ error });
         }
+
+        setSubmitState(false);
     };
 
     return (
@@ -96,7 +103,7 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
                 <input id="fileInput" hidden type="file" accept="image/*" multiple onChange={handleFileUpload} />
 
                 <div className="w-full max-w-[420px] ">
-                    <div className="border border-dashed h-[200px] mb-4 border-[#B8C4CE]  flex flex-col justify-center items-center p-5 text-center rounded-[5px]">
+                    <div className="border bg-white border-dashed h-[200px] mb-4 border-[#B8C4CE]  flex flex-col justify-center items-center p-5 text-center rounded-[5px]">
                         <Image src={'/images/upload.svg'} alt="upload document" width={30} height={30} />
                         <div>
                             <span className="text-[12px] ">Upload Land Properties photo</span>{' '}
@@ -122,6 +129,7 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
             <div>
                 <button
                     onClick={handleSubmit}
+                    disabled={submitState}
                     className="w-40 hover:opacity-80 cursor-pointer bg-Green_primary text-[18px] py-2 mt-20 rounded-[5px] text-white"
                 >
                     {isLoading || isLoadingCreation ? (

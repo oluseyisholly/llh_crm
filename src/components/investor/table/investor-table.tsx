@@ -18,13 +18,16 @@ import {
 } from '@tanstack/react-table';
 import { IconLoader2 } from '@tabler/icons-react';
 import { investorTableColumns } from './investor-table-columns';
-import { DataTable, DataTablePagination } from '@llh/components/_shared';
+import { DataTable } from '@llh/components/_shared';
+import CursorPagination from '@llh/components/_shared/Table/CursorPagination';
+import { APIResponse } from '@llh/types/types';
+import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
 
 interface InvestorTableProps {
     className?: string;
-    data: Dict[];
-    onDeleteInvestor?: (investor) => void;
-    onEditInvestor?: (investor) => void;
+    data: APIResponse
+    onDeleteInvestor?: (investor: InvestorNameSpace.Investor) => void;
+    onEditInvestor?: (investor: InvestorNameSpace.Investor) => void;
     onAddInvestor?: () => void;
 
     // Dialog and modal for investor
@@ -46,6 +49,7 @@ interface InvestorTableProps {
     setFilter?: Dispatch<SetStateAction<Record<string, any>>>;
     filter?: Record<string, any>;
     onFilter?: () => void;
+    onPaginate?: (section: "prev" | "next", value: string) => void
 }
 
 export const InvestorTable = memo(function InvestorTable({
@@ -59,7 +63,8 @@ export const InvestorTable = memo(function InvestorTable({
     setSearch,
     setFilter,
     filter,
-    onFilter
+    onFilter,
+    onPaginate
 }: InvestorTableProps) {
     const [rowSelection, setRowSelection] = useState({});
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
@@ -81,8 +86,20 @@ export const InvestorTable = memo(function InvestorTable({
         [onDeleteInvestor, onEditInvestor, onViewInvestorDetails]
     );
 
+     const investors = data?.edges?.map((investor: InvestorNameSpace.Investor) => ({
+        investorName: `${investor.firstName} ${investor.lastName}`,
+        date: investor.createdAt,
+        accountNumber: investor?.meta?.accountNumber,
+        agentName: investor?.meta?.agentName,
+        offerStatus: investor?.meta?.offerStatus,
+        accountType: investor?.meta?.name ? 'CP' : 'I',
+        ...investor,
+        phoneNumber: `${investor.meta?.countryCode || ''}${investor.phoneNumber}`,
+        status: investor.status || 'NA'
+    }));
+
     const table = useReactTable({
-        data,
+        data: investors || [],
         columns,
         state: {
             sorting,
@@ -136,7 +153,7 @@ export const InvestorTable = memo(function InvestorTable({
                     </section>
 
                     <section aria-label="Pagination">
-                        <DataTablePagination table={table} />
+                        <CursorPagination edges={data?.edges} pageInfo={data?.pageInfo} totalCount={data?.totalCount} onChange={onPaginate} />
                     </section>
                 </div>
             </div>

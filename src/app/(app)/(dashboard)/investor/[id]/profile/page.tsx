@@ -173,7 +173,7 @@ export default function Profile() {
                         <div>
                             <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Bank Name</p>
                             <p className="text-[20px] font-medium leading-[28px]">
-                                {data?.meta?.bankName || 'Not Assigned'}
+                                {data?.meta?.bankName || 'Wema Bank'}
                             </p>
                         </div>
                         <div>

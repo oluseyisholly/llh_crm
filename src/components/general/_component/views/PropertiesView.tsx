@@ -6,6 +6,9 @@ import PropertyCard from '../cards/PropertyCard';
 import FilterDropdown from '../FilterDropdown';
 import Pagination from '../Pagination';
 import { Filters, Property } from '../types/property';
+import { useGetAllPhases } from '@llh/hooks/phases';
+import { useGetAllDistricts } from '@llh/hooks/district';
+import { Phase } from '@llh/types/types';
 
 interface PropertiesViewProps {
     properties: Property[];
@@ -24,8 +27,21 @@ export default function PropertiesView({
     onFilterChange,
     onPageChange
 }: PropertiesViewProps) {
-    const { data, isLoading: isLoadingPlot, isError: isErrorPlot, isFetching: isFetchPlot } = useGetAllPlotsQuery({});
     const [plot, setPlot] = useState<PlotNameSpace.IAllPurchasedPlot[]>([]);
+    const [landUse, setLandUse] = useState<string[]>([]);
+    const [preference, setPreference] = useState<string[]>([]);
+
+    const [density, setDensity] = useState<string[]>([]);
+
+    const {
+        data,
+        isLoading: isLoadingPlot,
+        isError: isErrorPlot,
+        isFetching: isFetchPlot
+    } = useGetAllPlotsQuery({ districtId: filters.district  === 'All' ? '' : filters.district });
+
+    const { _data: phasesData } = useGetAllPhases();
+    const { _data: districtData } = useGetAllDistricts(filters.phase === 'All' ? '' : filters.phase);
 
     // Fixed useEffect
     useEffect(() => {
@@ -40,9 +56,6 @@ export default function PropertiesView({
         // Initialize with empty array if plot is undefined
         let filtered = plot || [];
 
-        if (filters.district && filters.district !== 'All') {
-            filtered = filtered.filter((p) => p.district === filters.district);
-        }
         if (filters.landUse && filters.landUse !== 'All') {
             filtered = filtered.filter((p) => p.landUse === filters.landUse);
         }
@@ -61,8 +74,23 @@ export default function PropertiesView({
     const paginatedProperties = filteredProperties.slice(startIndex, startIndex + itemsPerPage);
     const totalPages = Math.ceil(filteredProperties.length / itemsPerPage);
 
+    // const handlePhasechange = (value) => {
+    //     onFilterChange('phase', value, 'Properties');
+    //     setPhase(value)
+    // };
+
     // Combined loading state
     const isLoading = isLoadingPlot || isFetchPlot;
+
+    const handleDistrictChange = (value: string) => {
+        onFilterChange('district', value, 'Properties');
+        const distrctData = districtData.find((item) => item.id === value);
+        if (distrctData) {
+            setLandUse(distrctData.landUse || []);
+            setPreference(distrctData.landPreference || []);
+            setDensity(distrctData.density || []);
+        }
+    };
 
     return (
         <div className="space-y-6">
@@ -72,9 +100,10 @@ export default function PropertiesView({
                     <label>Phase</label>
                     <FilterDropdown
                         value={filters.phase}
-                        options={['All', 'Phase 1', 'Phase 2', 'Phase 3']}
+                        options={handlePhaseSelectMapping(phasesData)}
                         placeholder="All"
                         onChange={(value) => onFilterChange('phase', value, 'Properties')}
+                        isFilterOptionsString={false}
                     />
                 </div>
 
@@ -82,24 +111,17 @@ export default function PropertiesView({
                     <label>District</label>
                     <FilterDropdown
                         value={filters.district as string}
-                        options={[
-                            'All',
-                            'Ikoyi Central',
-                            'Community Hub',
-                            'Town Greens',
-                            'Marina Creek',
-                            'Crystal Core',
-                            'Lagoon View'
-                        ]}
+                        options={handleDistrictSelectMapping(districtData) as any}
                         placeholder="All"
-                        onChange={(value) => onFilterChange('district', value, 'Properties')}
+                        onChange={(value) => handleDistrictChange(value)}
+                        isFilterOptionsString={false}
                     />
                 </div>
                 <div className="w-full">
                     <label>Land Use</label>
                     <FilterDropdown
                         value={filters.landUse}
-                        options={['All', 'Office', 'Residential', 'Hospitality', 'Retail']}
+                        options={landUse}
                         placeholder="All"
                         onChange={(value) => onFilterChange('landUse', value, 'Properties')}
                     />
@@ -109,7 +131,7 @@ export default function PropertiesView({
                     <label>Density</label>
                     <FilterDropdown
                         value={filters.density}
-                        options={['All', 'High', 'Medium', 'Low']}
+                        options={density}
                         placeholder="All"
                         onChange={(value) => onFilterChange('density', value, 'Properties')}
                     />
@@ -119,7 +141,7 @@ export default function PropertiesView({
                     <label>View</label>
                     <FilterDropdown
                         value={filters.preference}
-                        options={['All', 'Standard', 'Lagoon', 'Park', 'Waterfront']}
+                        options={preference}
                         placeholder="All"
                         onChange={(value) => onFilterChange('preference', value, 'Properties')}
                     />
@@ -164,3 +186,17 @@ export default function PropertiesView({
         </div>
     );
 }
+
+const handlePhaseSelectMapping = (data: Phase[]) => {
+    return data.map((phase) => ({
+        title: phase.title,
+        id: phase.id
+    }));
+};
+
+const handleDistrictSelectMapping = (data: PlotNameSpace.IDistrict[]) => {
+    return data.map((district) => ({
+        title: district.name,
+        id: district.id
+    }));
+};

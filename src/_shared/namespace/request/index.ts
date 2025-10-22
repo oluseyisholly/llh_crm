@@ -16,6 +16,7 @@ export interface RequestsType extends AppObject {
     adminId?: string;
     roleId?: string;
     role?: RoleData;
+    customerId?: string;
 }
 
 type AdminData = {

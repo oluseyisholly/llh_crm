@@ -5,6 +5,7 @@ import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import BackButton from '@llh/components/general/backbutton';
 import { updateLastResponse, updateSubDistrictForm } from '@llh/redux/slices/plot';
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { findTermDataByTermValue, termsData } from '@llh/utils';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
 import { Input } from '@packages/ui';
 import { Trash2 } from 'lucide-react';
@@ -31,9 +32,18 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
         const initialTerms = subDistrictData?.paymentTerms || [];
         // If no terms exist, start with one empty term
         // Add IDs to each term for internal tracking
+
         return initialTerms.length > 0
-            ? initialTerms.map((term) => ({ ...term, id: Date.now() + Math.random() }))
-            : [{ percentage: '', term: '', id: Date.now() + Math.random() }];
+            ? initialTerms.map((term) => ({
+                  ...term,
+                  id: Date.now() + Math.random(),
+                  termValue: term?.termValue ? term?.termValue : 0,
+                  term:
+                      term.termValue !== undefined
+                          ? String(term.termValue === null ? 'null' : term.termValue)
+                          : term.term
+              }))
+            : [{ percentage: '', term: '', id: Date.now() + Math.random(), termValue: 0 }];
     });
 
     const handleInputChange = (id: number, field: keyof IPaymentTerms, value: string) => {
@@ -63,7 +73,8 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
             {
                 percentage: '',
                 term: '',
-                id: Date.now() + Math.random()
+                id: Date.now() + Math.random(),
+                termValue: 0
             }
         ]);
     };
@@ -75,7 +86,11 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
 
     // Function to get the data without IDs for submission to backend
     const getPaymentTermsForBackend = (): IPaymentTerms[] => {
-        return formValues.map(({ id, ...rest }) => rest);
+        return formValues.map(({ id, ...rest }) => ({
+            ...rest,
+            termValue: rest.term === 'null' ? null : Number(rest.term),
+            term: findTermDataByTermValue(termsData, rest.term)?.term as string
+        }));
     };
 
     // const handleEdit = () => {
@@ -186,8 +201,7 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
         //check if percentage > 100
         const totalPercentages = paymentTerms.reduce((acc, terms) => acc + parseInt(terms.percentage), 0);
 
-        if (totalPercentages < 100 || totalPercentages > 100)
-            return toast.error('Total Percentages must be equal to 100');
+        if (totalPercentages !== 100) return toast.error('Total Percentages must be equal to 100');
 
         id
             ? dispatch(updateLastResponse({ ...subDistrictData, paymentTerms }))
@@ -214,7 +228,7 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
                         key={term.id}
                         className="grid grid-cols-1 sm:grid-cols-[200px_1fr_auto] gap-3 sm:gap-5 sm:pr-30 mb-7 sm:mb-5 items-center"
                     >
-                        <div className="w-full border rounded-md flex items-center px-4 justify-between">
+                        <div className="w-full border rounded-md flex items-center px-4 justify-between  bg-white ">
                             <div className="relative w-full">
                                 <Input
                                     value={term.percentage}
@@ -236,18 +250,23 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
                             <Image src={'/images/percentage-square.png'} alt="percentage" width={20} height={20} />
                         </div>
 
-                        <Select value={term.term} onValueChange={(value) => handleInputChange(term.id, 'term', value)}>
-                            <SelectTrigger className="w-full !py-7 cursor-pointer !h-max max-w-[480px] sm:min-w-[250px] relative">
-                                <SelectValue placeholder="Select Terms" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                {terms.map((data, i) => (
-                                    <SelectItem className="cursor-pointer" value={data} key={i}>
-                                        {data}
-                                    </SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
+                        <div >
+                            <Select
+                                value={term.term}
+                                onValueChange={(value) => handleInputChange(term.id, 'term', value)}
+                            >
+                                <SelectTrigger className="w-full !py-7 cursor-pointer !h-max max-w-[480px] sm:min-w-[250px] relative">
+                                    <SelectValue placeholder="Select Terms" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {termsData.map((data, i) => (
+                                        <SelectItem className="cursor-pointer" value={data.termValue} key={i}>
+                                            {data.term}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </div>
 
                         {/* Delete button for extra terms */}
                         {formValues.length > 1 && (
@@ -296,20 +315,3 @@ export default function StepTwo({ slug, id }: { slug: string; id: string | undef
         </div>
     );
 }
-const terms: string[] = [
-    'Initial deposit',
-    '1 months from reclaimation start date',
-    '2 months from reclaimation start date',
-    '3 months from reclaimation start date',
-    '4 months from reclaimation start date',
-    '5 months from reclaimation start date',
-    '6 months from reclaimation start date',
-    '7 months from reclaimation start date',
-    '8 months from reclaimation start date',
-    '9 months from reclaimation start date',
-    '10 months from reclaimation start date',
-    '11 months from reclaimation start date',
-    '12 months from reclaimation start date',
-    '18 months from reclaimation start date',
-    'on handover of land'
-];

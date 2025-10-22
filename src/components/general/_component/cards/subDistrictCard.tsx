@@ -27,12 +27,7 @@ export default function SubDistrictCard({ property, slug }: SubDistrictCardProps
             onClick={handleToSinglePlotDetails}
         >
             <div className="relative  w-full max-w-[190px]">
-                <Image
-                    src={'/images/property-big.png'}
-                    alt={`${property.landUse} property`}
-                    fill
-                    className="object-cover"
-                />
+                <Image src={property.images[0]} alt={`${property.landUse} property`} fill className="object-cover" />
             </div>
 
             <div className="p-6 w-full  border">

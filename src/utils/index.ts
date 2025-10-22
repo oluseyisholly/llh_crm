@@ -1,3 +1,20 @@
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { Phase } from '@llh/types/types';
+import html2pdf from 'html2pdf.js';
+
+export const generatePDFBlob = async (element: HTMLElement) => {
+    const options: any = {
+        margin: 0.5,
+        filename: 'myfile.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+    };
+
+    // outputPdf("blob") gives you a real Blob object
+    return html2pdf().set(options).from(element).outputPdf('blob');
+};
+
 export const formartToNaira = (amount: number): string => {
     try {
         let data = new Intl.NumberFormat('en-NG', {
@@ -26,6 +43,16 @@ export const downloadCSV = async (response: any) => {
     document.body.removeChild(link);
 };
 
+export const downloadfile = async (blob: Blob, fileName: string) => {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', fileName);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+};
+
 export const extractFileName = (headers: Headers) => {
     // look for Content-Disposition header
     const disposition = headers.get('Content-Disposition');
@@ -49,8 +76,90 @@ export async function downloadResponseHandler(response: Response) {
     return { blob, response };
 }
 
-export function getLastLoggedInTime(_date): string {
+export const blobToFile = (blob: Blob, fileName: string): File => {
+    return new File([blob], fileName, { type: 'application/pdf' });
+};
 
+// utils/sanitizeColors.ts
+// utils/sanitizeColors.ts
+export function sanitizeColors(root: HTMLElement) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+
+    while (walker.nextNode()) {
+        const el = walker.currentNode as HTMLElement;
+        const style = window.getComputedStyle(el);
+
+        // Replace text color
+        if (
+            style.color.includes('lab(') ||
+            style.color.includes('lch(') ||
+            style.color.includes('oklab') ||
+            style.color.includes('oklch')
+        ) {
+            el.style.color = 'rgb(0,0,0)'; // plain black
+        }
+
+        // Replace background color
+        if (
+            style.backgroundColor.includes('lab(') ||
+            style.backgroundColor.includes('lch(') ||
+            style.backgroundColor.includes('oklab') ||
+            style.backgroundColor.includes('oklch')
+        ) {
+            el.style.backgroundColor = 'rgb(255,255,255)'; // plain white
+        }
+
+        // Replace border colors
+        if (
+            style.borderColor.includes('lab(') ||
+            style.borderColor.includes('lch(') ||
+            style.borderColor.includes('oklab') ||
+            style.borderColor.includes('oklch')
+        ) {
+            el.style.borderColor = 'rgb(209,213,219)'; // Tailwind gray-300
+        }
+
+        // Replace box shadow
+        if (
+            style.boxShadow.includes('lab(') ||
+            style.boxShadow.includes('lch(') ||
+            style.boxShadow.includes('oklab') ||
+            style.boxShadow.includes('oklch')
+        ) {
+            el.style.boxShadow = 'none';
+        }
+
+        // Replace text shadow
+        if (
+            style.textShadow.includes('lab(') ||
+            style.textShadow.includes('lch(') ||
+            style.textShadow.includes('oklab') ||
+            style.textShadow.includes('oklch')
+        ) {
+            el.style.textShadow = 'none';
+        }
+
+        // Replace SVG fills & strokes
+        if (
+            style.fill.includes('lab(') ||
+            style.fill.includes('lch(') ||
+            style.fill.includes('oklab') ||
+            style.fill.includes('oklch')
+        ) {
+            el.style.fill = 'rgb(0,0,0)';
+        }
+        if (
+            style.stroke.includes('lab(') ||
+            style.stroke.includes('lch(') ||
+            style.stroke.includes('oklab') ||
+            style.stroke.includes('oklch')
+        ) {
+            el.style.stroke = 'rgb(0,0,0)';
+        }
+    }
+}
+
+export function getLastLoggedInTime(_date): string {
     console.log(_date);
 
     const date = _date ? new Date(_date) : new Date();
@@ -117,4 +226,92 @@ export const findRequestType = (value: string | undefined) => {
 
 export const findRequestTypeOption = (value: string | undefined) => {
     return requestTypeOptionsArrayOptions.find((item) => item.value === value)?.label || '';
+};
+
+export const termsData: TermOptionType[] = [
+    {
+        term: 'Initial deposit',
+        termValue: '0'
+    },
+    {
+        term: 'Month 1',
+        termValue: '1'
+    },
+    {
+        term: 'Month 2',
+        termValue: '2'
+    },
+    {
+        term: 'Month 3',
+        termValue: '3'
+    },
+    {
+        term: 'Month 4',
+        termValue: '4'
+    },
+    {
+        term: 'Month 5',
+        termValue: '5'
+    },
+    {
+        term: 'Month 6',
+        termValue: '6'
+    },
+    {
+        term: 'Month 7',
+        termValue: '7'
+    },
+    {
+        term: 'Month 8',
+        termValue: '8'
+    },
+    {
+        term: 'Month 9',
+        termValue: '9'
+    },
+    {
+        term: 'Month 10',
+        termValue: '10'
+    },
+    {
+        term: 'Month 11 ',
+        termValue: '11'
+    },
+    {
+        term: 'Month 12 ',
+        termValue: '12'
+    },
+    {
+        term: 'Month 18 ',
+        termValue: '18'
+    },
+    {
+        term: 'on handover of land',
+        termValue: 'null'
+    }
+];
+
+type TermOptionType = {
+    term: string;
+    termValue: string;
+};
+
+export const findTermDataByTermValue = (termsData: TermOptionType[], termValue: string) => {
+    return termsData.find((item) => item.termValue === termValue);
+};
+
+
+
+export const handlePhaseSelectMapping = (data: Phase[]) => {
+    return data.map((phase) => ({
+        title: phase.title,
+        id: phase.id
+    }));
+};
+
+export const handleDistrictSelectMapping = (data: PlotNameSpace.IDistrict[]) => {
+    return data.map((district) => ({
+        title: district.name,
+        id: district.id
+    }));
 };

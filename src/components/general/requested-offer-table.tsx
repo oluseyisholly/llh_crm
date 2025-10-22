@@ -93,7 +93,7 @@ export default function RequestedOffer() {
                         <TableCell className="text-Green_primary text-[18px]">{offer.plot}</TableCell>
                         <TableCell className="font-medium text-right">
                             <Button className="text-[rgba(0,128,128,1)]  w-28 border-1 border-[rgba(0,128,128,1)] bg-white">
-                                Send Offer
+                                Review Offer
                             </Button>
                         </TableCell>
                     </TableRow>

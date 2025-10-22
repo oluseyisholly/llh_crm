@@ -14,6 +14,9 @@ import { useEffect, useMemo, useState } from 'react';
 import BackButton from '../general/backbutton';
 import TransactionTable from '../investor/table/transaction-table';
 import { IconLoader2 } from '@tabler/icons-react';
+import { District } from '../general/_component/types/property';
+import { Offer } from '../general/_component/types/offers';
+import { IPaymentTerms, PaymentTermType } from '@llh/_shared/namespace';
 
 type View = 'Property Details' | 'Transactions' | 'Payment' | 'Investors';
 
@@ -25,12 +28,12 @@ export default function PlotProperty({ id }: { id: string }) {
         isFetching: isFetchPlot
     } = useGetSinglePlotQuery({ id });
     const [plot, setPlot] = useState<PlotNameSpace.IPurchasedPlot | null>(null);
-    console.log({ id });
+    console.log(plot);
     useEffect(() => {
         if (isLoadingPlot) {
             setPlot(null);
         } else if (data?.data) {
-            setPlot(data.data as PlotNameSpace.IPurchasedPlot);
+            setPlot(data?.data as PlotNameSpace.IPurchasedPlot);
         }
     }, [isLoadingPlot, data]); // Added data to dependencies
 
@@ -57,8 +60,8 @@ export default function PlotProperty({ id }: { id: string }) {
     };
 
     return (
-        <div>
-            <div className="flex items-center space-x-4">
+        <div className='px-[30px]'>
+            <div className="flex items-center space-x-4 px-[10px]">
                 <BackButton
                     isArrow={true}
                     title={isLoadingPlot ? '' : (plot?.offer?.district as string)}
@@ -80,7 +83,7 @@ export default function PlotProperty({ id }: { id: string }) {
                 <>
                     <div className="mt-9 relative">
                         <Image
-                            src={'/images/property-big.png'}
+                            src={plot?.offer?.images?.[0] ?? '/images/property-big.png'}
                             alt=""
                             width={1000}
                             height={360}
@@ -136,7 +139,10 @@ export default function PlotProperty({ id }: { id: string }) {
             ) : isViewing === 'Property Details' ? (
                 <PropertyDetails data={plot} propertyType={!plot?.id ? 'SubDistrict' : 'PurchasedPlot'} />
             ) : isViewing === 'Payment' ? (
-                <Payment />
+                <Payment
+                    paymentTerms={plot?.offer?.paymentTerms as IPaymentTerms[]}
+                    propertyType={!plot?.id ? 'SubDistrict' : 'PurchasedPlot'}
+                />
             ) : (
                 isViewing === 'Transactions' && (
                     <TransactionTable data={transactions} isLoading={isLoadingTransactions} />

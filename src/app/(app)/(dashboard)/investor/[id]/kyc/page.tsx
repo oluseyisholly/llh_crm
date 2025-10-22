@@ -12,7 +12,7 @@ import { getKYC, manageKYC } from '@llh/queries/kyc';
 import { toast } from 'sonner';
 import { getInvestor } from '@llh/queries/investor';
 import { LLHSelect } from '@packages/ui/select-new';
-import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogTrigger } from '@packages/ui';
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogTitle, AlertDialogTrigger } from '@packages/ui';
 import { useAppSelector } from '@llh/redux/store';
 import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 
@@ -117,9 +117,11 @@ export default function Kyc() {
                                     View
                                 </AlertDialogTrigger>
 
+
                                 <AlertDialogContent className="px-10 rounded-[2px]">
+                                <AlertDialogTitle>Photo</AlertDialogTitle>
                                     <img
-                                        src={data?.documents?.find((doc) => doc.type === 'photo')?.url || ''}
+                                        src={data?.documents?.find((doc) => doc?.type === 'photo')?.url || ''}
                                         alt="proof of address"
                                     />
                                     <AlertDialogCancel onClick={() => {}} className="h-12 w-[150px]">
@@ -143,9 +145,10 @@ export default function Kyc() {
                                 </AlertDialogTrigger>
 
                                 <AlertDialogContent className="px-10 rounded-[2px]">
+                                <AlertDialogTitle>International Passport</AlertDialogTitle>
                                     <img
                                         src={
-                                            data?.documents?.find((doc) => doc.type === 'international-passport')
+                                            data?.documents?.find((doc) => doc?.type === 'international-passport')
                                                 ?.url || ''
                                         }
                                         alt="proof of address"
@@ -171,8 +174,9 @@ export default function Kyc() {
                                 </AlertDialogTrigger>
 
                                 <AlertDialogContent className="px-10 rounded-[2px]">
+                                <AlertDialogTitle>Utility Bill</AlertDialogTitle>
                                     <img
-                                        src={data?.documents?.find((doc) => doc.type === 'proof-of-address')?.url || ''}
+                                        src={data?.documents?.find((doc) => doc?.type === 'proof-of-address')?.url || ''}
                                         alt="proof of address"
                                     />
                                     <AlertDialogCancel onClick={() => {}} className="h-12 w-[150px]">

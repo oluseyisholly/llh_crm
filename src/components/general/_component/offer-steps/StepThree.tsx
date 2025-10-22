@@ -14,11 +14,16 @@ import { Trash2 } from 'lucide-react';
 import Form from 'next/form';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { IoIosAdd } from 'react-icons/io';
 import { toast } from 'sonner';
 import OfferDocumentModal from '../../modal/OfferDocumentModal';
 import { Offer } from '../types/offers';
+import { formatOfferDocument } from '@packages/utils/tableDataTransformer';
+import { IOfferDocumentData } from '../types/property';
+import OfferPDF from '../../modal/offerDocumentCopy';
+import { pdf } from '@react-pdf/renderer';
+import { findTermDataByTermValue, termsData } from '@llh/utils';
 
 export default function OfferStepThree({ approval }: { approval: string | undefined }) {
     const offerData = useAppSelector((state) => state.plot.offerResponse) as Offer;
@@ -27,9 +32,16 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
     const [sendOrApproveOffer, { isLoading }] = useSendOrApproveOfferMutation();
     // console.log({ offerData });
     const subDistrictData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
+    const [submitState, setSubmitState] = useState(false);
     const dispatch = useAppDispatch();
     // Create a type for internal use that includes ID
     type PaymentTermWithId = IPaymentTerms & { id: number };
+    // console.log({ documentData });
+    const [localUrl, setLocalUrl] = useState<string>();
+
+    const _offerData = useMemo<Partial<IOfferDocumentData>>(() => {
+        return offerData ? formatOfferDocument(offerData) : {};
+    }, [offerData]);
 
     // Initialize form values based on approval status
     const [formValues, setFormValues] = useState<PaymentTermWithId[]>(() => {
@@ -37,9 +49,20 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         const initialTerms = approval === '1' ? offerData?.paymentTerms || [] : subDistrictData?.paymentTerms || [];
         // If no terms exist, start with one empty term
         // Add IDs to each term for internal tracking
+
+        console.log(initialTerms);
+
         return initialTerms.length > 0
-            ? initialTerms.map((term) => ({ ...term, id: Date.now() + Math.random() }))
-            : [{ percentage: '', term: '', id: Date.now() + Math.random() }];
+            ? initialTerms.map((term) => ({
+                  ...term,
+                  id: Date.now() + Math.random(),
+                  termValue: term?.termValue ? term?.termValue : 0,
+                  term:
+                      term.termValue !== undefined
+                          ? String(term.termValue === null ? 'null' : term.termValue)
+                          : term.term
+              }))
+            : [{ percentage: '', term: '', id: Date.now() + Math.random(), termValue: 0 }];
     });
 
     const handleInputChange = (id: number, field: keyof IPaymentTerms, value: string) => {
@@ -69,7 +92,8 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
             {
                 percentage: '',
                 term: '',
-                id: Date.now() + Math.random()
+                id: Date.now() + Math.random(),
+                termValue: 0
             }
         ]);
     };
@@ -81,7 +105,11 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
 
     // Function to get the data without IDs for submission to backend
     const getPaymentTermsForBackend = (): IPaymentTerms[] => {
-        return formValues.map(({ id, ...rest }) => rest);
+        return formValues.map(({ id, ...rest }) => ({
+            ...rest,
+            termValue: rest.term === 'null' ? null : Number(rest.term),
+            term: findTermDataByTermValue(termsData, rest?.term)?.term as string
+        }));
     };
 
     const handleEdit = () => {
@@ -135,7 +163,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         return result as OfferNameSpace.IOffer;
     };
 
-    const submitOffer = async () => {
+    const submitOffer = async (uploadurl: string = '') => {
         const paymentTermsForBackend = getPaymentTermsForBackend();
         // Merge the data
 
@@ -146,7 +174,8 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                       ...offerData,
                       paymentTerms: paymentTermsForBackend,
                       id: offerData.id,
-                      pricePerSqm: offerData.pricePerSqm ?? subDistrictData.pricePerSqm
+                      pricePerSqm: offerData.pricePerSqm ?? subDistrictData.pricePerSqm,
+                      offerDocument: uploadurl
                   }
                 : {
                       ...offerData,
@@ -158,6 +187,8 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
 
         // Extract only the fields that belong to OfferCreationType
         const offerCreationData = extractOfferCreationFields(mergedData);
+
+        console.log('offer creation datas', offerCreationData);
 
         try {
             const data = await sendOrApproveOffer({
@@ -180,24 +211,29 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         }
     };
 
-    const handleSend = async () => {
-        await submitOffer();
+    const handleSend = async (uploadurl: string) => {
+        await submitOffer(uploadurl);
     };
 
     const [showModal, setShowModal] = useState(false);
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
+        setSubmitState(true);
         const paymentTerms = getPaymentTermsForBackend();
         //check if percentage > 100
         const totalPercentages = paymentTerms.reduce((acc, terms) => acc + parseInt(terms.percentage), 0);
         // console.log({ offerData });
-        if (totalPercentages < 100 || totalPercentages > 100) return console.log({ totalPercentages });
+        if (totalPercentages !== 100) return toast.error('Total Percentages must be equal to 100');
 
         if (approval === '1') {
             const updatedSubDistrictData: PlotNameSpace.ISubDistrict = {
                 ...subDistrictData,
                 paymentTerms
             };
+            const blob = await pdf(<OfferPDF offerData={_offerData} />).toBlob();
+            const url = URL.createObjectURL(blob);
+
+            setLocalUrl(url);
             dispatch(updateLastResponse(updatedSubDistrictData));
         } else {
             const updatedOfferData: Offer = {
@@ -207,6 +243,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
             dispatch(updateOffer(updatedOfferData));
         }
         approval ? setShowModal(true) : submitOffer();
+        setSubmitState(false);
     };
 
     return (
@@ -226,8 +263,8 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                         key={term.id}
                         className="grid grid-cols-1 sm:grid-cols-[200px_1fr_auto] gap-3 sm:gap-5 sm:pr-30 mb-7 sm:mb-5 items-center"
                     >
-                        <div className="w-full py-4 border rounded-md flex items-center px-4 justify-between">
-                            <div className="relative w-full">
+                        <div className="w-full py-4 border rounded-md flex items-center px-4 justify-between bg-white">
+                            <div className="relative w-full ">
                                 <Input
                                     value={term.percentage}
                                     onChange={(e) => handleInputChange(term.id, 'percentage', e.target.value)}
@@ -253,9 +290,9 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                                 <SelectValue placeholder="Select Terms" />
                             </SelectTrigger>
                             <SelectContent>
-                                {terms.map((data, i) => (
-                                    <SelectItem className="cursor-pointer" value={data} key={i}>
-                                        {data}
+                                {termsData.map((data, i) => (
+                                    <SelectItem className="cursor-pointer" value={data.termValue} key={i}>
+                                        {data.term}
                                     </SelectItem>
                                 ))}
                             </SelectContent>
@@ -290,6 +327,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
             <div>
                 <button
                     onClick={handleSubmit}
+                    disabled={submitState}
                     type="button"
                     className="w-35 text-white bg-Green_primary text-[16px] py-[10] mt-40 rounded-[8px] flex justify-center cursor-pointer hover:opacity-80"
                 >
@@ -302,25 +340,10 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                     onClose={() => setShowModal(false)}
                     onEdit={handleEdit}
                     onSend={handleSend}
+                    offerData={_offerData}
+                    localUrl={localUrl as string}
                 />
             )}
         </div>
     );
 }
-const terms: string[] = [
-    'Initial deposit',
-    '1 months from reclaimation start date',
-    '2 months from reclaimation start date',
-    '3 months from reclaimation start date',
-    '4 months from reclaimation start date',
-    '5 months from reclaimation start date',
-    '6 months from reclaimation start date',
-    '7 months from reclaimation start date',
-    '8 months from reclaimation start date',
-    '9 months from reclaimation start date',
-    '10 months from reclaimation start date',
-    '11 months from reclaimation start date',
-    '12 months from reclaimation start date',
-    '18 months from reclaimation start date',
-    'on handover of land'
-];
