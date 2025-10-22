@@ -14,13 +14,11 @@ const baseQuery = (baseUrl: string) =>
             const fallbackToken = typeof window !== 'undefined' ? localStorage.getItem('llh-tk') : null;
             const finalToken = token || fallbackToken;
             
-            console.log('Base Query Debug:', {
-                reduxToken: !!token,
-                localStorageToken: !!fallbackToken,
-                finalToken: !!finalToken,
-                token: finalToken ? `${finalToken.substring(0, 10)}...` : 'none',
-                apiKey: process.env.NEXT_PUBLIC_API_KEY ? 'present' : 'missing'
-            });
+                        
+            // Always set Authorization header if token exists
+            if (finalToken) {
+                headers.set('Authorization', `Bearer ${finalToken}`);
+            }
             
             // Set API key header
             if (process.env.NEXT_PUBLIC_API_KEY) {
