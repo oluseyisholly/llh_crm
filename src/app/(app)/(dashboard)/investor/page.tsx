@@ -35,7 +35,7 @@ const Page = () => {
         investorName: `${investor.firstName} ${investor.lastName}`,
         date: investor.createdAt,
         accountNumber: investor?.meta?.accountNumber,
-        agentName: investor?.meta?.agentName,
+        agentName: investor?.agentAs ? `${investor.agentAs.firstName} ${investor.agentAs.lastName}` : investor?.meta?.agentName || 'Not Assigned',
         offerStatus: investor?.meta?.offerStatus,
         accountType: investor?.meta?.name ? 'CP' : 'I',
         ...investor,
