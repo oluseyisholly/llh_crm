@@ -112,11 +112,11 @@ const OfferPDF: React.FC<OfferPDFProps> = ({ offerData }) => {
                             {offerData.discount ? `${offerData.discount}%` : '%'} DISCOUNTED LAND PRICE:
                         </Text>
                         <Text style={styles.gridValue}>
-                            <Text style={styles.red}>₦{offerData.totals?.landPrice?.toLocaleString() || 'N/A'}</Text>{' '}
+                            <Text style={styles.red}>#{offerData.totals?.landPrice?.toLocaleString() || 'N/A'}</Text>{' '}
                             per square meter, totaling{' '}
                             <Text style={styles.red}>
-                                ₦{offerData.totals?.totalPrice?.toLocaleString() || 'N/A'} (
-                                {offerData.totals?.totalPriceInWords || 'N/A'})
+                                #{offerData.totals?.actualPrice?.toLocaleString() || 'N/A'} (
+                                {offerData.totals?.actualAmountInWords || 'N/A'})
                             </Text>{' '}
                             Naira Only
                         </Text>
@@ -127,8 +127,8 @@ const OfferPDF: React.FC<OfferPDFProps> = ({ offerData }) => {
                         <Text style={styles.gridValue}>
                             5% of the land price, plus VAT, being{' '}
                             <Text style={styles.red}>
-                                ₦{offerData.totals?.discountAmount?.toLocaleString() || 'N/A'} (
-                                {offerData.totals?.discountAmountInWords || 'N/A'})
+                                #{offerData.totals?.vatPrice?.toLocaleString() || 'N/A'} (
+                                {offerData.totals?.vatAmountInWords || 'N/A'})
                             </Text>{' '}
                             Naira Only including VAT.
                         </Text>
@@ -138,7 +138,7 @@ const OfferPDF: React.FC<OfferPDFProps> = ({ offerData }) => {
                         <Text style={styles.gridLabel}>TOTAL PURCHASE PRICE:</Text>
                         <Text style={styles.gridValue}>
                             <Text style={styles.red}>
-                                ₦{offerData.totals?.totalPrice?.toLocaleString() || 'N/A'} (
+                                #{offerData.totals?.totalPrice?.toLocaleString() || 'N/A'} (
                                 {offerData.totals?.totalPriceInWords || 'N/A'})
                             </Text>{' '}
                             Naira Only
