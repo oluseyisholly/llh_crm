@@ -50,7 +50,6 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         // If no terms exist, start with one empty term
         // Add IDs to each term for internal tracking
 
-        console.log(initialTerms);
 
         return initialTerms.length > 0
             ? initialTerms.map((term) => ({
