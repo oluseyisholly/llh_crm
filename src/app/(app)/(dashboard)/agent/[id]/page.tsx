@@ -15,6 +15,8 @@ import { useParams } from 'next/navigation';
 import CustomLoader from '@llh/components/general/_component/Loader';
 import { useAppSelector } from '@llh/redux/store';
 import { useEffect, useState } from 'react';
+import { toast } from 'sonner';
+import { Copy } from 'lucide-react';
 
 const Admin = (): React.JSX.Element => {
     const params = useParams();
@@ -35,7 +37,7 @@ const Admin = (): React.JSX.Element => {
                 const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
                 const token = typeof window !== 'undefined' ? localStorage.getItem('llh-tk') : null;
                 const res = await fetch(`${apiBaseUrl}/admins/${agentId}`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
+                    headers: { Authorization: `Bearer ${token}` }
                 });
                 const json = await res.json();
                 setSelfAgent(json?.data || null);
@@ -58,18 +60,21 @@ const Admin = (): React.JSX.Element => {
     });
 
     // Filter on frontend to find the specific agent by ID or agentCode
-    const agent = isSelf ? selfAgent : agentsData?.data?.edges?.find((agent) => agent.id === agentId || agent.agentCode === agentId);
+    const agent = isSelf
+        ? selfAgent
+        : agentsData?.data?.edges?.find((agent) => agent.id === agentId || agent.agentCode === agentId);
 
     // Fetch investors for this specific agent
-    const { data: investorsData, isLoading: investorsLoading } = useFindAllInvestorsQuery({
+    const { data: investorsData } = useFindAllInvestorsQuery({
         limit: 1000 // Get all investors to filter on frontend
     });
 
     // Filter investors by the current agent ID or agent code
     // Check both investor.agent (ID) and investor.agentCodefk (agent code)
-    const filteredInvestors = investorsData?.data?.edges?.filter((investor) => 
-        investor.agent === agent?.id || investor.agentCodefk === agent?.agentCode
-    ) || [];
+    const filteredInvestors =
+        investorsData?.data?.edges?.filter(
+            (investor) => investor.agent === agent?.id || investor.agentCodefk === agent?.agentCode
+        ) || [];
 
     // Special case: If the agent is also an investor, include their own investor record
     // This handles cases where an agent has transactions as an investor
@@ -104,33 +109,6 @@ const Admin = (): React.JSX.Element => {
     // Only show filtered transactions for this agent
     const displayTransactions = filteredTransactions;
 
-    // Temporary debug to see what's happening
-    console.log('Agent-Investor Matching:', {
-        agentName: `${agent?.firstName} ${agent?.lastName}`,
-        agentEmail: agent?.email,
-        agentAsInvestor: agentAsInvestor
-            ? {
-                  id: agentAsInvestor.id,
-                  name: `${agentAsInvestor.firstName} ${agentAsInvestor.lastName}`,
-                  email: agentAsInvestor.email
-              }
-            : null,
-        finalInvestorIds: filteredInvestors.map((inv) => inv.id),
-        transactionInvestorIds: transactionsData?.data?.edges?.map((t) => t.investorId),
-        filteredTransactionsCount: filteredTransactions.length,
-        // Debug: Check if Dare Aderemi exists in investor data
-        dareInInvestors: investorsData?.data?.edges?.find(
-            (inv) => inv.firstName === 'Dare' && inv.lastName === 'Aderemi'
-        ),
-        // Debug: Show first few investors to see data structure
-        sampleInvestors: investorsData?.data?.edges?.slice(0, 3).map((inv) => ({
-            id: inv.id,
-            name: `${inv.firstName} ${inv.lastName}`,
-            email: inv.email,
-            agent: inv.agent
-        }))
-    });
-
     // Calculate total transaction amount from filtered transactions
     const totalTransactionValue = filteredTransactions.reduce((sum, transaction) => {
         return sum + (parseFloat(transaction.amount) || 0);
@@ -164,9 +142,41 @@ const Admin = (): React.JSX.Element => {
 
     const agentTitle = `${agent.firstName} ${agent.lastName || ''} ${agent.agentCode || ''}`.trim();
 
+    const referralLink = agent.agentCode
+        ? `https://monkfish-app-27ebq.ondigitalocean.app/auth/signup?ref=${agent.agentCode}`
+        : null;
+
+    const handleCopyReferralLink = () => {
+        if (referralLink) {
+            navigator.clipboard
+                .writeText(referralLink)
+                .then(() => {
+                    toast.success('Referral link copied to clipboard!');
+                })
+                .catch(() => {
+                    toast.error('Failed to copy link');
+                });
+        }
+    };
+
     return (
         <div className="w-full ">
-            <Header hasBack={!isSelf} title={agentTitle} />
+            <Header
+                hasBack={!isSelf}
+                title={agentTitle}
+                extraTitle={
+                    <div className="">
+                        <div className="flex items-center gap-2 mt-2">
+                            <div className="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-3">
+                                <p className="text-sm text-gray-700 break-all">{referralLink}</p>
+                            </div>
+                            <div onClick={() => handleCopyReferralLink}>
+                                <Copy />
+                            </div>
+                        </div>
+                    </div>
+                }
+            />
             <ContentBody>
                 <section className=" my-7">
                     <div className="flex border gap-[16px] border-gray-100 rounded-xl">

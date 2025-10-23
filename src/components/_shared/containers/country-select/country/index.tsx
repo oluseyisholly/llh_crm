@@ -42,7 +42,9 @@ export const useCountryStateSelectors = ({
             label: country.name,
             value: country.isoCode
         }));
-        setCountryOptions(formattedCountries);
+        const nigeria = formattedCountries.find(coun => coun.label === "Nigeria")
+        const countryRest = formattedCountries.filter(count => count.label !== "Nigeria");
+        if (nigeria) setCountryOptions([nigeria, ...countryRest]);
 
         if (defaultCountry) {
             const defaultCountryObj = formattedCountries.find((c) => c.value === defaultCountry) || null;

@@ -17,6 +17,7 @@ export default function AgentProfile({ agent }: AgentProfileProps) {
     const roleName = (auth?.authData?.roleData?.name || '').toLowerCase();
     const isAgent = roleName.includes('agent');
     const lasreraFromMeta = (agent as any)?.meta?.lasreraCertificateNumber || null;
+    
 
     // When viewed by a super admin, fetch the agent's onboarding to show documents on profile
     const { data: onboardingData } = useQuery(
