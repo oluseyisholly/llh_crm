@@ -27,7 +27,7 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
     const initialPlots: plotDetailsWithId[] = [
         {
             id: Date.now().toString(),
-            sqmType: Array.isArray(plotType) && (plotType as plotDetailsWithId[]).length > 0 ? plotType[0] : '',
+            sqmType: Array.isArray(plotType) && plotType.length > 0 ? String(plotType[0]) : '',
             numberOfPlots: 1
         }
     ];
