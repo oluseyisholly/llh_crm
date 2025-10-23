@@ -8,33 +8,36 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import BackButton from '../../backbutton';
+import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+
+// interface PlotEntry {
+//     id: string;
+//     landSize: string;
+//     plotQuantity: number;
+// }
 
 export default function OfferStepTwo({ approval }: { approval: string | undefined }) {
     const router = useRouter();
     const offerData = useAppSelector((state) => state.plot.offerResponse);
-    const subData = useAppSelector((state) => state.plot.lastResponse);
+    const { pricePerSqm, plotType } = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
     const [discount, setDiscount] = useState(Number(offerData?.discountAdded) || 0);
     const dispatch = useAppDispatch();
 
+    const landSizeOptions = (plotType || []).map((item) => ({ value: item, label: item }));
+    const initialPlots: plotDetailsWithId[] = [
+        {
+            id: Date.now().toString(),
+            sqmType: Array.isArray(plotType) && (plotType as plotDetailsWithId[]).length > 0 ? plotType[0] : '',
+            numberOfPlots: 1
+        }
+    ];
+
     // console.log('steppppppppppp: ', offerData);
-    type plotDetailsWithId = { numberOfPlots: number | undefined; sqmType: string } & { id: number };
+    type plotDetailsWithId = { numberOfPlots: number | undefined; sqmType: string } & { id: number | string };
     // Initialize plots with unique IDs
-    const [plots, setPlots] = useState<plotDetailsWithId[]>(
-        (offerData?.plotDetails || []).map((plot) => ({
-            ...plot,
-            id: Date.now() + Math.random() // Ensure each plot has a unique ID
-        }))
-    );
+    const [plots, setPlots] = useState<plotDetailsWithId[]>(initialPlots);
 
     const feeRate = 0.05; // 5% fees
-
-    const landSizeOptions = [
-        { value: '', label: 'Land Size' },
-        { value: '625sqm', label: '625sqm' },
-        { value: '1250sqm', label: '1250sqm' },
-        { value: '1500sqm', label: '1500sqm' },
-        { value: '2000sqm', label: '2000sqm' }
-    ];
 
     const addPlot = () => {
         setPlots([
@@ -65,7 +68,7 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
             return sum + sqm * plot.numberOfPlots;
         }, 0);
 
-        const landPrice = totalSqm * ((offerData?.pricePerSqm as number) || (subData?.pricePerSqm as number));
+        const landPrice = totalSqm * ((offerData?.pricePerSqm as number) || (pricePerSqm as number));
         const fees = landPrice * feeRate;
         const discountAmount = landPrice * (discount / 100);
         const totalPrice = landPrice + fees - discountAmount;
@@ -116,7 +119,7 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
             })
         );
         toast.success('Your offer details have been saved!');
-        console.log(approval)
+        console.log(approval);
         const url = approval ? `/plots/create-offer/step-2?approval=1` : `/plots/create-offer/step-3`;
         router.push(url);
     };
