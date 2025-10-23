@@ -74,7 +74,7 @@ export namespace PlotNameSpace {
         availableSqm: number;
         pricePerSqm: number;
         status: string;
-        plotType: string[];
+        plotType: null | string[];
         districtData?: Partial<IDistrict>;
     }
     export interface IInvestor extends AppObject {
