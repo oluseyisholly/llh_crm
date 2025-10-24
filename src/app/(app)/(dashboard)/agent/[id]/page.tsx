@@ -147,13 +147,15 @@ const Admin = (): React.JSX.Element => {
         : null;
 
     const handleCopyReferralLink = () => {
+        console.log({ referralLink, cd: agent.agentCode })
         if (referralLink) {
             navigator.clipboard
                 .writeText(referralLink)
                 .then(() => {
                     toast.success('Referral link copied to clipboard!');
                 })
-                .catch(() => {
+                .catch((e) => {
+                    console.log(e);
                     toast.error('Failed to copy link');
                 });
         }
@@ -170,7 +172,7 @@ const Admin = (): React.JSX.Element => {
                             <div className="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-3">
                                 <p className="text-sm text-gray-700 break-all">{referralLink}</p>
                             </div>
-                            <div onClick={() => handleCopyReferralLink}>
+                            <div className='cursor-pointer' onClick={() => handleCopyReferralLink()}>
                                 <Copy />
                             </div>
                         </div>
