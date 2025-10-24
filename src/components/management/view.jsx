@@ -115,19 +115,6 @@ export default function ViewEmployeeDetails() {
     ? `https://monkfish-app-27ebq.ondigitalocean.app/auth/signup?ref=${agentCode}`
     : null;
 
-  // Debug logging
-  console.log('ViewEmployeeDetails Debug:', {
-    isAgent,
-    isViewingOwnProfile,
-    agentCode,
-    referralLink,
-    roleData,
-    data,
-    fullData: data,
-    agentCodeFromData: data?.agentCode,
-    allKeys: data ? Object.keys(data) : 'no data'
-  });
-
   const handleCopyReferralLink = () => {
     if (referralLink) {
       navigator.clipboard.writeText(referralLink).then(() => {
