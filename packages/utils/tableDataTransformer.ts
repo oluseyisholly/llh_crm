@@ -85,7 +85,11 @@ export const formatOfferDocument = (offer: Offer): Partial<IOfferDocumentData> =
             landPrice: offer.pricePerSqm || 0,
             discountAmount: discountAmount,
             discountAmountInWords: discountAmount > 0 ? toWords(discountAmount) : 'zero',
+            actualAmountInWords: totalPrice > 0 ? toWords(totalPrice / 1.05) : 'zero',
+            vatAmountInWords: totalPrice > 0 ? toWords((totalPrice / 1.05) * 0.05) : 'zero',
             totalPrice: totalPrice,
+            vatPrice: (totalPrice / 1.05) * 0.05,
+            actualPrice: (totalPrice / 1.05),
             perSquareMeter: offer.pricePerSqm || 0,
             totalPriceInWords: totalPrice > 0 ? toWords(totalPrice) : 'zero'
         },

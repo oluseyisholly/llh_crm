@@ -47,6 +47,8 @@ export default function Profile() {
         });
     };
 
+    console.log('investor data', data);
+
     return (
         <div className="">
             <section className="max-w-[1153px] mx-auto min-h-[85px]  px-4 [@media(min-width:680px)]:pl-[45px] sm:pl-[78px]">
@@ -112,6 +114,10 @@ export default function Profile() {
                                 {data?.meta?.countryCode}
                                 {data?.phoneNumber}
                             </p>
+                        </div>
+                        <div>
+                            <p className="text-[16px] text-[rgba(109,119,134,1)] leading-[20px]">Customer Id</p>
+                            <p className="text-[20px] font-medium leading-[28px]">{data?.customerId || 'N/A'}</p>
                         </div>
                         {data?.meta?.name && (
                             <>

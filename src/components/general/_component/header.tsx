@@ -5,7 +5,7 @@ import React from 'react';
 import { CustomButton } from './CustomButton';
 import { useRouter } from 'next/navigation';
 
-const Header = ({ hasBack = false, title, pageUrl ='', buttonName= '' }) => {
+const Header = ({ hasBack = false, title, extraTitle = <></>, pageUrl ='', buttonName= '' }) => {
     const router = useRouter();
     const handleNavigation = () => {
         router.push(pageUrl);
@@ -18,7 +18,7 @@ const Header = ({ hasBack = false, title, pageUrl ='', buttonName= '' }) => {
                     {hasBack && <BackButton isArrow={true} isBadge={false} />}
                     <h1 className=" text-2xl font-black ">{title}</h1>
                 </div>
-                {pageUrl && <CustomButton size = {'md'} variant={'outline'} onClick={() => handleNavigation()}>{buttonName}</CustomButton>}
+                {pageUrl ? <CustomButton size = {'md'} variant={'outline'} onClick={() => handleNavigation()}>{buttonName}</CustomButton> : extraTitle && <>{extraTitle}</>}
             </section>
         </main>
     );

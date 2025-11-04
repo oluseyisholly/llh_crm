@@ -1,20 +1,14 @@
 'use client';
 
 import SearchInput from '@llh/components/search-input';
-import { useDownloadCSVQuery } from '@llh/hooks/useDownloadCSV';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@packages/ui';
-// import Pagination from '../../../../general/_component/Pagination';
+import { Card, CardContent, CardHeader } from '@packages/ui';
 import CustomLoader from '../../../../general/_component/Loader';
 import Pagination2 from '../../../../general/_component/pagination2';
 import { CustomButton } from '../../../../general/_component/CustomButton';
 import { useFindAllTransactionsQuery } from '@llh/services/transaction';
-import { useGetPaginationQuery } from '@llh/hooks/usePagination/pagination2';
-import { DateRange } from 'react-day-picker';
 import { useRouter } from 'next/navigation';
-import Filter from '../../../../general/fliter';
 import TransactionTable from './index';
 import { AgentTypes } from '@llh/_shared/namespace/agents';
-import { formartToNaira } from '@llh/utils';
 
 interface TransactionCardedTableProps {
     agent?: AgentTypes;
@@ -22,8 +16,7 @@ interface TransactionCardedTableProps {
     displayTransactions?: any[];
 }
 
-export default function TransactionCardedTable({ agent, agentInvestorIds, displayTransactions }: TransactionCardedTableProps) {
-    const router = useRouter();
+export default function TransactionCardedTable({ agentInvestorIds }: TransactionCardedTableProps) {
 
     // Fetch all transactions from the endpoint
     const { data: transactionsData, isLoading: transactionsLoading } = useFindAllTransactionsQuery({
@@ -48,15 +41,15 @@ export default function TransactionCardedTable({ agent, agentInvestorIds, displa
     const isLoadingExport = false;
     const isLoading = transactionsLoading;
 
-    const handleDateChange = (e: DateRange) => {
-        // Date filtering can be implemented later if needed
-    };
+    // const handleDateChange = (e: DateRange) => {
+    //     // Date filtering can be implemented later if needed
+    // };
 
     // Calculate summary statistics from the transaction data
-    const totalAmount = transactions.reduce((sum, transaction) => sum + (parseFloat(transaction.amount) || 0), 0);
-    const fullyPaidCount = transactions.filter(t => t.paymentStatus === 'fully-paid').length;
-    const partiallyPaidCount = transactions.filter(t => t.paymentStatus === 'partially-paid').length;
-    const pendingCount = transactions.filter(t => t.paymentStatus === 'pending').length;
+    // const totalAmount = transactions.reduce((sum, transaction) => sum + (parseFloat(transaction.amount) || 0), 0);
+    // const fullyPaidCount = transactions.filter(t => t.paymentStatus === 'fully-paid').length;
+    // const partiallyPaidCount = transactions.filter(t => t.paymentStatus === 'partially-paid').length;
+    // const pendingCount = transactions.filter(t => t.paymentStatus === 'pending').length;
 
 
     return (

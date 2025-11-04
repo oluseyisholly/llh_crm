@@ -91,6 +91,11 @@ export interface IOfferDocumentData {
         totalPrice: number;
         perSquareMeter: number;
         totalPriceInWords: string;
+        actualAmountInWords: string;
+        vatAmountInWords: string;    
+        vatPrice: number;
+        actualPrice: number;
+
     };
     offerNumber: string;
     date: string;

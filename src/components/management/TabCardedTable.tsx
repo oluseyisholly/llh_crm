@@ -6,14 +6,16 @@ import AdminCardedTable from './cardedTable';
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { setadminTabValue } from '@llh/redux/slices/adminTab';
 import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
+import { useState } from 'react';
+import AgentProfile from '../agent/viewAgent/profile';
 
 export default function ManagementCardedTable() {
-    const { permission: permissionData, adminTab } = useAppSelector((state) => state);
+    const { permission: permissionData, adminTab, auth } = useAppSelector((state) => state);
     const canViewAdmin = findAction(ModuleKeys.admin, actionKeys.canView, permissionData);
 
-    const dispatch = useAppDispatch();
+    const [agentTab, setAgentTab] = useState("profile");
 
-    // const [activeTab, setActiveTab] = useState('employee');
+    const dispatch = useAppDispatch();
 
     const setActiveTab = (data: string) => {
         dispatch(setadminTabValue({ activeTab: data }));
@@ -23,6 +25,17 @@ export default function ManagementCardedTable() {
         switch (adminTab.activeTab) {
             case 'employee':
                 return <AdminCardedTable />;
+            case 'requests':
+                return <RequestCardedTable />;
+            default:
+                return null;
+        }
+    };
+
+    const renderActiveAgentView = () => {
+        switch (agentTab) {
+            case 'profile':
+                return <AgentProfile agent={auth?.authData as any} />;
             case 'requests':
                 return <RequestCardedTable />;
             default:
@@ -42,7 +55,14 @@ export default function ManagementCardedTable() {
                     {renderActiveView()}
                 </>
             ) : (
-                <RequestCardedTable />
+                <>
+                <TabNavigation
+                        activeTab={"profile"}
+                        onTabChange={setAgentTab}
+                        tabs={['profile', 'requests']}
+                    />
+                    {renderActiveAgentView()}
+                </>
             )}
         </div>
     );

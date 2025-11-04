@@ -31,6 +31,8 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
     const isTablet = useMediaQuery({ minWidth: 641, maxWidth: 1024 });
     const isDesktop = useMediaQuery({ minWidth: 1025 });
 
+    console.log({ auth });
+
     // On mobile: slide in/out; On desktop/tablet: width-collapsible
     const variants = useMemo(() => {
         if (isMobile) {
@@ -107,11 +109,11 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
             {/* Navigation */}
             <div className="flex-1 overflow-y-auto py-4 mt-5 relative">
                 <ul className={`space-y-1 ${showExpanded ? 'px-3' : 'px-2 mt-10'}`}>
-                    {filterNavActions(navigationOptions, permissionData)
+                    {filterNavActions(navigationOptions(auth), permissionData)
                         .filter((data) => {
                             if (!isAgent) return true;
                             // For agents: only Dashboard, Plots, Management
-                            return ['Dashboard', 'Plots', 'Management'].includes(data.title);
+                            return ['Dashboard', 'Plots', 'Admin'].includes(data.title);
                         })
                         .map((data) => (
                         <li key={data.id} className="w-full">

@@ -6,7 +6,8 @@ import { Home, Users, Map, Wallet, FileText, Settings, BookAIcon } from 'lucide-
 import Image from 'next/image';
 // import Agent from '@/public/images/Agent.svg';
 
-export const navigationOptions: NavLink[] = [
+export const navigationOptions = (auth): NavLink[] => {
+    return [
     {
         id: '1',
         title: 'Dashboard',
@@ -64,12 +65,13 @@ export const navigationOptions: NavLink[] = [
     },
     {
         id: '8',
-        title: 'Management',
+        title: auth?.isAdmin ? 'Management' : 'Admin',
         href: `/management`,
         icon: <Settings size={20} />,
         moduleKey: 'none'
     }
 ];
+}
 
 export const countries = [
     { name: 'Afghanistan', code: 'AF' },
