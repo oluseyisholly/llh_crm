@@ -166,6 +166,7 @@ const Admin = (): React.JSX.Element => {
             <Header
                 hasBack={!isSelf}
                 title={agentTitle}
+                subTitle={<p className='text-sm'>Accepted terms and condition on {new Date(agent?.createdAt || "").toLocaleDateString()}</p>}
                 extraTitle={
                     <div className="">
                         <div className="flex items-center gap-2 mt-2">
