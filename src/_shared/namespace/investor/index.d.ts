@@ -9,9 +9,16 @@ export namespace InvestorNameSpace {
         city: string;
         country: string;
         agent: string;
+        agentCodefk: string;
         status: string;
         lastInteractionDate: string;
         meta: Dict | null;
+        agentAs?: {
+            id: string;
+            firstName: string;
+            lastName: string;
+            agentCode: string;
+        };
     }
 
     export interface InvestorKYC extends AppObject {
