@@ -33,6 +33,7 @@ export const formatTransactions = (
 
 export const formatOffers = (apiData: OfferNameSpace.IOffer[]): Offer[] => {
     // console.log('offer: ', apiData?.data?.edges);
+
     return apiData.map((offer) => ({
         id: offer.id,
         district: offer.district,
@@ -58,7 +59,9 @@ export const formatOffers = (apiData: OfferNameSpace.IOffer[]): Offer[] => {
         totalPurchasedPrice: offer.totalPurchasedPrice,
         numberOfPlots: offer.numberOfPlots,
         offerDocument: offer.offerDocument as string,
-        sqmState: offer.sqmState as string
+        sqmState: offer.sqmState as string,
+        publicDocument: offer.publicDocument as string
+
         // dueDate: offer.dueDate,
     }));
 };
@@ -89,7 +92,7 @@ export const formatOfferDocument = (offer: Offer): Partial<IOfferDocumentData> =
             vatAmountInWords: totalPrice > 0 ? toWords((totalPrice / 1.05) * 0.05) : 'zero',
             totalPrice: totalPrice,
             vatPrice: (totalPrice / 1.05) * 0.05,
-            actualPrice: (totalPrice / 1.05),
+            actualPrice: totalPrice / 1.05,
             perSquareMeter: offer.pricePerSqm || 0,
             totalPriceInWords: totalPrice > 0 ? toWords(totalPrice) : 'zero'
         },
