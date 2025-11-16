@@ -34,7 +34,6 @@ export default function OffersView() {
 
     const handleSearch = (query: string) => {
 
-        console.log(query)
         setSearch(query);
     };
 

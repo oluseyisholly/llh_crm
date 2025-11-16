@@ -1,6 +1,7 @@
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { Phase } from '@llh/types/types';
 import html2pdf from 'html2pdf.js';
+import { toast } from 'sonner';
 
 export const generatePDFBlob = async (element: HTMLElement) => {
     const options: any = {
@@ -300,7 +301,30 @@ export const findTermDataByTermValue = (termsData: TermOptionType[], termValue: 
     return termsData.find((item) => item.termValue === termValue);
 };
 
+export async function downloadFile1(url: string, filename: string = 'file') {
+    try {
+        const response = await fetch(url, { method: 'GET' });
+        if (!response.ok) {
+            throw new Error(`Failed to fetch file: ${response.status} ${response.statusText}`);
+        }
 
+        const blob = await response.blob();
+        const blobUrl = window.URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = filename; // ensures it's downloaded, not opened
+        document.body.appendChild(link);
+        link.click();
+
+        // cleanup
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(blobUrl);
+    } catch (error: any) {
+        console.error('Download failed:', error);
+        toast.error(error?.message || 'Download failed');
+    }
+}
 
 export const handlePhaseSelectMapping = (data: Phase[]) => {
     return data.map((phase) => ({
