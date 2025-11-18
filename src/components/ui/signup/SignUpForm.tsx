@@ -30,6 +30,7 @@ interface SignUpData {
     password: string;
     agreeToTerms: boolean;
     agreeToPolicy: boolean;
+    agreeToPolicy: boolean;
 }
 
 const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
@@ -44,6 +45,8 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
         address: '',
         tin: '',
         password: '',
+        agreeToTerms: false,
+        agreeToPolicy: false,
         agreeToTerms: false,
         agreeToPolicy: false,
     });
@@ -121,6 +124,8 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
             formData.password &&
             passwordValidation.isValid &&
             !passwordError &&
+            formData.agreeToTerms &&
+            formData.agreeToPolicy
             formData.agreeToTerms &&
             formData.agreeToPolicy
         );
@@ -256,7 +261,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                         onCheckedChange={(checked) => updateFormData('agreeToTerms', checked)}
                     />
                     <label className="text-sm text-gray-600 leading-relaxed">
-                        I agree to the <Link href="/legal/terms" className="text-[#008080] font-semibold hover:underline">Terms & Conditions</Link> of the LLHLRE Prism platform
+                        I agree to the <Link href="https://docs.google.com/document/d/1Ni7it4lgWS7BfATpPIKBLObSbGolxyD4DJsqkW-wXiE/edit?usp=sharing" className="text-[#008080] font-semibold hover:underline">Terms & Conditions</Link> of the LLHLRE Prism platform
                     </label>
                 </div>
                 <div className="flex items-start space-x-2">
@@ -265,7 +270,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                         onCheckedChange={(checked) => updateFormData('agreeToPolicy', checked)}
                     />
                     <label className="text-sm text-gray-600 leading-relaxed">
-                        I agree to the <Link href="/legal/terms" className="text-[#008080] font-semibold hover:underline">Privacy Policy</Link> of the LLHLRE Prism platform
+                        I agree to the <Link href="https://docs.google.com/document/d/1miEj_y4hb9x3sxqGXUNld3svyCjCbnDbfKSmvrfFEX8/edit?usp=sharing" className="text-[#008080] font-semibold hover:underline">Privacy Policy</Link> of the LLHLRE Prism platform
                     </label>
                 </div>
 
