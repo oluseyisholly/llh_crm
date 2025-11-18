@@ -87,7 +87,7 @@ export default function PrivacyPolicyPage() {
                     <div>
                         <h2 className="text-xl font-semibold mb-2">10. Contact Information</h2>
                         <p>
-                            If you have any questions or concerns about this Privacy Policy, please contact us at [Your Contact Information].
+                            If you have any questions or concerns about this Privacy Policy, please contact us at info@llhl.com.ng.
                         </p>
                     </div>
                 </section>

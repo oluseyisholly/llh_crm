@@ -167,6 +167,25 @@ export default function Profile() {
                                 <VerificationStatus status={data?.verified ? 'verified' : 'pending'} />
                             </p>
                         </div>
+                        {data?.meta?.jointAccount?.isJointAccount && (
+                            <div className="grid gap-[12px] p-4 rounded-[12px] border border-[rgba(0,0,0,0.08)] bg-[#F9FBFF]">
+                                <p className="text-[16px] font-semibold text-[#1B1E21]">Spouse/Partner Details</p>
+                                <div>
+                                    <p className="text-[14px] text-[rgba(109,119,134,1)] leading-[20px]">Full Name</p>
+                                    <p className="text-[18px] font-medium leading-[24px]">
+                                        {[data?.meta?.jointAccount?.spouse?.firstName, data?.meta?.jointAccount?.spouse?.lastName]
+                                            .filter(Boolean)
+                                            .join(' ') || 'N/A'}
+                                    </p>
+                                </div>
+                                <div>
+                                    <p className="text-[14px] text-[rgba(109,119,134,1)] leading-[20px]">Email</p>
+                                    <p className="text-[18px] font-medium leading-[24px]">
+                                        {data?.meta?.jointAccount?.spouse?.email || 'N/A'}
+                                    </p>
+                                </div>
+                            </div>
+                        )}
                     </section>
                     {/* side-two */}
                     <section className="grid gap-[16px]">

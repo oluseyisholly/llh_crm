@@ -30,7 +30,6 @@ interface SignUpData {
     password: string;
     agreeToTerms: boolean;
     agreeToPolicy: boolean;
-    agreeToPolicy: boolean;
 }
 
 const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
@@ -45,8 +44,6 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
         address: '',
         tin: '',
         password: '',
-        agreeToTerms: false,
-        agreeToPolicy: false,
         agreeToTerms: false,
         agreeToPolicy: false,
     });
@@ -124,8 +121,6 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
             formData.password &&
             passwordValidation.isValid &&
             !passwordError &&
-            formData.agreeToTerms &&
-            formData.agreeToPolicy
             formData.agreeToTerms &&
             formData.agreeToPolicy
         );
