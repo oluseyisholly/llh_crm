@@ -166,30 +166,117 @@ export default function Kyc() {
                         </div>
 
                         <div className="*:text-[16px]">
-                            <p>Proof of Address</p>
-                            <p>Utility bill</p>
-                            <AlertDialog>
-                                <AlertDialogTrigger className="text-Green_primary cursor-pointer">
-                                    View
-                                </AlertDialogTrigger>
-
-                                <AlertDialogContent className="px-10 rounded-[2px]">
-                                <AlertDialogTitle>Utility Bill</AlertDialogTitle>
-                                    <img
-                                        src={data?.documents?.find((doc) => doc?.type === 'proof-of-address')?.url || ''}
-                                        alt="proof of address"
-                                    />
-                                    <AlertDialogCancel onClick={() => {}} className="h-12 w-[150px]">
-                                        <div>Cancel</div>
-                                    </AlertDialogCancel>
-                                </AlertDialogContent>
-                            </AlertDialog>
-                        </div>
-
-                        <div className="*:text-[16px]">
                             <p>Employer&lsquo;s Phone Number</p>
                             <p>{data?.employer?.phoneNumber || 'Not available'}</p>
                         </div>
+
+                        {data?.meta?.jointAccount?.isJointAccount && (
+                            <div className="sm:col-span-2 grid grid-cols-1 gap-4 p-4 rounded-[12px] border border-[rgba(0,0,0,0.08)] bg-[#F9FBFF]">
+                                <p className="text-[16px] font-semibold text-[#1B1E21]">Spouse/Partner</p>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <p className="text-[14px] text-[rgba(109,119,134,1)]">BVN</p>
+                                    <p className="text-[18px] font-medium">
+                                        {data?.meta?.jointAccount?.identification?.spouseBvn
+                                            ? `********${data?.meta?.jointAccount?.identification?.spouseBvn?.slice(-4)}`
+                                            : 'Not available'}
+                                    </p>
+                                </div>
+                                <div>
+                                    <p className="text-[14px] text-[rgba(109,119,134,1)]">Next of Kin Name</p>
+                                    <p className="text-[18px] font-medium">
+                                        {data?.meta?.jointAccount?.personalInfo?.spouseNextOfKin?.name || 'Not available'}
+                                    </p>
+                                </div>
+                                <div>
+                                    <p className="text-[14px] text-[rgba(109,119,134,1)]">Next of Kin Relationship</p>
+                                    <p className="text-[18px] font-medium">
+                                        {data?.meta?.jointAccount?.personalInfo?.spouseNextOfKin?.relationship || 'Not available'}
+                                    </p>
+                                </div>
+                                <div>
+                                    <p className="text-[14px] text-[rgba(109,119,134,1)]">Next of Kin Address</p>
+                                    <p className="text-[18px] font-medium">
+                                        {data?.meta?.jointAccount?.personalInfo?.spouseNextOfKin?.address || 'Not available'}
+                                    </p>
+                                </div>
+                                <div>
+                                    <p className="text-[14px] text-[rgba(109,119,134,1)]">Employer Name</p>
+                                    <p className="text-[18px] font-medium">
+                                        {data?.meta?.jointAccount?.personalInfo?.spouseEmployer?.name || 'Not available'}
+                                    </p>
+                                </div>
+                                <div>
+                                    <p className="text-[14px] text-[rgba(109,119,134,1)]">Employer Address</p>
+                                    <p className="text-[18px] font-medium">
+                                        {data?.meta?.jointAccount?.personalInfo?.spouseEmployer?.address || 'Not available'}
+                                    </p>
+                                </div>
+                                <div>
+                                    <p className="text-[14px] text-[rgba(109,119,134,1)]">Employer Phone</p>
+                                    <p className="text-[18px] font-medium">
+                                        {data?.meta?.jointAccount?.personalInfo?.spouseEmployer?.phoneNumber || 'Not available'}
+                                    </p>
+                                </div>
+                                <div className="grid gap-2">
+                                    <p className="text-[14px] text-[rgba(109,119,134,1)]">Passport</p>
+                                    {data?.meta?.jointAccount?.documents?.spouse?.some(
+                                        (doc: any) => doc?.type === 'international-passport'
+                                    ) ? (
+                                        <AlertDialog>
+                                            <AlertDialogTrigger className="text-Green_primary cursor-pointer">
+                                                View
+                                            </AlertDialogTrigger>
+                                            <AlertDialogContent className="px-10 rounded-[2px]">
+                                                <AlertDialogTitle>Spouse/Partner Passport</AlertDialogTitle>
+                                                <img
+                                                    src={
+                                                        data?.meta?.jointAccount?.documents?.spouse?.find(
+                                                            (doc: any) => doc?.type === 'international-passport'
+                                                        )?.url || ''
+                                                    }
+                                                    alt="Spouse/Partner Passport"
+                                                />
+                                                <AlertDialogCancel onClick={() => {}} className="h-12 w-[150px]">
+                                                    <div>Cancel</div>
+                                                </AlertDialogCancel>
+                                            </AlertDialogContent>
+                                        </AlertDialog>
+                                    ) : (
+                                        <p className="text-[18px] font-medium">Not available</p>
+                                    )}
+                                </div>
+                                <div className="grid gap-2">
+                                    <p className="text-[14px] text-[rgba(109,119,134,1)]">Photo</p>
+                                    {data?.meta?.jointAccount?.documents?.spouse?.some(
+                                        (doc: any) => doc?.type === 'photo'
+                                    ) ? (
+                                        <AlertDialog>
+                                            <AlertDialogTrigger className="text-Green_primary cursor-pointer">
+                                                View
+                                            </AlertDialogTrigger>
+                                            <AlertDialogContent className="px-10 rounded-[2px]">
+                                                <AlertDialogTitle>Spouse/Partner Photo</AlertDialogTitle>
+                                                <img
+                                                    src={
+                                                        data?.meta?.jointAccount?.documents?.spouse?.find(
+                                                            (doc: any) => doc?.type === 'photo'
+                                                        )?.url || ''
+                                                    }
+                                                    alt="Spouse/Partner Photo"
+                                                />
+                                                <AlertDialogCancel onClick={() => {}} className="h-12 w-[150px]">
+                                                    <div>Cancel</div>
+                                                </AlertDialogCancel>
+                                            </AlertDialogContent>
+                                        </AlertDialog>
+                                    ) : (
+                                        <p className="text-[18px] font-medium">Not available</p>
+                                    )}
+                                </div>
+                                </div>
+                            </div>
+                        )}
                     </section>
 
                     {/* set verification status */}

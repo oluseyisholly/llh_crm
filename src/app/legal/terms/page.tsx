@@ -80,7 +80,7 @@ export default function TermsPage() {
                     <div>
                         <h2 className="text-xl font-semibold mb-2">10. Contact Information</h2>
                         <p>
-                            For any questions or concerns about these Terms, please contact us at [Your Contact Information].
+                            For any questions or concerns about these Terms, please contact us at info@llhl.com.ng.
                         </p>
                     </div>
                 </section>
