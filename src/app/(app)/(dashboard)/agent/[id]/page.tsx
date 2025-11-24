@@ -16,6 +16,7 @@ import CustomLoader from '@llh/components/general/_component/Loader';
 import { useAppSelector } from '@llh/redux/store';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { useTour } from '@reactour/tour';
 import { Copy } from 'lucide-react';
 
 const Admin = (): React.JSX.Element => {
@@ -27,6 +28,7 @@ const Admin = (): React.JSX.Element => {
     const isSelf = isAgent && auth?.authData?.id === agentId;
     const [selfAgent, setSelfAgent] = useState<any | null>(null);
     const [selfLoading, setSelfLoading] = useState<boolean>(false);
+    const { setIsOpen: setIsTourOpen } = useTour();
 
     // If the viewer is an agent viewing their own page, fetch their profile directly
     useEffect(() => {
@@ -49,6 +51,19 @@ const Admin = (): React.JSX.Element => {
         };
         loadSelf();
     }, [isSelf, agentId]);
+
+    useEffect(() => {
+        const hasSeenTour = localStorage.getItem('seen-tour');
+
+        if (!hasSeenTour) {
+            const timer = setTimeout(() => {
+                setIsTourOpen(true);
+                localStorage.setItem('seen-tour', 'true');
+            }, 500);
+
+            return () => clearTimeout(timer);
+        }
+    }, []);
 
     // Fetch all agents data (no filtering on backend)
     const {
@@ -147,7 +162,7 @@ const Admin = (): React.JSX.Element => {
         : null;
 
     const handleCopyReferralLink = () => {
-        console.log({ referralLink, cd: agent.agentCode })
+        console.log({ referralLink, cd: agent.agentCode });
         if (referralLink) {
             navigator.clipboard
                 .writeText(referralLink)
@@ -166,14 +181,18 @@ const Admin = (): React.JSX.Element => {
             <Header
                 hasBack={!isSelf}
                 title={agentTitle}
-                subTitle={<p className='text-sm'>Accepted terms and condition on {new Date(agent?.createdAt || "").toLocaleDateString()}</p>}
+                subTitle={
+                    <p className="text-sm">
+                        Accepted terms and condition on {new Date(agent?.createdAt || '').toLocaleDateString()}
+                    </p>
+                }
                 extraTitle={
                     <div className="">
                         <div className="flex items-center gap-2 mt-2">
                             <div className="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-3">
                                 <p className="text-sm text-gray-700 break-all">{referralLink}</p>
                             </div>
-                            <div className='cursor-pointer' onClick={() => handleCopyReferralLink()}>
+                            <div className="cursor-pointer" onClick={() => handleCopyReferralLink()}>
                                 <Copy />
                             </div>
                         </div>
