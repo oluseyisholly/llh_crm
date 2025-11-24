@@ -71,7 +71,7 @@ export default function PropertyManagementPage() {
     // Agent-only iframe view: send agent id and token to investor app /home
     const roleName = (auth?.authData?.roleData?.name || '').toLowerCase();
     const isAgent = roleName.includes('agent');
-    const investorAppUrl = process.env.NEXT_PUBLIC_INVESTOR_APP_URL || 'http://localhost:3000';
+    const investorAppUrl = process.env.NEXT_PUBLIC_INVESTOR_APP_URL || 'http://localhost:3002';
     const fallbackAgentId = (process.env.NEXT_PUBLIC_IFRAME_AGENT_ID || '') as string;
     const agentId = (auth?.authData?.id as string) || fallbackAgentId;
     const token = typeof window !== 'undefined' ? (localStorage.getItem('llh-tk') || '') : '';
