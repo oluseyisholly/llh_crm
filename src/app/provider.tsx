@@ -29,18 +29,20 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     const steps = [
         {
             selector: '.tour-step-1',
-            content:
-                'The Dashboard gives you a complete snapshot of your performance as an agent. You can easily copy your unique referral links and share them with investors. You’ll also see your total transaction value, total commissions earned, and the number of investors you’re managing. Below these stats, you’ll find a detailed table showing your investors, their transactions, and the commissions you’ve earned from each one.'
+            content: `dashboard The Dashboard gives you a quick summary of your activity.
+At the top, you’ll see your referral link and profile info.
+Below, the cards show number of investors, total transaction value, and total commission earned`
         },
         {
             selector: '.tour-step-2',
             content:
-                'The Plots section is where you can explore and view all available properties. It gives you a clear overview of current listings, allowing you to check details and stay updated with the latest property opportunities. You’ll also see relevant news feeds here, keeping you informed about updates or announcements related to the properties.'
+                'Plot The Plots page is your property marketplace—start in Explore Ikoyi Lagoons Districts to browse what’s available by location. Use filters to narrow down your search based on your preferences. When you find a plot you like, click on it to see more details'
         },
         {
             selector: '.tour-step-3',
-            content:
-                'The Admin section is focused on your agent profile. Here, you can view your account information and submit requests directly to the management team when needed.'
+            content: `The Admin page is where you manage your account and requests.
+On Profile, you can view your personal details like name, role, agent code, phone, email, and activity dates.
+Switch to Requests to see and track any submissions or approvals tied to your account`
         }
     ];
 
