@@ -72,13 +72,11 @@ export default function PropertyManagementPage() {
     const roleName = (auth?.authData?.roleData?.name || '').toLowerCase();
     const isAgent = roleName.includes('agent');
     const investorAppUrl = process.env.NEXT_PUBLIC_INVESTOR_APP_URL || 'http://localhost:3000';
-    const fallbackAgentId = (process.env.NEXT_PUBLIC_IFRAME_AGENT_ID || '') as string;
-    const agentId = (auth?.authData?.id as string) || fallbackAgentId;
     const token = typeof window !== 'undefined' ? (localStorage.getItem('llh-tk') || '') : '';
     // Build iframe URL succinctly
     const url = new URL('/home', investorAppUrl);
-    if (agentId) url.searchParams.set('agent', agentId);
-    if (token) url.searchParams.set('token', token);
+    url.searchParams.set('agent', 'true');
+    url.searchParams.set('token', token);
     const iframeSrc = url.toString();
 
  
