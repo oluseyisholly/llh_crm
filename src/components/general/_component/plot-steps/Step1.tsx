@@ -199,7 +199,7 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
                                                 : prop === 'district'
                                                 ? 'District'
                                                 : prop === 'landUse'
-                                                ? 'Land Use'
+                                                ? 'Property Type'
                                                 : prop === 'landPreference'
                                                 ? 'Land Preference'
                                                 : 'Density'}

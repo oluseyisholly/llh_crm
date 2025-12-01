@@ -156,11 +156,11 @@ export default function StepOne({ slug }: { slug: string }) {
             return;
         }
         if (formValue.landPreference.length === 0) {
-            toast.error('Preference Type is required');
+            toast.error('Amenities Type is required');
             return;
         }
         if (formValue.landUse.length === 0) {
-            toast.error('Land Use Type is required');
+            toast.error('Property Type is required');
             return;
         }
 
@@ -368,7 +368,7 @@ export default function StepOne({ slug }: { slug: string }) {
                                                     : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
                                             }`}
                                         >
-                                            Land Use
+                                            Property Type
                                         </label>
                                     </div>
                                     <button
@@ -412,7 +412,7 @@ export default function StepOne({ slug }: { slug: string }) {
                                                     : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
                                             }`}
                                         >
-                                            View
+                                            Amenities
                                         </label>
                                     </div>
                                     <button

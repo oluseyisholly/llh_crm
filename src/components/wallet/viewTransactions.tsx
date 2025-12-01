@@ -2,12 +2,12 @@
 import BackButton from '@llh/components/general/backbutton';
 import StatusBar from '@packages/statusBar';
 import { Label } from '@packages/ui';
-import {  useAppSelector } from '@llh/redux/store';
+import { useAppSelector } from '@llh/redux/store';
 import { formartToNaira } from '@llh/utils';
 import { formatDateTime } from '@packages/utils/dateFormater';
 
 export default function ViewTransactions() {
-    const { trxId,  investor, amount, createdAt, subDistrict } = useAppSelector((state) => state.transaction);
+    const { trxId, investor, amount, createdAt, subDistrict } = useAppSelector((state) => state.transaction);
 
     return (
         <div>
@@ -50,7 +50,7 @@ export default function ViewTransactions() {
                 </div>
 
                 <div className="mb-8">
-                    <Label className="text-black/50">Land Use</Label>
+                    <Label className="text-black/50">Property Type</Label>
                     <p className="text-[20px] ">{'Commercial Use'}</p>
                 </div>
 
@@ -60,7 +60,7 @@ export default function ViewTransactions() {
                 </div>
 
                 <div className="mb-8">
-                    <Label className="text-black/50">Preference</Label>
+                    <Label className="text-black/50">Amenities</Label>
                     <p className="text-[20px] ">{'Urban'}</p>
                 </div>
 

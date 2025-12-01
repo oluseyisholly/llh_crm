@@ -66,7 +66,6 @@ export default function PlotStepTwo() {
 
             const cloudinaryUrl = file[0] ? await uploadToCloudinary(file[0] as File) : '';
 
-
             id
                 ? await updateDistrict({ id: id as string, ...districtData, images: [cloudinaryUrl] })
                 : await createDistrict({ ...districtData, images: [cloudinaryUrl] });
@@ -120,8 +119,9 @@ export default function PlotStepTwo() {
                 <button
                     onClick={handleSubmit}
                     className="w-40 hover:opacity-80 cursor-pointer bg-Green_primary text-[18px] py-2 mt-20 rounded-[5px] text-white"
+                    disabled={isLoading || isLoadingCreation}
                 >
-                    {isLoading ? <IconLoader2 className="mr-2 h-10 w-10 animate-spin" /> : 'Submit'}
+                    {(isLoading || isLoadingCreation) ? <IconLoader2 className="mr-2 h-10 w-10 animate-spin" /> : 'Submit'}
                 </button>
             </div>
         </div>
