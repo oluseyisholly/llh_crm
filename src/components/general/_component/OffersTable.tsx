@@ -66,9 +66,9 @@ export default function OffersTable({
 
         const notAcceptedColumn = [
             ...baseColumns,
-            { key: 'landUse', label: 'Land Use', width: 'w-24' },
+            { key: 'landUse', label: 'Property Type', width: 'w-24' },
             { key: 'density', label: 'Density', width: 'w-24' },
-            { key: 'preference', label: 'View', width: 'w-28' },
+            { key: 'preference', label: 'Amenities', width: 'w-28' },
             { key: 'plots', label: 'No. of Plots', width: 'w-20' },
             { key: 'squareMetre', label: 'Size (SQM)', width: 'w-28' },
             { key: 'actions', label: '', width: 'w-32' }

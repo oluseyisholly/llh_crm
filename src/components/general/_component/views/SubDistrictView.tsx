@@ -127,7 +127,7 @@ export default function SubDistrictView({ districtId, properties, isLoading, slu
             {/* Filters */}
             <div className="flex gap-7 items-center">
                 <div className="w-full">
-                    <label>Land Use</label>
+                    <label>Property Type</label>
                     <FilterDropdown
                         value={filters.landUse}
                         options={districtValue.landUse}
@@ -145,7 +145,7 @@ export default function SubDistrictView({ districtId, properties, isLoading, slu
                     />
                 </div>
                 <div className="w-full">
-                    <label>View</label>
+                    <label>Amenities</label>
                     <FilterDropdown
                         value={filters.preference}
                         options={districtValue.landPreference}
