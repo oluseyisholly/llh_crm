@@ -52,12 +52,13 @@ export const useAuth = (): UseAuthReturnType => {
         router.push('/');
     };
 
-    const getCookieValue = (name: string): string | undefined => {
-        if (typeof document === 'undefined') return undefined;
-        const escapedName = name.replace(/([.$?*|{}()\[\]\\\/\+^])/g, '\\$1');
-        const match = document.cookie.match(new RegExp('(?:^|; )' + escapedName + '=([^;]*)'));
-        return match ? decodeURIComponent(match[1]) : undefined;
-    };
+    const getCookieValue = (name?: string): string | undefined => {
+    if (!name || typeof name !== 'string') return undefined; // guard against undefined or non-string names
+    if (typeof document === 'undefined') return undefined; // guard for SSR
+    const escapedName = name.replace(/([.$?*|{}()\[\]\\\/\+^])/g, '\\$1');
+    const match = document.cookie.match(new RegExp('(?:^|; )' + escapedName + '=([^;]*)'));
+    return match ? decodeURIComponent(match[1]) : undefined;
+};
 
     const sessionToken: string | undefined = getCookieValue(AUTH_TOKEN_KEY);
 
