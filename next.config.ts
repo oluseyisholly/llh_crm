@@ -5,6 +5,10 @@
 
 import path from 'path';
 
+if (typeof global !== 'undefined' && typeof (global as any).self === 'undefined') {
+    (global as any).self = global;
+}
+
 module.exports = {
     reactStrictMode: true,
     allowedDevOrigins: ['local-origin.dev', '*.local-origin.dev'],
