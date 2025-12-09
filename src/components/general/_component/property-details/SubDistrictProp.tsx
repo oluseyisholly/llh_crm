@@ -96,7 +96,7 @@ export default function SubDistrictProp({ data }: { data: PlotNameSpace.ISubDist
                     <p className="text-[16px] leading-6 text-light-text align-middle">{data?.description}</p>
                 </CardContent>
                 <CardFooter>
-                    <p className="text-[16px] font-semibold leading-6">Read more</p>
+                    {/* <p className="text-[16px] font-semibold leading-6">Read more</p> */}
                 </CardFooter>
             </Card>
         </div>
