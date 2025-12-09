@@ -74,7 +74,7 @@ export default function PlotProperties({ data }: { data: PlotNameSpace.IPurchase
                     <p className="text-[16px] leading-6 text-light-text align-middle">{data?.offer?.description}</p>
                 </CardContent>
                 <CardFooter>
-                    <p className="text-[16px] font-semibold leading-6">Read more</p>
+                    {/* <p className="text-[16px] font-semibold leading-6">Read more</p> */}
                 </CardFooter>
             </Card>
         </div>
