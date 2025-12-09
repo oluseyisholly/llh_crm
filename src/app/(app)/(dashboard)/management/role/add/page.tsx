@@ -1,3 +1,4 @@
+'use client';
 import Header from '@llh/components/general/_component/header';
 import RoleCardedTable from '@llh/components/management/role/cardedTable';
 import React from 'react';

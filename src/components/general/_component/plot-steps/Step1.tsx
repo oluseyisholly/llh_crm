@@ -135,7 +135,12 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
         <div className="px-10">
             <BackButton isArrow={true} title={id ? 'Edit Plot' : 'Add Plot'} isBadge={false} />
 
-            <Form className="mt-9">
+            <Form
+                action={(data: FormData) => {
+                    // console.log(data.get('qualities'));
+                }}
+                className="mt-9"
+            >
                 <p className="text-[12px] font-semibold">1 / 3: Plot Details</p>
                 <div className="grid gap-5 *:w-full *:max-w-[300px] mt-5 grid-col-1 sm:grid-cols-2">
                     <div className="flex flex-col w-full gap-5">
