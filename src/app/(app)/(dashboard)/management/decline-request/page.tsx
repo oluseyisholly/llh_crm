@@ -1,5 +1,4 @@
 'use client';
-
 import Header from '@llh/components/general/_component/header';
 import React from 'react';
 import ContentBody from '../../body';
