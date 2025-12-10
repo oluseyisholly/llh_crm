@@ -1,4 +1,3 @@
-import storage from 'redux-persist/lib/storage';
 import { FLUSH, PAUSE, PERSIST, persistReducer, persistStore, PURGE, REGISTER } from 'redux-persist';
 import appReducer from './slices';
 import { AnyAction, ConfigureStoreOptions, configureStore } from '@reduxjs/toolkit';
@@ -6,6 +5,40 @@ import { logout } from './slices/auth';
 import { api } from '@llh/_shared/api/app.api';
 import { appMiddleware } from '@llh/services/ui';
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
+
+const createNoopStorage = () => {
+    return {
+        getItem(_key: string) {
+            return Promise.resolve(null);
+        },
+        setItem(_key: string, value: unknown) {
+            return Promise.resolve(value);
+        },
+        removeItem(_key: string) {
+            return Promise.resolve();
+        }
+    };
+};
+
+const createPersistStorage = () => {
+    if (typeof window === 'undefined') return createNoopStorage();
+
+    return {
+        getItem(key: string) {
+            return Promise.resolve(window.localStorage.getItem(key));
+        },
+        setItem(key: string, value: unknown) {
+            window.localStorage.setItem(key, value as string);
+            return Promise.resolve(value);
+        },
+        removeItem(key: string) {
+            window.localStorage.removeItem(key);
+            return Promise.resolve();
+        }
+    };
+};
+
+const storage = createPersistStorage();
 
 const persistConfig = {
     key: 'root',

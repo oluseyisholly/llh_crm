@@ -1,3 +1,4 @@
+import '../polyfills/self';
 import './globals.css';
 import Providers from './provider';
 import { aptos } from '@llh/fonts/aptos';

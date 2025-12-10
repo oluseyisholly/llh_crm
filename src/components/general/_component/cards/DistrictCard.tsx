@@ -32,11 +32,13 @@ export default function DistrictCard({ district, onClick, onDelete }: DistrictCa
             </div>
             <div className="flex justify-between pr-4">
                 <div className="p-4">
+                    <h3 className="font-semibold text-md text-gray-900">{district.phase}</h3>
                     <h3 className="font-semibold text-lg text-gray-900">{district.name}</h3>
                     <p className="text-sm text-gray-600">{district.totalSquareMeters.toLocaleString()} Square Metres</p>
                 </div>
-                {/* Delete button */}
+                
                 <button
+
                     onClick={(e) => {
                         e.stopPropagation(); // prevent navigating
                         onDelete();
