@@ -36,8 +36,9 @@ export default function DistrictCard({ district, onClick, onDelete }: DistrictCa
                     <h3 className="font-semibold text-lg text-gray-900">{district.name}</h3>
                     <p className="text-sm text-gray-600">{district.totalSquareMeters.toLocaleString()} Square Metres</p>
                 </div>
-                {/* Delete button */}
+                
                 <button
+
                     onClick={(e) => {
                         e.stopPropagation(); // prevent navigating
                         onDelete();
