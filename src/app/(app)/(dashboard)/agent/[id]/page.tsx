@@ -154,7 +154,7 @@ const Admin = (): React.JSX.Element => {
         );
     }
 
-    const agentTitle = `${agent.firstName} ${agent.lastName || ''} ${agent.agentCode || ''}`.trim();
+    const agentTitle = `${agent.firstName} - ${agent.lastName || ''} ${agent.agentCode || ''}`.trim();
 
     const referralLink = agent.agentCode
         ? `https://monkfish-app-27ebq.ondigitalocean.app/auth/signup?ref=${agent.agentCode}`
