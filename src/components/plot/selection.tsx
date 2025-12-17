@@ -77,7 +77,7 @@ export default function Selection() {
         </label>
         {/* land use */}
         <label htmlFor="">
-          Land use
+          Property Type
           <Select onValueChange={handleSelectValueChange}>
             <SelectTrigger className="w-full">
               <SelectValue placeholder="Office" />
@@ -109,7 +109,7 @@ export default function Selection() {
         </label>
         {/* preference */}
         <label htmlFor="">
-          Preference
+          Amenities
           <Select onValueChange={handleSelectValueChange}>
             <SelectTrigger className="w-full">
               <SelectValue placeholder="Standard" />

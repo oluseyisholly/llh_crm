@@ -6,6 +6,9 @@ import { Toaster } from 'sonner';
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { useState } from 'react';
 import { PersistGate } from 'redux-persist/integration/react';
+import { popOverVav } from '@llh/components/ui/popOverNav';
+import { StylesObj, TourProvider } from '@reactour/tour';
+import { popOverStyles } from '@llh/utils';
 
 export default function Providers({ children }: { children: React.ReactNode }) {
     const [queryClient] = useState(
@@ -23,14 +26,46 @@ export default function Providers({ children }: { children: React.ReactNode }) {
             })
     );
 
+    const steps = [
+        {
+            selector: '.tour-step-1',
+            content: `dashboard The Dashboard gives you a quick summary of your activity.
+At the top, you’ll see your referral link and profile info.
+Below, the cards show number of investors, total transaction value, and total commission earned`
+        },
+        {
+            selector: '.tour-step-2',
+            content:
+                'Plot The Plots page is your property marketplace—start in Explore Ikoyi Lagoons Districts to browse what’s available by location. Use filters to narrow down your search based on your preferences. When you find a plot you like, click on it to see more details'
+        },
+        {
+            selector: '.tour-step-3',
+            content: `The Admin page is where you manage your account and requests.
+On Profile, you can view your personal details like name, role, agent code, phone, email, and activity dates.
+Switch to Requests to see and track any submissions or approvals tied to your account`
+        }
+    ];
+
     return (
-        <Provider store={store}>
-            <PersistGate loading={null} persistor={persistor}>
-                <QueryClientProvider client={queryClient}>
-                    {children}
-                    <Toaster position="top-right" richColors />
-                </QueryClientProvider>
-            </PersistGate>
-        </Provider>
+        <TourProvider
+            showNavigation={true}
+            steps={steps}
+            styles={popOverStyles as StylesObj}
+            disableInteraction={true} // lock user to the tour
+            showCloseButton={false} // hide default close button
+            onClickMask={() => {}} // disable mask click to close
+            components={{
+                Navigation: popOverVav
+            }}
+        >
+            <Provider store={store}>
+                <PersistGate loading={null} persistor={persistor}>
+                    <QueryClientProvider client={queryClient}>
+                        {children}
+                        <Toaster position="top-right" richColors />
+                    </QueryClientProvider>
+                </PersistGate>
+            </Provider>
+        </TourProvider>
     );
 }

@@ -1,6 +1,7 @@
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { Phase } from '@llh/types/types';
 import html2pdf from 'html2pdf.js';
+import { toast } from 'sonner';
 
 export const generatePDFBlob = async (element: HTMLElement) => {
     const options: any = {
@@ -300,7 +301,30 @@ export const findTermDataByTermValue = (termsData: TermOptionType[], termValue: 
     return termsData.find((item) => item.termValue === termValue);
 };
 
+export async function downloadFile1(url: string, filename: string = 'file') {
+    try {
+        const response = await fetch(url, { method: 'GET' });
+        if (!response.ok) {
+            throw new Error(`Failed to fetch file: ${response.status} ${response.statusText}`);
+        }
 
+        const blob = await response.blob();
+        const blobUrl = window.URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = filename; // ensures it's downloaded, not opened
+        document.body.appendChild(link);
+        link.click();
+
+        // cleanup
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(blobUrl);
+    } catch (error: any) {
+        console.error('Download failed:', error);
+        toast.error(error?.message || 'Download failed');
+    }
+}
 
 export const handlePhaseSelectMapping = (data: Phase[]) => {
     return data.map((phase) => ({
@@ -314,4 +338,48 @@ export const handleDistrictSelectMapping = (data: PlotNameSpace.IDistrict[]) => 
         title: district.name,
         id: district.id
     }));
+};
+
+export const popOverStyles = {
+    popover: (base: any) => ({
+        ...base,
+        backgroundColor: '#fff',
+        borderRadius: '5px',
+        padding: '20px 50px',
+        boxShadow: '0px 10px 25px rgba(0, 0, 0, 0.25), 0px 2px 8px rgba(0, 0, 0, 0.15)',
+        color: 'black',
+        maxWidth: 500
+    }),
+    maskArea: (base: any) => ({
+        ...base,
+        rx: 12 // rounded highlight area
+    }),
+    dot: (base: any, state: any) => ({
+        ...base,
+        width: 10,
+        height: 10,
+        display: 'none',
+        borderRadius: '50%',
+        backgroundColor: state.current ? '#4F7FFF' : '#777',
+        opacity: state.current ? 1 : 0.35
+    }),
+    badge: (base: any) => ({
+        ...base,
+        backgroundColor: '#4F7FFF',
+        color: '#fff',
+        fontWeight: 600,
+        padding: '4px 10px',
+        borderRadius: '8px',
+        display: 'none'
+    }),
+    close: (base: any) => ({
+        ...base,
+        color: '#fff',
+        opacity: 0.7,
+        fontSize: '18px'
+    }),
+    arrow: (base: any) => ({
+        ...base,
+        color: '#111' // arrow matches popover background
+    })
 };

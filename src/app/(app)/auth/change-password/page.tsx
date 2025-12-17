@@ -1,5 +1,4 @@
 'use client';
-
 import React, { useEffect } from 'react';
 import ChangePasswordComponent from '@llh/components/ui/change-password';
 

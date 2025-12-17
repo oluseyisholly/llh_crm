@@ -27,12 +27,11 @@ const dates: string[] = ['Reclaimation Start Date', 'Completion', 'Construction 
 
 export default function StepOne({ id }: { slug: string; id: string | undefined }) {
     const router = useRouter();
-    // console.log({ id });
     const dispatch = useAppDispatch();
     const subDistrictForm = useAppSelector((state) => state.plot.subDistrictForm) as PlotNameSpace.ISubDistrict;
     const existingSubdistrictData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
     const subDistrictData = id ? existingSubdistrictData : subDistrictForm;
-    const { data, isLoading, isError } = useGetSingleSubdistrictQuery({ id: id as string }, { skip: !id });
+    const { data, isLoading } = useGetSingleSubdistrictQuery({ id: id as string }, { skip: !id });
 
     const [openCalendarIndex, setOpenCalendarIndex] = useState<number | null>(null);
 
@@ -41,35 +40,31 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
 
     const [districtValue, setDistrictValue] = useState({
         name: '',
-        // phase: [] as string[],
         landUse: [] as string[],
         density: [] as string[],
         landPreference: [] as string[]
     });
-    // update local state when districtData changes
+
     useEffect(() => {
         if (!loadingDistrictData && districtData?.data) {
-            // console.log({ data });
             setDistrictValue({
                 name: districtData.data.name || '',
-                // phase: [districtData.data.phase],
                 landUse: districtData.data.landUse || [],
                 density: districtData.data.density || [],
                 landPreference: districtData.data.landPreference || []
             });
         }
-    }, [loadingDistrictData, data]);
+    }, [loadingDistrictData, districtData]);
 
     const [formValue, setFormValue] = useState(() => ({
         district: subDistrictData?.district || '',
-        // phase: subDistrictData?.districtData?.phase || '',
         landUse: subDistrictData?.landUse || '',
         density: subDistrictData?.density || '',
         landPreference: subDistrictData?.landPreference || '',
         pricePerSqm: subDistrictData?.pricePerSqm || undefined,
-        reclaimationStartDate: subDistrictData?.reclaimationStartDate,
-        completionDate: subDistrictData?.completionDate,
-        constructionStartDate: subDistrictData?.constructionStartDate,
+        reclaimationStartDate: subDistrictData?.reclaimationStartDate || null,
+        completionDate: subDistrictData?.completionDate || null,
+        constructionStartDate: subDistrictData?.constructionStartDate || null,
         description: subDistrictData?.description || '',
         plotType: subDistrictData?.plotType || [],
         districtId: subDistrictData?.districtId || '',
@@ -77,20 +72,18 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
         availableSqm: subDistrictData?.availableSqm || undefined
     }));
 
-    // update local state when districtData changes
     useEffect(() => {
         if (!isLoading && data?.data) {
             setFormValue((prev) => ({
                 ...prev,
                 district: prev.district || data.data.district || districtValue.name || '',
-                // phase: prev.phase || data.data.districtData?.phase || districtValue.phase?.[0] || '',
                 landUse: prev.landUse || data.data.landUse || '',
                 density: prev.density || data.data.density || '',
                 landPreference: prev.landPreference || data.data.landPreference || '',
                 pricePerSqm: prev.pricePerSqm ?? data.data.pricePerSqm,
-                reclaimationStartDate: prev.reclaimationStartDate || data.data.reclaimationStartDate,
-                completionDate: prev.completionDate || data.data.completionDate,
-                constructionStartDate: prev.constructionStartDate || data.data.constructionStartDate,
+                reclaimationStartDate: prev.reclaimationStartDate || data.data.reclaimationStartDate || null,
+                completionDate: prev.completionDate || data.data.completionDate || null,
+                constructionStartDate: prev.constructionStartDate || data.data.constructionStartDate || null,
                 description: prev.description || data.data.description || '',
                 plotType: prev.plotType.length > 0 ? prev.plotType : data.data.plotType || [],
                 districtId: prev.districtId || data.data.districtId || districtId || '',
@@ -108,9 +101,6 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
         setOpenCalendarIndex(null);
     };
 
-    // console.log('ffer', offerData);
-
-    // -------- DENSITY --------
     const addPlotTypeField = () => {
         setFormValue((prev) => ({ ...prev, plotType: [...prev.plotType, ''] }));
     };
@@ -124,12 +114,8 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
 
     const updatePlotTypeField = (index: number, value: string) => {
         const newPlotType = [...formValue.plotType];
-
-        // Remove non-digit characters
         const cleanValue = value.replace(/[^\d]/g, '');
-
         newPlotType[index] = cleanValue ? cleanValue + 'sqm' : '';
-
         setFormValue({ ...formValue, plotType: newPlotType });
     };
 
@@ -137,11 +123,8 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
         const formValueWithoutId = { ...formValue, districtId, district: districtValue.name };
 
         if (id) {
-            console.log('with');
             dispatch(updateLastResponse(formValue as any));
-        }
-        if (!id) {
-            console.log('witout');
+        } else {
             dispatch(updateSubDistrictForm(formValueWithoutId as any));
         }
         toast.success('Your plot details have been saved!');
@@ -152,8 +135,6 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
         <div className="px-10">
             <BackButton isArrow={true} title={id ? 'Edit Plot' : 'Add Plot'} isBadge={false} />
 
-            {/* <div className="mt-9"> */}
-
             <Form
                 action={(data: FormData) => {
                     // console.log(data.get('qualities'));
@@ -162,81 +143,67 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
             >
                 <p className="text-[12px] font-semibold">1 / 3: Plot Details</p>
                 <div className="grid gap-5 *:w-full *:max-w-[300px] mt-5 grid-col-1 sm:grid-cols-2">
-                    {/* Select fields */}
                     <div className="flex flex-col w-full gap-5">
-                        {Object.keys(districtValue || {})
+                        {Object.keys(districtValue)
                             .filter((prop) => prop !== 'name')
-                            .map((prop, i) => {
-                                console.log(`${prop} value: `, formValue[prop]);
-                                return (
-                                    <div className="relative bg-white " key={i}>
-                                        <Select
-                                            key={i}
-                                            value={formValue[prop] || subDistrictData?.[prop] || ''}
-                                            onValueChange={(value) => setFormValue({ ...formValue, [prop]: value })}
-                                        >
-                                            <SelectTrigger className="w-full py-[23px]">
-                                                <SelectValue className="placeholder:!text-[#979da6]" />
-                                            </SelectTrigger>
-                                            <SelectContent>
-                                                {Array.isArray(districtValue[prop]) &&
-                                                    districtValue[prop].map((value: string, index: number) => (
-                                                        <Fragment key={index}>
-                                                            <SelectItem value={value}>{value}</SelectItem>
-                                                        </Fragment>
-                                                    ))}
-                                            </SelectContent>
-                                        </Select>
-                                        <label
-                                            className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                                                formValue[prop] || subDistrictData?.[prop]
-                                                    ? 'top-1 text-xs text-gray-400'
-                                                    : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
-                                            }`}
-                                        >
-                                            {prop === 'phase'
-                                                ? 'Phase'
-                                                : prop === 'district'
-                                                ? 'District'
-                                                : prop === 'landUse'
-                                                ? 'Land Use'
-                                                : prop === 'landPreference'
-                                                ? 'Land Preference'
-                                                : 'Density'}
-                                        </label>
-                                        <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
-                                    </div>
-                                );
-                            })}
+                            .map((prop, i) => (
+                                <div className="relative bg-white " key={i}>
+                                    <Select
+                                        value={formValue[prop] || ''}
+                                        onValueChange={(value) => setFormValue({ ...formValue, [prop]: value })}
+                                    >
+                                        <SelectTrigger className="w-full py-[23px]">
+                                            <SelectValue className="placeholder:!text-[#979da6]" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {Array.isArray(districtValue[prop]) &&
+                                                districtValue[prop].map((value: string, index: number) => (
+                                                    <Fragment key={index}>
+                                                        <SelectItem value={value}>{value}</SelectItem>
+                                                    </Fragment>
+                                                ))}
+                                        </SelectContent>
+                                    </Select>
+                                    <label
+                                        className={`absolute left-4 transition-all duration-200 pointer-events-none ${
+                                            formValue[prop]
+                                                ? 'top-1 text-xs text-gray-400'
+                                                : 'top-1/2 -translate-y-1/2 text-gray-400'
+                                        }`}
+                                    >
+                                        {prop === 'phase'
+                                            ? 'Phase'
+                                            : prop === 'district'
+                                            ? 'District'
+                                            : prop === 'landUse'
+                                            ? 'Property Type'
+                                            : prop === 'landPreference'
+                                            ? 'Land Preference'
+                                            : 'Density'}
+                                    </label>
+                                    <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+                                </div>
+                            ))}
 
-                        {/* price of plots */}
-                        <div className=" bg-white relative">
+                        {/* pricePerSqm */}
+                        <div className="bg-white relative">
                             <Input
-                                value={
-                                    formValue.pricePerSqm?.toLocaleString() ||
-                                    subDistrictData?.pricePerSqm?.toLocaleString() ||
-                                    ''
-                                }
+                                value={formValue.pricePerSqm?.toLocaleString() || ''}
                                 onChange={(e) => {
-                                    // Remove commas and other non-digit characters
                                     const cleanValue = e.target.value.replace(/[^\d]/g, '');
-
-                                    // Only update if it's a valid number or empty string
-                                    if (cleanValue === '' || !isNaN(Number(cleanValue))) {
-                                        setFormValue({
-                                            ...formValue,
-                                            pricePerSqm: cleanValue === '' ? undefined : parseInt(cleanValue, 10)
-                                        });
-                                    }
+                                    setFormValue({
+                                        ...formValue,
+                                        pricePerSqm: cleanValue === '' ? undefined : parseInt(cleanValue, 10)
+                                    });
                                 }}
                                 className="w-full py-[23px] placeholder:text-[#979da6]"
                                 type="text"
                             />
                             <label
                                 className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                                    formValue?.pricePerSqm || subDistrictData?.pricePerSqm
+                                    formValue.pricePerSqm
                                         ? 'top-1 text-xs text-gray-400'
-                                        : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
+                                        : 'top-1/2 -translate-y-1/2 text-gray-400'
                                 }`}
                             >
                                 Price Per Sqm (N)
@@ -244,66 +211,49 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
                         </div>
 
                         {/* TotalSqm */}
-                        <div className=" relative">
+                        <div className="relative">
                             <Input
-                                value={
-                                    formValue?.totalSqm?.toLocaleString() ||
-                                    subDistrictData?.totalSqm?.toLocaleString() ||
-                                    undefined
-                                }
+                                value={formValue.totalSqm?.toLocaleString() || ''}
                                 onChange={(e) => {
-                                    // Remove commas and other non-digit characters
                                     const cleanValue = e.target.value.replace(/[^\d]/g, '');
-
-                                    // Only update if it's a valid number or empty string
-                                    if (cleanValue === '' || !isNaN(Number(cleanValue))) {
-                                        setFormValue({
-                                            ...formValue,
-                                            totalSqm: cleanValue === '' ? undefined : parseInt(cleanValue, 10)
-                                        });
-                                    }
+                                    setFormValue({
+                                        ...formValue,
+                                        totalSqm: cleanValue === '' ? undefined : parseInt(cleanValue, 10)
+                                    });
                                 }}
                                 className="w-full py-[23px] placeholder:text-[#979da6]"
                                 type="text"
                             />
                             <label
                                 className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                                    formValue?.totalSqm || subDistrictData?.totalSqm
+                                    formValue.totalSqm
                                         ? 'top-1 text-xs text-gray-400'
-                                        : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
+                                        : 'top-1/2 -translate-y-1/2 text-gray-400'
                                 }`}
                             >
                                 Total Square Meters (sqm)
                             </label>
                         </div>
 
-                        {/* available Sqm */}
-                        <div className=" relative">
+                        {/* AvailableSqm */}
+                        <div className="relative">
                             <Input
-                                value={
-                                    formValue.availableSqm?.toLocaleString() ||
-                                    subDistrictData?.availableSqm?.toLocaleString()
-                                }
+                                value={formValue.availableSqm?.toLocaleString() || ''}
                                 onChange={(e) => {
-                                    // Remove commas and other non-digit characters
                                     const cleanValue = e.target.value.replace(/[^\d]/g, '');
-
-                                    // Only update if it's a valid number or empty string
-                                    if (cleanValue === '' || !isNaN(Number(cleanValue))) {
-                                        setFormValue({
-                                            ...formValue,
-                                            availableSqm: cleanValue === '' ? undefined : parseInt(cleanValue, 10)
-                                        });
-                                    }
+                                    setFormValue({
+                                        ...formValue,
+                                        availableSqm: cleanValue === '' ? undefined : parseInt(cleanValue, 10)
+                                    });
                                 }}
                                 className="w-full py-[23px] placeholder:text-[#979da6]"
                                 type="text"
                             />
                             <label
                                 className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                                    formValue?.availableSqm || subDistrictData?.availableSqm
+                                    formValue.availableSqm
                                         ? 'top-1 text-xs text-gray-400'
-                                        : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
+                                        : 'top-1/2 -translate-y-1/2 text-gray-400'
                                 }`}
                             >
                                 Available Sqm
@@ -321,20 +271,14 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
                                     ? 'completionDate'
                                     : 'constructionStartDate';
 
-                            // Convert the string date to Date object properly
-                            const dateValue =
-                                formValue[field] || subDistrictData?.[field]
-                                    ? new Date((formValue[field] as string) || subDistrictData[field])
-                                    : undefined;
-
-                            // Ensure it's a valid date
+                            const dateValue = formValue[field] ? new Date(formValue[field]) : undefined;
                             const isValidDate = dateValue instanceof Date && !isNaN(dateValue.getTime());
                             const displayValue = isValidDate ? dateValue : undefined;
 
                             return (
                                 <div
                                     key={i}
-                                    className="relative border rounded-sm border-black/10 cursor-pointer  bg-white"
+                                    className="relative border rounded-sm border-black/10 cursor-pointer bg-white"
                                     onClick={() => setOpenCalendarIndex(i)}
                                 >
                                     <Image
@@ -357,7 +301,6 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
                                         }}
                                     />
 
-                                    {/* Display the selected date as text if value exists */}
                                     {displayValue && (
                                         <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-black pointer-events-none">
                                             {displayValue.toLocaleDateString()}
@@ -366,7 +309,7 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
 
                                     <label
                                         className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                                            formValue[field] || subDistrictData?.[field]
+                                            formValue[field]
                                                 ? 'top-1 text-xs text-gray-400'
                                                 : 'top-1/2 -translate-y-1/2 text-gray-400'
                                         }`}
@@ -379,65 +322,60 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
                         })}
                         <div className="relative">
                             <Textarea
-                                value={formValue.description || subDistrictData?.description}
+                                value={formValue.description}
                                 onChange={(e) => setFormValue({ ...formValue, description: e.target.value })}
                                 className="resize-none h-[120px] pt-5 sm:row-span-7 placeholder:text-[#979da6]"
                             />
                             <label
                                 className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                                    formValue.description || subDistrictData?.description
+                                    formValue.description
                                         ? 'top-1 text-xs text-gray-400'
                                         : 'top-6 -translate-y-1/2 text-gray-400 peer-focus:top-1 peer-focus:text-xs peer-focus:text-gray-600'
                                 }`}
                             >
                                 Description
                             </label>
-                            {/* <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" /> */}
                         </div>
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-y-10 sm:grid-cols-2 mt-10 pt-10 border-t border-[#E1E7EC] ">
+                <div className="grid grid-cols-1 gap-y-10 sm:grid-cols-2 mt-10 pt-10 border-t border-[#E1E7EC]">
                     <div>
-                        {/* -------- Dynamic PlotType Fields -------- */}
-                        {(formValue.plotType.length > 0 ? formValue.plotType : subDistrictData?.plotType || []).map(
-                            (type, index) => (
-                                <div
-                                    key={`plotType-${index}`}
-                                    className="relative max-w-[300px] flex items-center gap-2 mb-6 "
-                                >
-                                    <div className="relative flex-1">
-                                        <div className="flex border rounded items-center pr-10 bg-white">
-                                            <Input
-                                                type="text"
-                                                placeholder=""
-                                                value={Number(type.replace('sqm', '')).toLocaleString()}
-                                                onChange={(e) => updatePlotTypeField(index, e.target.value)}
-                                                className="w-full !border-none !outline-0 py-[23px] placeholder:!text-[#979da6]"
-                                            />
-                                            <p className="text-gray-400">sqm</p>
-                                        </div>
-                                        <label
-                                            className={`absolute left-4 transition-all duration-200 pointer-events-none ${
-                                                formValue.plotType.length > 0 ||
-                                                (subDistrictData?.plotType?.length ?? 0) > 0
-                                                    ? 'top-1 text-xs text-gray-400'
-                                                    : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
-                                            }`}
-                                        >
-                                            {`Type ${index + 1}`}
-                                        </label>
+                        {(formValue.plotType.length > 0 ? formValue.plotType : []).map((type, index) => (
+                            <div
+                                key={`plotType-${index}`}
+                                className="relative max-w-[300px] flex items-center gap-2 mb-6"
+                            >
+                                <div className="relative flex-1">
+                                    <div className="flex border rounded items-center pr-10 bg-white">
+                                        <Input
+                                            type="text"
+                                            placeholder=""
+                                            value={Number(type.replace('sqm', '')).toLocaleString() || ''}
+                                            onChange={(e) => updatePlotTypeField(index, e.target.value)}
+                                            className="w-full !border-none !outline-0 py-[23px] placeholder:!text-[#979da6]"
+                                        />
+                                        <p className="text-gray-400">sqm</p>
                                     </div>
-                                    <button
-                                        type="button"
-                                        onClick={() => removePlotTypeField(index)}
-                                        className="p-2 text-gray-600 hover:text-gray-600  border-2 border-gray-700 rounded-full hover:bg-gray-100"
+                                    <label
+                                        className={`absolute left-4 transition-all duration-200 pointer-events-none ${
+                                            formValue.plotType.length > 0
+                                                ? 'top-1 text-xs text-gray-400'
+                                                : 'top-1/2 -translate-y-1/2 text-gray-400'
+                                        }`}
                                     >
-                                        <X size={16} />
-                                    </button>
+                                        {`Type ${index + 1}`}
+                                    </label>
                                 </div>
-                            )
-                        )}
+                                <button
+                                    type="button"
+                                    onClick={() => removePlotTypeField(index)}
+                                    className="p-2 text-gray-600 hover:text-gray-600 border-2 border-gray-700 rounded-full hover:bg-gray-100"
+                                >
+                                    <X size={16} />
+                                </button>
+                            </div>
+                        ))}
                         <button
                             onClick={addPlotTypeField}
                             type="button"
@@ -449,7 +387,6 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
                     </div>
                 </div>
             </Form>
-            {/* </div> */}
 
             <button
                 onClick={handleSubmit}

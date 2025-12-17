@@ -25,9 +25,9 @@ const queryKeyMap: Record<PropertyKey, keyof PlotQueryParams> = {
 const prettyLabel: Record<PropertyKey, string> = {
     phase: 'Phase',
     district: 'District',
-    landUse: 'Land Use',
+    landUse: 'Property Type',
     density: 'Density',
-    landPreference: 'Preference',
+    landPreference: 'Amenities',
     sizeSqm: 'Square meter'
 };
 

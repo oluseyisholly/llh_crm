@@ -66,7 +66,7 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
 
     // Show expanded content when sidebar is open OR on desktop (always expanded)
     const showExpanded = isOpen || isDesktop;
-    
+
     return (
         <motion.aside
             variants={variants}
@@ -115,12 +115,19 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
                             // For agents: only Dashboard, Plots, Management
                             return ['Dashboard', 'Plots', 'Admin'].includes(data.title);
                         })
-                        .map((data) => (
-                        <li key={data.id} className="w-full">
-                            <Link href={isAgent && data.title === 'Dashboard' ? `/agent/${auth?.authData?.id}` : data.href} passHref>
-                                <div
-                                    onClick={() => handleTabClick(data.id)}
-                                    className={`
+                        .map((data, index) => (
+                            <li key={data.id} className={`w-full tour-step-${index + 1}`}>
+                                <Link
+                                    href={
+                                        isAgent && data.title === 'Dashboard'
+                                            ? `/agent/${auth?.authData?.id}`
+                                            : data.href
+                                    }
+                                    passHref
+                                >
+                                    <div
+                                        onClick={() => handleTabClick(data.id)}
+                                        className={`
                     relative flex items-center h-12 transition-all duration-200 cursor-pointer group
                     ${showExpanded ? 'px-4 justify-start space-x-3' : 'px-0 justify-center'}
                     ${
@@ -130,47 +137,49 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
                     }
                     ${data.id === '9' ? 'mt-8' : ''}
                   `}
-                                >
-                                    {showExpanded ? (
-                                        <>
-                                            <div
-                                                className={`text-xl ${
-                                                    activeTab === data.id ? 'text-teal-600' : 'text-gray-400'
-                                                }`}
-                                            >
-                                                {data.icon}
-                                            </div>
-                                            <span className="text-lg font-medium whitespace-nowrap">{data.title}</span>
-                                        </>
-                                    ) : (
-                                        // Show tooltip for both tablet and desktop when collapsed
-                                        (isTablet || isDesktop) && (
-                                            <TooltipProvider delayDuration={100}>
-                                                <Tooltip>
-                                                    <TooltipTrigger asChild>
-                                                        <div
-                                                            className={`text-xl p-2 rounded-md fixed  z-50 ${
-                                                                activeTab === data.id
-                                                                    ? 'text-teal-600'
-                                                                    : 'text-gray-400'
-                                                            }`}
-                                                        >
-                                                            {data.icon}
-                                                        </div>
-                                                    </TooltipTrigger>
-                                                    <TooltipContent side="right" className="ml-[-5px] z-50">
-                                                        <Label className="text-sm hidden font-medium fixed z-50">
-                                                            {data.title}
-                                                        </Label>
-                                                    </TooltipContent>
-                                                </Tooltip>
-                                            </TooltipProvider>
-                                        )
-                                    )}
-                                </div>
-                            </Link>
-                        </li>
-                    ))}
+                                    >
+                                        {showExpanded ? (
+                                            <>
+                                                <div
+                                                    className={`text-xl ${
+                                                        activeTab === data.id ? 'text-teal-600' : 'text-gray-400'
+                                                    }`}
+                                                >
+                                                    {data.icon}
+                                                </div>
+                                                <span className="text-lg font-medium whitespace-nowrap">
+                                                    {data.title}
+                                                </span>
+                                            </>
+                                        ) : (
+                                            // Show tooltip for both tablet and desktop when collapsed
+                                            (isTablet || isDesktop) && (
+                                                <TooltipProvider delayDuration={100}>
+                                                    <Tooltip>
+                                                        <TooltipTrigger asChild>
+                                                            <div
+                                                                className={`text-xl p-2 rounded-md fixed  z-50 ${
+                                                                    activeTab === data.id
+                                                                        ? 'text-teal-600'
+                                                                        : 'text-gray-400'
+                                                                }`}
+                                                            >
+                                                                {data.icon}
+                                                            </div>
+                                                        </TooltipTrigger>
+                                                        <TooltipContent side="right" className="ml-[-5px] z-50">
+                                                            <Label className="text-sm hidden font-medium fixed z-50">
+                                                                {data.title}
+                                                            </Label>
+                                                        </TooltipContent>
+                                                    </Tooltip>
+                                                </TooltipProvider>
+                                            )
+                                        )}
+                                    </div>
+                                </Link>
+                            </li>
+                        ))}
                 </ul>
             </div>
 

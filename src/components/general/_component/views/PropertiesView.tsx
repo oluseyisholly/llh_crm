@@ -118,7 +118,7 @@ export default function PropertiesView({
                     />
                 </div>
                 <div className="w-full">
-                    <label>Land Use</label>
+                    <label>Property Type</label>
                     <FilterDropdown
                         value={filters.landUse}
                         options={landUse}
@@ -138,7 +138,7 @@ export default function PropertiesView({
                 </div>
 
                 <div className="w-full">
-                    <label>View</label>
+                    <label>Amenities</label>
                     <FilterDropdown
                         value={filters.preference}
                         options={preference}

@@ -13,6 +13,7 @@ import React, { useEffect, useState } from 'react';
 import { IoRefresh } from 'react-icons/io5';
 import OfferDocumentModal from '../modal/OfferDocumentModal';
 import { ActionButton, Offer, TableColumn } from './types/offers';
+import { downloadfile, downloadFile1 } from '@llh/utils';
 
 interface OffersTableProps {
     offers: Offer[];
@@ -65,9 +66,9 @@ export default function OffersTable({
 
         const notAcceptedColumn = [
             ...baseColumns,
-            { key: 'landUse', label: 'Land Use', width: 'w-24' },
+            { key: 'landUse', label: 'Property Type', width: 'w-24' },
             { key: 'density', label: 'Density', width: 'w-24' },
-            { key: 'preference', label: 'View', width: 'w-28' },
+            { key: 'preference', label: 'Amenities', width: 'w-28' },
             { key: 'plots', label: 'No. of Plots', width: 'w-20' },
             { key: 'squareMetre', label: 'Size (SQM)', width: 'w-28' },
             { key: 'actions', label: '', width: 'w-32' }
@@ -86,6 +87,7 @@ export default function OffersTable({
                     { key: 'plots', label: 'Plots', width: 'w-20' },
                     { key: 'squareMetre', label: 'Size (SQM)', width: 'w-28' },
                     { key: 'due', label: 'Payment Due', width: 'w-48' },
+                    { key: 'publicDocument', label: 'Proof Of Address', width: 'w-48' },
                     { key: 'actions', label: '', width: 'w-32' }
                 ];
             default:
@@ -102,8 +104,6 @@ export default function OffersTable({
         const subDistrictData = await fetchSubDistrict({ id: offer?.subDistrictId });
         switch (tab) {
             case 'request':
-                console.log('sub: ', offer?.subDistrictId);
-                // console.log('data fetched: ', sub?.data?.data);
                 dispatch(setOfferResponse(offer));
                 dispatch(setLastQueryResponse(subDistrictData?.data?.data as PlotNameSpace.ISubDistrict));
                 router.push(`/plots/create-offer/step-1`);
@@ -111,14 +111,11 @@ export default function OffersTable({
             case 'approval':
                 dispatch(setLastQueryResponse(subDistrictData?.data?.data as PlotNameSpace.ISubDistrict));
                 dispatch(setOfferResponse(offer));
-                console.log('app: ', offer);
                 router.push(`/plots/create-offer/step-1?approval=1`);
                 break;
             case 'approved':
-                console.log('View pending offer:', offer);
                 break;
             case 'accepted':
-                console.log('Viewing accepted offer:', offer);
                 dispatch(setOfferResponse(offer));
 
                 setOfferData(offer);
@@ -171,7 +168,7 @@ export default function OffersTable({
 
     // Get button styles
     const getButtonStyles = (variant: ActionButton['variant']) => {
-        const baseStyles = 'px-3 py-1 rounded text-sm font-medium transition-colors';
+        const baseStyles = 'px-3 py-1 rounded text-sm font-medium transition-colors cursor-pointer';
 
         switch (variant) {
             case 'primary':
@@ -219,6 +216,7 @@ export default function OffersTable({
 
     // Render cell content
     const renderCellContent = (offer: Offer, columnKey: string) => {
+
         switch (columnKey) {
             case 'investorName':
                 return offer.investorName;
@@ -250,6 +248,19 @@ export default function OffersTable({
                                 {action.label}
                             </button>
                         ))}
+                    </div>
+                );
+            case 'publicDocument':
+                return (
+                    <div className="flex gap-2">
+                        <button
+                            onClick={() =>
+                                downloadFile1(offer.publicDocument as string, `proof_of_address_${Date.now()}.pdf`)
+                            }
+                            className={getButtonStyles('primary')}
+                        >
+                            {'Download '}
+                        </button>
                     </div>
                 );
             default:
