@@ -24,7 +24,7 @@ export const navigationOptions = (auth): NavLink[] => {
     },
     {
         id: '3',
-        title: 'Plots',
+        title: 'Properties',
         href: `/plots`,
         icon: <Map size={20} />,
         moduleKey: ModuleKeys.plot

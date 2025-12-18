@@ -56,17 +56,20 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
     const handleSubmit = async () => {
         try {
             setSubmitState(true);
-            // const finalUrls = await processFiles({
-            //     currentFiles: file,
-            //     previousUrls: (subDistrictData?.images as string[]) || [],
-            //     uploadMany,
-            //     onDelete: async (deletedUrls) => {
-            //         console.log('Deleted URLs:', deletedUrls);
-            //         return await deleteFiles(deletedUrls);
-            //     }
-            // });
+            
+            if (!file[0]) {
+                toast.error('Please upload at least one image');
+                setSubmitState(false);
+                return;
+            }
 
             const cloudinaryUrl = await uploadToCloudinary(file[0] as File);
+            
+            if (!cloudinaryUrl) {
+                toast.error('Failed to upload image. Please try again.');
+                setSubmitState(false);
+                return;
+            }
 
             const update = { ...subDistrictData, id: id as string, images: [cloudinaryUrl] };
             const create = { ...subDistrictData, images: [cloudinaryUrl], soldPlots: 0, status: 'available' };
@@ -78,16 +81,15 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
             if (result.status) {
                 toast.success(id ? 'Plot updated successfully' : 'Plot created Successfully');
                 dispatch(clearSubDistrictForm());
-                // console.log('Final URLs:', finalUrls);
-
                 router.push('/plots');
             }
-        } catch (error) {
-            toast.error('error updating the district. Please Try again!');
-            console.log({ error });
+        } catch (error: any) {
+            const errorMessage = error?.message || 'Error updating the plot. Please try again!';
+            toast.error(errorMessage);
+            console.error('Plot upload error:', error);
+        } finally {
+            setSubmitState(false);
         }
-
-        setSubmitState(false);
     };
 
     return (
@@ -113,7 +115,7 @@ export default function PlotStepThree({ id }: { id: string | undefined }) {
                         </div>
                     </div>
                     <div className="text-[8px] text-[#B8C4CE] flex justify-between w-full">
-                        <p>Supported formats: PDF, JPG, PNG</p>
+                        <p>Supported formats: PDF, JPG, PNG, WEBP</p>
                         <p>maximum Size: 25MB</p>
                     </div>
                 </div>

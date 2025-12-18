@@ -54,17 +54,17 @@ export default function PlotStepTwo() {
 
     const handleSubmit = async () => {
         try {
-            // const finalUrls = await processFiles({
-            //     currentFiles: file,
-            //     previousUrls: (districtData?.images as string[]) || [],
-            //     uploadMany,
-            //     onDelete: async (deletedUrls) => {
-            //         console.log('Deleted URLs:', deletedUrls);
-            //         return await deleteFiles(deletedUrls);
-            //     }
-            // });
+            if (!file[0]) {
+                toast.error('Please upload at least one image');
+                return;
+            }
 
-            const cloudinaryUrl = file[0] ? await uploadToCloudinary(file[0] as File) : '';
+            const cloudinaryUrl = await uploadToCloudinary(file[0] as File);
+            
+            if (!cloudinaryUrl) {
+                toast.error('Failed to upload image. Please try again.');
+                return;
+            }
 
             id
                 ? await updateDistrict({ id: id as string, ...districtData, images: [cloudinaryUrl] })
@@ -73,9 +73,10 @@ export default function PlotStepTwo() {
             dispatch(clearDistrictForm());
 
             router.push('/plots');
-        } catch (error) {
-            toast.error('error updating the district. Please Try again!');
-            console.log({ error });
+        } catch (error: any) {
+            const errorMessage = error?.message || 'Error updating the district. Please try again!';
+            toast.error(errorMessage);
+            console.error('District upload error:', error);
         }
     };
 
@@ -102,7 +103,7 @@ export default function PlotStepTwo() {
                         </div>
                     </div>
                     <div className="text-[8px] text-[#B8C4CE] flex justify-between w-full">
-                        <p>Supported formats: PDF, JPG, PNG</p>
+                        <p>Supported formats: PDF, JPG, PNG, WEBP</p>
                         <p>maximum Size: 25MB</p>
                     </div>
                 </div>
