@@ -26,26 +26,6 @@ export default function Providers({ children }: { children: React.ReactNode }) {
             })
     );
 
-    const steps = [
-        {
-            selector: '.tour-step-1',
-            content: `dashboard The Dashboard gives you a quick summary of your activity.
-At the top, you’ll see your referral link and profile info.
-Below, the cards show number of investors, total transaction value, and total commission earned`
-        },
-        {
-            selector: '.tour-step-2',
-            content:
-                'Plot The Plots page is your property marketplace—start in Explore Ikoyi Lagoons Districts to browse what’s available by location. Use filters to narrow down your search based on your preferences. When you find a plot you like, click on it to see more details'
-        },
-        {
-            selector: '.tour-step-3',
-            content: `The Admin page is where you manage your account and requests.
-On Profile, you can view your personal details like name, role, agent code, phone, email, and activity dates.
-Switch to Requests to see and track any submissions or approvals tied to your account`
-        }
-    ];
-
     return (
         <TourProvider
             showNavigation={true}
@@ -69,3 +49,81 @@ Switch to Requests to see and track any submissions or approvals tied to your ac
         </TourProvider>
     );
 }
+
+const steps = [
+    {
+        selector: '.tour-step-1',
+        content: (
+            <div className="text-gray-700 text-base leading-relaxed space-y-4">
+                <p>
+                    Your personalised dashboard provides a quick snapshot of your performance and activity on the PRISM
+                    platform.
+                </p>
+
+                <p>
+                    At the top, you’ll find your Agent Profile and your
+                    <strong>Referral Link</strong>. Be sure to share this unique link with potential buyers to ensure
+                    your commission is properly tracked.
+                </p>
+
+                <p>Below, you’ll see key performance indicators presented in summary cards, including:</p>
+
+                <ul className="list-disc list-inside space-y-1">
+                    <li>Total number of verified investors introduced</li>
+                    <li>Total value of transactions attributed to you</li>
+                    <li>Total commission earned to date</li>
+                </ul>
+
+                <p>Use this dashboard to stay on top of your activity and maximise your success as a PRISM agent.</p>
+            </div>
+        )
+    },
+    {
+        selector: '.tour-step-2',
+        content: (
+            <div className="text-gray-700 text-base leading-relaxed space-y-4">
+                <p>Welcome to your personalised property marketplace.</p>
+
+                <p>
+                    Begin your search by exploring the
+                    <strong>Ikoyi Lagoons Districts</strong>, a curated collection of prime land offerings arranged by
+                    location within the Island.
+                </p>
+
+                <p>Use the smart filters to tailor your search based on size, budget, or preference.</p>
+
+                <p>
+                    When a plot captures your interest, simply click on it to view detailed information, including
+                    location, size estimate, indicative pricing, and availability.
+                </p>
+            </div>
+        )
+    },
+    {
+        selector: '.tour-step-3',
+        content: (
+            <div className="text-gray-700 text-base leading-relaxed space-y-4">
+                <p>
+                    The Admin page is your control centre for managing your account information and viewing important
+                    updates.
+                </p>
+
+                <p>
+                    The <strong>Profile</strong> section displays your key account details, including your name, email
+                    address, Agent Code, and registration status. These details help us identify you as the verified
+                    representative for any clients you’ve referred.
+                </p>
+
+                <p>
+                    Use the <strong>Requests</strong> tab to track submissions and approvals, such as commission
+                    requests, profile updates, or account support issues.
+                </p>
+
+                <p>
+                    If you need help or wish to make a details change, please follow the approved change request process
+                    to maintain data integrity across the platform.
+                </p>
+            </div>
+        )
+    }
+];
