@@ -29,20 +29,69 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     const steps = [
         {
             selector: '.tour-step-1',
-            content: `dashboard The Dashboard gives you a quick summary of your activity.
-At the top, you’ll see your referral link and profile info.
-Below, the cards show number of investors, total transaction value, and total commission earned`
+            content: (
+                <div className="space-y-2">
+                  <p>
+                    <strong>Your Personalized dashboard</strong> provides a quick snapshot of your performance and activity on the PRISM platform.
+                  </p>
+                  <p>
+                    At the top, you’ll see your <strong>Agent Profile</strong> and your <strong>Referral Link</strong> - be sure to share this unique link with potential buyers to ensure your commission is properly tracked.</p>
+                
+                    From here, you can:
+                  <ul>
+                    <li>- View your registered buyers – including their names, registration dates, and unique customer IDs.</li>
+                    <li>- Track purchases – see what properties each buyer has requested or purchased, along with transaction status and payment stage.</li>
+                    <li>- Monitor commission performance – your commissions are calculated based on the verified purchases and payments of your referred buyers. These are displayed clearly so you can track what’s been earned and what’s pending.</li>
+                   </ul>
+                   <p>
+                    
+
+Stay proactive: Use this page to follow up with buyers, guide them through the verification process, remind them about upcoming payments, and support them as they make their land ownership journey in Ikoyi Lagoons.
+                   </p>
+                  
+                </div>
+              )    
         },
         {
             selector: '.tour-step-2',
-            content:
-                'Plot The Plots page is your property marketplace—start in Explore Ikoyi Lagoons Districts to browse what’s available by location. Use filters to narrow down your search based on your preferences. When you find a plot you like, click on it to see more details'
+            content: (
+                <div className="space-y-2">
+  <p>
+     Welcome to your personalized <strong>Property marketplace.</strong>
+  </p>
+
+  <p>
+   
+    Begin your search by exploring the <strong>Ikoyi Lagoons Districts</strong>, a curated collection of prime land offerings, arranged by location within the island.
+  </p>
+
+  <p>
+    Use the smart filters to tailor your search based on size, budget, or preference. To view a property, simply click on it to view detailed information, including location, size, estimate, indicative pricing, and availability.
+  </p>
+</div>
+
+            )
+                
         },
         {
             selector: '.tour-step-3',
-            content: `The Admin page is where you manage your account and requests.
-On Profile, you can view your personal details like name, role, agent code, phone, email, and activity dates.
-Switch to Requests to see and track any submissions or approvals tied to your account`
+            content: (
+                <div className="space-y-2">
+                <p>
+                 The <strong>Admin page</strong> is your control center for managing your account information and viewing important updates.
+                </p>
+              
+                <p>
+                 
+                The <strong>Profile</strong> section displays your key account details, including your name, email address, Agent Code, and registration status. These details help us identify you as the verified representative for any clients you&apos;ve referred.
+                </p>
+              
+                <p>
+                  Use the <strong>Requests</strong> tab to track submissions and approvals, such as commission requests, profile updates, or account support issues.
+                </p>
+                <p>If you need help or wish to update your details, please follow approved change request process to maintain data integrity across the platform.</p>
+              </div>
+            )
         }
     ];
 

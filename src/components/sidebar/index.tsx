@@ -113,7 +113,7 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
                         .filter((data) => {
                             if (!isAgent) return true;
                             // For agents: only Dashboard, Plots, Management
-                            return ['Dashboard', 'Plots', 'Admin'].includes(data.title);
+                            return ['Dashboard', 'Properties', 'Admin'].includes(data.title);
                         })
                         .map((data, index) => (
                             <li key={data.id} className={`w-full tour-step-${index + 1}`}>

@@ -131,7 +131,7 @@ export default function PropertyManagementPage() {
             <div className="min-h-screen">
                 <div className="w-full border-b border-gray-200">
                     <div className="py-3 px-4">
-                        <p className="text-2xl font-bold">Plots</p>
+                        <p className="text-2xl font-bold">Properties</p>
                     </div>
                 </div>
                 <iframe
