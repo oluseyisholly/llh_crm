@@ -47,12 +47,11 @@ export default function Page() {
                 </div>
                 
                 <div className="w-1/2 fixed right-0 top-0 h-screen bg-cover bg-center" 
-                     style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80")' }}>
+                     style={{ backgroundImage: 'url("/images/C5.jpg")' }}>
                     <div className="m-12 rounded-md absolute bottom-0 left-0 right-0 p-8 text-white bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10">
-                        <h2 className="text-4xl font-bold mb-4">Waterfront Living</h2>
+                        <h2 className="text-4xl font-bold mb-4">Ikoyi Lagoons</h2>
                         <p className="text-lg opacity-90">
-                            The masterplan incorporates serene lakes and lush greenery along the waterfront, 
-                            providing residents with a picturesque environment for peaceful living.
+                        The most valuable land is the land created before the world even realises it exists
                         </p>
                     </div>
                 </div>

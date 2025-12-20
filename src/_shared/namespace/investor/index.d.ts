@@ -19,6 +19,10 @@ export namespace InvestorNameSpace {
             lastName: string;
             agentCode: string;
         };
+        kyc?: {
+            id: string;
+            status: 'approved' | 'declined' | 'pending';
+        } | null;
     }
 
     export interface InvestorKYC extends AppObject {

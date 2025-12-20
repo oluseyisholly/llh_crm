@@ -115,8 +115,8 @@ export default function AgentCardedTable() {
         <div>
             <Card>
                 <CardHeader className="grid gap-5">
-                    <div className="flex items-center justify-between flex-wrap-reverse gap-3 pt-4">
-                        <div className="w-60">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between flex-wrap-reverse gap-3 pt-4">
+                        <div className="w-full sm:w-60">
                             <SearchInput
                                 placeholder="Search by name, agent code, company, email..."
                                 value={search}
@@ -124,7 +124,7 @@ export default function AgentCardedTable() {
                                 type="text"
                             />
                         </div>
-                        <div className="flex gap-4  items-center">
+                        <div className="flex gap-4 items-center">
                             {/* <Filter selectedOption={''} handleSelectOptions={() => {}} /> */}
                             <CustomButton
                                 disabled={false}
@@ -146,7 +146,9 @@ export default function AgentCardedTable() {
                     </div>
                 </CardHeader>
                 <CardContent>
-                    {isLoading ? <CustomLoader /> : <AgentTable data={paginatedAgents} />}
+                    <div className="overflow-x-auto">
+                        {isLoading ? <CustomLoader /> : <AgentTable data={paginatedAgents} />}
+                    </div>
                     <Pagination2
                         currentPage={currentPage}
                         limit={pageSize}

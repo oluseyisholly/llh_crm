@@ -12,11 +12,11 @@ const Header = ({ hasBack = false, title, subTitle = <></>, extraTitle = <></>, 
 
     return (
         <main>
-            <section className={`flex ${hasBack ? 'bg-white' : ''} px-[5px] dark:bg-blacky dark:border-b  bg-white/75 backdrop-blur-xl  lg:px-[70px] items-center justify-between py-[22px]`}>
-                <div className="flex items-center gap-[16px]">
+            <section className={`flex flex-col sm:flex-row ${hasBack ? 'bg-white' : ''} px-4 sm:px-6 dark:bg-blacky dark:border-b  bg-white/75 backdrop-blur-xl  lg:px-12 xl:px-16 items-start sm:items-center justify-between gap-3 sm:gap-0 py-4 sm:py-[22px]`}>
+                <div className="flex items-center gap-2 sm:gap-[16px] flex-1 min-w-0">
                     {hasBack && <BackButton isArrow={true} isBadge={false} />}
-                    <div>
-                    <h1 className=" text-2xl font-black ">{title}</h1>
+                    <div className="min-w-0 flex-1">
+                    <h1 className="text-lg sm:text-xl lg:text-2xl font-black truncate">{title}</h1>
                     {subTitle}
                     </div>
                 </div>

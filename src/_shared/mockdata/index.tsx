@@ -24,9 +24,9 @@ export const navigationOptions = (auth): NavLink[] => {
     },
     {
         id: '3',
-        title: 'Properties',
-        href: `/plots`,
-        icon: <Map size={20} />,
+        title: 'Investors',
+        href: auth?.authData?.id ? `/agent/${auth.authData.id}/investors` : `/plots`,
+        icon: <Users size={20} />,
         moduleKey: ModuleKeys.plot
     },
     {

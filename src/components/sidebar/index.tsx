@@ -111,9 +111,13 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
                 <ul className={`space-y-1 ${showExpanded ? 'px-3' : 'px-2 mt-10'}`}>
                     {filterNavActions(navigationOptions(auth), permissionData)
                         .filter((data) => {
-                            if (!isAgent) return true;
-                            // For agents: only Dashboard, Plots, Management
-                            return ['Dashboard', 'Properties', 'Admin'].includes(data.title);
+                            if (!isAgent) {
+                                // For admins: exclude the agent-specific Investors entry (id: '3')
+                                return data.id !== '3';
+                            }
+                            // For agents: only Dashboard, Investors (agent-specific, id: '3'), Management
+                            // Exclude the admin Investors entry (id: '2')
+                            return ['Dashboard', 'Investors', 'Admin'].includes(data.title) && data.id !== '2';
                         })
                         .map((data, index) => (
                             <li key={data.id} className={`w-full tour-step-${index + 1}`}>
@@ -121,6 +125,8 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
                                     href={
                                         isAgent && data.title === 'Dashboard'
                                             ? `/agent/${auth?.authData?.id}`
+                                            : isAgent && data.title === 'Investors'
+                                            ? `/agent/${auth?.authData?.id}/investors`
                                             : data.href
                                     }
                                     passHref

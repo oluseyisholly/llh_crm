@@ -11,6 +11,7 @@ import { useMediaQuery } from 'react-responsive';
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { setAuthData } from '@llh/redux/slices/auth';
 import { jwtDecode } from 'jwt-decode';
+import { useTour } from '@reactour/tour';
 
 const GeneralLayout = ({ children }: { children: React.ReactNode }) => {
     const isMobile = useMediaQuery({ maxWidth: 640 });
@@ -18,6 +19,8 @@ const GeneralLayout = ({ children }: { children: React.ReactNode }) => {
     const isDesktop = useMediaQuery({ minWidth: 1025 });
     const dispatch = useAppDispatch();
     const { authData } = useAppSelector((state) => state.auth);
+    const { setIsOpen: setIsTourOpen } = useTour();
+    const [mounted, setMounted] = useState(false);
 
     // Initialize sidebar state based on screen size
     const [isOpen, setIsOpen] = useState(isDesktop);
@@ -46,6 +49,9 @@ const GeneralLayout = ({ children }: { children: React.ReactNode }) => {
         }
     }, [authData, dispatch]);
 
+    // Render only after hydration
+    useEffect(() => setMounted(true), []);
+
     // Update sidebar state when screen size changes
     useEffect(() => {
         if (isDesktop) {
@@ -54,6 +60,36 @@ const GeneralLayout = ({ children }: { children: React.ReactNode }) => {
             setIsOpen(false);
         }
     }, [isMobile, isTablet, isDesktop]);
+
+    // auto-open sidebar tour only for newly signed up admin users — skip on mobile
+    useEffect(() => {
+        if (!mounted || isMobile) return;
+        
+        // Check if user is admin (not agent)
+        const userType = authData?.type || (typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('llh-auth') || '{}').type : null);
+        const isAgent = userType === 'agent';
+        
+        // Skip tour for agents (they have their own tour logic in agent pages)
+        if (isAgent) return;
+        
+        // Only show tour if user is newly signed up
+        const isNewUser = localStorage.getItem('isNewUser') === 'true';
+        const hasSeenTour = localStorage.getItem('admin-seen-tour');
+        
+        // If user has already seen tour, don't show it again
+        if (hasSeenTour) return;
+        
+        // Only show tour for new users
+        if (isNewUser) {
+            const timer = setTimeout(() => {
+                setIsTourOpen(true);
+                // Mark tour as seen and remove new user flag
+                localStorage.setItem('admin-seen-tour', 'true');
+                localStorage.removeItem('isNewUser');
+            }, 500);
+            return () => clearTimeout(timer);
+        }
+    }, [mounted, isMobile, authData, setIsTourOpen]);
 
     return (
         <div className="flex w-full bg-white relative">

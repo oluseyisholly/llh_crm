@@ -57,7 +57,7 @@ export default function ManagementCardedTable() {
             ) : (
                 <>
                 <TabNavigation
-                        activeTab={"profile"}
+                        activeTab={agentTab}
                         onTabChange={setAgentTab}
                         tabs={['profile', 'requests']}
                     />

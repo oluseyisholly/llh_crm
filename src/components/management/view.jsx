@@ -31,17 +31,7 @@ export default function ViewEmployeeDetails() {
     permissionData
   );
 
-  // Handle loading state when data is not yet available
-  if (!data) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-center">
-          <p className="text-gray-500">Loading employee details...</p>
-        </div>
-      </div>
-    );
-  }
-
+  // Extract data properties with safe defaults (needed for hooks)
   const {
     id,
     firstName,
@@ -56,8 +46,15 @@ export default function ViewEmployeeDetails() {
     createdAt,
     isActive,
     agentCode,
-  } = data;
+  } = data || {};
 
+  // Check roles for both current user and viewed profile (needed for hooks)
+  const userRoleName = roleData?.name || '';
+  const isAgent = userRoleName.toLowerCase().includes('agent');
+  const viewedRoleName = (data?.roleData?.name || '').toLowerCase();
+  const isViewingAnAgent = viewedRoleName.includes('agent');
+
+  // All hooks must be called before any early returns
   const {
     handleDeleteAdmin,
     isDeleteLoading,
@@ -68,21 +65,15 @@ export default function ViewEmployeeDetails() {
     setOpenDeActivate,
     setOpenDelete,
   } = useCreateUpdateDeleteAdmin({
-    formData: data,
+    formData: data || {},
   });
-
-  // Check roles for both current user and viewed profile
-  const userRoleName = roleData?.name || '';
-  const isAgent = userRoleName.toLowerCase().includes('agent');
-  const viewedRoleName = (data?.roleData?.name || '').toLowerCase();
-  const isViewingAnAgent = viewedRoleName.includes('agent');
 
   // Fetch agent onboarding data for self (agent viewing own profile)
   const { data: selfOnboardingData, isLoading: selfOnboardingLoading } = useQuery(
     ['agentOnboardingSelf', id],
     getAgentOnboarding,
     {
-      enabled: isAgent && isViewingOwnProfile,
+      enabled: !!data && !!id && isAgent && isViewingOwnProfile,
     }
   );
 
@@ -100,9 +91,20 @@ export default function ViewEmployeeDetails() {
       return result?.data;
     },
     {
-      enabled: !isViewingOwnProfile && isViewingAnAgent && !!data?.id,
+      enabled: !!data && !!data?.id && !isViewingOwnProfile && isViewingAnAgent,
     }
   );
+
+  // Handle loading state when data is not yet available (after all hooks)
+  if (!data) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="text-center">
+          <p className="text-gray-500">Loading employee details...</p>
+        </div>
+      </div>
+    );
+  }
 
   const onboardingLoading = selfOnboardingLoading || viewedOnboardingLoading;
   const onboardingData = isViewingOwnProfile ? selfOnboardingData : viewedOnboardingData;
@@ -145,76 +147,76 @@ export default function ViewEmployeeDetails() {
 
   return (
     <div>
-      <div className="grid grid-cols-2 ">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
         <div>
-          <div className="mb-8">
-            <Label className="text-black/50">Full Name</Label>
-            <p className="text-[20px] font-[500]">{`${firstName || "N/A"} ${
+          <div className="mb-4 md:mb-6">
+            <Label className="text-black/50 text-sm md:text-base">Full Name</Label>
+            <p className="text-base md:text-lg lg:text-xl font-[500] mt-1">{`${firstName || "N/A"} ${
               lastName || ""
             }`}</p>{" "}
           </div>
 
-          <div className="mb-8">
-            <Label className="text-black/50">Phone Number</Label>
-            <p className="text-[20px] font-[500]">{`${phoneNumber}`}</p>
+          <div className="mb-4 md:mb-6">
+            <Label className="text-black/50 text-sm md:text-base">Phone Number</Label>
+            <p className="text-base md:text-lg lg:text-xl font-[500] mt-1 break-all">{phoneNumber || 'N/A'}</p>
           </div>
 
-          <div className="mb-8">
-            <Label className="text-black/50">Email Address</Label>
-            <p className="text-[20px] font-[500]">{email}</p>
+          <div className="mb-4 md:mb-6">
+            <Label className="text-black/50 text-sm md:text-base">Email Address</Label>
+            <p className="text-base md:text-lg lg:text-xl font-[500] mt-1 break-all">{email || 'N/A'}</p>
           </div>
 
-          <div className="mb-8">
-            <Label className="text-black/50">Date Added</Label>
-            <p className="text-[20px] font-[500]">
+          <div className="mb-4 md:mb-6">
+            <Label className="text-black/50 text-sm md:text-base">Date Added</Label>
+            <p className="text-base md:text-lg lg:text-xl font-[500] mt-1">
               {formatDateTime(createdAt)}
             </p>
           </div>
 
-          <div className="mb-8">
-            <Label className="text-black/50">Last Interaction</Label>
-            <p className="text-[20px] font-[500]">
+          <div className="mb-4 md:mb-6">
+            <Label className="text-black/50 text-sm md:text-base">Last Interaction</Label>
+            <p className="text-base md:text-lg lg:text-xl font-[500] mt-1">
               {formatDateTime(createdAt)}
             </p>
           </div>
         </div>
 
         <div>
-          <div className="mb-8">
-            <Label className="text-black/50">Role</Label>
-            <p className="text-[20px] font-[500]">{roleData?.name}</p>
+          <div className="mb-4 md:mb-6">
+            <Label className="text-black/50 text-sm md:text-base">Role</Label>
+            <p className="text-base md:text-lg lg:text-xl font-[500] mt-1">{roleData?.name || 'N/A'}</p>
           </div>
 
           {agentCode && (
-            <div className="mb-8">
-              <Label className="text-black/50">Agent Code</Label>
-              <p className="text-[20px] font-[500]">{agentCode}</p>
+            <div className="mb-4 md:mb-6">
+              <Label className="text-black/50 text-sm md:text-base">Agent Code</Label>
+              <p className="text-base md:text-lg lg:text-xl font-[500] mt-1">{agentCode}</p>
             </div>
           )}
 
-          <div className="mb-8">
-            <Label className="text-black/50">Gender</Label>
-            <p className="text-[20px] font-[500] capitalize">{gender}</p>
+          <div className="mb-4 md:mb-6">
+            <Label className="text-black/50 text-sm md:text-base">Gender</Label>
+            <p className="text-base md:text-lg lg:text-xl font-[500] capitalize mt-1">{gender || 'Not Specified'}</p>
           </div>
 
-          <div className="mb-8">
-            <Label className="text-black/50">Password</Label>
-            <p className="text-[20px] font-[500]">{"***************"}</p>
+          <div className="mb-4 md:mb-6">
+            <Label className="text-black/50 text-sm md:text-base">Password</Label>
+            <p className="text-base md:text-lg lg:text-xl font-[500] mt-1">{"***************"}</p>
           </div>
         </div>
       </div>
 
       {/* Referral Link Section - Only show for agents viewing their own profile */}
       {isAgent && isViewingOwnProfile && referralLink && (
-        <div className="mb-8 mt-8 border-t pt-8">
-          <Label className="text-black/50 mb-2">Referral Link</Label>
-          <div className="flex items-center gap-2 mt-2">
-            <div className="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-3">
-              <p className="text-sm text-gray-700 break-all">{referralLink}</p>
+        <div className="mb-6 md:mb-8 mt-6 md:mt-8 border-t pt-6 md:pt-8">
+          <Label className="text-black/50 mb-2 text-sm md:text-base">Referral Link</Label>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2 mt-2">
+            <div className="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-2 sm:p-3 min-w-0">
+              <p className="text-xs sm:text-sm text-gray-700 break-all">{referralLink}</p>
             </div>
             <button
               onClick={handleCopyReferralLink}
-              className="px-4 py-3 bg-[#008080] hover:bg-[#006666] text-white rounded-lg transition-colors flex items-center gap-2 whitespace-nowrap"
+              className="px-3 sm:px-4 py-2 sm:py-3 bg-[#008080] hover:bg-[#006666] text-white rounded-lg transition-colors flex items-center justify-center gap-2 whitespace-nowrap text-sm sm:text-base"
             >
               {copied ? (
                 <>
@@ -233,7 +235,7 @@ export default function ViewEmployeeDetails() {
               )}
             </button>
           </div>
-          <p className="text-sm text-gray-500 mt-2">
+          <p className="text-xs sm:text-sm text-gray-500 mt-2">
             Share this link with investors. When they sign up using this link, they'll be automatically assigned to you.
           </p>
         </div>
@@ -241,10 +243,10 @@ export default function ViewEmployeeDetails() {
 
 
       {canDeleteAdmin && (
-        <div className="flex gap-[16px] pt-[20px]">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4 sm:pt-5 md:pt-6">
           <AlertDialog open={openDelete} onOpenChange={setOpenDelete}>
             <AlertDialogTrigger>
-              <CustomButton className="w-[170px]" variant={"danger"}>
+              <CustomButton className="w-full sm:w-[170px]" variant={"danger"}>
                 Delete
               </CustomButton>
             </AlertDialogTrigger>
@@ -259,14 +261,14 @@ export default function ViewEmployeeDetails() {
           <AlertDialog open={openDeActivate} onOpenChange={setOpenDeActivate}>
             {isActive ? (
               <AlertDialogTrigger>
-                <CustomButton className="w-[170px]" variant={"ordinary"}>
+                <CustomButton className="w-full sm:w-[170px]" variant={"ordinary"}>
                   Deactivate
                 </CustomButton>
               </AlertDialogTrigger>
             ) : (
               <CustomButton
                 onClick={handleDeActivateAdmin}
-                className="w-[170px]"
+                className="w-full sm:w-[170px]"
                 variant={"outline"}
               >
                 Activate
@@ -283,8 +285,8 @@ export default function ViewEmployeeDetails() {
 
       {/* Agent Onboarding Details - show for agents viewing own profile or admins viewing an agent */}
       {(isViewingAnAgent || (isAgent && isViewingOwnProfile)) && (
-        <div className="mt-12 border-t pt-8">
-          <h3 className="text-2xl font-semibold mb-6 text-[#1B1E21]">Agent Onboarding Details</h3>
+        <div className="mt-8 md:mt-12 border-t pt-6 md:pt-8">
+          <h3 className="text-xl sm:text-2xl font-semibold mb-4 md:mb-6 text-[#1B1E21]">Agent Onboarding Details</h3>
           
           {onboardingLoading ? (
             <div className="text-center py-8">
@@ -300,30 +302,30 @@ export default function ViewEmployeeDetails() {
                 onboardingData.lasreraCertificateNumber !== undefined ||
                 lasreraFromMeta !== null
               ) && (
-                <div className="bg-gray-50 p-6 rounded-lg">
-                  <h4 className="font-semibold mb-4 text-lg text-blue-600">Company Information</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="bg-gray-50 p-4 md:p-6 rounded-lg">
+                  <h4 className="font-semibold mb-3 md:mb-4 text-base md:text-lg text-blue-600">Company Information</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                     {onboardingData.companyName && (
                       <div>
-                        <Label className="text-black/50">Company Name</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.companyName}</p>
+                        <Label className="text-black/50 text-sm md:text-base">Company Name</Label>
+                        <p className="text-sm md:text-base lg:text-lg font-[500] mt-1">{onboardingData.companyName}</p>
                       </div>
                     )}
                     {onboardingData.address && (
                       <div>
-                        <Label className="text-black/50">Address</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.address}</p>
+                        <Label className="text-black/50 text-sm md:text-base">Address</Label>
+                        <p className="text-sm md:text-base lg:text-lg font-[500] mt-1 break-words">{onboardingData.address}</p>
                       </div>
                     )}
                     {onboardingData.tin && (
                       <div>
-                        <Label className="text-black/50">TIN</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.tin}</p>
+                        <Label className="text-black/50 text-sm md:text-base">TIN</Label>
+                        <p className="text-sm md:text-base lg:text-lg font-[500] mt-1">{onboardingData.tin}</p>
                       </div>
                     )}
                     <div>
-                      <Label className="text-black/50">LASRERA Certificate Number</Label>
-                      <p className="text-[18px] font-[500]">{onboardingData.lasreraCertificateNumber || lasreraFromMeta || 'N/A'}</p>
+                      <Label className="text-black/50 text-sm md:text-base">LASRERA Certificate Number</Label>
+                      <p className="text-sm md:text-base lg:text-lg font-[500] mt-1 break-words">{onboardingData.lasreraCertificateNumber || lasreraFromMeta || 'N/A'}</p>
                     </div>
                   </div>
                 </div>
@@ -331,25 +333,25 @@ export default function ViewEmployeeDetails() {
 
               {/* Company Bank Details (single set) */}
               {onboardingData?.meta?.companyBank && (
-                <div className="bg-gray-50 p-6 rounded-lg">
-                  <h4 className="font-semibold mb-4 text-lg text-blue-600">Company Bank Details</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="bg-gray-50 p-4 md:p-6 rounded-lg">
+                  <h4 className="font-semibold mb-3 md:mb-4 text-base md:text-lg text-blue-600">Company Bank Details</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                     {onboardingData.meta.companyBank.bankName && (
                       <div>
-                        <Label className="text-black/50">Bank Name</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.meta.companyBank.bankName}</p>
+                        <Label className="text-black/50 text-sm md:text-base">Bank Name</Label>
+                        <p className="text-sm md:text-base lg:text-lg font-[500] mt-1">{onboardingData.meta.companyBank.bankName}</p>
                       </div>
                     )}
                     {onboardingData.meta.companyBank.accountNumber && (
                       <div>
-                        <Label className="text-black/50">Account Number</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.meta.companyBank.accountNumber}</p>
+                        <Label className="text-black/50 text-sm md:text-base">Account Number</Label>
+                        <p className="text-sm md:text-base lg:text-lg font-[500] mt-1">{onboardingData.meta.companyBank.accountNumber}</p>
                       </div>
                     )}
                     {onboardingData.meta.companyBank.accountHolderName && (
                       <div>
-                        <Label className="text-black/50">Account Holder Name</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.meta.companyBank.accountHolderName}</p>
+                        <Label className="text-black/50 text-sm md:text-base">Account Holder Name</Label>
+                        <p className="text-sm md:text-base lg:text-lg font-[500] mt-1">{onboardingData.meta.companyBank.accountHolderName}</p>
                       </div>
                     )}
                   </div>
@@ -358,31 +360,31 @@ export default function ViewEmployeeDetails() {
 
               {/* Director 1 Details */}
               {onboardingData.director1FullName && (
-                <div className="bg-gray-50 p-6 rounded-lg">
-                  <h4 className="font-semibold mb-4 text-lg text-blue-600">Director 1</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="bg-gray-50 p-4 md:p-6 rounded-lg">
+                  <h4 className="font-semibold mb-3 md:mb-4 text-base md:text-lg text-blue-600">Director 1</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                     <div>
-                      <Label className="text-black/50">Full Name</Label>
-                      <p className="text-[18px] font-[500]">{onboardingData.director1FullName}</p>
+                      <Label className="text-black/50 text-sm md:text-base">Full Name</Label>
+                      <p className="text-sm md:text-base lg:text-lg font-[500] mt-1">{onboardingData.director1FullName}</p>
                     </div>
                     {onboardingData.director1Bvn && (
                       <div>
-                        <Label className="text-black/50">BVN</Label>
-                        <p className="text-[18px] font-[500]">
+                        <Label className="text-black/50 text-sm md:text-base">BVN</Label>
+                        <p className="text-sm md:text-base lg:text-lg font-[500] mt-1">
                           {'*'.repeat(Math.max(0, String(onboardingData.director1Bvn).length - 4))}{String(onboardingData.director1Bvn).slice(-4)}
                         </p>
                       </div>
                     )}
                     {onboardingData.director1ResidentialAddress && (
                       <div>
-                        <Label className="text-black/50">Residential Address</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.director1ResidentialAddress}</p>
+                        <Label className="text-black/50 text-sm md:text-base">Residential Address</Label>
+                        <p className="text-sm md:text-base lg:text-lg font-[500] mt-1 break-words">{onboardingData.director1ResidentialAddress}</p>
                       </div>
                     )}
                     {onboardingData.director1CorrespondenceAddress && (
                       <div>
-                        <Label className="text-black/50">Correspondence Address</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.director1CorrespondenceAddress}</p>
+                        <Label className="text-black/50 text-sm md:text-base">Correspondence Address</Label>
+                        <p className="text-sm md:text-base lg:text-lg font-[500] mt-1 break-words">{onboardingData.director1CorrespondenceAddress}</p>
                       </div>
                     )}
                   </div>
@@ -409,31 +411,31 @@ export default function ViewEmployeeDetails() {
 
               {/* Director 2 Details */}
               {onboardingData.director2FullName && (
-                <div className="bg-gray-50 p-6 rounded-lg">
-                  <h4 className="font-semibold mb-4 text-lg text-blue-600">Director 2</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="bg-gray-50 p-4 md:p-6 rounded-lg">
+                  <h4 className="font-semibold mb-3 md:mb-4 text-base md:text-lg text-blue-600">Director 2</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                     <div>
-                      <Label className="text-black/50">Full Name</Label>
-                      <p className="text-[18px] font-[500]">{onboardingData.director2FullName}</p>
+                      <Label className="text-black/50 text-sm md:text-base">Full Name</Label>
+                      <p className="text-sm md:text-base lg:text-lg font-[500] mt-1">{onboardingData.director2FullName}</p>
                     </div>
                     {onboardingData.director2Bvn && (
                       <div>
-                        <Label className="text-black/50">BVN</Label>
-                        <p className="text-[18px] font-[500]">
+                        <Label className="text-black/50 text-sm md:text-base">BVN</Label>
+                        <p className="text-sm md:text-base lg:text-lg font-[500] mt-1">
                           {'*'.repeat(Math.max(0, String(onboardingData.director2Bvn).length - 4))}{String(onboardingData.director2Bvn).slice(-4)}
                         </p>
                       </div>
                     )}
                     {onboardingData.director2ResidentialAddress && (
                       <div>
-                        <Label className="text-black/50">Residential Address</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.director2ResidentialAddress}</p>
+                        <Label className="text-black/50 text-sm md:text-base">Residential Address</Label>
+                        <p className="text-sm md:text-base lg:text-lg font-[500] mt-1 break-words">{onboardingData.director2ResidentialAddress}</p>
                       </div>
                     )}
                     {onboardingData.director2CorrespondenceAddress && (
                       <div>
-                        <Label className="text-black/50">Correspondence Address</Label>
-                        <p className="text-[18px] font-[500]">{onboardingData.director2CorrespondenceAddress}</p>
+                        <Label className="text-black/50 text-sm md:text-base">Correspondence Address</Label>
+                        <p className="text-sm md:text-base lg:text-lg font-[500] mt-1 break-words">{onboardingData.director2CorrespondenceAddress}</p>
                       </div>
                     )}
                   </div>
@@ -460,8 +462,8 @@ export default function ViewEmployeeDetails() {
 
               {/* General Documents (CAC, LASSERA, Passports) */}
               {Array.isArray(onboardingData?.documents) && onboardingData.documents.length > 0 && (
-                <div className="bg-gray-50 p-6 rounded-lg">
-                  <h4 className="font-semibold mb-4 text-lg text-blue-600">Documents</h4>
+                <div className="bg-gray-50 p-4 md:p-6 rounded-lg">
+                  <h4 className="font-semibold mb-3 md:mb-4 text-base md:text-lg text-blue-600">Documents</h4>
                   <div className="flex flex-wrap gap-2 mt-2">
                     {onboardingData.documents.map((doc, idx) => (
                       <a
@@ -479,13 +481,13 @@ export default function ViewEmployeeDetails() {
               )}
 
               {/* Onboarding Status */}
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h4 className="font-semibold mb-4 text-lg text-blue-600">Onboarding Status</h4>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-gray-50 p-4 md:p-6 rounded-lg">
+                <h4 className="font-semibold mb-3 md:mb-4 text-base md:text-lg text-blue-600">Onboarding Status</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                   <div>
-                    <Label className="text-black/50">Status</Label>
-                    <p className="text-[18px] font-[500] capitalize">
-                      <span className={`px-3 py-1 rounded-full text-sm ${
+                    <Label className="text-black/50 text-sm md:text-base">Status</Label>
+                    <p className="text-sm md:text-base lg:text-lg font-[500] capitalize mt-1">
+                      <span className={`px-2 py-1 md:px-3 md:py-1 rounded-full text-xs md:text-sm ${
                         onboardingData.status === 'completed' 
                           ? 'bg-green-100 text-green-700' 
                           : onboardingData.status === 'pending'
@@ -498,14 +500,14 @@ export default function ViewEmployeeDetails() {
                   </div>
                   {onboardingData.createdAt && (
                     <div>
-                      <Label className="text-black/50">Started On</Label>
-                      <p className="text-[18px] font-[500]">{formatDateTime(onboardingData.createdAt)}</p>
+                      <Label className="text-black/50 text-sm md:text-base">Started On</Label>
+                      <p className="text-sm md:text-base lg:text-lg font-[500] mt-1">{formatDateTime(onboardingData.createdAt)}</p>
                     </div>
                   )}
                   {onboardingData.updatedAt && (
                     <div>
-                      <Label className="text-black/50">Last Updated</Label>
-                      <p className="text-[18px] font-[500]">{formatDateTime(onboardingData.updatedAt)}</p>
+                      <Label className="text-black/50 text-sm md:text-base">Last Updated</Label>
+                      <p className="text-sm md:text-base lg:text-lg font-[500] mt-1">{formatDateTime(onboardingData.updatedAt)}</p>
                     </div>
                   )}
                 </div>

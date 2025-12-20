@@ -17,6 +17,8 @@ import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { useTour } from '@reactour/tour';
 import { Copy } from 'lucide-react';
+import { useQuery } from 'react-query';
+import { getAgentOnboardingByAgentId } from '@llh/queries/agentOnboarding';
 
 const Admin = (): React.JSX.Element => {
     const params = useParams();
@@ -52,17 +54,25 @@ const Admin = (): React.JSX.Element => {
     }, [isSelf, agentId]);
 
     useEffect(() => {
+        // Only show tour if user is newly signed up
+        const isNewUser = localStorage.getItem('isNewUser') === 'true';
         const hasSeenTour = localStorage.getItem('seen-tour');
 
-        if (!hasSeenTour) {
+        // If user has already seen tour, don't show it again
+        if (hasSeenTour) return;
+
+        // Only show tour for new users
+        if (isNewUser) {
             const timer = setTimeout(() => {
                 setIsTourOpen(true);
+                // Mark tour as seen and remove new user flag
                 localStorage.setItem('seen-tour', 'true');
+                localStorage.removeItem('isNewUser');
             }, 500);
 
             return () => clearTimeout(timer);
         }
-    }, []);
+    }, [setIsTourOpen]);
 
     // Fetch all agents data (no filtering on backend)
     const {
@@ -77,6 +87,16 @@ const Admin = (): React.JSX.Element => {
     const agent = isSelf
         ? selfAgent
         : agentsData?.data?.edges?.find((agent) => agent.id === agentId || agent.agentCode === agentId);
+
+    // Fetch onboarding data to get company name
+    const { data: onboardingData } = useQuery(
+        ['agentOnboarding', agent?.id],
+        () => getAgentOnboardingByAgentId(agent?.id || ''),
+        {
+            enabled: !!agent?.id,
+            staleTime: 5 * 60 * 1000, // Cache for 5 minutes
+        }
+    );
 
     // Fetch investors for this specific agent
     const { data: investorsData } = useFindAllInvestorsQuery({
@@ -154,7 +174,9 @@ const Admin = (): React.JSX.Element => {
         );
     }
 
-    const agentTitle = `${agent.firstName} - ${agent.lastName || ''} ${agent.agentCode || ''}`.trim();
+    // Use company name from onboarding data, fallback to agent full name, and include agent code
+    const companyOrName = onboardingData?.companyName || `${agent.firstName} ${agent.lastName || ''}`.trim();
+    const agentTitle = agent.agentCode ? `${companyOrName} - ${agent.agentCode}` : companyOrName;
 
     const referralLink = agent.agentCode
         ? `https://monkfish-app-27ebq.ondigitalocean.app/auth/signup?ref=${agent.agentCode}`
@@ -186,21 +208,21 @@ const Admin = (): React.JSX.Element => {
                     </p>
                 }
                 extraTitle={
-                    <div className="">
+                    <div className="w-full md:w-auto">
                         <div className="flex items-center gap-2 mt-2">
-                            <div className="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-3">
-                                <p className="text-sm text-gray-700 break-all">{referralLink}</p>
+                            <div className="flex-1 bg-gray-50 border border-gray-200 rounded-lg p-2 md:p-3">
+                                <p className="text-xs md:text-sm text-gray-700 break-all">{referralLink}</p>
                             </div>
-                            <div className="cursor-pointer" onClick={() => handleCopyReferralLink()}>
-                                <Copy />
+                            <div className="cursor-pointer flex-shrink-0" onClick={() => handleCopyReferralLink()}>
+                                <Copy className="w-4 h-4 md:w-5 md:h-5" />
                             </div>
                         </div>
                     </div>
                 }
             />
             <ContentBody>
-                <section className=" my-7">
-                    <div className="flex border gap-[16px] border-gray-100 rounded-xl">
+                <section className="my-4 md:my-7">
+                    <div className="flex flex-col md:flex-row border gap-3 md:gap-[16px] border-gray-100 rounded-xl">
                         <Card className="w-full">
                             <CardHeader className="flex flex-row items-center justify-between pb-2">
                                 <CardTitle className="text-[16px] font-black">Investors</CardTitle>
@@ -221,11 +243,34 @@ const Admin = (): React.JSX.Element => {
                         </Card>
                     </div>
                 </section>
-                <ViewAgent
-                    agent={agent}
-                    agentInvestorIds={agentInvestorIds}
-                    displayTransactions={displayTransactions}
-                />
+                {isAgent && (
+                    <div className="w-full mt-8">
+                        <div className="rounded-lg overflow-hidden border border-gray-200">
+                            <iframe
+                                src={
+                                    (() => {
+                                        const investorAppUrl = process.env.NEXT_PUBLIC_INVESTOR_APP_URL || 'http://localhost:3000';
+                                        const token = typeof window !== 'undefined' ? (localStorage.getItem('llh-tk') || '') : '';
+                                        const url = new URL('/home', investorAppUrl);
+                                        url.searchParams.set('agent', 'true');
+                                        url.searchParams.set('token', token);
+                                        return url.toString();
+                                    })()
+                                }
+                                title="Investor Home"
+                                className="w-full min-h-[700px]"
+                                sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-top-navigation"
+                            />
+                        </div>
+                    </div>
+                )}
+                {!isAgent && (
+                    <ViewAgent
+                        agent={agent}
+                        agentInvestorIds={agentInvestorIds}
+                        displayTransactions={displayTransactions}
+                    />
+                )}
             </ContentBody>
         </div>
     );

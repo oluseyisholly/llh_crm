@@ -10,7 +10,7 @@ export default function PrivacyPolicyPage() {
                     <div>
                         <h2 className="text-xl font-semibold mb-2">1. Introduction</h2>
                         <p>
-                            LLHLRE Prism Platform (“we,” “our,” or “us”) values your privacy and is committed to protecting your personal information. This Privacy Policy explains how we collect, use, and disclose your personal information when you use LLHLRE Prism Platform (the “Service”).
+                            LLHRE Prism Platform (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) values your privacy and is committed to protecting your personal information. This Privacy Policy explains how we collect, use, and disclose your personal information when you use LLHRE Prism Platform (the &quot;Service&quot;).
                         </p>
                     </div>
 
@@ -71,9 +71,9 @@ export default function PrivacyPolicyPage() {
                     </div>
 
                     <div>
-                        <h2 className="text-xl font-semibold mb-2">8. Children’s Privacy</h2>
+                        <h2 className="text-xl font-semibold mb-2">8. Children&apos;s Privacy</h2>
                         <p>
-                            Our Service is not intended for children under the age of 13, and we do not knowingly collect personal information from children. If we learn that we have collected personal data from a child, we will take steps to delete that data.
+                            Our Service is not intended for children under the age of 18, and we do not knowingly collect personal information from children. If we learn that we have collected personal data from a child, we will take steps to delete that data.
                         </p>
                     </div>
 
@@ -95,5 +95,16 @@ export default function PrivacyPolicyPage() {
         </div>
     );
 }
+
+
+
+
+
+
+
+
+
+
+
 
 
