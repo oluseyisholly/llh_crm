@@ -10,7 +10,7 @@ export default function TermsPage() {
                     <div>
                         <h2 className="text-xl font-semibold mb-2">1. Introduction</h2>
                         <p>
-                            These Terms and Conditions (“Terms”) govern your use of LLHLRE Prism Platform (the “Service”), provided by LLHLRE Prism Platform (“we,” “our,” or “us”). By accessing or using the Service, you agree to be bound by these Terms. If you do not agree to these Terms, do not use our Service.
+                            These Terms and Conditions (&quot;Terms&quot;) govern your use of LLHRE Prism Platform (the &quot;Service&quot;), provided by LLHRE Prism Platform (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). By accessing or using the Service, you agree to be bound by these Terms. If you do not agree to these Terms, do not use our Service.
                         </p>
                     </div>
 
@@ -35,7 +35,7 @@ export default function TermsPage() {
                     <div>
                         <h2 className="text-xl font-semibold mb-2">4. Intellectual Property</h2>
                         <p>
-                            The content, trademarks, logos, and other intellectual property displayed on the Service are owned by LLHLRE Prism Platform or its licensors and are protected by copyright and other intellectual property laws.
+                            The content, trademarks, logos, and other intellectual property displayed on the Service are owned by LLHRE Prism Platform or its licensors and are protected by copyright and other intellectual property laws.
                         </p>
                         <p className="mt-2">You may not copy, modify, distribute, or otherwise use any of the content without prior written permission.</p>
                     </div>
@@ -43,7 +43,7 @@ export default function TermsPage() {
                     <div>
                         <h2 className="text-xl font-semibold mb-2">5. User-Generated Content</h2>
                         <p>
-                            If you submit content to the Service (e.g., reviews, comments, images), you grant LLHLRE Prism Platform a non-exclusive, royalty-free, perpetual, and worldwide license to use, display, and distribute that content.
+                            If you submit content to the Service (e.g., reviews, comments, images), you grant LLHRE Prism Platform a non-exclusive, royalty-free, perpetual, and worldwide license to use, display, and distribute that content.
                         </p>
                         <p className="mt-2">You are solely responsible for the content you submit.</p>
                     </div>
@@ -51,7 +51,7 @@ export default function TermsPage() {
                     <div>
                         <h2 className="text-xl font-semibold mb-2">6. Limitation of Liability</h2>
                         <p>
-                            To the fullest extent permitted by law, LLHLRE Prism Platform shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the Service.
+                            To the fullest extent permitted by law, LLHRE Prism Platform shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the Service.
                         </p>
                         <p className="mt-2">We do not guarantee the accuracy, completeness, or timeliness of any content on the Service.</p>
                     </div>
@@ -88,5 +88,3 @@ export default function TermsPage() {
         </div>
     );
 }
-
-

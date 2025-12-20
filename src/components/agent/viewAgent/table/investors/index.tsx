@@ -29,10 +29,11 @@ export default function InvestorTable({ data }: InvestorTableProps) {
                     <TableRow className="bg-[rgba(248,255,255,1)]  *:leading-7">
                         <TableHead>Investor Name</TableHead>
                         <TableHead>Email Address</TableHead>
-                        <TableHead className="">Date</TableHead>
+                        <TableHead className="">Date Registered</TableHead>
                         <TableHead className="">Phone Number</TableHead>
                         <TableHead className="">Account Number</TableHead>
                         <TableHead className="">Payment Status</TableHead>
+                        <TableHead className="">KYC Status</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -51,6 +52,29 @@ export default function InvestorTable({ data }: InvestorTableProps) {
                                 <TableCell>{investor.phoneNumber}</TableCell>
                                 <TableCell>{investor.meta?.accountNumber || 'N/A'}</TableCell>
                                 <TableCell>{investor.status || 'N/A'}</TableCell>
+                                <TableCell>
+                                    {investor.kyc?.status ? (
+                                        <span
+                                            className={`inline-flex items-center justify-center px-3 py-1 rounded-full text-[10px] font-medium whitespace-nowrap ${
+                                                investor.kyc.status === 'approved' 
+                                                    ? 'bg-green-100 text-green-700' 
+                                                    : investor.kyc.status === 'declined'
+                                                    ? 'bg-red-100 text-red-700'
+                                                    : 'bg-yellow-100 text-yellow-700'
+                                            }`}
+                                        >
+                                            {investor.kyc.status === 'approved' 
+                                                ? 'Approved'
+                                                : investor.kyc.status === 'declined'
+                                                ? 'Declined'
+                                                : 'Pending'}
+                                        </span>
+                                    ) : (
+                                        <span className="inline-flex items-center justify-center px-3 py-1 rounded-full text-[10px] font-medium whitespace-nowrap bg-gray-100 text-gray-600">
+                                            Not Started
+                                        </span>
+                                    )}
+                                </TableCell>
                             </TableRow>
                         ))
                     )}

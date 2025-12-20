@@ -68,33 +68,7 @@ export default function PropertyManagementPage() {
         setCurrentPage(1); // Reset to first page when filters change
     };
 
-    // Agent-only iframe view: send agent id and token to investor app /home
-    const roleName = (auth?.authData?.roleData?.name || '').toLowerCase();
-    const isAgent = roleName.includes('agent');
-    const investorAppUrl = process.env.NEXT_PUBLIC_INVESTOR_APP_URL || 'http://localhost:3000';
-    const token = typeof window !== 'undefined' ? (localStorage.getItem('llh-tk') || '') : '';
-    // Build iframe URL succinctly
-    const url = new URL('/home', investorAppUrl);
-    url.searchParams.set('agent', 'true');
-    url.searchParams.set('token', token);
-    const iframeSrc = url.toString();
-
- 
     const renderActiveView = () => {
-        if (isAgent) {
-            return (
-                <div className="w-full">
-                    <div className="rounded-lg overflow-hidden border border-gray-200">
-                        <iframe
-                            src={iframeSrc}
-                            title="Investor Home"
-                            className="w-full min-h-[700px]"
-                            sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-top-navigation"
-                        />
-                    </div>
-                </div>
-            );
-        }
         switch (activeTab) {
             case 'Inventory':
                 return <InventoryView filters={filters} onFilterChange={handleFilterChange} />;
@@ -124,26 +98,6 @@ export default function PropertyManagementPage() {
         }
         router.push('/plots/manage-phase');
     };
-
-    // Full-screen iframe view for agents (no tabs or stats)
-    if (isAgent) {
-        return (
-            <div className="min-h-screen">
-                <div className="w-full border-b border-gray-200">
-                    <div className="py-3 px-4">
-                        <p className="text-2xl font-bold">Properties</p>
-                    </div>
-                </div>
-                <iframe
-                    src={iframeSrc}
-                    title="Investor Home"
-                    className="w-full"
-                    style={{ minHeight: 'calc(100vh - 56px)' }}
-                    sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-top-navigation"
-                />
-            </div>
-        );
-    }
 
     return (
         <div className="min-h-screen px-[5px]  lg:px-[40px]">

@@ -50,14 +50,16 @@ export default function CommissionCardedTable({ data }: { data?: TransactionName
         <div>
             <Card>
                 <CardHeader className="grid gap-5" />
-                <div className="px-6 pb-2 flex items-center justify-between gap-3 flex-wrap">
-                    <div className="w-60">
+                <div className="px-4 sm:px-6 pb-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                    <div className="w-full sm:w-60">
                         <SearchInput placeholder="Search" value={query} onChange={(e) => setQuery(e.target.value)} type="text" />
                     </div>
                     <CustomButton variant="outline" onClick={handleExport}>Export</CustomButton>
                 </div>
                 <CardContent>
-                    <CommissionTable data={filtered} />
+                    <div className="overflow-x-auto">
+                        <CommissionTable data={filtered} />
+                    </div>
                 </CardContent>
             </Card>
         </div>

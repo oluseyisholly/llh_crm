@@ -56,8 +56,8 @@ export default function TransactionCardedTable({ agentInvestorIds }: Transaction
         <div>
             <Card>
                 <CardHeader className="grid gap-5">
-                    <div className="flex items-center justify-between flex-wrap-reverse gap-3 pt-4">
-                        <div className="w-60">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between flex-wrap-reverse gap-3 pt-4">
+                        <div className="w-full sm:w-60">
                             <SearchInput
                                 placeholder="Search transactions"
                                 value=""
@@ -65,7 +65,7 @@ export default function TransactionCardedTable({ agentInvestorIds }: Transaction
                                 type="text"
                             />
                         </div>
-                        <div className="flex gap-4  items-center">
+                        <div className="flex gap-4 items-center">
                             {/* <Filter selectedOption={''} handleSelectOptions={() => {}} /> */}
                             <CustomButton
                                 disabled={isLoadingExport}
@@ -87,7 +87,9 @@ export default function TransactionCardedTable({ agentInvestorIds }: Transaction
                     </div>
                 </CardHeader>
                 <CardContent>
-                    {isLoading ? <CustomLoader /> : <TransactionTable data={transactions} />}
+                    <div className="overflow-x-auto">
+                        {isLoading ? <CustomLoader /> : <TransactionTable data={transactions} />}
+                    </div>
                     <Pagination2
                         currentPage={1}
                         limit={20}

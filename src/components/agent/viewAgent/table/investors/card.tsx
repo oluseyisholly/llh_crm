@@ -111,8 +111,8 @@ export default function InvestorCardedTable({ agent }: InvestorCardedTableProps)
         <div>
             <Card>
                 <CardHeader className="grid gap-5">
-                    <div className="flex items-center justify-between flex-wrap-reverse gap-3 pt-4">
-                        <div className="w-60">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between flex-wrap-reverse gap-3 pt-4">
+                        <div className="w-full sm:w-60">
                             <SearchInput
                                 placeholder="Search investors"
                                 value={search}
@@ -120,7 +120,7 @@ export default function InvestorCardedTable({ agent }: InvestorCardedTableProps)
                                 type="text"
                             />
                         </div>
-                        <div className="flex gap-4  items-center">
+                        <div className="flex gap-4 items-center">
                             {/* <Filter selectedOption={''} handleSelectOptions={() => {}} /> */}
                             <CustomButton onClick={handleExport} variant="outline">
                                 Export
@@ -138,7 +138,9 @@ export default function InvestorCardedTable({ agent }: InvestorCardedTableProps)
                     </div>
                 </CardHeader>
                 <CardContent>
-                    {isLoading ? <CustomLoader /> : <InvestorTable data={displayData?.edges} />}
+                    <div className="overflow-x-auto">
+                        {isLoading ? <CustomLoader /> : <InvestorTable data={displayData?.edges} />}
+                    </div>
                     <Pagination2
                         currentPage={currentPage}
                         limit={limit}
