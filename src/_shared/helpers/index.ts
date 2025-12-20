@@ -1,7 +1,6 @@
 'use client';
 
 import { jwtDecode } from 'jwt-decode';
-import Cookie from 'js-cookie';
 import { AUTH_TOKEN_KEY } from '../constant';
 import * as Yup from 'yup';
 import { ObjectShape } from 'yup';
@@ -43,12 +42,22 @@ export const AuthToken = (token: string | undefined): AuthTokenReturnsProps => {
 
 /** * Handle token inside cookie, so it is available for both client and server rendering */
 export const AppCookie = ({ cookie = null, userRole = ['unknown-user'], allowDelete = false }: AppCookieProp) => {
+    if (typeof document === 'undefined') return;
+
+    const setCookie = (name: string, value: string) => {
+        document.cookie = `${name}=${encodeURIComponent(value)}; path=/`;
+    };
+
+    const removeCookie = (name: string) => {
+        document.cookie = `${name}=; Max-Age=0; path=/`;
+    };
+
     if (cookie && !allowDelete) {
-        Cookie.set(AUTH_TOKEN_KEY, cookie);
-        Cookie.set(`${AUTH_TOKEN_KEY}_user`, JSON.stringify(userRole));
+        setCookie(AUTH_TOKEN_KEY, cookie);
+        setCookie(`${AUTH_TOKEN_KEY}_user`, JSON.stringify(userRole));
     } else {
-        Cookie.remove(AUTH_TOKEN_KEY);
-        Cookie.remove(`${AUTH_TOKEN_KEY}_user`);
+        removeCookie(AUTH_TOKEN_KEY);
+        removeCookie(`${AUTH_TOKEN_KEY}_user`);
     }
     return;
 };
