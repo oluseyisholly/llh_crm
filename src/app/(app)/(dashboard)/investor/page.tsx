@@ -78,10 +78,10 @@ const Page = () => {
     };
 
     const investorsStat: StatProp[] = [
-        { id: '1', title: 'Total Investors', total: getInvestorCount?.data?.total || 0 },
-        { id: '2', title: 'Default Investors', total: getInvestorCount?.data?.default || 0 },
-        { id: '3', title: 'Active Investors', total: getInvestorCount?.data?.active || 0 },
-        { id: '4', title: 'Inactive Investors', total: getInvestorCount?.data?.inactive || 0 }
+        { id: '1', title: 'Total Investors', total: Number(getInvestorCount?.data?.total ?? 0) },
+        { id: '2', title: 'Default Investors', total: Number(getInvestorCount?.data?.default ?? 0) },
+        { id: '3', title: 'Active Investors', total: Number(getInvestorCount?.data?.active ?? 0) },
+        { id: '4', title: 'Inactive Investors', total: Number(getInvestorCount?.data?.inactive ?? 0) }
     ];
 
     return (
@@ -120,7 +120,11 @@ const Page = () => {
                 setSearch={debouncedSearch}
                 setFilter={setFilter}
                 filter={filter}
-                data={canViewInvestor ? data || { data: {} } : { data: {} }}
+                data={
+                    canViewInvestor
+                        ? data ?? { edges: [], pageInfo: undefined, totalCount: 0 }
+                        : { edges: [], pageInfo: undefined, totalCount: 0 }
+                }
                 onAddInvestor={handleAddInvestor}
                 onViewInvestorDetails={handleViewInvestor}
                 isLoading={isLoading}

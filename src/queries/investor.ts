@@ -29,5 +29,15 @@ export const fetchInvestor = async (
             params: { ...(search && { search }), ...filter, ...(prev && { prev }), ...(nextPage && { next: nextPage }) }
         })
         .catch(next);
-    return data?.data;
+    const payload = data?.data;
+    return {
+        edges: Array.isArray(payload?.edges) ? payload.edges.filter(Boolean) : [],
+        pageInfo: payload?.pageInfo ?? {
+            hasNextPage: false,
+            hasPreviousPage: false,
+            startCursor: null,
+            endCursor: null
+        },
+        totalCount: typeof payload?.totalCount === 'number' ? payload.totalCount : 0
+    };
 };
