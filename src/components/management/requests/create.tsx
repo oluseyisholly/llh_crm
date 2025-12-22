@@ -74,7 +74,7 @@ const AddRequestForm = () => {
                         value={formData.name}
                         onChange={handleChange}
                         placeholder=""
-                        label="Name Of Customer/Client"
+                        label="Company Name"
                         className="space-y-2 w-full"
                     />
                     <Input
@@ -83,7 +83,7 @@ const AddRequestForm = () => {
                         value={formData.customerId}
                         onChange={handleChange}
                         placeholder=""
-                        label="Customer Id"
+                        label="Agent ID"
                         className="space-y-2 w-full"
                     />
                     <LLHSelect
