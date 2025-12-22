@@ -108,6 +108,7 @@ export default function ViewEmployeeDetails() {
 
   const onboardingLoading = selfOnboardingLoading || viewedOnboardingLoading;
   const onboardingData = isViewingOwnProfile ? selfOnboardingData : viewedOnboardingData;
+  const companyName = onboardingData?.companyName || null;
   const lasreraFromMeta = (data && data.meta && data.meta.lasreraCertificateNumber) || null;
 
   console.log(openDeActivate);
@@ -150,11 +151,24 @@ export default function ViewEmployeeDetails() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
         <div>
           <div className="mb-4 md:mb-6">
-            <Label className="text-black/50 text-sm md:text-base">Full Name</Label>
-            <p className="text-base md:text-lg lg:text-xl font-[500] mt-1">{`${firstName || "N/A"} ${
-              lastName || ""
-            }`}</p>{" "}
+            <Label className="text-black/50 text-sm md:text-base">
+              {isViewingAnAgent ? 'Company Name' : 'Full Name'}
+            </Label>
+            <p className="text-base md:text-lg lg:text-xl font-[500] mt-1">
+              {isViewingAnAgent
+                ? companyName || `${firstName || 'N/A'} ${lastName || ''}`.trim()
+                : `${firstName || 'N/A'} ${lastName || ''}`}
+            </p>
           </div>
+
+          {isViewingAnAgent && (
+            <div className="mb-4 md:mb-6">
+              <Label className="text-black/50 text-sm md:text-base">Agent Name</Label>
+              <p className="text-base md:text-lg lg:text-xl font-[500] mt-1">
+                {`${firstName || 'N/A'} ${lastName || ''}`}
+              </p>
+            </div>
+          )}
 
           <div className="mb-4 md:mb-6">
             <Label className="text-black/50 text-sm md:text-base">Phone Number</Label>

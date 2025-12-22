@@ -11,6 +11,7 @@ import { useGetSingleAdmin } from '@llh/hooks/admin/getAdmin';
 import { setadminDetails } from '@llh/redux/slices/admin';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
+import { getAgentOnboarding } from '@llh/queries/agentOnboarding';
 
 const Navbar = ({}: { isOpen: boolean; mdScreen: boolean }) => {
     const queryClient = useQueryClient();
@@ -24,6 +25,39 @@ const Navbar = ({}: { isOpen: boolean; mdScreen: boolean }) => {
     const { lastLoggedIn } = useAppSelector((state) => state.auth);
     const router = useRouter();
     const { handleGetSingleAdmin } = useGetSingleAdmin(authData?.id as string);
+    
+    // Check if user is an agent
+    const isAgent = authData?.roleData?.name?.toLowerCase().includes('agent') || false;
+    
+    // Fetch agent onboarding data if user is an agent
+    // Use retry: false and handle errors gracefully to prevent issues during onboarding
+    const { data: agentOnboardingData, error: onboardingError } = useQuery(
+        ['agentOnboarding', authData?.id],
+        getAgentOnboarding,
+        {
+            enabled: !!authData?.id && isAgent,
+            staleTime: 5 * 60 * 1000, // Cache for 5 minutes
+            retry: false, // Don't retry on error (e.g., during onboarding when data doesn't exist yet)
+            refetchOnWindowFocus: false, // Don't refetch on window focus to avoid unnecessary calls
+        }
+    );
+    
+    // Determine display name: company name for agents, otherwise firstName + lastName
+    // Handle all edge cases: onboarding in progress, errors, missing data, etc.
+    const displayName = (() => {
+        // If not an agent, use firstName + lastName
+        if (!isAgent) {
+            return `${authData?.firstName || ''} ${authData?.lastName || ''}`.trim() || 'User';
+        }
+        
+        // If agent but onboarding data exists and has company name, use it
+        if (agentOnboardingData?.companyName) {
+            return agentOnboardingData.companyName;
+        }
+        
+        // If agent but no company name yet (onboarding in progress or error), fallback to firstName + lastName
+        return `${authData?.firstName || ''} ${authData?.lastName || ''}`.trim() || 'User';
+    })();
 
     const handleRoutetoProfile = async () => {
         try {
@@ -161,7 +195,7 @@ const Navbar = ({}: { isOpen: boolean; mdScreen: boolean }) => {
                             <FaUserLarge color="#799EFF" size={20} />
                             <div className="flex flex-col">
                                 <p className="text-md">
-                                    {authData?.firstName} {authData?.lastName}
+                                    {displayName}
                                 </p>
                             </div>
                         </div>
