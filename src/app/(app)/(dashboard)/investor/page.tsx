@@ -1,11 +1,10 @@
 'use client';
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 import { useRouter } from 'next/navigation';
 import { useQuery } from 'react-query';
 import { IconLoader2 } from '@tabler/icons-react';
 
-import InvestorTable from '@llh/components/investor/table/investor-table';
 import { useInvestor } from '@llh/hooks';
 import { fetchInvestor } from '@llh/queries/investor';
 import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
@@ -13,6 +12,8 @@ import { debounce } from '@llh/hooks/debounce';
 import { useAppSelector } from '@llh/redux/store';
 import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/ui';
+import InvestorTable from '@llh/components/investor/table/investorTable';
+import InvestorCardedTable from '@llh/components/investor/cardedInvestorTable';
 
 type StatProp = {
     id: string;
@@ -78,10 +79,10 @@ const Page = () => {
     };
 
     const investorsStat: StatProp[] = [
-        { id: '1', title: 'Total Investors', total: getInvestorCount?.data?.total || 0 },
-        { id: '2', title: 'Default Investors', total: getInvestorCount?.data?.default || 0 },
-        { id: '3', title: 'Active Investors', total: getInvestorCount?.data?.active || 0 },
-        { id: '4', title: 'Inactive Investors', total: getInvestorCount?.data?.inactive || 0 }
+        { id: '1', title: 'Total Investors', total: Number(getInvestorCount?.data?.total ?? 0) },
+        { id: '2', title: 'Default Investors', total: Number(getInvestorCount?.data?.default ?? 0) },
+        { id: '3', title: 'Active Investors', total: Number(getInvestorCount?.data?.active ?? 0) },
+        { id: '4', title: 'Inactive Investors', total: Number(getInvestorCount?.data?.inactive ?? 0) }
     ];
 
     return (
@@ -115,18 +116,9 @@ const Page = () => {
             </section>
 
             {/* Table */}
-            <InvestorTable
-                className="mt-[40px]"
-                setSearch={debouncedSearch}
-                setFilter={setFilter}
-                filter={filter}
-                data={canViewInvestor ? data || { data: {} } : { data: {} }}
-                onAddInvestor={handleAddInvestor}
-                onViewInvestorDetails={handleViewInvestor}
-                isLoading={isLoading}
-                onFilter={onFilter}
-                onPaginate={onPaginate}
-            />
+            <div className='pt-[50px]'>
+                <InvestorCardedTable />
+            </div>
         </div>
     );
 };

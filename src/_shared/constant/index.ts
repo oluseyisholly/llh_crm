@@ -15,7 +15,8 @@ export const ADMIN_URLS = {
         user: 'users/me'
     },
     INVESTOR: {
-        index: 'investors'
+        index: 'investors',
+        download: 'investors/download'
     },
     KYC: {
         index: 'kyc'
@@ -58,7 +59,7 @@ export const ADMIN_URLS = {
         treat: 'requests/treat',
         decline: 'requests/decline',
         download: 'requests/download'
-      }
+    }
 };
 
 export const AUTH_TOKEN_KEY = process.env.NEXT_PUBLIC_STORAGE_KEY as string;

@@ -45,9 +45,9 @@ export default function StatusBar({
             className2: 'bg-[#006666]'
         },
         noStatus: {
-            text: 'Recieved',
-            className: 'bg-green-100 text-green-800',
-            className2: 'bg-green-800'
+            text: 'No Status',
+            className: 'bg-gray-100 text-gray-800',
+            className2: 'bg-gray-800'
         }
     };
 

@@ -5,6 +5,7 @@ import { FetchArgs } from '@reduxjs/toolkit/query';
 import { investorKYCTag, investorTag } from '../tags';
 import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
 import { Dict } from '@packages/types';
+import { downloadResponseHandler } from '@llh/utils';
 
 const { INVESTOR: INVESTOR_URL, KYC: KYC_URL } = ADMIN_URLS;
 
@@ -95,13 +96,23 @@ export const investorApi = api.injectEndpoints({
         }),
         deleteInvestor: builder.mutation<Dict, InvestorNameSpace.InvestorRequest>({
             query: (id) => {
-                console.log({ id }, "IN MUTATION")
+                console.log({ id }, 'IN MUTATION');
                 return {
                     url: `${INVESTOR_URL.index}/${id}`,
                     method: DELETE
                 };
             },
             invalidatesTags: [investorTag]
+        }),
+
+        downloadInvestorCSV: builder.query<ApiSingleResponse<any>, QueryArgs>({
+            query: (params: QueryArgs) => {
+                return {
+                    url: `${INVESTOR_URL.download}`,
+                    params,
+                    responseHandler: downloadResponseHandler
+                };
+            }
         })
     })
 });
@@ -117,6 +128,8 @@ export const {
     useLazyGetInvestorCountQuery,
     useCreateOrUpdateKYCMutation,
     useDeactivateInvestorMutation,
+    useLazyDownloadInvestorCSVQuery,
+
     endpoints: {
         createInvestor,
         findAllInvestors,
@@ -126,6 +139,7 @@ export const {
         getInvestorKYC,
         getInvestorCount,
         createOrUpdateKYC,
-        deactivateInvestor
+        deactivateInvestor,
+        downloadInvestorCSV
     }
 } = investorApi;

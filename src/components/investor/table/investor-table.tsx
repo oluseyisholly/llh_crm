@@ -25,7 +25,7 @@ import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
 
 interface InvestorTableProps {
     className?: string;
-    data: APIResponse
+    data: APIResponse;
     onDeleteInvestor?: (investor: InvestorNameSpace.Investor) => void;
     onEditInvestor?: (investor: InvestorNameSpace.Investor) => void;
     onAddInvestor?: () => void;
@@ -49,7 +49,7 @@ interface InvestorTableProps {
     setFilter?: Dispatch<SetStateAction<Record<string, any>>>;
     filter?: Record<string, any>;
     onFilter?: () => void;
-    onPaginate?: (section: "prev" | "next", value: string) => void
+    onPaginate?: (section: 'prev' | 'next', value: string) => void;
 }
 
 export const InvestorTable = memo(function InvestorTable({
