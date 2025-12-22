@@ -29,14 +29,14 @@ export default function Page() {
             <section className=" my-7">
                 <div className="border border-gray-100 rounded-xl">
                     <Card className="w-full flex justify-between">
-                        <div className='w-[300px]'>
+                        <div className="">
                             <CardHeader className="flex flex-row items-center justify-between pb-2">
                                 <CardTitle className="text-[16px]">Total Wallet Balance</CardTitle>
                             </CardHeader>
                             <BalanceContent />
                         </div>
 
-                        <div className='w-[300px]'>
+                        <div className="">
                             <CardHeader className="flex flex-row items-center justify-between pb-2">
                                 <CardTitle className="text-[16px]">Wema Bank Balance</CardTitle>
                             </CardHeader>

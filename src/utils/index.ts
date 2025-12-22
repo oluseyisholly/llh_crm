@@ -161,7 +161,6 @@ export function sanitizeColors(root: HTMLElement) {
 }
 
 export function getLastLoggedInTime(_date): string {
-    console.log(_date);
 
     const date = _date ? new Date(_date) : new Date();
 

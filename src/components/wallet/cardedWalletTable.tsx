@@ -17,6 +17,8 @@ import { useState } from 'react';
 
 export default function TransactionsCardedTable() {
     const [selectedOption, setSelectedOption] = useState('');
+    const [filter, setFilter] = useState<Record<string, any>>({});
+    const [args, setArgs] = useState<Record<string, any>>({});
 
     const {
         data,
@@ -29,9 +31,11 @@ export default function TransactionsCardedTable() {
         fromDate,
         toDate,
         handleSetFrom_ToDatae
-    } = useGetPaginationQuery(useFindAllTransactionsQuery, { trxStatus: selectedOption });
-
-    console.log(data);
+    } = useGetPaginationQuery(useFindAllTransactionsQuery, {
+        trxStatus: selectedOption,
+        fromDate: args.startDate,
+        toDate: args.endDate
+    });
 
     const { handledownloadCSV, isLoading: isLoadingExport } = useDownloadCSVQuery(
         useLazyDownloadTransactionCSVQuery,
@@ -49,6 +53,10 @@ export default function TransactionsCardedTable() {
         setSelectedOption(item);
     };
 
+    const onFilter = () => {
+        setArgs({ ...filter });
+    };
+
     return (
         <div>
             <Card>
@@ -63,7 +71,7 @@ export default function TransactionsCardedTable() {
                             />
                         </div>
                         <div className="flex gap-4 items-center">
-                            <Filter />
+                            <Filter setFilter={setFilter} filter={filter} onFilter={onFilter} />
                             <CustomButton
                                 onClick={() => handledownloadCSV()}
                                 disabled={isLoadingExport}
@@ -71,14 +79,6 @@ export default function TransactionsCardedTable() {
                             >
                                 Export
                             </CustomButton>
-                            <Calendar22
-                                showIcon={true}
-                                className="flex justify-between w-32"
-                                htmlFor=""
-                                placeholder="Date"
-                                onValueChange={(e) => handleDateChange(e as DateRange)}
-                                variant={'range'}
-                            />
                         </div>
                     </CardDescription>
                 </CardHeader>

@@ -25,7 +25,7 @@ import { InvestorNameSpace } from '@llh/_shared/namespace/investor';
 
 interface InvestorTableProps {
     className?: string;
-    data: APIResponse
+    data: APIResponse;
     onDeleteInvestor?: (investor: InvestorNameSpace.Investor) => void;
     onEditInvestor?: (investor: InvestorNameSpace.Investor) => void;
     onAddInvestor?: () => void;
@@ -49,7 +49,7 @@ interface InvestorTableProps {
     setFilter?: Dispatch<SetStateAction<Record<string, any>>>;
     filter?: Record<string, any>;
     onFilter?: () => void;
-    onPaginate?: (section: "prev" | "next", value: string) => void
+    onPaginate?: (section: 'prev' | 'next', value: string) => void;
 }
 
 export const InvestorTable = memo(function InvestorTable({
@@ -71,6 +71,14 @@ export const InvestorTable = memo(function InvestorTable({
     const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
     const [sorting, setSorting] = useState<SortingState>([]);
     const [globalFilter, setGlobalFilter] = useState('');
+    const edges = useMemo(() => (Array.isArray(data?.edges) ? data.edges.filter(Boolean) : []), [data?.edges]);
+    const totalCount = typeof data?.totalCount === 'number' ? data.totalCount : 0;
+    const pageInfo = data?.pageInfo ?? {
+        hasNextPage: false,
+        hasPreviousPage: false,
+        startCursor: null,
+        endCursor: null
+    };
 
     // Memoize the global filter function
     const globalFilterFn = useCallback((row: Row<Dict>, _columnId: string, filterValue: string) => {
@@ -86,16 +94,16 @@ export const InvestorTable = memo(function InvestorTable({
         [onDeleteInvestor, onEditInvestor, onViewInvestorDetails]
     );
 
-     const investors = data?.edges?.map((investor: InvestorNameSpace.Investor) => ({
-        investorName: `${investor.firstName} ${investor.lastName}`,
-        date: investor.createdAt,
+    const investors = edges.map((investor: InvestorNameSpace.Investor) => ({
+        investorName: `${investor?.firstName || ''} ${investor?.lastName || ''}`.trim(),
+        date: investor?.createdAt,
         accountNumber: investor?.meta?.accountNumber,
         agentName: investor?.meta?.agentName,
         offerStatus: investor?.meta?.offerStatus,
         accountType: investor?.meta?.name ? 'CP' : 'I',
         ...investor,
-        phoneNumber: `${investor.meta?.countryCode || ''}${investor.phoneNumber}`,
-        status: investor.status || 'NA'
+        phoneNumber: `${investor?.meta?.countryCode || ''}${investor?.phoneNumber || ''}`,
+        status: investor?.status || 'NA'
     }));
 
     const table = useReactTable({
@@ -153,7 +161,12 @@ export const InvestorTable = memo(function InvestorTable({
                     </section>
 
                     <section aria-label="Pagination">
-                        <CursorPagination edges={data?.edges} pageInfo={data?.pageInfo} totalCount={data?.totalCount} onChange={onPaginate} />
+                        <CursorPagination
+                            edges={edges}
+                            pageInfo={pageInfo}
+                            totalCount={totalCount}
+                            onChange={onPaginate}
+                        />
                     </section>
                 </div>
             </div>

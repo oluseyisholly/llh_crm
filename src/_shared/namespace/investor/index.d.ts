@@ -12,6 +12,7 @@ export namespace InvestorNameSpace {
         agentCodefk: string;
         status: string;
         lastInteractionDate: string;
+        verified: boolean;
         meta: Dict | null;
         agentAs?: {
             id: string;
