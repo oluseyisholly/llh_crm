@@ -181,16 +181,9 @@ export default function ViewEmployeeDetails() {
           </div>
 
           <div className="mb-4 md:mb-6">
-            <Label className="text-black/50 text-sm md:text-base">Date Added</Label>
+            <Label className="text-black/50 text-sm md:text-base">Date Registered</Label>
             <p className="text-base md:text-lg lg:text-xl font-[500] mt-1">
-              {formatDateTime(createdAt)}
-            </p>
-          </div>
-
-          <div className="mb-4 md:mb-6">
-            <Label className="text-black/50 text-sm md:text-base">Last Interaction</Label>
-            <p className="text-base md:text-lg lg:text-xl font-[500] mt-1">
-              {formatDateTime(createdAt)}
+              {createdAt ? new Date(createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }) : 'N/A'}
             </p>
           </div>
         </div>

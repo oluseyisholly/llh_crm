@@ -7,16 +7,51 @@ import { RequestsType } from '@llh/_shared/namespace/request';
 import useApiRequests from '@llh/hooks/requests';
 import { LLHSelect } from '@packages/ui/select-new';
 import { useGetAllRoles } from '@llh/hooks/role/api/useGetAllRoles';
+import { useAppSelector } from '@llh/redux/store';
+import { useQuery } from 'react-query';
+import { getAgentOnboarding } from '@llh/queries/agentOnboarding';
+import { useEffect } from 'react';
 
 const AddRequestForm = () => {
+    const { auth } = useAppSelector((state) => state);
+    const currentUser = auth?.authData;
+    const isAgent = currentUser?.roleData?.name?.toLowerCase().includes('agent') || false;
+    
+    // Fetch agent onboarding data if user is an agent
+    const { data: agentOnboardingData } = useQuery(
+        ['agentOnboarding', currentUser?.id],
+        getAgentOnboarding,
+        {
+            enabled: !!currentUser?.id && isAgent,
+            staleTime: 5 * 60 * 1000,
+        }
+    );
+
+    const companyName = isAgent ? (agentOnboardingData?.companyName || '') : '';
+    const agentId = isAgent ? (currentUser?.agentCode || '') : '';
+
     const initialState = {
         description: '',
-        roleId: ''
+        roleId: '',
+        name: companyName,
+        customerId: agentId
     };
 
     const { handleChange, formData, setFormData } = useFormData<Partial<RequestsType>>({
         initialState
     });
+
+    // Update form data when agent onboarding data loads
+    useEffect(() => {
+        if (isAgent && companyName && agentId) {
+            setFormData((prev) => ({
+                ...prev,
+                name: companyName,
+                customerId: agentId
+            }));
+        }
+    }, [isAgent, companyName, agentId, setFormData]);
+
     const { handleCreateRequest, isCreateLoading } = useApiRequests({ formData });
 
     const { data, isLoading } = useGetAllRoles();
@@ -71,20 +106,22 @@ const AddRequestForm = () => {
                     <Input
                         type="text"
                         name="name"
-                        value={formData.name}
+                        value={formData.name || ''}
                         onChange={handleChange}
                         placeholder=""
                         label="Company Name"
                         className="space-y-2 w-full"
+                        disabled={isAgent}
                     />
                     <Input
                         type="text"
                         name="customerId"
-                        value={formData.customerId}
+                        value={formData.customerId || ''}
                         onChange={handleChange}
                         placeholder=""
                         label="Agent ID"
                         className="space-y-2 w-full"
+                        disabled={isAgent}
                     />
                     <LLHSelect
                         label="Request Type"
