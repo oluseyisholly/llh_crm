@@ -79,7 +79,7 @@ export default function TermsPage() {
                                 <li><strong>i.</strong> Full and final receipt of payment from the buyer by LLHRE.</li>
                                 <li><strong>ii.</strong> Acceptance of the terms and conditions in this agent agreement.</li>
                                 <li><strong>iii.</strong> Confirmation that you are the prevailing agent for the buyer based on the Agent Code used during registration.</li>
-                            </ul>
+                        </ul>
                             <p><strong>b.</strong> Commissions will be paid <em>directly</em> into the bank account details submitted on the platform.</p>
                             <p>
                                 <strong>c.</strong> If another agent disputes the commission entitlement, LLHRE has the sole discretion to determine which agent was responsible for introducing the buyer. LLHRE&apos;s decision will be final and binding.
@@ -129,7 +129,7 @@ export default function TermsPage() {
                         <div className="space-y-3">
                             <p>
                                 <strong>a.</strong> This engagement takes effect upon completion of the registration and remains valid for a period of 12 months unless:
-                            </p>
+                        </p>
                             <ul className="list-none pl-6 space-y-2">
                                 <li><strong>i.</strong> Terminated earlier by either party with 30 days&apos; written notice.</li>
                                 <li>
@@ -155,7 +155,7 @@ export default function TermsPage() {
                             <p><strong>b.</strong> Your documents are encrypted, stored securely, and never shared with unauthorized third parties.</p>
                             <p>
                                 <strong>c.</strong> LLHRE complies with all applicable data protection and privacy regulations, including the Nigerian Data Protection Regulation (NDPR).
-                            </p>
+                        </p>
                             <p>
                                 <strong>d.</strong> You shall maintain the confidentiality of all buyer data and proprietary company information accessed via the platform.
                             </p>
@@ -171,9 +171,9 @@ export default function TermsPage() {
                         <div className="space-y-3">
                             <p><strong>a.</strong> You must comply with all applicable laws and regulations governing real estate practice in Nigeria.</p>
                             <p><strong>b.</strong> You must act honestly, ethically, and in the best interest of both LLHRE and the buyers you introduce.</p>
-                            <p>
+                        <p>
                                 <strong>c.</strong> Misrepresentation, fraud, or any form of malpractice will result in immediate termination of registration, forfeiture of unpaid commissions, and potential legal action.
-                            </p>
+                        </p>
                         </div>
                     </div>
 

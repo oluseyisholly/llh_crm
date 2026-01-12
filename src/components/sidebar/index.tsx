@@ -112,11 +112,11 @@ const SideBarScreen = ({ isOpen, isMobile, setIsOpen }: Props) => {
                     {filterNavActions(navigationOptions(auth), permissionData)
                         .filter((data) => {
                             if (!isAgent) {
-                                // For admins: exclude the agent-specific Investors entry (id: '3')
-                                return data.id !== '3';
+                                // For admins: show all items including Properties (id: '3')
+                                return true;
                             }
                             // For agents: only Dashboard, Investors (agent-specific, id: '3'), Management
-                            // Exclude the admin Investors entry (id: '2')
+                            // Exclude the admin Investors entry (id: '2') and Properties
                             return ['Dashboard', 'Investors', 'Admin'].includes(data.title) && data.id !== '2';
                         })
                         .map((data, index) => (
