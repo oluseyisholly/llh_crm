@@ -22,7 +22,6 @@ export default function AdminTable({ data }: AdminTableProps) {
                 <TableCaption></TableCaption>
                 <TableHeader>
                     <TableRow className="bg-[rgba(248,255,255,1)]  *:leading-7">
-                        <TableHead>User Id</TableHead>
                         <TableHead>Name</TableHead>
                         <TableHead>Email Address</TableHead>
                         <TableHead className="">Role</TableHead>
@@ -38,7 +37,6 @@ export default function AdminTable({ data }: AdminTableProps) {
                                 key={admin.id}
                                 className=" *:py-3 cursor-pointer"
                             >
-                                <TableCell className="font-medium">{admin.id}</TableCell>
                                 <TableCell>
                                     {admin?.firstName ? `${admin?.firstName} ${admin?.lastName}` : 'N/A'}
                                 </TableCell>

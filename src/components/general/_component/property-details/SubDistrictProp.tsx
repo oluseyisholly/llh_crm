@@ -82,23 +82,6 @@ export default function SubDistrictProp({ data }: { data: PlotNameSpace.ISubDist
                     ></div>
                 </CardContent>
             </Card>
-
-            {/* second-card */}
-            <Card>
-                <CardHeader>
-                    <CardTitle className="text-[24px] leading-15">{`About ${data?.district}`}</CardTitle>
-                    <CardDescription className="text-[16px]">
-                        {' '}
-                        {`${data?.landUse}, ${data?.density}, ${data?.landPreference}`}
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <p className="text-[16px] leading-6 text-light-text align-middle">{data?.description}</p>
-                </CardContent>
-                <CardFooter>
-                    {/* <p className="text-[16px] font-semibold leading-6">Read more</p> */}
-                </CardFooter>
-            </Card>
         </div>
     );
 }

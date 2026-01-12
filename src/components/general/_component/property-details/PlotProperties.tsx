@@ -60,23 +60,6 @@ export default function PlotProperties({ data }: { data: PlotNameSpace.IPurchase
                     ></div>
                 </CardContent>
             </Card>
-
-            {/* second-card */}
-            <Card>
-                <CardHeader>
-                    <CardTitle className="text-[24px] leading-15">{`About ${data?.offer?.district}`}</CardTitle>
-                    <CardDescription className="text-[16px]">
-                        {' '}
-                        {`${data?.offer?.landUse}, ${data?.offer?.density}, ${data?.offer?.landPreference}`}
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <p className="text-[16px] leading-6 text-light-text align-middle">{data?.offer?.description}</p>
-                </CardContent>
-                <CardFooter>
-                    {/* <p className="text-[16px] font-semibold leading-6">Read more</p> */}
-                </CardFooter>
-            </Card>
         </div>
     );
 }
