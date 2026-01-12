@@ -24,9 +24,15 @@ export const navigationOptions = (auth): NavLink[] => {
     },
     {
         id: '3',
-        title: 'Investors',
-        href: auth?.authData?.id ? `/agent/${auth.authData.id}/investors` : `/plots`,
-        icon: <Users size={20} />,
+        title: auth?.authData?.id && (auth?.authData?.roleData?.name || '').toLowerCase().includes('agent') 
+            ? 'Investors' 
+            : 'Properties',
+        href: auth?.authData?.id && (auth?.authData?.roleData?.name || '').toLowerCase().includes('agent')
+            ? `/agent/${auth.authData.id}/investors` 
+            : `/plots`,
+        icon: auth?.authData?.id && (auth?.authData?.roleData?.name || '').toLowerCase().includes('agent')
+            ? <Users size={20} />
+            : <Map size={20} />,
         moduleKey: ModuleKeys.plot
     },
     {
