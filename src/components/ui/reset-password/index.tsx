@@ -175,7 +175,7 @@ const ResetPasswordComponent = () => {
                     </Form>
 
                     <div className="text-center mt-4">
-                        <span className="text-gray-600">Didn't receive OTP? </span>
+                        <span className="text-gray-600">Didn&apos;t receive OTP? </span>
                         <a
                             href="/auth/forgot-password"
                             className="text-[#008080] font-semibold hover:underline"
