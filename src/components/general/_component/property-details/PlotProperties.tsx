@@ -1,5 +1,5 @@
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@packages/card';
+import { Card, CardContent, CardDescription, CardTitle } from '@packages/card';
 import { formatDate } from '@packages/utils/dateFormater';
 
 export default function PlotProperties({ data }: { data: PlotNameSpace.IPurchasedPlot }) {

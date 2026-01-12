@@ -1,7 +1,7 @@
 'use client';
 
 import { Logo } from '@llh/components/logo';
-import React, { useState } from 'react';
+import React from 'react';
 import { useAuth } from '@llh/hooks/auth';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
@@ -57,7 +57,7 @@ const ForgotPasswordComponent = () => {
                 <div className="flex flex-col flex-1 justify-center gap-6 w-full items-center h-full">
                     <h1 className="text-3xl md:text-4xl font-black">Forgot Password</h1>
                     <p className="text-center text-sm md:text-base text-[#5B5B5B] max-w-md mx-auto">
-                        Enter your email address and we'll send you an OTP to reset your password.
+                        Enter your email address and we&apos;ll send you an OTP to reset your password.
                     </p>
                     <Form {...form}>
                         <form onSubmit={form.handleSubmit(handleSubmit)} className="w-full">
