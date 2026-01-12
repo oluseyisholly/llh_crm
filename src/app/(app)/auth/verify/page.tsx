@@ -14,13 +14,13 @@ export default function Page() {
                 </div>
             </div>
             
-            <div className="flex min-h-screen">
-                <div className="w-1/2 bg-white flex flex-col p-6 pt-24">
-                    <div className="mx-auto w-[360px] max-w-md">
+            <div className="flex min-h-screen flex-col md:flex-row">
+                <div className="w-full md:w-1/2 bg-white flex flex-col p-4 sm:p-6 pt-20 sm:pt-24">
+                    <div className="mx-auto w-full max-w-[360px]">
                         <VerifyPage />
                     </div>
-                    <div className='mt-auto flex justify-center pt-10'>
-                        <div className="flex flex-wrap justify-center items-center gap-6">
+                    <div className='mt-auto flex justify-center pt-6 sm:pt-10'>
+                        <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6">
                             <Image
                                 src="/images/prism-logo.svg"
                                 width={100}
@@ -46,7 +46,7 @@ export default function Page() {
                     </div>
                 </div>
                 
-                <div className="w-1/2 fixed right-0 top-0 h-screen bg-cover bg-center" 
+                <div className="hidden md:block md:w-1/2 fixed right-0 top-0 h-screen bg-cover bg-center" 
                      style={{ backgroundImage: 'url("/images/C5.jpg")' }}>
                     <div className="m-12 rounded-md absolute bottom-0 left-0 right-0 p-8 text-white bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10">
                         <h2 className="text-4xl font-bold mb-4">Ikoyi Lagoons</h2>

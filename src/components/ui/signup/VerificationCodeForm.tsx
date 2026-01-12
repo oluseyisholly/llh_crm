@@ -76,12 +76,12 @@ const VerificationCodeForm = () => {
     };
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-6">
             <div>
-                <h1 className="text-3xl font-bold text-gray-900 mb-1">Enter Verification Code</h1>
-                <p className="text-gray-600 mb-6 text-[16px]">
+                <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-1">Enter Verification Code</h1>
+                <p className="text-gray-600 mb-4 sm:mb-6 text-sm sm:text-base">
                     Please enter the four (4) digit verification code sent to this email address{" "}
-                    <span className="font-medium">{email}</span> below to complete your
+                    <span className="font-medium break-all">{email}</span> below to complete your
                     account creation.
                 </p>
             </div>
