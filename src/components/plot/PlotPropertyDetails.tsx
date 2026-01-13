@@ -43,7 +43,14 @@ export default function PlotProperty({ id }: { id: string }) {
         useLazyGetSingleSubDistrictTransactionsQuery();
 
     const transactions = useMemo<TransactionRow[]>(() => {
-        return transactionsData ? formatTransactions(transactionsData) : [];
+        try {
+            if (!transactionsData) return [];
+            if (!transactionsData?.data && !Array.isArray(transactionsData)) return [];
+            return formatTransactions(transactionsData);
+        } catch (error) {
+            console.error('Error formatting transactions:', error);
+            return [];
+        }
     }, [transactionsData]);
 
     // const { data, isLoading, isError } = useGetPlotByQueryQuery(lastResponse ? lastResponse : skipToken);
@@ -60,8 +67,8 @@ export default function PlotProperty({ id }: { id: string }) {
     };
 
     return (
-        <div className='px-[30px]'>
-            <div className="flex items-center space-x-4 px-[10px]">
+        <div className='px-4 sm:px-6 md:px-[30px]'>
+            <div className="flex items-center space-x-2 sm:space-x-4 px-0 sm:px-[10px]">
                 <BackButton
                     isArrow={true}
                     title={isLoadingPlot ? '' : (plot?.offer?.district as string)}
@@ -77,21 +84,21 @@ export default function PlotProperty({ id }: { id: string }) {
             {isLoadingPlot ? (
                 // Show multiple loading skeletons instead of just one spinner
                 Array.from({ length: 1 }).map((_, index) => (
-                    <div key={index} className="animate-pulse bg-gray-200 h-[340px] rounded-lg"></div>
+                    <div key={index} className="animate-pulse bg-gray-200 h-[200px] sm:h-[300px] md:h-[340px] rounded-lg mt-4 sm:mt-9"></div>
                 ))
             ) : (
                 <>
-                    <div className="mt-9 relative">
+                    <div className="mt-4 sm:mt-6 md:mt-9 relative">
                         <Image
                             src={plot?.offer?.images?.[0] ?? '/images/property-big.png'}
                             alt=""
                             width={1000}
                             height={360}
-                            className="w-full h-[360px] rounded-lg"
+                            className="w-full h-[200px] sm:h-[280px] md:h-[360px] rounded-lg object-cover"
                         />
                     </div>
 
-                    <section className="grid text-center sm:grid-cols-[repeat(3,1fr)] mt-10">
+                    <section className="grid grid-cols-3 text-center gap-2 sm:gap-0 sm:grid-cols-[repeat(3,1fr)] mt-6 sm:mt-8 md:mt-10 overflow-x-auto">
                         {/* PROPERTY DETAILS */}
                         <div
                             onClick={() => handleViewChange('Property Details')}
@@ -99,7 +106,7 @@ export default function PlotProperty({ id }: { id: string }) {
                                 isViewing === 'Property Details'
                                     ? 'text-[rgba(0,128,128,1)] border-b-2 border-[rgba(0,128,128,1)]'
                                     : 'text-black border-none'
-                            } pb-2 font-semibold cursor-pointer hover:opacity-70`}
+                            } pb-2 text-sm sm:text-base font-semibold cursor-pointer hover:opacity-70 whitespace-nowrap`}
                         >
                             Property Details
                         </div>
@@ -111,7 +118,7 @@ export default function PlotProperty({ id }: { id: string }) {
                                 isViewing === 'Transactions'
                                     ? 'text-[rgba(0,128,128,1)] border-b-2 border-[rgba(0,128,128,1)]'
                                     : 'text-black border-none'
-                            } pb-2 font-semibold cursor-pointer hover:opacity-70`}
+                            } pb-2 text-sm sm:text-base font-semibold cursor-pointer hover:opacity-70 whitespace-nowrap`}
                         >
                             Transactions
                         </div>
@@ -123,7 +130,7 @@ export default function PlotProperty({ id }: { id: string }) {
                                 isViewing === 'Payment'
                                     ? 'text-[rgba(0,128,128,1)] border-b-2 border-[rgba(0,128,128,1)]'
                                     : 'text-black border-none'
-                            } pb-2 font-semibold cursor-pointer hover:opacity-70`}
+                            } pb-2 text-sm sm:text-base font-semibold cursor-pointer hover:opacity-70 whitespace-nowrap`}
                         >
                             Payment
                         </div>
