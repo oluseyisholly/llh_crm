@@ -28,18 +28,18 @@ export default function SubDistrictProp({ data }: { data: PlotNameSpace.ISubDist
                         <ul className="grid gap-10 sm:grid-cols-[1fr_1fr] pl-7">
                             <li>
                                 <p className="text-[14px] leading-6 text-light-text">Total sqm</p>
-                                <p className="text-[16px] leading-6 font-semibold">{data?.totalSqm.toLocaleString()}</p>
+                                <p className="text-[16px] leading-6 font-semibold">{data?.totalSqm?.toLocaleString() ?? 'N/A'}</p>
                             </li>
                             <li>
                                 <p className="text-[14px] leading-6 text-light-text">Available sqm</p>
                                 <p className="text-[16px] leading-6 font-semibold">
-                                    {data?.availableSqm.toLocaleString()}
+                                    {data?.availableSqm?.toLocaleString() ?? 'N/A'}
                                 </p>
                             </li>
                             <li>
                                 <p className="text-[14px] leading-6 text-light-text">Price per sqm</p>
                                 <p className="text-[16px] leading-6 font-semibold">
-                                    N{data?.pricePerSqm.toLocaleString()}
+                                    {data?.pricePerSqm ? `N${data.pricePerSqm.toLocaleString()}` : 'N/A'}
                                 </p>
                             </li>
                             <li>
