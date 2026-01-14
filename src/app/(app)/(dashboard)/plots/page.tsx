@@ -23,7 +23,7 @@ export default function PropertyManagementPage() {
     const canCreatePlot = findAction(ModuleKeys.plot, actionKeys.canCreate, permissionData);
     // console.log({ canCreatePlot });
 
-    const tabs = ['Inventory', 'Properties', 'Offers'];
+    const tabs = ['Inventory', 'Sold', 'Offers'];
     const dispatch = useAppDispatch();
 
     const plotStat: statProp[] = [
@@ -62,7 +62,7 @@ export default function PropertyManagementPage() {
     const handleFilterChange = (key: keyof Filters, value: string, tab: string) => {
         if (tab === 'Inventory') {
             setFilters((prev) => ({ ...prev, [key]: value }));
-        } else if (tab === 'Properties') {
+        } else if (tab === 'Sold') {
             setPropertiesFilters((prev) => ({ ...prev, [key]: value }));
         }
         setCurrentPage(1); // Reset to first page when filters change
@@ -72,7 +72,7 @@ export default function PropertyManagementPage() {
         switch (activeTab) {
             case 'Inventory':
                 return <InventoryView filters={filters} onFilterChange={handleFilterChange} />;
-            case 'Properties':
+            case 'Sold':
                 return (
                     <PropertiesView
                         properties={properties}
