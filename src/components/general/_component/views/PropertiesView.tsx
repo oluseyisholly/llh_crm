@@ -83,7 +83,7 @@ export default function PropertiesView({
     const isLoading = isLoadingPlot || isFetchPlot;
 
     const handleDistrictChange = (value: string) => {
-        onFilterChange('district', value, 'Properties');
+        onFilterChange('district', value, 'Sold');
         const distrctData = districtData.find((item) => item.id === value);
         if (distrctData) {
             setLandUse(distrctData.landUse || []);
@@ -102,7 +102,7 @@ export default function PropertiesView({
                         value={filters.phase}
                         options={handlePhaseSelectMapping(phasesData)}
                         placeholder="All"
-                        onChange={(value) => onFilterChange('phase', value, 'Properties')}
+                        onChange={(value) => onFilterChange('phase', value, 'Sold')}
                         isFilterOptionsString={false}
                     />
                 </div>
@@ -123,7 +123,7 @@ export default function PropertiesView({
                         value={filters.landUse}
                         options={landUse}
                         placeholder="All"
-                        onChange={(value) => onFilterChange('landUse', value, 'Properties')}
+                        onChange={(value) => onFilterChange('landUse', value, 'Sold')}
                     />
                 </div>
 
@@ -133,7 +133,7 @@ export default function PropertiesView({
                         value={filters.density}
                         options={density}
                         placeholder="All"
-                        onChange={(value) => onFilterChange('density', value, 'Properties')}
+                        onChange={(value) => onFilterChange('density', value, 'Sold')}
                     />
                 </div>
 
@@ -143,7 +143,7 @@ export default function PropertiesView({
                         value={filters.preference}
                         options={preference}
                         placeholder="All"
-                        onChange={(value) => onFilterChange('preference', value, 'Properties')}
+                        onChange={(value) => onFilterChange('preference', value, 'Sold')}
                     />
                 </div>
             </div>

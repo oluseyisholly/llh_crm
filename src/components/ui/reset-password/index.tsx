@@ -19,7 +19,8 @@ const resetPasswordSchema = z
     .object({
         email: z.string().email('Please enter a valid email address').min(1, 'Email is required'),
         otp: z.string().min(4, 'OTP must be at least 4 characters').min(1, 'OTP is required'),
-        password: z.string().min(8, 'Password must be at least 8 characters').min(1, 'Password is required'),
+        // Let frontend `validatePassword` handle strength & length; schema just checks presence
+        password: z.string().min(1, 'Password is required'),
         confirmPassword: z.string().min(1, 'Please confirm your password'),
     })
     .refine((data) => data.password === data.confirmPassword, {
@@ -161,9 +162,9 @@ const ResetPasswordComponent = () => {
                                             />
                                         </FormControl>
                                         {passwordError ? (
-                                            <p className="text-sm text-red-500 mt-1">{passwordError}</p>
+                                            <p className="text-sm text-red-500 mt-2 mb-1">{passwordError}</p>
                                         ) : (
-                                            <p className="text-sm text-gray-500 mt-1">
+                                            <p className="text-sm text-gray-500 mt-2 mb-1">
                                                 Password must contain: 8+ characters, uppercase, lowercase, number, and special character
                                             </p>
                                         )}
@@ -174,7 +175,7 @@ const ResetPasswordComponent = () => {
                                 control={form.control}
                                 name="confirmPassword"
                                 render={({ field }) => (
-                                    <FormItem className="w-full h-17 mt-1 mb-5">
+                                    <FormItem className="w-full h-17 mt-13 mb-5">
                                         <FormControl>
                                             <PasswordInput
                                                 className="h-17"

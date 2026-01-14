@@ -94,10 +94,10 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
         }
 
         if (formData.tin) {
-            // Format like N-7877138 (single letter, hyphen, digits)
-            const tinRegex = /^[A-Za-z]-\d{7,10}$/;
+            // Format like 31641860-0001 (digits-hyphen-digits)
+            const tinRegex = /^\d+-\d+$/;
             if (!tinRegex.test(formData.tin.trim())) {
-                errors.tin = 'TIN must be in the format N-7877138';
+                errors.tin = 'TIN must be in the format 31641860-0001 (digits-hyphen-digits)';
             }
         }
 
@@ -263,19 +263,24 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                     }
                 />
 
-                <Input
-                    label="Tax Identification Number"
-                    placeholder="e.g. N-7877138"
-                    value={formData.tin}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => 
-                        updateFormData('tin', e.target.value)
-                    }
-                />
-                {fieldErrors.tin && (
-                    <p className="text-sm text-red-500 -mt-2">
-                        {fieldErrors.tin}
-                    </p>
-                )}
+                <div>
+                    <Input
+                        label="Tax Identification Number"
+                        placeholder="31641860-0001"
+                        value={formData.tin}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => 
+                            updateFormData('tin', e.target.value)
+                        }
+                    />
+                    {fieldErrors.tin && (
+                        <p className="text-sm text-red-500 mt-1">
+                            {fieldErrors.tin}
+                        </p>
+                    )}
+                    {!fieldErrors.tin && formData.tin && (
+                        <p className="text-sm text-gray-500 mt-1">Format: digits-hyphen-digits (e.g., 31641860-0001)</p>
+                    )}
+                </div>
 
                 <div>
                     <PasswordInput
