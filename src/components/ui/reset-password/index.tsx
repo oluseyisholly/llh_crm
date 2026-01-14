@@ -11,24 +11,28 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Form, FormControl, FormField, FormItem, Input } from '@packages/ui';
 import { PasswordInput } from '@llh/components/_shared';
+import { validatePassword } from '@llh/utils/passwordValidation';
 import { Button } from '@packages/ui';
 import { IconLoader2 } from '@tabler/icons-react';
 
-const resetPasswordSchema = z.object({
-    email: z.string().email('Please enter a valid email address').min(1, 'Email is required'),
-    otp: z.string().min(4, 'OTP must be at least 4 characters').min(1, 'OTP is required'),
-    password: z.string().min(6, 'Password must be at least 6 characters').min(1, 'Password is required'),
-    confirmPassword: z.string().min(1, 'Please confirm your password'),
-}).refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords don't match",
-    path: ['confirmPassword'],
-});
+const resetPasswordSchema = z
+    .object({
+        email: z.string().email('Please enter a valid email address').min(1, 'Email is required'),
+        otp: z.string().min(4, 'OTP must be at least 4 characters').min(1, 'OTP is required'),
+        password: z.string().min(8, 'Password must be at least 8 characters').min(1, 'Password is required'),
+        confirmPassword: z.string().min(1, 'Please confirm your password'),
+    })
+    .refine((data) => data.password === data.confirmPassword, {
+        message: "Passwords don't match",
+        path: ['confirmPassword'],
+    });
 
 const ResetPasswordComponent = () => {
     const router = useRouter();
     const { updatePassword, updatePasswordResponse } = useAuth();
     const { isLoading } = updatePasswordResponse;
     const [email, setEmail] = useState('');
+    const [passwordError, setPasswordError] = useState<string>('');
 
     useEffect(() => {
         // Get email from localStorage
@@ -60,6 +64,14 @@ const ResetPasswordComponent = () => {
     }, [email, form]);
 
     const handleSubmit = async (values: z.infer<typeof resetPasswordSchema>) => {
+        // Frontend password strength validation (same as signup)
+        const passwordValidation = validatePassword(values.password);
+        if (!passwordValidation.isValid) {
+            setPasswordError(passwordValidation.message);
+            toast.error(passwordValidation.message);
+            return;
+        }
+
         try {
             // Backend expects 'otp' not 'resetPasswordCode'
             const result: any = await updatePassword({
@@ -140,8 +152,21 @@ const ResetPasswordComponent = () => {
                                                 placeholder="New Password"
                                                 label="New Password"
                                                 {...field}
+                                                onChange={(e) => {
+                                                    field.onChange(e);
+                                                    const value = e.target.value;
+                                                    const validation = validatePassword(value);
+                                                    setPasswordError(validation.isValid ? '' : validation.message);
+                                                }}
                                             />
                                         </FormControl>
+                                        {passwordError ? (
+                                            <p className="text-sm text-red-500 mt-1">{passwordError}</p>
+                                        ) : (
+                                            <p className="text-sm text-gray-500 mt-1">
+                                                Password must contain: 8+ characters, uppercase, lowercase, number, and special character
+                                            </p>
+                                        )}
                                     </FormItem>
                                 )}
                             />
