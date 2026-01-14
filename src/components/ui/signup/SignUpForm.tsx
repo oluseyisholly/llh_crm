@@ -48,6 +48,10 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
         agreeToPolicy: false,
     });
     const [passwordError, setPasswordError] = useState<string>('');
+    const [fieldErrors, setFieldErrors] = useState<{
+        tin?: string;
+        lasreraCertificateNumber?: string;
+    }>({});
     
     const { phoneCodes } = useCountryStateSelectors({
         defaultCountry: '',
@@ -56,6 +60,9 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
 
     const updateFormData = (field: keyof SignUpData, value: any) => {
         setFormData((prev) => ({ ...prev, [field]: value }));
+        if (fieldErrors[field as keyof typeof fieldErrors]) {
+            setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
+        }
         
         // Validate password on change
         if (field === 'password') {
@@ -76,6 +83,28 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
         }
     });
 
+    const validateTinAndLasrera = () => {
+        const errors: { tin?: string; lasreraCertificateNumber?: string } = {};
+
+        if (formData.lasreraCertificateNumber) {
+            const lasreraRegex = /^[A-Za-z0-9]{12}$/;
+            if (!lasreraRegex.test(formData.lasreraCertificateNumber.trim())) {
+                errors.lasreraCertificateNumber = 'LASRERA must be 12 alphanumeric characters';
+            }
+        }
+
+        if (formData.tin) {
+            // Format like N-7877138 (single letter, hyphen, digits)
+            const tinRegex = /^[A-Za-z]-\d{7,10}$/;
+            if (!tinRegex.test(formData.tin.trim())) {
+                errors.tin = 'TIN must be in the format N-7877138';
+            }
+        }
+
+        setFieldErrors(errors);
+        return Object.keys(errors).length === 0;
+    };
+
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         
@@ -90,6 +119,12 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
         if (!passwordValidation.isValid) {
             setPasswordError(passwordValidation.message);
             toast.error(passwordValidation.message);
+            return;
+        }
+
+        // Validate LASRERA and TIN formats
+        if (!validateTinAndLasrera()) {
+            toast.error('Please fix the highlighted LASRERA/TIN fields');
             return;
         }
         
@@ -123,6 +158,8 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
             formData.password &&
             passwordValidation.isValid &&
             !passwordError &&
+            !fieldErrors.tin &&
+            !fieldErrors.lasreraCertificateNumber &&
             formData.agreeToTerms &&
             formData.agreeToPolicy
         );
@@ -165,12 +202,17 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
 
                 <Input
                     label="LASRERA Certificate Number"
-                    placeholder="e.g. LASRERA/RC/123456"
+                    placeholder="e.g. 10635390XGAB"
                     value={formData.lasreraCertificateNumber || ''}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => 
                         updateFormData('lasreraCertificateNumber', e.target.value)
                     }
                 />
+                {fieldErrors.lasreraCertificateNumber && (
+                    <p className="text-sm text-red-500 -mt-2">
+                        {fieldErrors.lasreraCertificateNumber}
+                    </p>
+                )}
 
                 <Input
                     label="Email Address"
@@ -223,12 +265,17 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
 
                 <Input
                     label="Tax Identification Number"
-                    placeholder="1234567B-0001"
+                    placeholder="e.g. N-7877138"
                     value={formData.tin}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => 
                         updateFormData('tin', e.target.value)
                     }
                 />
+                {fieldErrors.tin && (
+                    <p className="text-sm text-red-500 -mt-2">
+                        {fieldErrors.tin}
+                    </p>
+                )}
 
                 <div>
                     <PasswordInput
