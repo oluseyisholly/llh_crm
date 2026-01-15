@@ -7,9 +7,9 @@ export const fetchTransaction = async (investorId?: string) => {
   return data?.data;
 };
 
-export const getDashboard = async () => {
+export const getDashboard = async (fromDate?: string, toDate?: string) => {
   const { data } = await instance()
-    .get(`/dashboard`)
+    .get(`/dashboard`, { params: { ...(fromDate && toDate && { fromDate, toDate }) } })
     .catch(next);
   return data?.data;
 };

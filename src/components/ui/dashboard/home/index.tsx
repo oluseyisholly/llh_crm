@@ -2,7 +2,7 @@
 /** @format */
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useAuth } from '@llh/hooks';
 import { useQuery } from 'react-query';
 import { IconLoader2 } from '@tabler/icons-react';
@@ -15,8 +15,10 @@ import CustomDateRangePicker from '@llh/components/general/dateRangePicker';
 
 const HomePage = () => {
     const { authData } = useAuth();
+    const [fromDate, setFromDate] = useState('');
+    const [toDate, setToDate] = useState('');
 
-    const { data, isLoading } = useQuery(['dashboard'], getDashboard);
+    const { data, isLoading } = useQuery(['dashboard', fromDate, toDate], () => getDashboard(fromDate, toDate));
 
     const dashboardStat = [
         {
@@ -100,7 +102,10 @@ const HomePage = () => {
                     <div className="flex justify-between">
                         <h3 className="text-[24px] font-semibold">Analytics</h3>
                         <div className="w-[200px]">
-                            <CustomDateRangePicker onChange={(e) => console.log(e)} showLabel={false} />
+                            <CustomDateRangePicker onChange={(e) => {
+                                setFromDate(e.startDate?.toLocaleDateString() || '');
+                                setToDate(e.endDate?.toLocaleDateString() || '');
+                            }} showLabel={false} />
                         </div>
                     </div>
 
@@ -122,7 +127,7 @@ const HomePage = () => {
                         </div>
                     </div>
 
-                    <LineGraph data={(data?.analytics?.transactions || []).concat(data?.analytics?.plots || [])} />
+                    <LineGraph data={(data?.analytics?.transactions || [])} />
                 </div>
             </div>
 
