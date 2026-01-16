@@ -307,7 +307,7 @@ export default function StepOne() {
                 onClick={handleSubmit}
                 className="hover:opacity-80 cursor-pointer w-40 bg-Green_primary text-[18px] py-2 mt-20 rounded-[5px] text-white"
             >
-                Continue
+                CONTINUE
             </button>
         </div>
     );
