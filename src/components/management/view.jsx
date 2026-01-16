@@ -331,7 +331,7 @@ export default function ViewEmployeeDetails() {
                       </div>
                     )}
                     <div>
-                      <Label className="text-black/50 text-sm md:text-base">LASRERA Certificate Number</Label>
+                      <Label className="text-black/50 text-sm md:text-base">LASRERA Practitioner's ID</Label>
                       <p className="text-sm md:text-base lg:text-lg font-[500] mt-1 break-words">{onboardingData.lasreraCertificateNumber || lasreraFromMeta || 'N/A'}</p>
                     </div>
                   </div>
