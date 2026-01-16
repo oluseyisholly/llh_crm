@@ -201,7 +201,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                 />
 
                 <Input
-                    label="LASRERA Practitioner's ID"
+                    label="LASRERA Practitioner&apos;s ID"
                     placeholder="e.g. 123456"
                     value={formData.lasreraCertificateNumber || ''}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => 
