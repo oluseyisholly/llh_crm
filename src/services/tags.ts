@@ -8,4 +8,4 @@ export const transactionTag = 'transaction-tag';
 export const investorKYCTag = 'investor-kyc-tag';
 export const agentTag = 'agent-tag';
 
-export default [loggedInUserTag, roleTag, investorTag, plotTag, transactionTag, agentTag];
+export default [loggedInUserTag, roleTag, investorTag, plotTag, OfferTag, transactionTag, investorKYCTag, agentTag];

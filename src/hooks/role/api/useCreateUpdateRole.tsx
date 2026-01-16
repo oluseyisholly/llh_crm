@@ -16,6 +16,7 @@ export default function useCreateUpdateRole({ formData, isUpdate = false }) {
                           permission: formData.permission,
                           name: formData.name,
                           description: formData.description,
+                          department: formData.department,
                           id: formData.id
                       }
                   }).unwrap()
@@ -25,7 +26,7 @@ export default function useCreateUpdateRole({ formData, isUpdate = false }) {
             toast.success('Success');
             return result;
         } catch (error: any) {
-            toast.error(error?.message || 'An Error Occured');
+            toast.error(error?.message || 'An Error Occurred');
         }
     };
 

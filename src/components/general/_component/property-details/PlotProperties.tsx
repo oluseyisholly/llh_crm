@@ -26,7 +26,7 @@ export default function PlotProperties({ data }: { data: PlotNameSpace.IPurchase
                                 <p className="text-sm sm:text-base md:text-[16px] leading-5 sm:leading-6 font-semibold">{data?.offer?.totalSizeSqm?.toLocaleString() ?? 'N/A'}</p>
                             </li>
                             <li>
-                                <p className="text-xs sm:text-sm md:text-[14px] leading-5 sm:leading-6 text-light-text">Reclaimation Start Date</p>
+                                <p className="text-xs sm:text-sm md:text-[14px] leading-5 sm:leading-6 text-light-text">Reclamation Start Date</p>
                                 <p className="text-sm sm:text-base md:text-[16px] leading-5 sm:leading-6 font-semibold">
                                     {formatDate(data?.offer?.reclaimationStartDate as string) || 'N/A'}
                                 </p>

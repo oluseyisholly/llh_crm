@@ -23,6 +23,7 @@ export type AdminTypes = {
 
 type RoleData = {
     name: string;
+    department?: string;
 };
 
 export type RoleTableProps = {

@@ -25,6 +25,7 @@ export default function RoleTable({ data }: RoleTableProps) {
                 <TableHeader>
                     <TableRow className="bg-[rgba(248,255,255,1)]  *:leading-7">
                         <TableHead className="">Role</TableHead>
+                        <TableHead>Department</TableHead>
                         <TableHead>Description</TableHead>
                     </TableRow>
                 </TableHeader>
@@ -39,6 +40,7 @@ export default function RoleTable({ data }: RoleTableProps) {
                                 className=" *:py-3 cursor-pointer"
                             >
                                 <TableCell>{role?.name} </TableCell>
+                                <TableCell>{role?.department || 'N/A'} </TableCell>
                                 <TableCell>{role?.description || 'N/A'} </TableCell>
                             </TableRow>
                         ))

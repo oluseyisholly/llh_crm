@@ -23,7 +23,7 @@ export type ModifiedPropertyOption = Omit<PropertyOption, 'sizeSqm'> & {
     landPreference: string[];
 };
 
-const dates: string[] = ['Reclaimation Start Date', 'Completion', 'Construction Permissible from'];
+const dates: string[] = ['Reclamation Start Date', 'Completion', 'Construction Permissible from'];
 
 export default function StepOne({ id }: { slug: string; id: string | undefined }) {
     const router = useRouter();
@@ -265,7 +265,7 @@ export default function StepOne({ id }: { slug: string; id: string | undefined }
                     <div className="flex flex-col w-full gap-5">
                         {dates.map((property, i) => {
                             const field =
-                                property === 'Reclaimation Start Date'
+                                property === 'Reclamation Start Date'
                                     ? 'reclaimationStartDate'
                                     : property === 'Completion'
                                     ? 'completionDate'

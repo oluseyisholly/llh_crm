@@ -60,6 +60,7 @@ export default function OffersTable({
     // Dynamic columns based on active tab
     const getColumns = (): TableColumn[] => {
         const baseColumns: TableColumn[] = [
+            { key: 'date', label: 'Date', width: 'w-32' },
             { key: 'investorName', label: 'Investor Name', width: 'w-32' },
             { key: 'districts', label: 'District', width: 'w-32' }
         ];
@@ -216,8 +217,26 @@ export default function OffersTable({
 
     // Render cell content
     const renderCellContent = (offer: Offer, columnKey: string) => {
+        // Format date helper
+        const formatOfferDate = (dateString: string | undefined) => {
+            if (!dateString) return 'N/A';
+            try {
+                const date = new Date(dateString);
+                const day = date.getDate();
+                const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                const month = monthNames[date.getMonth()];
+                const year = date.getFullYear().toString().slice(-2);
+                return `${day}-${month}-${year}`;
+            } catch {
+                return 'N/A';
+            }
+        };
 
         switch (columnKey) {
+            case 'date':
+                // Check multiple possible date fields
+                const dateValue = offer.createdAt || offer.offerDate || (offer as any).date;
+                return formatOfferDate(dateValue);
             case 'investorName':
                 return offer.investorName;
             case 'districts':
@@ -332,15 +351,15 @@ export default function OffersTable({
             </div>
 
             {/* Table */}
-            <div className="overflow-hidden rounded-lg overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200 border-b ">
+            <div className="overflow-x-auto rounded-lg">
+                <table className="min-w-full divide-y divide-gray-200 border-b">
                     {/* Header */}
-                    <thead className="bg-gray-50">
+                    <thead className="bg-gray-50 sticky top-0 z-10">
                         <tr>
                             {getColumns().map((column) => (
                                 <th
                                     key={column.key}
-                                    className={`px-6 py-3 text-left text-[12px] font-medium text-[#212934] tracking-wider whitespace-nowrap ${
+                                    className={`px-3 sm:px-6 py-3 text-left text-[12px] font-medium text-[#212934] tracking-wider whitespace-nowrap ${
                                         column.width || ''
                                     }`}
                                 >
@@ -364,7 +383,7 @@ export default function OffersTable({
                                     {getColumns().map((column) => (
                                         <td
                                             key={column.key}
-                                            className="px-6 py-4 whitespace-nowrap text-base text-gray-900"
+                                            className="px-3 sm:px-6 py-4 whitespace-nowrap text-sm sm:text-base text-gray-900"
                                         >
                                             {renderCellContent(offer, column.key)}
                                         </td>
