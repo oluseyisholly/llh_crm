@@ -81,7 +81,7 @@ export default function AgentKYC({ agent }: AgentKYCProps) {
                         )}
                         {onboardingData.lasreraCertificateNumber && (
                             <div>
-                                <Label className="text-black/50">LASRERA Certificate Number</Label>
+                                <Label className="text-black/50">LASRERA Practitioner's ID</Label>
                                 <p className="text-[18px] font-[500]">{onboardingData.lasreraCertificateNumber}</p>
                             </div>
                         )}

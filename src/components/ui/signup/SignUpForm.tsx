@@ -87,17 +87,17 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
         const errors: { tin?: string; lasreraCertificateNumber?: string } = {};
 
         if (formData.lasreraCertificateNumber) {
-            const lasreraRegex = /^[A-Za-z0-9]{12}$/;
+            const lasreraRegex = /^\d{6}$/;
             if (!lasreraRegex.test(formData.lasreraCertificateNumber.trim())) {
-                errors.lasreraCertificateNumber = 'LASRERA must be 12 alphanumeric characters';
+                errors.lasreraCertificateNumber = 'LASRERA Practitioner\'s ID must be 6 digits';
             }
         }
 
         if (formData.tin) {
-            // Format like 31641860-0001 (digits-hyphen-digits)
-            const tinRegex = /^\d+-\d+$/;
+            // Format like 31349513-0001 (8 digits-hyphen-4 digits)
+            const tinRegex = /^\d{8}-\d{4}$/;
             if (!tinRegex.test(formData.tin.trim())) {
-                errors.tin = 'TIN must be in the format 31641860-0001 (digits-hyphen-digits)';
+                errors.tin = 'TIN must be in the format 31349513-0001 (8 digits-hyphen-4 digits)';
             }
         }
 
@@ -201,8 +201,8 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                 />
 
                 <Input
-                    label="LASRERA Certificate Number"
-                    placeholder="e.g. 10635390XGAB"
+                    label="LASRERA Practitioner's ID"
+                    placeholder="e.g. 123456"
                     value={formData.lasreraCertificateNumber || ''}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => 
                         updateFormData('lasreraCertificateNumber', e.target.value)
@@ -266,7 +266,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                 <div>
                     <Input
                         label="Tax Identification Number"
-                        placeholder="31641860-0001"
+                        placeholder="00000000-0000"
                         value={formData.tin}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => 
                             updateFormData('tin', e.target.value)
