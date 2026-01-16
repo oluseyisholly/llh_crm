@@ -24,6 +24,7 @@ export interface AdminTypes {
 
 type RoleData = {
     name: string;
+    department?: string;
 };
 
 export interface AdminRequestExtended extends ApiRequest {

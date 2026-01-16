@@ -30,7 +30,7 @@ export default function useApiRequests({ formData }: useCreateUpdateRequestTypes
             return result;
         } catch (error: any) {
             console.log(error);
-            toast.error(error?.data?.message || 'An Error Occured');
+            toast.error(error?.data?.message || 'An Error Occurred');
         }
     };
 
@@ -58,7 +58,7 @@ export default function useApiRequests({ formData }: useCreateUpdateRequestTypes
             return result;
         } catch (error: any) {
             console.log(error);
-            toast.error(error?.data?.message || 'An Error Occured');
+            toast.error(error?.data?.message || 'An Error Occurred');
         }
     };
 
@@ -72,7 +72,7 @@ export default function useApiRequests({ formData }: useCreateUpdateRequestTypes
             return result;
         } catch (error: any) {
             console.log(error);
-            toast.error(error?.data?.message || 'An Error Occured');
+            toast.error(error?.data?.message || 'An Error Occurred');
         }
     };
 

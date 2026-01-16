@@ -69,7 +69,7 @@ export default function Filter({ setFilter, filter, onFilter }: FilterProps) {
                             placeholder="Status"
                             options={[
                                 { label: 'Pending', value: 'pending' },
-                                { label: 'Recieved', value: 'received' },
+                                { label: 'Received', value: 'received' },
                                 { label: 'Failed', value: 'failed' }
                             ]}
                             value={filter?.status}

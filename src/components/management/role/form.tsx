@@ -15,6 +15,7 @@ const Form = ({ _data }) => {
     const initialState = {
         description: '',
         name: '',
+        department: '',
         permission: []
     };
 
@@ -60,6 +61,15 @@ const Form = ({ _data }) => {
                         onChange={handleChange}
                         placeholder=" Name"
                         label="Name"
+                        className="space-y-2 w-full"
+                    />
+                    <Input
+                        type="text"
+                        name="department"
+                        value={formData.department || ''}
+                        onChange={handleChange}
+                        placeholder="Department"
+                        label="Department"
                         className="space-y-2 w-full"
                     />
                     <Textarea

@@ -1,7 +1,13 @@
 import { Offer } from '@llh/components/general/_component/types/offers';
 import { differenceInCalendarDays } from 'date-fns'; // optional helper lib
 export const formatDate = (isoDate: string): string => {
+    if (!isoDate) return 'N/A';
     const date = new Date(isoDate);
+
+    // Validate date
+    if (isNaN(date.getTime())) {
+        return 'N/A';
+    }
 
     // Format as "Month Day, Year" (e.g., "August 8, 2025")
     const formattedDate = date.toLocaleDateString('en-US', {
@@ -10,6 +16,23 @@ export const formatDate = (isoDate: string): string => {
         year: 'numeric'
     });
     return formattedDate;
+};
+
+// Format date as "14-Jan-26" (day-month-year)
+export const formatDateShort = (isoDate: string): string => {
+    if (!isoDate) return 'N/A';
+    const date = new Date(isoDate);
+
+    // Validate date
+    if (isNaN(date.getTime())) {
+        return 'N/A';
+    }
+
+    const day = date.getDate();
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const month = monthNames[date.getMonth()];
+    const year = date.getFullYear().toString().slice(-2);
+    return `${day}-${month}-${year}`;
 };
 
 export function formatDateTime(inputDate, relativeThresholdHours = 24) {

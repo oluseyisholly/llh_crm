@@ -1,6 +1,6 @@
 'use client';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
-import { formatCurrency } from '@packages/utils/dateFormater';
+import { formatCurrency, formatDateShort } from '@packages/utils/dateFormater';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import StatusBadge from '../StatusBadge';
@@ -62,7 +62,11 @@ export default function PropertyCard({ property }: PropertyCardProps) {
                 <div className="flex justify-between items-center text-xs">
                     <div>
                         <p className="text-gray-500">Next Payment Due</p>
-                        <p className="font-semibold">{property.nextPaymentDue}</p>
+                        <p className="font-semibold">
+                            {property.nextPaymentDue 
+                                ? formatDateShort(property.nextPaymentDue as string)
+                                : 'N/A'}
+                        </p>
                     </div>
                     <div className="text-right">
                         <p className="text-gray-500">Investor</p>

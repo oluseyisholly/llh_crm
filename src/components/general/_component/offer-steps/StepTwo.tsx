@@ -19,7 +19,9 @@ import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 export default function OfferStepTwo({ approval }: { approval: string | undefined }) {
     const router = useRouter();
     const offerData = useAppSelector((state) => state.plot.offerResponse);
-    const { pricePerSqm, plotType } = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
+    const lastResponse = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict | undefined;
+    const pricePerSqm = lastResponse?.pricePerSqm;
+    const plotType = lastResponse?.plotType;
     const [discount, setDiscount] = useState(Number(offerData?.discountAdded) || 0);
     const dispatch = useAppDispatch();
 

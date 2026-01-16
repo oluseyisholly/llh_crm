@@ -2,7 +2,7 @@ import { api } from '@llh/_shared/api/app.api';
 import { ADMIN_URLS, POST, PUT } from '@llh/_shared/constant';
 import { ApiSingleResponse, QueryArgs } from '@llh/_shared/namespace';
 import { FetchArgs } from '@reduxjs/toolkit/query';
-import { investorTag } from '../tags';
+import { roleTag } from '../tags';
 import { downloadResponseHandler } from '@llh/utils';
 import { RoleRequest, RoleRequestExtended } from '@llh/_shared/namespace/role';
 
@@ -16,7 +16,7 @@ export const roleApi = api.injectEndpoints({
                     url: ROLE.index,
                     params
                 } as unknown as FetchArgs),
-            providesTags: [investorTag]
+            providesTags: [roleTag]
         }),
 
         downloadRoleCSV: builder.query<ApiSingleResponse<any>, QueryArgs>({
@@ -46,7 +46,7 @@ export const roleApi = api.injectEndpoints({
                     body: payload
                 };
             },
-            invalidatesTags: [investorTag]
+            invalidatesTags: [roleTag]
         }),
         updateRole: builder.mutation<ApiSingleResponse<any>, RoleRequestExtended>({
             query: ({ payload }) => {
@@ -58,7 +58,7 @@ export const roleApi = api.injectEndpoints({
                     body: _payload
                 };
             },
-            invalidatesTags: [investorTag]
+            invalidatesTags: [roleTag]
         })
     })
 });
