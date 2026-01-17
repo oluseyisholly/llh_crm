@@ -37,7 +37,7 @@ const SelectProjectForm = () => {
                 className={`cursor-pointer w-full bg-Green_primary text-[18px] rounded-[8px] text-white mt-7`}
                 onClick={onFinish}
             >
-                Continue
+                CONTINUE
             </Button>
         </div>
     );

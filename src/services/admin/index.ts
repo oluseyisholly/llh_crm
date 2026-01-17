@@ -12,6 +12,7 @@ const { ADMIN } = ADMIN_URLS;
 export const adminApi = api.injectEndpoints({
     endpoints: (builder) => ({
         findAllAdmin: builder.query<ApiArrayPagination<AdminResponse>, QueryArgs>({
+
             query: (params: QueryArgs) => {
                 // Fetch all data without pagination to get all Super Admins
                 const modifiedParams = {
@@ -23,6 +24,7 @@ export const adminApi = api.injectEndpoints({
                     params: modifiedParams
                 } as unknown as FetchArgs);
             },
+
             transformResponse: (response: any, meta, args) => {
                 // Filter to show only Super Admins using roleData.name
                 if (response?.data?.edges) {
@@ -55,7 +57,9 @@ export const adminApi = api.injectEndpoints({
                 }
                 return response;
             },
+
             providesTags: [investorTag]
+            
         }),
 
         findOneAdmin: builder.query<ApiSingleResponse<any>, string>({

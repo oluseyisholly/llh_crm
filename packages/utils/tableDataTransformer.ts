@@ -69,8 +69,21 @@ export const formatOffers = (apiData: OfferNameSpace.IOffer[]): Offer[] => {
 
 export const formatOfferDocument = (offer: Offer): Partial<IOfferDocumentData> => {
     // const offer = incomingData.data;
-    const discountAmount = offer.discountAdded || 0;
-    const totalPrice = offer.totalPurchasedPrice || 0;
+    const discountPercent = offer.discountAdded || 0;
+    // const totalPrice = offer.totalPurchasedPrice || 0;
+
+    const feeRate = 0.05; // 5% fees
+
+    const totalSqm = (Array.isArray(offer.plotDetails) ? offer.plotDetails : []).reduce((sum, plot) => {
+        if (!plot.sqmType || !plot.numberOfPlots) return sum;
+        const sqm = parseInt(plot.sqmType.replace('sqm', ''));
+        return sum + sqm * plot.numberOfPlots;
+    }, 0);
+
+    const landPrice = totalSqm * (offer?.pricePerSqm as number);
+    const fees = landPrice * feeRate;
+    const discountAmount = landPrice * (discountPercent / 100);
+    const totalPrice = landPrice + fees - discountAmount;
 
     return {
         district: offer.district || 'N/A',
@@ -83,17 +96,17 @@ export const formatOfferDocument = (offer: Offer): Partial<IOfferDocumentData> =
         density: offer.density || 'N/A',
         landPreference: offer.landPreference || 'N/A',
         plots: offer.plotDetails || [],
-        discount: discountAmount,
+        discount: offer.discountAdded,
         totals: {
             totalSqm: offer.totalSizeSqm || 0,
             landPrice: offer.pricePerSqm || 0,
             discountAmount: discountAmount,
             discountAmountInWords: discountAmount > 0 ? toWords(discountAmount) : 'zero',
-            actualAmountInWords: totalPrice > 0 ? toWords(totalPrice / 1.05) : 'zero',
-            vatAmountInWords: totalPrice > 0 ? toWords((totalPrice / 1.05) * 0.05) : 'zero',
+            actualAmountInWords: landPrice > 0 ? toWords(landPrice) : 'zero',
+            vatAmountInWords: fees > 0 ? toWords(fees) : 'zero',
             totalPrice: totalPrice,
-            vatPrice: (totalPrice / 1.05) * 0.05,
-            actualPrice: totalPrice / 1.05,
+            vatPrice: fees,
+            actualPrice: landPrice,
             perSquareMeter: offer.pricePerSqm || 0,
             totalPriceInWords: totalPrice > 0 ? toWords(totalPrice) : 'zero'
         },
