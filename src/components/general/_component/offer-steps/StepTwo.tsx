@@ -36,8 +36,8 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
         }
     ];
 
-    const existingPlots = (offerData?.plotDetails || []).map(({ numberOfPlots, sqmType }) => ({
-        id: Date.now().toString(),
+    const existingPlots = (offerData?.plotDetails || []).map(({ numberOfPlots, sqmType }, index) => ({
+        id: String(index),
         sqmType,
         numberOfPlots
     }));
@@ -72,9 +72,7 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
     };
 
     const calculateTotals = () => {
-
         console.log(plots);
-
 
         const totalSqm = plots.reduce((sum, plot) => {
             if (!plot.sqmType || !plot.numberOfPlots) return sum;
