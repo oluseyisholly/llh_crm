@@ -149,7 +149,6 @@ export default function OfferDocumentModal({
 
             if (onSend) onSend(offerFileUrl);
 
-            toast.success('Offer document has been uploaded & sent successfully!');
             onClose();
         } catch (err) {
             console.error(err);

@@ -233,6 +233,17 @@ export const plotApi = api.injectEndpoints({
                 };
             },
             invalidatesTags: [OfferTag]
+        }),
+
+        sendOrApproveOffer2: builder.mutation<ApiSingleResponse<OfferNameSpace.IOffer>, OfferNameSpace.IOffer>({
+            query: (payload) => {
+                return {
+                    url: `${PLOT_URL.offer}/send-or-approve2`,
+                    method: PUT,
+                    body: payload
+                };
+            },
+            invalidatesTags: [OfferTag]
         })
     })
 });
@@ -258,6 +269,7 @@ export const {
     useUpdateSubDistrictMutation,
     useGetTotalsQuery,
     useSendOrApproveOfferMutation,
+    useSendOrApproveOffer2Mutation,
     useGetAllPhasesQuery,
     useCreatePhaseMutation,
     useUpdatePhaseMutation,
@@ -279,6 +291,7 @@ export const {
         investorCreateRequest,
         investorAcceptsOffer,
         sendOrApproveOffer,
+        sendOrApproveOffer2,
         getTotals,
         createPhase,
         getAllPhases,

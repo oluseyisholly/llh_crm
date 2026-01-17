@@ -2,7 +2,7 @@
 import { OfferNameSpace } from '@llh/_shared/namespace/offer';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { setLastQueryResponse, setOfferResponse } from '@llh/redux/slices/plot';
-import { useAppDispatch } from '@llh/redux/store';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { useLazyGetAllInvestorsOffersQuery, useLazyGetSingleSubdistrictQuery } from '@llh/services';
 import { formatDueDate } from '@packages/utils/dateFormater';
 import { formatOffers } from '@packages/utils/tableDataTransformer';
@@ -14,6 +14,7 @@ import { IoRefresh } from 'react-icons/io5';
 import OfferDocumentModal from '../modal/OfferDocumentModal';
 import { ActionButton, Offer, TableColumn } from './types/offers';
 import { downloadfile, downloadFile1 } from '@llh/utils';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 
 interface OffersTableProps {
     offers: Offer[];
@@ -34,28 +35,30 @@ export default function OffersTable({
     onSearch,
     itemsPerPage = 10
 }: OffersTableProps) {
+    const permissionData = useAppSelector((state) => state.permission);
+
     const [currentPage, setCurrentPage] = useState(1);
     const [searchQuery, setSearchQuery] = useState('');
     // const [allOffers, setAllOffers] = useState<Offer[]>([]);
     const [showModal, setShowModal] = useState(false);
     const [offerData, setOfferData] = useState<Offer | null>(null);
-
-    // When offers change and we're not loading, update the state
-    // useEffect(() => {
-    //     if (!isLoading && offers) {
-    //         setAllOffers(offers);
-    //     }
-    // }, [isLoading, offers]);
+    const canApprove = findAction(ModuleKeys.offers, actionKeys.canApprove, permissionData);
 
     const dispatch = useAppDispatch();
 
     // Tab configuration
-    const tabs: { key: OfferNameSpace.OfferStatus; label: string }[] = [
-        { key: 'request', label: 'Requests' },
-        { key: 'approval', label: 'Approved' },
-        { key: 'approved', label: 'Sent' },
-        { key: 'accepted', label: 'Accepted' }
-    ];
+    const tabs: { key: OfferNameSpace.OfferStatus; label: string }[] = canApprove
+        ? [
+              { key: 'request', label: 'Requests' },
+              { key: 'approval', label: 'Approved' },
+              { key: 'approved', label: 'Sent' },
+              { key: 'accepted', label: 'Accepted' }
+          ]
+        : [
+              { key: 'request', label: 'Requests' },
+              { key: 'approved', label: 'Sent' },
+              { key: 'accepted', label: 'Accepted' }
+          ];
 
     // Dynamic columns based on active tab
     const getColumns = (): TableColumn[] => {
@@ -216,7 +219,6 @@ export default function OffersTable({
 
     // Render cell content
     const renderCellContent = (offer: Offer, columnKey: string) => {
-
         switch (columnKey) {
             case 'investorName':
                 return offer.investorName;
