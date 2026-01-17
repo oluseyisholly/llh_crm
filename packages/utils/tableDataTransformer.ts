@@ -60,7 +60,8 @@ export const formatOffers = (apiData: OfferNameSpace.IOffer[]): Offer[] => {
         numberOfPlots: offer.numberOfPlots,
         offerDocument: offer.offerDocument as string,
         sqmState: offer.sqmState as string,
-        publicDocument: offer.publicDocument as string
+        publicDocument: offer.publicDocument as string,
+        createdAt: (offer as any).createdAt || offer.offerDate || undefined
 
         // dueDate: offer.dueDate,
     }));

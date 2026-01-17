@@ -50,7 +50,7 @@ export default function useCreateUpdateDeleteAdmin({ formData, isUpdate = false 
             return result;
         } catch (error: any) {
             console.log(error);
-            toast.error(error?.data?.message || 'An Error Occured');
+            toast.error(error?.data?.message || 'An Error Occurred');
         }
     };
 
@@ -64,7 +64,7 @@ export default function useCreateUpdateDeleteAdmin({ formData, isUpdate = false 
             return result;
         } catch (error: any) {
             console.log(error);
-            toast.error(error?.data?.message || 'An Error Occured');
+            toast.error(error?.data?.message || 'An Error Occurred');
         }
     };
 
@@ -79,7 +79,7 @@ export default function useCreateUpdateDeleteAdmin({ formData, isUpdate = false 
             return result;
         } catch (error: any) {
             console.log(error);
-            toast.error(error?.data?.message || 'An Error Occured');
+            toast.error(error?.data?.message || 'An Error Occurred');
         }
     };
 

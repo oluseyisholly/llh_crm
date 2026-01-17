@@ -27,6 +27,7 @@ export type Offer = {
     phase?: string;
     dueDate?: string;
     offerDate?: string;
+    createdAt?: string;
     offerDocument?: string;
     sqmState?: string;
     // numberOfPlots?: number,

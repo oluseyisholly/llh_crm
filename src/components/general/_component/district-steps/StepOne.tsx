@@ -22,7 +22,7 @@ export type ModifiedPropertyOption = Omit<PropertyOption, 'sizeSqm'> & {
     landPreference: string[];
 };
 
-const dates: string[] = ['Reclaimation Start Date', 'Completion', 'Construction Permissible from'];
+const dates: string[] = ['Reclamation Start Date', 'Completion', 'Construction Permissible from'];
 
 export default function StepOne({ slug }: { slug: string }) {
     const router = useRouter();

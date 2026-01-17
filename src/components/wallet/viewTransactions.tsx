@@ -66,7 +66,7 @@ export default function ViewTransactions() {
 
                 <div className="mb-8">
                     <Label className="text-black/50">Payment status</Label>
-                    <p className="text-[20px] ">{<StatusBar variant={'recieved'} />}</p>
+                    <p className="text-[20px] ">{<StatusBar variant={'received'} />}</p>
                 </div>
 
                 <div className="mb-8">
