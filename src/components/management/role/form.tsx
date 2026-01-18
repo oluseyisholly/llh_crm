@@ -144,8 +144,8 @@ const Form = ({ _data }) => {
     const isCustomDepartment = formData.department && !DEFAULT_DEPARTMENTS.some(d => d.value === formData.department);
 
     return (
-        <div className={`grid grid-cols-2  gap-[16px] pb-[10px]`}>
-            <div className="flex flex-col gap-[24px] justify-between h-full max-w-[400px]">
+        <div className={`grid grid-cols-1 md:grid-cols-2 gap-[16px] pb-[10px]`}>
+            <div className="flex flex-col gap-[24px] justify-between h-full w-full md:max-w-[400px]">
                 <div className="flex flex-col gap-[24px]">
                     <Input
                         type="text"
@@ -157,8 +157,8 @@ const Form = ({ _data }) => {
                         className="space-y-2 w-full"
                     />
                     <div className="space-y-2 w-full">
-                        <div className="flex gap-2 items-end">
-                            <div className="flex-1">
+                        <div className="flex flex-col sm:flex-row gap-2 items-end">
+                            <div className="flex-1 w-full">
                                 <LLHSelect
                                     label="Department"
                                     name="department"
@@ -172,14 +172,14 @@ const Form = ({ _data }) => {
                                 <CustomButton
                                     variant="outline"
                                     onClick={handleDeleteDepartment}
-                                    className="mb-0"
+                                    className="mb-0 w-full sm:w-auto"
                                     title="Delete selected department"
                                 >
                                     <Trash2 className="w-4 h-4 text-red-500" />
                                 </CustomButton>
                             )}
                         </div>
-                        <div className="flex gap-2 items-end">
+                        <div className="flex flex-col sm:flex-row gap-2 items-end">
                             <Input
                                 type="text"
                                 name="newDepartment"
@@ -187,7 +187,7 @@ const Form = ({ _data }) => {
                                 onChange={(e) => setNewDepartmentName(e.target.value)}
                                 placeholder="Enter new department name"
                                 label="Add New Department"
-                                className="flex-1"
+                                className="flex-1 w-full"
                                 onKeyDown={(e) => {
                                     if (e.key === 'Enter') {
                                         e.preventDefault();
@@ -199,7 +199,7 @@ const Form = ({ _data }) => {
                                 variant="primary"
                                 onClick={handleAddNewDepartment}
                                 disabled={!newDepartmentName.trim()}
-                                className="mb-0"
+                                className="mb-0 w-full sm:w-auto"
                             >
                                 Add
                             </CustomButton>

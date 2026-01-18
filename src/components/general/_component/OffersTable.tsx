@@ -3,7 +3,7 @@ import { OfferNameSpace } from '@llh/_shared/namespace/offer';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { setLastQueryResponse, setOfferResponse } from '@llh/redux/slices/plot';
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
-import { useLazyGetAllInvestorsOffersQuery, useLazyGetSingleSubdistrictQuery } from '@llh/services';
+import { useLazyGetAllInvestorsOffersQuery, useLazyGetSingleSubdistrictQuery, useMarkOfferAsViewedMutation } from '@llh/services';
 import { formatDueDate } from '@packages/utils/dateFormater';
 import { formatOffers } from '@packages/utils/tableDataTransformer';
 import { IconLoader2 } from '@tabler/icons-react';
@@ -45,6 +45,7 @@ export default function OffersTable({
     const canApprove = findAction(ModuleKeys.offers, actionKeys.canApprove, permissionData);
 
     const dispatch = useAppDispatch();
+    const [markOfferAsViewed] = useMarkOfferAsViewedMutation();
 
     // Tab configuration
     const tabs: { key: OfferNameSpace.OfferStatus; label: string }[] = canApprove
@@ -108,6 +109,19 @@ export default function OffersTable({
         const subDistrictData = await fetchSubDistrict({ id: offer?.subDistrictId });
         switch (tab) {
             case 'request':
+                // Mark offer as viewed when admin clicks Review Offer button
+                if (offer?.id) {
+                    try {
+                        console.log('Marking offer as viewed:', offer.id);
+                        const result = await markOfferAsViewed({ offerId: offer.id }).unwrap();
+                        console.log('Offer marked as viewed successfully:', result);
+                    } catch (error) {
+                        // Log error but don't block navigation
+                        console.error('Failed to mark offer as viewed:', error);
+                    }
+                } else {
+                    console.warn('Cannot mark offer as viewed - offer ID is missing:', offer);
+                }
                 dispatch(setOfferResponse(offer));
                 dispatch(setLastQueryResponse(subDistrictData?.data?.data as PlotNameSpace.ISubDistrict));
                 router.push(`/plots/create-offer/step-1`);
