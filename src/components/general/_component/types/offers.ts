@@ -31,7 +31,7 @@ export type Offer = {
     offerDocument?: string;
     sqmState?: string;
     // numberOfPlots?: number,
-
+    meta?: { viewedAt?: string; viewedBy?: string; [key: string]: any };
     plotDetails?: ILandCost[];
 };
 
