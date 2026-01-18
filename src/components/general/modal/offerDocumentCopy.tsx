@@ -6,8 +6,8 @@ interface OfferPDFProps {
     offerData: any;
 }
 
-// Unicode for Naira sign: \u20A6
-const NAIRA_SIGN = '\u20A6';
+// Use "N" instead of naira sign
+const NAIRA_SIGN = 'N';
 
 const styles = StyleSheet.create({
     page: { backgroundColor: '#ffffff', padding: 40, fontSize: 11, fontFamily: 'Helvetica', color: '#000000' },

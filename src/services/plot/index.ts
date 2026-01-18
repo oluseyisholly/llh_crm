@@ -244,6 +244,15 @@ export const plotApi = api.injectEndpoints({
                 };
             },
             invalidatesTags: [OfferTag]
+        }),
+        markOfferAsViewed: builder.mutation<ApiSingleResponse<OfferNameSpace.IOffer>, { offerId: string }>({
+            query: ({ offerId }) => {
+                return {
+                    url: `${PLOT_URL.offer}/${offerId}/view`,
+                    method: PATCH
+                };
+            },
+            invalidatesTags: [OfferTag]
         })
     })
 });
@@ -270,6 +279,7 @@ export const {
     useGetTotalsQuery,
     useSendOrApproveOfferMutation,
     useSendOrApproveOffer2Mutation,
+    useMarkOfferAsViewedMutation,
     useGetAllPhasesQuery,
     useCreatePhaseMutation,
     useUpdatePhaseMutation,

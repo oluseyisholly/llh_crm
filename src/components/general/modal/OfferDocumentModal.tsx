@@ -1,7 +1,7 @@
 import { useAppSelector } from '@llh/redux/store';
 import { formatOfferDocument } from '@packages/utils/tableDataTransformer';
 import { Edit, Play, Send, X } from 'lucide-react';
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { Offer } from '../_component/types/offers';
 import { IOfferDocumentData } from '../_component/types/property';
@@ -10,6 +10,7 @@ import { blobToFile, downloadfile, generatePDFBlob, sanitizeColors } from '@llh/
 import { pdf, PDFDownloadLink } from '@react-pdf/renderer';
 import OfferPDF from './offerDocumentCopy';
 import { SubDistrict } from '@llh/components/wallet/table/types';
+import { useMarkOfferAsViewedMutation } from '@llh/services/plot';
 
 export interface IOfferDocumentProps {
     isOpen: boolean;
@@ -32,6 +33,16 @@ export default function OfferDocumentModal({
 }: IOfferDocumentProps) {
     const documentRef = useRef<HTMLDivElement>(null);
     const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
+    const [markOfferAsViewed] = useMarkOfferAsViewedMutation();
+
+    // Mark offer as viewed when modal opens (only for admin, not preview mode)
+    useEffect(() => {
+        if (isOpen && !preview && offerData && 'id' in offerData && offerData.id) {
+            markOfferAsViewed({ offerId: offerData.id as string }).catch(() => {
+                // Silently fail - don't show error if marking as viewed fails
+            });
+        }
+    }, [isOpen, preview, offerData, markOfferAsViewed]);
 
     if (!isOpen) return null;
 
