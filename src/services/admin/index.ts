@@ -15,51 +15,50 @@ export const adminApi = api.injectEndpoints({
 
             query: (params: QueryArgs) => {
                 // Fetch all data without pagination to get all Super Admins
-                const modifiedParams = {
-                    ...params,
-                    limit: 999999 // Fetch all data
-                };
+                // const modifiedParams = {
+                //     ...params,
+                // };
                 return ({
                     url: ADMIN.index,
-                    params: modifiedParams
+                    params
                 } as unknown as FetchArgs);
             },
 
             transformResponse: (response: any, meta, args) => {
-                // Filter to show only Super Admins using roleData.name
-                if (response?.data?.edges) {
-                    const filteredEdges = response.data.edges.filter((admin: any) => {
-                        const roleName = admin.roleData?.name?.trim() || '';
-                        return roleName === 'Super Admin';
-                    });
+                // // Filter to show only Super Admins using roleData.name
+                // if (response?.data?.edges) {
+                //     const filteredEdges = response.data.edges.filter((admin: any) => {
+                //         const roleName = admin.roleData?.name?.trim() || '';
+                //         return roleName === 'Super Admin';
+                //     });
                     
-                    // Apply frontend pagination to filtered results
-                    const limit = Number(args?.limit) || 10;
-                    const page = Number(args?.page) || 1;
-                    const startIndex = (page - 1) * limit;
-                    const endIndex = startIndex + limit;
-                    const paginatedEdges = filteredEdges.slice(startIndex, endIndex);
+                //     // Apply frontend pagination to filtered results
+                //     const limit = Number(args?.limit) || 10;
+                //     const page = Number(args?.page) || 1;
+                //     const startIndex = (page - 1) * limit;
+                //     const endIndex = startIndex + limit;
+                //     const paginatedEdges = filteredEdges.slice(startIndex, endIndex);
                     
-                    return {
-                        ...response,
-                        data: {
-                            ...response.data,
-                            edges: paginatedEdges,
-                            totalCount: filteredEdges.length,
-                            pageInfo: {
-                                hasNextPage: endIndex < filteredEdges.length,
-                                hasPreviousPage: page > 1,
-                                startCursor: startIndex.toString(),
-                                endCursor: endIndex.toString()
-                            }
-                        }
-                    };
-                }
+                //     return {
+                //         ...response,
+                //         data: {
+                //             ...response.data,
+                //             edges: paginatedEdges,
+                //             totalCount: filteredEdges.length,
+                //             pageInfo: {
+                //                 hasNextPage: endIndex < filteredEdges.length,
+                //                 hasPreviousPage: page > 1,
+                //                 startCursor: startIndex.toString(),
+                //                 endCursor: endIndex.toString()
+                //             }
+                //         }
+                //     };
+                // }
                 return response;
             },
 
             providesTags: [investorTag]
-            
+
         }),
 
         findOneAdmin: builder.query<ApiSingleResponse<any>, string>({
