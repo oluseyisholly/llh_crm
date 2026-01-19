@@ -25,6 +25,7 @@ export default function AdminTable({ data }: AdminTableProps) {
                         <TableHead>Name</TableHead>
                         <TableHead>Email Address</TableHead>
                         <TableHead className="">Role</TableHead>
+                        <TableHead className="">Department</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -42,6 +43,7 @@ export default function AdminTable({ data }: AdminTableProps) {
                                 </TableCell>
                                 <TableCell> {admin?.email ? `${admin?.email}` : 'N/A'}</TableCell>
                                 <TableCell className="font-medium">{admin.roleData?.name}</TableCell>
+                                <TableCell>{admin.roleData?.department || 'N/A'}</TableCell>
                             </TableRow>
                         ))
                     )}

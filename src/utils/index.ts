@@ -33,6 +33,10 @@ export const formartToNaira = (amount: number): string => {
     }
 };
 
+export function formatNumber(value: number): string {
+    return new Intl.NumberFormat().format(value);
+}
+
 export const downloadCSV = async (response: any) => {
     const blob = response?.data?.blob as Blob;
     const url = URL.createObjectURL(blob);
@@ -161,7 +165,6 @@ export function sanitizeColors(root: HTMLElement) {
 }
 
 export function getLastLoggedInTime(_date): string {
-
     const date = _date ? new Date(_date) : new Date();
 
     const day = String(date.getDate()).padStart(2, '0');

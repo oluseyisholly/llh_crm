@@ -9,6 +9,8 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import BackButton from '../../backbutton';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
+import { map } from 'lodash';
+import { formatNumber } from '@llh/utils';
 
 // interface PlotEntry {
 //     id: string;
@@ -19,9 +21,13 @@ import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 export default function OfferStepTwo({ approval }: { approval: string | undefined }) {
     const router = useRouter();
     const offerData = useAppSelector((state) => state.plot.offerResponse);
-    const { pricePerSqm, plotType } = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
+    const lastResponse = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict | undefined;
+    const pricePerSqm = lastResponse?.pricePerSqm;
+    const plotType = lastResponse?.plotType;
     const [discount, setDiscount] = useState(Number(offerData?.discountAdded) || 0);
     const dispatch = useAppDispatch();
+
+    console.log(offerData?.plotDetails);
 
     const landSizeOptions = (plotType || []).map((item) => ({ value: item, label: item }));
     const initialPlots: plotDetailsWithId[] = [
@@ -32,10 +38,16 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
         }
     ];
 
+    const existingPlots = (offerData?.plotDetails || []).map(({ numberOfPlots, sqmType }, index) => ({
+        id: String(index),
+        sqmType,
+        numberOfPlots
+    }));
+
     // console.log('steppppppppppp: ', offerData);
     type plotDetailsWithId = { numberOfPlots: number | undefined; sqmType: string } & { id: number | string };
     // Initialize plots with unique IDs
-    const [plots, setPlots] = useState<plotDetailsWithId[]>(initialPlots);
+    const [plots, setPlots] = useState<plotDetailsWithId[]>(existingPlots.length > 0 ? existingPlots : initialPlots);
 
     const feeRate = 0.05; // 5% fees
 
@@ -62,6 +74,8 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
     };
 
     const calculateTotals = () => {
+        console.log(plots);
+
         const totalSqm = plots.reduce((sum, plot) => {
             if (!plot.sqmType || !plot.numberOfPlots) return sum;
             const sqm = parseInt(plot.sqmType.replace('sqm', ''));
@@ -159,7 +173,7 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
                                         : 'top-1/2 -translate-y-1/2 text-gray-400 peer-focus:top-2 peer-focus:text-xs peer-focus:text-gray-600'
                                 }`}
                             >
-                                Land Size
+                                Plot Size
                             </label>
                             <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
                         </div>
@@ -254,7 +268,17 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
                         min="0"
                         max="100"
                         value={discount || ''}
-                        onChange={(e) => setDiscount(parseFloat(e.target.value) || 0)}
+                        onChange={(e) => {
+                            let value = Number(e.target.value);
+
+                            if (Number.isNaN(value)) return;
+
+                            // Clamp value between 0 and 100
+                            if (value < 0) value = 0;
+                            if (value > 100) value = 100;
+
+                            setDiscount(value);
+                        }}
                         className="w-full h-14 px-4 pt-6 pb-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent peer"
                         placeholder=""
                     />
@@ -275,7 +299,7 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
             <div className="bg-white rounded-lg p-4 space-y-4 mb-8 shadow-sm w-full max-w-[400px]">
                 <div className="flex justify-between py-2">
                     <span className="text-gray-600">Total sqm</span>
-                    <span className="font-medium">{totals.totalSqm}sqm</span>
+                    <span className="font-medium">{formatNumber(totals.totalSqm)} sqm</span>
                 </div>
 
                 <div className="flex justify-between py-2">
@@ -291,7 +315,7 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
                 <div className="flex justify-between py-2">
                     <span className="text-gray-600">Discount</span>
                     <span className="font-medium">
-                        {discount > 0 ? `-${formatPrice(totals.discountAmount)}` : 'N0'}
+                        {discount > 0 ? `- ${formatPrice(totals.discountAmount)}` : '₦0'}
                     </span>
                 </div>
 
@@ -308,7 +332,7 @@ export default function OfferStepTwo({ approval }: { approval: string | undefine
                 onClick={handleSubmit}
                 className="hover:opacity-80 cursor-pointer w-40 bg-Green_primary text-[18px] py-2 mt-20 rounded-[5px] text-white"
             >
-                Continue
+                CONTINUE
             </button>
         </div>
     );

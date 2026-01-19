@@ -44,12 +44,26 @@ export default function RoleCardedTable() {
         toDate
     );
 
+    // Debug logging
+    console.log('Role Table Debug:', {
+        canAddRole,
+        isLoadingExport,
+        buttonDisabled: isLoadingExport
+    });
+
     const handleDateChange = (e: DateRange) => {
         handleSetFrom_ToDatae(e.from as Date, e.to as Date);
     };
 
     const handleAddNewRole = () => {
-        router.push('/management/role/add');
+        try {
+            console.log('Add New Role clicked, navigating to /management/role/add');
+            router.push('/management/role/add');
+        } catch (error) {
+            console.error('Error navigating to add role page:', error);
+            // Fallback: use window.location if router.push fails
+            window.location.href = '/management/role/add';
+        }
     };
 
     return (
@@ -70,7 +84,11 @@ export default function RoleCardedTable() {
                             {canAddRole && (
                                 <CustomButton
                                     disabled={isLoadingExport}
-                                    onClick={() => handleAddNewRole()}
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        handleAddNewRole();
+                                    }}
                                     variant="primary"
                                 >
                                     Add New Role

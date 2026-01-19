@@ -87,17 +87,17 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
         const errors: { tin?: string; lasreraCertificateNumber?: string } = {};
 
         if (formData.lasreraCertificateNumber) {
-            const lasreraRegex = /^[A-Za-z0-9]{12}$/;
+            const lasreraRegex = /^\d{6}$/;
             if (!lasreraRegex.test(formData.lasreraCertificateNumber.trim())) {
-                errors.lasreraCertificateNumber = 'LASRERA must be 12 alphanumeric characters';
+                errors.lasreraCertificateNumber = 'LASRERA Practitioner\'s ID must be 6 digits';
             }
         }
 
         if (formData.tin) {
-            // Format like 31641860-0001 (digits-hyphen-digits)
-            const tinRegex = /^\d+-\d+$/;
+            // Format like 31349513-0001 (8 digits-hyphen-4 digits)
+            const tinRegex = /^\d{8}-\d{4}$/;
             if (!tinRegex.test(formData.tin.trim())) {
-                errors.tin = 'TIN must be in the format 31641860-0001 (digits-hyphen-digits)';
+                errors.tin = 'TIN must be in the format 31349513-0001 (8 digits-hyphen-4 digits)';
             }
         }
 
@@ -201,17 +201,24 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                 />
 
                 <Input
-                    label="LASRERA Certificate Number"
-                    placeholder="e.g. 10635390XGAB"
+                    label="LASRERA Practitioner&apos;s ID"
+                    placeholder="e.g. 128993"
                     value={formData.lasreraCertificateNumber || ''}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => 
-                        updateFormData('lasreraCertificateNumber', e.target.value)
-                    }
+                    inputMode="numeric"
+                    maxLength={6}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                        // Only allow digits, max 6 characters
+                        const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 6);
+                        updateFormData('lasreraCertificateNumber', digitsOnly);
+                    }}
                 />
                 {fieldErrors.lasreraCertificateNumber && (
                     <p className="text-sm text-red-500 -mt-2">
                         {fieldErrors.lasreraCertificateNumber}
                     </p>
+                )}
+                {!fieldErrors.lasreraCertificateNumber && formData.lasreraCertificateNumber && (
+                    <p className="text-sm text-gray-500 -mt-2">Must be exactly 6 digits (e.g., 128993)</p>
                 )}
 
                 <Input
@@ -266,7 +273,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                 <div>
                     <Input
                         label="Tax Identification Number"
-                        placeholder="31641860-0001"
+                        placeholder="31349513-0001"
                         value={formData.tin}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => 
                             updateFormData('tin', e.target.value)
@@ -278,7 +285,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                         </p>
                     )}
                     {!fieldErrors.tin && formData.tin && (
-                        <p className="text-sm text-gray-500 mt-1">Format: digits-hyphen-digits (e.g., 31641860-0001)</p>
+                        <p className="text-sm text-gray-500 mt-1">Format: digits-hyphen-digits (e.g., 31349513-0001)</p>
                     )}
                 </div>
 

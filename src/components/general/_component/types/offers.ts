@@ -27,10 +27,11 @@ export type Offer = {
     phase?: string;
     dueDate?: string;
     offerDate?: string;
+    createdAt?: string;
     offerDocument?: string;
     sqmState?: string;
     // numberOfPlots?: number,
-
+    meta?: { viewedAt?: string; viewedBy?: string; [key: string]: any };
     plotDetails?: ILandCost[];
 };
 

@@ -2,8 +2,8 @@
 import { OfferNameSpace } from '@llh/_shared/namespace/offer';
 import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import { setLastQueryResponse, setOfferResponse } from '@llh/redux/slices/plot';
-import { useAppDispatch } from '@llh/redux/store';
-import { useLazyGetAllInvestorsOffersQuery, useLazyGetSingleSubdistrictQuery } from '@llh/services';
+import { useAppDispatch, useAppSelector } from '@llh/redux/store';
+import { useLazyGetAllInvestorsOffersQuery, useLazyGetSingleSubdistrictQuery, useMarkOfferAsViewedMutation } from '@llh/services';
 import { formatDueDate } from '@packages/utils/dateFormater';
 import { formatOffers } from '@packages/utils/tableDataTransformer';
 import { IconLoader2 } from '@tabler/icons-react';
@@ -14,6 +14,7 @@ import { IoRefresh } from 'react-icons/io5';
 import OfferDocumentModal from '../modal/OfferDocumentModal';
 import { ActionButton, Offer, TableColumn } from './types/offers';
 import { downloadfile, downloadFile1 } from '@llh/utils';
+import { actionKeys, findAction, ModuleKeys } from '@llh/utils/permissions';
 
 interface OffersTableProps {
     offers: Offer[];
@@ -34,32 +35,36 @@ export default function OffersTable({
     onSearch,
     itemsPerPage = 10
 }: OffersTableProps) {
+    const permissionData = useAppSelector((state) => state.permission);
+
     const [currentPage, setCurrentPage] = useState(1);
     const [searchQuery, setSearchQuery] = useState('');
     // const [allOffers, setAllOffers] = useState<Offer[]>([]);
     const [showModal, setShowModal] = useState(false);
     const [offerData, setOfferData] = useState<Offer | null>(null);
-
-    // When offers change and we're not loading, update the state
-    // useEffect(() => {
-    //     if (!isLoading && offers) {
-    //         setAllOffers(offers);
-    //     }
-    // }, [isLoading, offers]);
+    const canApprove = findAction(ModuleKeys.offers, actionKeys.canApprove, permissionData);
 
     const dispatch = useAppDispatch();
+    const [markOfferAsViewed] = useMarkOfferAsViewedMutation();
 
     // Tab configuration
-    const tabs: { key: OfferNameSpace.OfferStatus; label: string }[] = [
-        { key: 'request', label: 'Requests' },
-        { key: 'approval', label: 'Approved' },
-        { key: 'approved', label: 'Sent' },
-        { key: 'accepted', label: 'Accepted' }
-    ];
+    const tabs: { key: OfferNameSpace.OfferStatus; label: string }[] = canApprove
+        ? [
+              { key: 'request', label: 'Requests' },
+              { key: 'approval', label: 'Approved' },
+              { key: 'approved', label: 'Sent' },
+              { key: 'accepted', label: 'Accepted' }
+          ]
+        : [
+              { key: 'request', label: 'Requests' },
+              { key: 'approved', label: 'Sent' },
+              { key: 'accepted', label: 'Accepted' }
+          ];
 
     // Dynamic columns based on active tab
     const getColumns = (): TableColumn[] => {
         const baseColumns: TableColumn[] = [
+            { key: 'date', label: 'Date', width: 'w-32' },
             { key: 'investorName', label: 'Investor Name', width: 'w-32' },
             { key: 'districts', label: 'District', width: 'w-32' }
         ];
@@ -104,6 +109,19 @@ export default function OffersTable({
         const subDistrictData = await fetchSubDistrict({ id: offer?.subDistrictId });
         switch (tab) {
             case 'request':
+                // Mark offer as viewed when admin clicks Review Offer button
+                if (offer?.id) {
+                    try {
+                        console.log('Marking offer as viewed:', offer.id);
+                        const result = await markOfferAsViewed({ offerId: offer.id }).unwrap();
+                        console.log('Offer marked as viewed successfully:', result);
+                    } catch (error) {
+                        // Log error but don't block navigation
+                        console.error('Failed to mark offer as viewed:', error);
+                    }
+                } else {
+                    console.warn('Cannot mark offer as viewed - offer ID is missing:', offer);
+                }
                 dispatch(setOfferResponse(offer));
                 dispatch(setLastQueryResponse(subDistrictData?.data?.data as PlotNameSpace.ISubDistrict));
                 router.push(`/plots/create-offer/step-1`);
@@ -216,8 +234,26 @@ export default function OffersTable({
 
     // Render cell content
     const renderCellContent = (offer: Offer, columnKey: string) => {
+        // Format date helper
+        const formatOfferDate = (dateString: string | undefined) => {
+            if (!dateString) return 'N/A';
+            try {
+                const date = new Date(dateString);
+                const day = date.getDate();
+                const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                const month = monthNames[date.getMonth()];
+                const year = date.getFullYear().toString().slice(-2);
+                return `${day}-${month}-${year}`;
+            } catch {
+                return 'N/A';
+            }
+        };
 
         switch (columnKey) {
+            case 'date':
+                // Check multiple possible date fields
+                const dateValue = offer.createdAt || offer.offerDate || (offer as any).date;
+                return formatOfferDate(dateValue);
             case 'investorName':
                 return offer.investorName;
             case 'districts':
@@ -332,15 +368,15 @@ export default function OffersTable({
             </div>
 
             {/* Table */}
-            <div className="overflow-hidden rounded-lg overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200 border-b ">
+            <div className="overflow-x-auto rounded-lg">
+                <table className="min-w-full divide-y divide-gray-200 border-b">
                     {/* Header */}
-                    <thead className="bg-gray-50">
+                    <thead className="bg-gray-50 sticky top-0 z-10">
                         <tr>
                             {getColumns().map((column) => (
                                 <th
                                     key={column.key}
-                                    className={`px-6 py-3 text-left text-[12px] font-medium text-[#212934] tracking-wider whitespace-nowrap ${
+                                    className={`px-3 sm:px-6 py-3 text-left text-[12px] font-medium text-[#212934] tracking-wider whitespace-nowrap ${
                                         column.width || ''
                                     }`}
                                 >
@@ -364,7 +400,7 @@ export default function OffersTable({
                                     {getColumns().map((column) => (
                                         <td
                                             key={column.key}
-                                            className="px-6 py-4 whitespace-nowrap text-base text-gray-900"
+                                            className="px-3 sm:px-6 py-4 whitespace-nowrap text-sm sm:text-base text-gray-900"
                                         >
                                             {renderCellContent(offer, column.key)}
                                         </td>

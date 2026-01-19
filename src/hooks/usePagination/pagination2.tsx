@@ -18,8 +18,8 @@ export const useGetPaginationQuery = (useFindQuery, args = {}) => {
         search,
         limit,
         ...currentCursor,
-        // fromDate,
-        // toDate,
+        ...(fromDate && { fromDate }),
+        ...(toDate && { toDate }),
         ...args
     });
 

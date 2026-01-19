@@ -22,7 +22,7 @@ export type ModifiedPropertyOption = Omit<PropertyOption, 'sizeSqm'> & {
     landPreference: string[];
 };
 
-const dates: string[] = ['Reclaimation Start Date', 'Completion', 'Construction Permissible from'];
+const dates: string[] = ['Reclamation Start Date', 'Completion', 'Construction Permissible from'];
 
 export default function StepOne() {
     const router = useRouter();
@@ -37,7 +37,9 @@ export default function StepOne() {
     const dispatch = useAppDispatch();
     const offerData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
     const { data: districtData, isLoading: loadingDistrictData } = useGetSingleDistrictQuery({
-        id: offerData.districtId
+        id: offerData?.districtId || ''
+    }, {
+        skip: !offerData?.districtId
     });
 
 
@@ -223,7 +225,7 @@ export default function StepOne() {
                     <div className="flex flex-col w-full gap-5 ">
                         {dates.map((property, i) => {
                             const field =
-                                property === 'Reclaimation Start Date'
+                                property === 'Reclamation Start Date'
                                     ? 'reclaimationStartDate'
                                     : property === 'Completion'
                                     ? 'completionDate'
@@ -307,7 +309,7 @@ export default function StepOne() {
                 onClick={handleSubmit}
                 className="hover:opacity-80 cursor-pointer w-40 bg-Green_primary text-[18px] py-2 mt-20 rounded-[5px] text-white"
             >
-                Continue
+                CONTINUE
             </button>
         </div>
     );

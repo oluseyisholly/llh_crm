@@ -12,6 +12,7 @@ export const ModuleKeys = {
     wallet: 'Wallet',
     request: 'Request',
     blog: 'Blog',
+    offers: 'Offers'
 };
 
 export const actionKeys = {
@@ -19,7 +20,8 @@ export const actionKeys = {
     canUpdate: 'canUpdate',
     canDelete: 'canDelete',
     canCreate: 'canCreate',
-    canTreat: 'canTreat'
+    canTreat: 'canTreat',
+    canApprove: 'canApprove'
 };
 
 export function findAction(moduleKey: string, actionKey: string, permissions: Permissions[]) {

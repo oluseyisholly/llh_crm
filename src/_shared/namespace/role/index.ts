@@ -4,6 +4,7 @@ export interface RoleRequest {
     permission: Permissions[];
     name: string;
     description: string;
+    department?: string;
     id?: string;
 }
 

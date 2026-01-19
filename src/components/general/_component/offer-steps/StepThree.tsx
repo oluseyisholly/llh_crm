@@ -6,7 +6,7 @@ import { PlotNameSpace } from '@llh/_shared/namespace/plot';
 import BackButton from '@llh/components/general/backbutton';
 import { clearLastQueryResponse, clearOfferResponse, updateLastResponse, updateOffer } from '@llh/redux/slices/plot';
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
-import { useSendOrApproveOfferMutation } from '@llh/services';
+import { useSendOrApproveOffer2Mutation, useSendOrApproveOfferMutation } from '@llh/services';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
 import { Input } from '@packages/ui';
 import { IconLoader2 } from '@tabler/icons-react';
@@ -30,6 +30,8 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
     // const [documentOffer, setDocumentOffer] = useState<typeof formatOfferDocument | null>(null)
     const router = useRouter();
     const [sendOrApproveOffer, { isLoading }] = useSendOrApproveOfferMutation();
+    const [sendOrApproveOffer2, { isLoading: isLoading2 }] = useSendOrApproveOffer2Mutation();
+
     // console.log({ offerData });
     const subDistrictData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
     const [submitState, setSubmitState] = useState(false);
@@ -49,7 +51,6 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         const initialTerms = approval === '1' ? offerData?.paymentTerms || [] : subDistrictData?.paymentTerms || [];
         // If no terms exist, start with one empty term
         // Add IDs to each term for internal tracking
-
 
         return initialTerms.length > 0
             ? initialTerms.map((term) => ({
@@ -187,13 +188,22 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         // Extract only the fields that belong to OfferCreationType
         const offerCreationData = extractOfferCreationFields(mergedData);
 
-        console.log('offer creation datas', offerCreationData);
-
         try {
-            const data = await sendOrApproveOffer({
-                ...offerCreationData,
-                status: approval === '1' ? 'approved' : 'approval'
-            }).unwrap();
+            const data =
+                approval === '1'
+                    ? await sendOrApproveOffer2({
+                          ...offerCreationData,
+                          status: 'approved'
+                      }).unwrap()
+                    : await sendOrApproveOffer({
+                          ...offerCreationData,
+                          status: 'approval'
+                      }).unwrap();
+
+            // const data = await sendOrApproveOffer({
+            //     ...offerCreationData,
+            //     status: approval === '1' ? 'approved' : 'approval'
+            // }).unwrap();
 
             if (data.status) {
                 dispatch(clearOfferResponse());
@@ -201,12 +211,13 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                 toast.success('Offer details updated successfully');
                 router.push('/plots');
             }
-            // dispatch(clearOfferResponse());
-            // dispatch(clearLastQueryResponse());
-            // toast.success('Offer details updated successfully');
-            // router.push('/plots');
-        } catch (error) {
-            toast.error('Failed setting up offer details');
+
+            toast.success('Offer document has been uploaded & sent successfully!');
+
+           
+        } catch (error: any) {
+            // console.error('Error setting up offer details:', error);
+            toast.error(error.data.message || 'Failed setting up offer details');
         }
     };
 

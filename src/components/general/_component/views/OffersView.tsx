@@ -2,9 +2,8 @@
 import { OfferNameSpace } from '@llh/_shared/namespace/offer';
 import { useGetAllInvestorsOffersQuery } from '@llh/services';
 import { formatOffers } from '@packages/utils/tableDataTransformer';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import OffersTable from '../OffersTable';
-import { Offer } from '../types/offers';
 import Pagination2 from '../pagination2';
 import { useGetPaginationQuery } from '@llh/hooks/usePagination/pagination2';
 
@@ -14,26 +13,18 @@ export default function OffersView() {
     const [activeTab, setActiveTab] = useState<OfferNameSpace.OfferStatus>('request');
     const [search, setSearch] = useState<string>('');
 
-    // const { data, isLoading, isError } = useGetAllInvestorsOffersQuery({});
-    // const offers = useMemo<Offer[]>(() => {
-    //     return data ? formatOffers(data) : [];
-    // }, [data]);
-
     const {
         data: offers,
         currentPage,
         limit,
         handlePageChange,
-        isLoading,
-        fromDate,
-        toDate
+        isLoading
     } = useGetPaginationQuery(useGetAllInvestorsOffersQuery, {
         status: activeTab,
         search
     });
 
     const handleSearch = (query: string) => {
-
         setSearch(query);
     };
 
