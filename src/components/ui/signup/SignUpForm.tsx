@@ -204,14 +204,21 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                     label="LASRERA Practitioner&apos;s ID"
                     placeholder="e.g. 128993"
                     value={formData.lasreraCertificateNumber || ''}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => 
-                        updateFormData('lasreraCertificateNumber', e.target.value)
-                    }
+                    inputMode="numeric"
+                    maxLength={6}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                        // Only allow digits, max 6 characters
+                        const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 6);
+                        updateFormData('lasreraCertificateNumber', digitsOnly);
+                    }}
                 />
                 {fieldErrors.lasreraCertificateNumber && (
                     <p className="text-sm text-red-500 -mt-2">
                         {fieldErrors.lasreraCertificateNumber}
                     </p>
+                )}
+                {!fieldErrors.lasreraCertificateNumber && formData.lasreraCertificateNumber && (
+                    <p className="text-sm text-gray-500 -mt-2">Must be exactly 6 digits (e.g., 128993)</p>
                 )}
 
                 <Input
