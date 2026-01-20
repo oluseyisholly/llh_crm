@@ -21,7 +21,7 @@ export interface IOfferDocumentProps {
     offerData?: Partial<IOfferDocumentData & SubDistrict>;
     localUrl?: string;
     isCancel?: boolean;
-    setIsCancel: (value: boolean) => void;
+    setIsCancel?: (value: boolean) => void;
 }
 
 export default function OfferDocumentModal({
@@ -139,7 +139,7 @@ export default function OfferDocumentModal({
     };
 
     const handleSendOffer = async (cancel: boolean = false) => {
-        setIsCancel(true);
+        setIsCancel && setIsCancel(true);
         setIsGeneratingPDF(true);
 
         try {
