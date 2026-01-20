@@ -50,14 +50,16 @@ export default function OffersTable({
     const tabs: { key: OfferNameSpace.OfferStatus; label: string }[] = canApprove
         ? [
               { key: 'request', label: 'Requests' },
-              { key: 'approval', label: 'Approved' },
+              { key: 'approval', label: 'Pending Approval' },
               { key: 'approved', label: 'Sent' },
-              { key: 'accepted', label: 'Accepted' }
+              { key: 'accepted', label: 'Accepted' },
+              { key: 'declined', label: 'Cancelled' }
           ]
         : [
               { key: 'request', label: 'Requests' },
               { key: 'approved', label: 'Sent' },
-              { key: 'accepted', label: 'Accepted' }
+              { key: 'accepted', label: 'Accepted' },
+              { key: 'declined', label: 'Cancelled' }
           ];
 
     // Dynamic columns based on active tab
@@ -84,6 +86,8 @@ export default function OffersTable({
             case 'approval':
                 return notAcceptedColumn;
             case 'approved':
+                return notAcceptedColumn;
+            case 'declined':
                 return notAcceptedColumn;
             case 'accepted':
                 return [
@@ -144,7 +148,7 @@ export default function OffersTable({
             case 'approval':
                 return [
                     {
-                        label: 'Approve',
+                        label: 'Review Offer',
                         variant: 'success',
                         onClick: (offer) => handleButtonAction(offer, 'approval')
                     }

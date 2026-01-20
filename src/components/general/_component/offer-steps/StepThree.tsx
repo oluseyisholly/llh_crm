@@ -27,6 +27,7 @@ import { findTermDataByTermValue, termsData } from '@llh/utils';
 
 export default function OfferStepThree({ approval }: { approval: string | undefined }) {
     const offerData = useAppSelector((state) => state.plot.offerResponse) as Offer;
+    const [isCancel, setIsCancel] = useState(false);
     // const [documentOffer, setDocumentOffer] = useState<typeof formatOfferDocument | null>(null)
     const router = useRouter();
     const [sendOrApproveOffer, { isLoading }] = useSendOrApproveOfferMutation();
@@ -163,8 +164,9 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
         return result as OfferNameSpace.IOffer;
     };
 
-    const submitOffer = async (uploadurl: string = '') => {
+    const submitOffer = async (uploadurl: string = '', cancel: boolean = false) => {
         const paymentTermsForBackend = getPaymentTermsForBackend();
+        setIsCancel(cancel);
         // Merge the data
 
         const mergedData =
@@ -193,11 +195,11 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                 approval === '1'
                     ? await sendOrApproveOffer2({
                           ...offerCreationData,
-                          status: 'approved'
+                          status: cancel ? 'declined' : 'approved'
                       }).unwrap()
                     : await sendOrApproveOffer({
                           ...offerCreationData,
-                          status: 'approval'
+                          status: cancel ? 'declined' : 'approval'
                       }).unwrap();
 
             // const data = await sendOrApproveOffer({
@@ -208,21 +210,20 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
             if (data.status) {
                 dispatch(clearOfferResponse());
                 dispatch(clearLastQueryResponse());
-                toast.success('Offer details updated successfully');
+                toast.success(cancel ? 'Offer details canceled successfully' : 'Offer details updated successfully');
                 router.push('/plots');
             }
 
-            toast.success('Offer document has been uploaded & sent successfully!');
-
-           
+            // toast.success('Offer document has been uploaded & sent successfully!');
         } catch (error: any) {
             // console.error('Error setting up offer details:', error);
-            toast.error(error.data.message || 'Failed setting up offer details');
+            toast.error(error.data.message || cancel ? 'an error occured' : 'Failed setting up offer details');
         }
+        setIsCancel(false);
     };
 
-    const handleSend = async (uploadurl: string) => {
-        await submitOffer(uploadurl);
+    const handleSend = async (uploadurl: string, cancel: boolean) => {
+        await submitOffer(uploadurl, cancel);
     };
 
     const [showModal, setShowModal] = useState(false);
@@ -334,15 +335,28 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                 </div>
             </Form>
 
-            <div>
+            <div className="flex gap-4">
                 <button
                     onClick={handleSubmit}
                     disabled={submitState}
                     type="button"
                     className="w-35 text-white bg-Green_primary text-[16px] py-[10] mt-40 rounded-[8px] flex justify-center cursor-pointer hover:opacity-80"
                 >
-                    {isLoading ? <IconLoader2 className="mr-2 h-10 w-10 animate-spin" /> : 'continue'}
+                    {isLoading && !isCancel ? <IconLoader2 className="mr-2 h-10 w-10 animate-spin" /> : 'continue'}
                 </button>
+
+                {!approval && (
+                    <button
+                        onClick={() => submitOffer('', true)}
+                        className="w-35 text-red-500 bg-red-100 text-[16px] py-[10] mt-40 rounded-[8px] flex justify-center cursor-pointer hover:opacity-80"
+                    >
+                        {isLoading && !isCancel ? (
+                            <IconLoader2 className="mr-2 h-10 w-10 animate-spin" />
+                        ) : (
+                            'Cancel Offer'
+                        )}
+                    </button>
+                )}
             </div>
             {showModal && (
                 <OfferDocumentModal
@@ -352,6 +366,8 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                     onSend={handleSend}
                     offerData={_offerData}
                     localUrl={localUrl as string}
+                    isCancel={isCancel}
+                    setIsCancel={setIsCancel}
                 />
             )}
         </div>
