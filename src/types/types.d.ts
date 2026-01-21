@@ -101,6 +101,7 @@ interface IPayment extends DefaultAttributes {
     amountToPay: number
     amountPaid: number
     amountLeft: number
+    offerNumber: number
     transactions: string[]
     totalPurchasePrice: number
     paymentTerms: {
