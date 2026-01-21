@@ -62,7 +62,7 @@ export const formatOffers = (apiData: OfferNameSpace.IOffer[]): Offer[] => {
         sqmState: offer.sqmState as string,
         publicDocument: offer.publicDocument as string,
         cancelReason: offer.cancelReason as string,
-        createdAt: (offer as any).createdAt || offer.offerDate || undefined
+        createdAt: (offer as any).createdAt || offer.offerDate || undefined,
         meta: (offer as any).meta || undefined
 
         // dueDate: offer.dueDate,
