@@ -21,22 +21,22 @@ export default function Page() {
     };
 
     return (
-        <div className="min-h-screen px-[5px]  lg:px-[70px] ">
+        <div className="min-h-screen px-4 sm:px-6 lg:px-[70px]">
             <section className="flex items-center justify-between py-5">
                 <h1 className="text-2xl font-black">Wallet</h1>
             </section>
 
-            <section className=" my-7">
+            <section className="my-7">
                 <div className="border border-gray-100 rounded-xl">
-                    <Card className="w-full flex justify-between">
-                        <div className="">
+                    <Card className="w-full flex flex-col md:flex-row gap-6 md:gap-10 p-4 md:p-6">
+                        <div className="w-full md:w-1/2">
                             <CardHeader className="flex flex-row items-center justify-between pb-2">
                                 <CardTitle className="text-[16px]">Total Wallet Balance</CardTitle>
                             </CardHeader>
                             <BalanceContent />
                         </div>
 
-                        <div className="">
+                        <div className="w-full md:w-1/2">
                             <CardHeader className="flex flex-row items-center justify-between pb-2">
                                 <CardTitle className="text-[16px]">Wema Bank Balance</CardTitle>
                             </CardHeader>
@@ -45,13 +45,14 @@ export default function Page() {
                     </Card>
                 </div>
             </section>
-            <section>
+
+            <section className="pb-8">
                 <TabNavigation
                     activeTab={activeTab}
                     onTabChange={setActiveTab}
                     tabs={['transactions', 'payment schedule']}
                 />
-                {renderActiveView()}
+                <div className="mt-4">{renderActiveView()}</div>
             </section>
         </div>
     );

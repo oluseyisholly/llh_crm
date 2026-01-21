@@ -14,7 +14,7 @@ export default function BalanceContent() {
                 {isLoading ? (
                     <CustomLoader className={'justify-start'} />
                 ) : (
-                    <div className="text-[32px]  font-bold">{formartToNaira(data ? data.totalBalance : 0)}</div>
+                    <div className="text-[25px] md:text-[32px] font-bold">{formartToNaira(data ? data.totalBalance : 0)}</div>
                 )}
             </CardContent>
         </>
