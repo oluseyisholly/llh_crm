@@ -64,19 +64,19 @@ export default function OffersTable({
     // Dynamic columns based on active tab
     const getColumns = (): TableColumn[] => {
         const baseColumns: TableColumn[] = [
-            { key: 'date', label: 'Date', width: 'w-32' },
-            { key: 'investorName', label: 'Investor Name', width: 'w-32' },
-            { key: 'districts', label: 'District', width: 'w-32' }
+            { key: 'date', label: 'Date', width: 'min-w-[110px] sm:w-32' },
+            { key: 'investorName', label: 'Investor Name', width: 'min-w-[140px] sm:w-32' },
+            { key: 'districts', label: 'District', width: 'min-w-[120px] sm:w-32' }
         ];
 
         const notAcceptedColumn = [
             ...baseColumns,
-            { key: 'landUse', label: 'Property Type', width: 'w-24' },
-            { key: 'density', label: 'Density', width: 'w-24' },
-            { key: 'preference', label: 'Amenities', width: 'w-28' },
-            { key: 'plots', label: 'No. of Plots', width: 'w-20' },
-            { key: 'squareMetre', label: 'Size (SQM)', width: 'w-28' },
-            { key: 'actions', label: '', width: 'w-32' }
+            { key: 'landUse', label: 'Property Type', width: 'min-w-[130px] sm:w-28' },
+            { key: 'density', label: 'Density', width: 'min-w-[100px] sm:w-24' },
+            { key: 'preference', label: 'Amenities', width: 'min-w-[140px] sm:w-28' },
+            { key: 'plots', label: 'No. of Plots', width: 'min-w-[110px] sm:w-20' },
+            { key: 'squareMetre', label: 'Size (SQM)', width: 'min-w-[120px] sm:w-28' },
+            { key: 'actions', label: '', width: 'min-w-[140px] sm:w-32' }
         ];
 
         switch (activeTab) {
@@ -89,11 +89,11 @@ export default function OffersTable({
             case 'accepted':
                 return [
                     ...baseColumns,
-                    { key: 'plots', label: 'Plots', width: 'w-20' },
-                    { key: 'squareMetre', label: 'Size (SQM)', width: 'w-28' },
-                    { key: 'due', label: 'Payment Due', width: 'w-48' },
-                    { key: 'publicDocument', label: 'Proof Of Address', width: 'w-48' },
-                    { key: 'actions', label: '', width: 'w-32' }
+                    { key: 'plots', label: 'Plots', width: 'min-w-[100px] sm:w-20' },
+                    { key: 'squareMetre', label: 'Size (SQM)', width: 'min-w-[120px] sm:w-28' },
+                    { key: 'due', label: 'Payment Due', width: 'min-w-[140px] sm:w-48' },
+                    { key: 'publicDocument', label: 'Proof Of Address', width: 'min-w-[160px] sm:w-48' },
+                    { key: 'actions', label: '', width: 'min-w-[140px] sm:w-32' }
                 ];
             default:
                 return baseColumns;
@@ -186,7 +186,8 @@ export default function OffersTable({
 
     // Get button styles
     const getButtonStyles = (variant: ActionButton['variant']) => {
-        const baseStyles = 'px-3 py-1 rounded text-sm font-medium transition-colors cursor-pointer';
+        const baseStyles =
+            'px-3 py-1 rounded text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap';
 
         switch (variant) {
             case 'primary':
@@ -274,7 +275,7 @@ export default function OffersTable({
                 return formatDue(offer);
             case 'actions':
                 return (
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                         {getActions().map((action, index) => (
                             <button
                                 key={index}
@@ -288,7 +289,7 @@ export default function OffersTable({
                 );
             case 'publicDocument':
                 return (
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                         <button
                             onClick={() =>
                                 downloadFile1(offer.publicDocument as string, `proof_of_address_${Date.now()}.pdf`)
@@ -324,30 +325,30 @@ export default function OffersTable({
     // };
 
     return (
-        <div className="bg-white">
+            <div className="bg-white">
             {/* Header */}
-            <div className="flex justify-between flex-wrap items-center mb-6">
-                <div className="flex gap-2.5 items-center">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-6">
+                    <div className="flex gap-2.5 items-center">
                     <h1 className="text-2xl font-bold text-gray-900">Offers</h1>
                     {/* <IoRefresh className="w-10 h-4 cursor-pointer" onClick={refresh} /> */}
                 </div>
 
                 {/* Search */}
-                <div className="relative">
+                    <div className="relative w-full sm:w-auto">
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
                     <input
                         type="text"
                         placeholder="Search"
                         value={searchQuery}
                         onChange={handleSearchChange}
-                        className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-80"
+                            className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-full sm:w-72 md:w-96"
                     />
                 </div>
             </div>
 
             {/* Tabs */}
-            <div className=" mb-6">
-                <div className="flex space-x-8 ">
+                <div className="mb-6">
+                    <div className="flex space-x-4 sm:space-x-8 overflow-x-auto pb-2">
                     {tabs.map((tab) => (
                         <button
                             key={tab.key}
@@ -368,7 +369,7 @@ export default function OffersTable({
             </div>
 
             {/* Table */}
-            <div className="overflow-x-auto rounded-lg">
+            <div className="overflow-x-auto rounded-lg border border-gray-100">
                 <table className="min-w-full divide-y divide-gray-200 border-b">
                     {/* Header */}
                     <thead className="bg-gray-50 sticky top-0 z-10">
@@ -400,7 +401,7 @@ export default function OffersTable({
                                     {getColumns().map((column) => (
                                         <td
                                             key={column.key}
-                                            className="px-3 sm:px-6 py-4 whitespace-nowrap text-sm sm:text-base text-gray-900"
+                                            className="px-3 sm:px-6 py-4 whitespace-nowrap text-xs sm:text-sm text-gray-900"
                                         >
                                             {renderCellContent(offer, column.key)}
                                         </td>
