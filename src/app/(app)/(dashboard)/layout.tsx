@@ -5,7 +5,7 @@
 import Navbar from '@llh/components/navbar';
 import SideBarScreen from '@llh/components/sidebar';
 import SidebarToggle from '@llh/components/sidebarToggle/SideBartoggle';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useMediaQuery } from 'react-responsive';
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
@@ -23,7 +23,7 @@ const GeneralLayout = ({ children }: { children: React.ReactNode }) => {
     const isDesktop = useMediaQuery({ minWidth: 1025 });
     const dispatch = useAppDispatch();
     const { authData } = useAppSelector((state) => state.auth);
-    const { setIsOpen: setIsTourOpen } = useTour();
+    const { isOpen: isTourOpen } = useTour();
     const [mounted, setMounted] = useState(false);
     const router = useRouter();
     const pathname = usePathname();
@@ -45,6 +45,7 @@ const GeneralLayout = ({ children }: { children: React.ReactNode }) => {
 
     // Initialize sidebar state based on screen size
     const [isOpen, setIsOpen] = useState(isDesktop);
+    const lastMobileSidebarStateRef = useRef<boolean>(false);
 
     // Initialize auth data from token if Redux is empty
     useEffect(() => {
@@ -103,35 +104,24 @@ const GeneralLayout = ({ children }: { children: React.ReactNode }) => {
         }
     }, [isMobile, isTablet, isDesktop]);
 
-    // auto-open sidebar tour only for newly signed up admin users (run on all devices)
+    // Keep the sidebar open while the tour is running on mobile so steps can attach to `.tour-step-*` targets.
+    // Agent-only: admins should not see the tour.
     useEffect(() => {
         if (!mounted) return;
-        
-        // Check if user is admin (not agent)
-        const userType = authData?.type || (typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('llh-auth') || '{}').type : null);
-        const isAgent = userType === 'agent';
-        
-        // Skip tour for agents (they have their own tour logic in agent pages)
-        if (isAgent) return;
-        
-        // Only show tour if user is newly signed up
-        const isNewUser = localStorage.getItem('isNewUser') === 'true';
-        const hasSeenTour = localStorage.getItem('admin-seen-tour');
-        
-        // If user has already seen tour, don't show it again
-        if (hasSeenTour) return;
-        
-        // Only show tour for new users
-        if (isNewUser) {
-            const timer = setTimeout(() => {
-                setIsTourOpen(true);
-                // Mark tour as seen and remove new user flag
-                localStorage.setItem('admin-seen-tour', 'true');
-                localStorage.removeItem('isNewUser');
-            }, 500);
-            return () => clearTimeout(timer);
+        if (!isMobile) return;
+        if (!isAgent) return;
+
+        if (isTourOpen) {
+            lastMobileSidebarStateRef.current = isOpen;
+            setIsOpen(true);
+            return;
         }
-    }, [mounted, isMobile, authData, setIsTourOpen]);
+
+        // Restore previous state when tour closes
+        setIsOpen(lastMobileSidebarStateRef.current);
+    }, [mounted, isMobile, isTourOpen, isOpen]);
+
+    // Admin tour has been disabled: only self-onboarded agents should see tours (handled in agent pages).
 
     return (
         <div className="flex w-full bg-white relative">

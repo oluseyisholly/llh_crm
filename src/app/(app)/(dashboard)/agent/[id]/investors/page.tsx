@@ -50,24 +50,22 @@ const InvestorsPage = (): React.JSX.Element => {
 
     // Tour guard - check if user has seen the tour (only for new users)
     useEffect(() => {
-        // Only show tour if user is newly signed up
+        // Only self-onboarded agents should see the tour
+        if (!isSelf) return;
+
         const isNewUser = localStorage.getItem('isNewUser') === 'true';
         const hasSeenTour = localStorage.getItem('seen-tour');
 
-        // If user has already seen tour, don't show it again
+        if (!isNewUser) return;
         if (hasSeenTour) return;
 
-        // Only show tour for new users
-        if (isNewUser) {
-            const timer = setTimeout(() => {
-                setIsTourOpen(true);
-                // Mark tour as seen and remove new user flag
-                localStorage.setItem('seen-tour', 'true');
-                localStorage.removeItem('isNewUser');
-            }, 500);
+        const timer = setTimeout(() => {
+            setIsTourOpen(true);
+            localStorage.setItem('seen-tour', 'true');
+            localStorage.removeItem('isNewUser');
+        }, 500);
 
-            return () => clearTimeout(timer);
-        }
+        return () => clearTimeout(timer);
     }, [setIsTourOpen]);
 
     // Fetch all agents data (no filtering on backend)
