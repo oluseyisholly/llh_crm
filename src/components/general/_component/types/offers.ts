@@ -30,6 +30,7 @@ export type Offer = {
     createdAt?: string;
     offerDocument?: string;
     sqmState?: string;
+    cancelReason?: string;
     // numberOfPlots?: number,
 
     plotDetails?: ILandCost[];
