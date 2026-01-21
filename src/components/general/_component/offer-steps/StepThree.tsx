@@ -341,7 +341,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                     type="button"
                     className="w-35 text-white bg-Green_primary text-[16px] py-[10] mt-40 rounded-[8px] flex justify-center cursor-pointer hover:opacity-80"
                 >
-                    {isLoading ? <IconLoader2 className="mr-2 h-10 w-10 animate-spin" /> : 'continue'}
+                    {isLoading ? <IconLoader2 className="mr-2 h-10 w-10 animate-spin" /> : 'Continue'}
                 </button>
             </div>
             {showModal && (

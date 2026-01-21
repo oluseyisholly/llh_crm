@@ -325,7 +325,7 @@ export default function OffersTable({
     // };
 
     return (
-            <div className="bg-white">
+        <div className="bg-white max-w-full overflow-x-hidden">
             {/* Header */}
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-6">
                     <div className="flex gap-2.5 items-center">
@@ -369,7 +369,7 @@ export default function OffersTable({
             </div>
 
             {/* Table */}
-            <div className="overflow-x-auto rounded-lg border border-gray-100">
+            <div className="w-full max-w-full overflow-x-auto rounded-lg border border-gray-100">
                 <table className="min-w-full divide-y divide-gray-200 border-b">
                     {/* Header */}
                     <thead className="bg-gray-50 sticky top-0 z-10">
