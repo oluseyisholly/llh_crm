@@ -358,7 +358,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                     type="button"
                     className="w-35 text-white bg-Green_primary text-[16px] py-[10] mt-40 rounded-[8px] flex justify-center cursor-pointer hover:opacity-80"
                 >
-                    {isLoading && !showCancelModal ? <IconLoader2 className="mr-2 h-5 w-5 animate-spin" /> : 'continue'}
+                    {isLoading && !showCancelModal ? <IconLoader2 className="mr-2 h-5 w-5 animate-spin" /> : 'CONTINUE'}
                 </button>
 
                 {!approval && (
@@ -366,7 +366,7 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                         onClick={() => setShowCancelModal(true)}
                         className="w-35 text-red-500 bg-red-100 text-[16px] py-[10] mt-40 rounded-[8px] flex justify-center cursor-pointer hover:opacity-80"
                     >
-                        {'Cancel Offer'}
+                        {'CANCEL OFFER'}
                     </button>
                 )}
             </div>
