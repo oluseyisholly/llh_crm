@@ -11,6 +11,7 @@ import { pdf, PDFDownloadLink } from '@react-pdf/renderer';
 import OfferPDF from './offerDocumentCopy';
 import { SubDistrict } from '@llh/components/wallet/table/types';
 import { useSendOrApproveOfferMutation } from '@llh/services';
+import { set } from 'lodash';
 
 export interface IOfferDocumentProps {
     isOpen: boolean;
@@ -22,6 +23,7 @@ export interface IOfferDocumentProps {
     localUrl?: string;
     isCancel?: boolean;
     setIsCancel?: (value: boolean) => void;
+    setShowCancelModal?: (value: boolean) => void;
 }
 
 export default function OfferDocumentModal({
@@ -33,7 +35,8 @@ export default function OfferDocumentModal({
     onSend,
     localUrl,
     isCancel,
-    setIsCancel
+    setIsCancel,
+    setShowCancelModal
 }: IOfferDocumentProps) {
     const documentRef = useRef<HTMLDivElement>(null);
     const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
@@ -207,15 +210,15 @@ export default function OfferDocumentModal({
                                 className="flex items-center gap-2 px-6 py-2 bg-teal-600 text-white rounded-md hover:bg-teal-700 transition-colors disabled:opacity-50"
                             >
                                 <Send className="h-4 w-4" />
-                                {isGeneratingPDF && !isCancel ? 'Approving...' : 'Approve Offer'}
+                                {isGeneratingPDF ? 'Approving...' : 'Approve Offer'}
                             </button>
 
                             <button
-                                onClick={() => handleSendOffer(true)}
+                                onClick={() => setShowCancelModal && setShowCancelModal(true)}
                                 disabled={isGeneratingPDF}
                                 className="flex items-center gap-2 px-6 py-2 border border-red-300 text-red-700 rounded-md hover:bg-gray-50 transition-colors"
                             >
-                                {isGeneratingPDF && isCancel ? 'Cancelling...' : 'Cancel Offer'}
+                                {'Cancel Offer'}
                             </button>
                         </div>
                     )}

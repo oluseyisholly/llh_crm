@@ -8,7 +8,7 @@ import { clearLastQueryResponse, clearOfferResponse, updateLastResponse, updateO
 import { useAppDispatch, useAppSelector } from '@llh/redux/store';
 import { useSendOrApproveOffer2Mutation, useSendOrApproveOfferMutation } from '@llh/services';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@packages/select';
-import { Input } from '@packages/ui';
+import { Input, Modal2 } from '@packages/ui';
 import { IconLoader2 } from '@tabler/icons-react';
 import { Trash2 } from 'lucide-react';
 import Form from 'next/form';
@@ -27,11 +27,27 @@ import { findTermDataByTermValue, termsData } from '@llh/utils';
 
 export default function OfferStepThree({ approval }: { approval: string | undefined }) {
     const offerData = useAppSelector((state) => state.plot.offerResponse) as Offer;
+    const CANCEL_REASONS = [
+        'Property no longer available',
+        'Unable to agree - price',
+        'Unable to agree - instalments',
+        'Offer expired',
+        'Offer made in error',
+        'Investor unresponsive/unreachable',
+        'KYC Incomplete',
+        'Due Diligence concerns'
+    ] as const;
+
+    type CancelReason = (typeof CANCEL_REASONS)[number];
+
+    const [cancelReason, setCancelReason] = useState<CancelReason | ''>('');
+    //const [cancelNote, setCancelNote] = useState(''); // optional extra context
     const [isCancel, setIsCancel] = useState(false);
     // const [documentOffer, setDocumentOffer] = useState<typeof formatOfferDocument | null>(null)
     const router = useRouter();
     const [sendOrApproveOffer, { isLoading }] = useSendOrApproveOfferMutation();
     const [sendOrApproveOffer2, { isLoading: isLoading2 }] = useSendOrApproveOffer2Mutation();
+    const [showCancelModal, setShowCancelModal] = useState(false);
 
     // console.log({ offerData });
     const subDistrictData = useAppSelector((state) => state.plot.lastResponse) as PlotNameSpace.ISubDistrict;
@@ -342,19 +358,15 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                     type="button"
                     className="w-35 text-white bg-Green_primary text-[16px] py-[10] mt-40 rounded-[8px] flex justify-center cursor-pointer hover:opacity-80"
                 >
-                    {isLoading && !isCancel ? <IconLoader2 className="mr-2 h-10 w-10 animate-spin" /> : 'continue'}
+                    {isLoading && !showCancelModal ? <IconLoader2 className="mr-2 h-5 w-5 animate-spin" /> : 'continue'}
                 </button>
 
                 {!approval && (
                     <button
-                        onClick={() => submitOffer('', true)}
+                        onClick={() => setShowCancelModal(true)}
                         className="w-35 text-red-500 bg-red-100 text-[16px] py-[10] mt-40 rounded-[8px] flex justify-center cursor-pointer hover:opacity-80"
                     >
-                        {isLoading && !isCancel ? (
-                            <IconLoader2 className="mr-2 h-10 w-10 animate-spin" />
-                        ) : (
-                            'Cancel Offer'
-                        )}
+                        {'Cancel Offer'}
                     </button>
                 )}
             </div>
@@ -368,8 +380,113 @@ export default function OfferStepThree({ approval }: { approval: string | undefi
                     localUrl={localUrl as string}
                     isCancel={isCancel}
                     setIsCancel={setIsCancel}
+                    setShowCancelModal={setShowCancelModal}
                 />
             )}
+
+            <Modal2
+                isOpen={showCancelModal}
+                onClose={() => {
+                    setShowCancelModal(false);
+                    setCancelReason('');
+                }}
+                title="Cancel Offer"
+                showTermsLink={false}
+                closeOnOverlayClick={false}
+            >
+                <div className="space-y-4">
+                    <div className="space-y-1">
+                        <p className="text-gray-800 font-medium">Cancel this offer?</p>
+                        <p className="text-gray-700">
+                            This will mark the offer as <span className="font-semibold">Declined/Cancelled</span>.
+                            Please select a reason for audit and reporting.
+                        </p>
+                    </div>
+
+                    {/* Reason dropdown */}
+                    <div className="space-y-2">
+                        <label className="block text-sm font-medium text-gray-700">
+                            Cancellation reason <span className="text-red-500">*</span>
+                        </label>
+
+                        <select
+                            value={cancelReason}
+                            onChange={(e) => setCancelReason(e.target.value as CancelReason | '')}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-300"
+                        >
+                            <option value="" disabled>
+                                Select a reason...
+                            </option>
+                            {CANCEL_REASONS.map((reason) => (
+                                <option key={reason} value={reason}>
+                                    {reason}
+                                </option>
+                            ))}
+                        </select>
+
+                        {!cancelReason && (
+                            <p className="text-xs text-gray-500">
+                                Pick the closest match. You can add extra detail below if needed.
+                            </p>
+                        )}
+                    </div>
+
+                    {/* Optional note */}
+                    {/* <div className="space-y-2">
+                        <label className="block text-sm font-medium text-gray-700">Additional notes (optional)</label>
+                        <textarea
+                            value={cancelNote}
+                            onChange={(e) => setCancelNote(e.target.value)}
+                            placeholder="Add any helpful context (e.g., requested by merchant, internal review outcome, dates, etc.)"
+                            className="w-full min-h-[90px] px-3 py-2 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-300"
+                        />
+                    </div> */}
+
+                    <div className="flex gap-3 justify-end mt-6">
+                        <button
+                            onClick={() => {
+                                setShowCancelModal(false);
+                                setCancelReason('');
+                                // setCancelNote('');
+                            }}
+                            className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+                        >
+                            No, Keep Offer
+                        </button>
+
+                        <button
+                            disabled={!cancelReason}
+                            onClick={async () => {
+                                if (!cancelReason) {
+                                    toast.error('Please select a cancellation reason.');
+                                    return;
+                                }
+
+                                try {
+                                    await sendOrApproveOffer({
+                                        ...(offerData as OfferNameSpace.IOffer),
+                                        status: 'declined',
+                                        cancelReason
+                                    }).unwrap();
+
+                                    toast.success('Offer cancelled successfully');
+                                    setShowCancelModal(false);
+                                    setCancelReason('');
+                                    router.push('/plots');
+                                    // setCancelNote('');
+                                } catch (error: any) {
+                                    toast.error(error?.data?.message || error?.message || 'Failed to cancel offer');
+                                }
+                            }}
+                            className={`px-4 py-2 rounded-lg text-white transition-colors ${
+                                cancelReason ? 'bg-red-500 hover:bg-red-600' : 'bg-red-300 cursor-not-allowed'
+                            }`}
+                        >
+                            Yes, Cancel Offer
+                        </button>
+                    </div>
+                </div>
+            </Modal2>
         </div>
     );
 }

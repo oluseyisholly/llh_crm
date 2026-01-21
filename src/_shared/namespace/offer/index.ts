@@ -33,6 +33,7 @@ export namespace OfferNameSpace {
         offerDocument: string | null;
         subDistrict?: Partial<PlotNameSpace.ISubDistrict>;
         investor?: Partial<PlotNameSpace.IInvestor>;
+        cancelReason?: string;
     }
 
     export interface ICreateOfferRequest extends AppObject {
