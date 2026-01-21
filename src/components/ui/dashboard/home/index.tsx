@@ -12,11 +12,12 @@ import Transactions from '@llh/components/general/transactions';
 import LineGraph from '@llh/components/_shared/Graphs/LineGraph';
 import { Card, CardContent, CardHeader, CardTitle } from '@packages/ui';
 import CustomDateRangePicker from '@llh/components/general/dateRangePicker';
+import { startOfYear } from 'date-fns';
 
 const HomePage = () => {
     const { authData } = useAuth();
-    const [fromDate, setFromDate] = useState('');
-    const [toDate, setToDate] = useState('');
+    const [fromDate, setFromDate] = useState(startOfYear(new Date()).toLocaleDateString());
+    const [toDate, setToDate] = useState(new Date().toLocaleDateString());
 
     const { data, isLoading } = useQuery(['dashboard', fromDate, toDate], () => getDashboard(fromDate, toDate));
 
@@ -100,12 +101,18 @@ const HomePage = () => {
             <div className="w-full mx-auto mt-8">
                 <div className="p-5 bg-white mb-7 w-full border-[1px] border-[#E1E7EC] rounded-[8px]">
                     <div className="flex justify-between">
+                        <div>
                         <h3 className="text-[24px] font-semibold">Analytics</h3>
+                        <p className='text-sm'>Dispaying record from {fromDate} to {toDate}</p>
+                        </div>
                         <div className="w-[200px]">
-                            <CustomDateRangePicker onChange={(e) => {
-                                setFromDate(e.startDate?.toLocaleDateString() || '');
-                                setToDate(e.endDate?.toLocaleDateString() || '');
-                            }} showLabel={false} />
+                            <CustomDateRangePicker
+                                onChange={(e) => {
+                                    setFromDate(e.startDate?.toLocaleDateString() || '');
+                                    setToDate(e.endDate?.toLocaleDateString() || '');
+                                }}
+                                showLabel={false}
+                            />
                         </div>
                     </div>
 
@@ -119,7 +126,9 @@ const HomePage = () => {
                         </div>
 
                         <div>
-                            <h3 className="text-[24px] font-semibold break-words whitespace-normal">{formatCurrency(data?.totalTransaction || 0)}</h3>
+                            <h3 className="text-[24px] font-semibold break-words whitespace-normal">
+                                {formatCurrency(data?.totalTransaction || 0)}
+                            </h3>
                             <div className="flex rounded-[50px] gap-2 px-2  py-[2px] items-center">
                                 <div className={`w-[5px] h-[5px] rounded-full bg-[#799EFF]`}></div>
                                 <p className="text-[16px]">Total Transactions</p>
@@ -127,7 +136,7 @@ const HomePage = () => {
                         </div>
                     </div>
 
-                    <LineGraph data={(data?.analytics?.transactions || [])} />
+                    <LineGraph data={data?.analytics?.transactions || []} />
                 </div>
             </div>
 

@@ -202,16 +202,23 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
 
                 <Input
                     label="LASRERA Practitioner&apos;s ID"
-                    placeholder="e.g. 123456"
+                    placeholder="e.g. 128993"
                     value={formData.lasreraCertificateNumber || ''}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => 
-                        updateFormData('lasreraCertificateNumber', e.target.value)
-                    }
+                    inputMode="numeric"
+                    maxLength={6}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                        // Only allow digits, max 6 characters
+                        const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 6);
+                        updateFormData('lasreraCertificateNumber', digitsOnly);
+                    }}
                 />
                 {fieldErrors.lasreraCertificateNumber && (
                     <p className="text-sm text-red-500 -mt-2">
                         {fieldErrors.lasreraCertificateNumber}
                     </p>
+                )}
+                {!fieldErrors.lasreraCertificateNumber && formData.lasreraCertificateNumber && (
+                    <p className="text-sm text-gray-500 -mt-2">Must be exactly 6 digits (e.g., 128993)</p>
                 )}
 
                 <Input
@@ -266,7 +273,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                 <div>
                     <Input
                         label="Tax Identification Number"
-                        placeholder="00000000-0000"
+                        placeholder="31349513-0001"
                         value={formData.tin}
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => 
                             updateFormData('tin', e.target.value)
@@ -278,7 +285,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onLoginPress }) => {
                         </p>
                     )}
                     {!fieldErrors.tin && formData.tin && (
-                        <p className="text-sm text-gray-500 mt-1">Format: digits-hyphen-digits (e.g., 31641860-0001)</p>
+                        <p className="text-sm text-gray-500 mt-1">Format: digits-hyphen-digits (e.g., 31349513-0001)</p>
                     )}
                 </div>
 

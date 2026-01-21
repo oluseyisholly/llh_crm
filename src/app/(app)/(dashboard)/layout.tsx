@@ -103,9 +103,9 @@ const GeneralLayout = ({ children }: { children: React.ReactNode }) => {
         }
     }, [isMobile, isTablet, isDesktop]);
 
-    // auto-open sidebar tour only for newly signed up admin users — skip on mobile
+    // auto-open sidebar tour only for newly signed up admin users (run on all devices)
     useEffect(() => {
-        if (!mounted || isMobile) return;
+        if (!mounted) return;
         
         // Check if user is admin (not agent)
         const userType = authData?.type || (typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('llh-auth') || '{}').type : null);

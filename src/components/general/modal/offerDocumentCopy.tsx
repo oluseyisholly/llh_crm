@@ -6,8 +6,8 @@ interface OfferPDFProps {
     offerData: any;
 }
 
-// Unicode for Naira sign: \u20A6
-const NAIRA_SIGN = '\u20A6';
+// Use "N" instead of naira sign
+const NAIRA_SIGN = 'N';
 
 const styles = StyleSheet.create({
     page: { backgroundColor: '#ffffff', padding: 40, fontSize: 11, fontFamily: 'Helvetica', color: '#000000' },
@@ -169,53 +169,61 @@ const OfferPDF: React.FC<OfferPDFProps> = ({ offerData }) => {
                         <Text style={[styles.bold, { marginBottom: 6 }]}>Other Terms and Conditions:</Text>
                         <View style={styles.ol}>
                             <Text style={styles.li}>
-                                1. Only payments made into the above account(s) shall be acknowledged or accepted by
-                                LLHLRE.
+                                1. Only payments made into the above account(s) shall be acknowledged or accepted by LLHLRE as payment towards the Total Purchase Price for the Property.
                             </Text>
                             <Text style={styles.li}>
-                                2. In case of default of the payment terms, LLHLRE reserves the right to withdraw or
-                                amend the Purchase Price.
+                                2. In the event of a default of the payment terms at any time, LLHLRE reserves the right to withdraw the offer or amend the purchase price and payment terms, at its discretion.
                             </Text>
                             <Text style={styles.li}>
-                                3. In case of default/refund, 25% of the amount paid shall be forfeited. Balance
-                                refunded only after resale.
+                                3. In the event of a default, or upon receipt of an application for a refund, an amount not less than 25% of the total amount paid at the time of request/default shall be retained by LLHLRE. The balance shall be refunded to you only after a RE-SALE of the plot by LLHLRE.
                             </Text>
                             <Text style={styles.li}>
-                                4. The Property is off-plan. Actual plot size may vary (+/-1%).
+                                4. The Property is being purchased off plan, pending the completion of the development, and the actual plot size of the Property may vary marginally (+/-1%) from the sizes quoted in this Letter of Offer.
                             </Text>
                             <Text style={styles.li}>
-                                5. Offer is subject to availability at payment time. Allocation issued after first
-                                installment.
+                                5. This offer is subject to availability of the Property at the time of payment. Upon receipt of the first instalment of the Total Purchase Price, LLHLRE shall provide you with a Provisional Letter of Allocation.
                             </Text>
                             <Text style={styles.li}>
-                                6. All property listings and plot sizes are indicative only. Final sizes and boundaries will be confirmed in the Letter of Allocation issued post-reclamation.
+                                6. Upon receipt of 100% of the Total Purchase Price, LLHLRE shall forward to you the Contract of Sale, Final Letter of Allocation, Deed of Sublease; Facility Management Agreement, and Development Manual.
                             </Text>
                             <Text style={styles.li}>
-                                7. Properties are sold subject to availability at the time of offer. LLHLRE reserves the right to revise prices at its discretion.
+                                7. Fees for the Property cover the costs and expenses of legal contracts drafting and engrossment, agency, survey, and other administrative costs, and are exclusive of VAT. The fees shall be paid pro rata with each payment instalment.
                             </Text>
                             <Text style={styles.li}>
-                                8. The buyer shall be responsible for all costs associated with the transfer of title, including but not limited to stamp duties, registration fees, and legal fees.
+                                8. Upon execution of the Deed of Sublease, you shall submit the building designs for LLHLRE&apos;s approval within 12 months, and must commence construction within 24 months from the date of execution of the Deed of Sublease by the Assignor.
                             </Text>
                             <Text style={styles.li}>
-                                9. The buyer acknowledges that the property is subject to all applicable laws, regulations, and planning permissions. LLHLRE makes no warranty as to the suitability of the property for any particular use.
+                                9. In the event of your default in the agreed payment terms or breach of any material terms, prior to cancellation, a notice of default shall be issued to you and a 21-day grace period allowed to cure the default. Late payment shall attract interest on the amount due at LLHLRE&apos;s bank&apos;s prevailing interest rate until the default is remedied.
                             </Text>
                             <Text style={styles.li}>
-                                10. This offer is valid for 14 days from the date of this letter. Acceptance must be communicated in writing to LLHLRE within this period.
+                                10. Each payment made shall first be allocated to the discharge of any interest for delays in payment of the Total Purchase Price or of any other payment due under this Agreement, and thereafter towards the payment of the Total Purchase Price or other applicable payment due under this Agreement.
                             </Text>
                             <Text style={styles.li}>
-                                11. The buyer shall not assign, transfer, or otherwise dispose of their interest in this offer without the prior written consent of LLHLRE.
+                                11. In the event that there is a conflict between this Letter and the Deed of Sublease, the provisions of the Deed of Sublease shall prevail.
                             </Text>
                             <Text style={styles.li}>
-                                12. LLHLRE shall not be liable for any indirect or consequential losses arising from delays in completion, force majeure, or any other circumstances beyond its reasonable control.
+                                12. A KYC Form is attached to this Letter, which must be completed in full, signed and returned along with the signed copy of this Letter. The name stated on the KYC Form shall be noted on the Allocation Letter, Contract of Sale, and Deed of Sublease and cannot be amended without the written consent of LLHLRE.
                             </Text>
                             <Text style={styles.li}>
-                                13. Any disputes arising from this offer shall be resolved in accordance with the laws of the Federal Republic of Nigeria, and the parties agree to submit to the jurisdiction of the courts of Lagos State.
+                                13. Change of use of the land purchased is not permissible except with LLHLRE&apos;s written consent.
                             </Text>
                             <Text style={styles.li}>
-                                14. This offer, together with any attachments, constitutes the entire agreement between the parties and supersedes all prior negotiations, representations, or agreements relating to the subject matter.
+                                14. You shall not resell the land within 5 years of the date of acceptance of this offer, which shall be the date of the payment of the first instalment (locked-in period). If the Buyer is a company, LLHLRE should be notified in writing of any change in its majority shareholding during the locked-in period.  Transfers to legally authorized heirs pursuant to a will or grant of probate during the locked-in period are permitted otherwise, the consent of LLHLRE shall be obtained in writing, such consent not to be unreasonably withheld.
                             </Text>
                             <Text style={styles.li}>
-                                15. No variation or amendment to this offer shall be valid unless made in writing and signed by both parties.
+                                15. You shall perform and observe the covenants, terms, and conditions in LLHLRE&apos;s Certificate of Occupancy, the Deed of Sublease, Facility Management Agreement, and Development Manual following their respective execution by LLHLRE.
+                            </Text>
+                            <Text style={styles.li}>
+                                16. LLHLRE may be liable to disclose the transaction herein to regulatory authorities pursuant to existing regulations and any governmental, judicial, or administrative order.
+                            </Text>
+                            <Text style={styles.li}>
+                                17. Please note that any payment made by you towards the Total Purchase Price shall be deemed acceptance of the terms and conditions of this Letter.
+                            </Text>
+                            <Text style={styles.li}>
+                                18. The terms and conditions in this Letter supersede all prior oral or written offers, proposals, and communications between you, your Agent, and LLHLRE, and LLHLRE has the right to amend same if not accepted within 7 days from the date of this letter.
+                            </Text>
+                            <Text style={styles.li}>
+                                19. The Buyer warrants that the monies for any payment hereunder (including the receipt of payment of any monies from third parties on behalf of the Buyer), originate from clean funds and are not or could not reasonably be considered to be the subject matter of any criminal conduct, money laundering or proceeds from any terrorism financing.
                             </Text>
                         </View>
                     </View>
