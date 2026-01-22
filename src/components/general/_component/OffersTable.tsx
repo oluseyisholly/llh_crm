@@ -37,6 +37,8 @@ export default function OffersTable({
 }: OffersTableProps) {
     const permissionData = useAppSelector((state) => state.permission);
 
+    console.log({ offers });
+
     const [currentPage, setCurrentPage] = useState(1);
     const [searchQuery, setSearchQuery] = useState('');
     // const [allOffers, setAllOffers] = useState<Offer[]>([]);
@@ -51,14 +53,16 @@ export default function OffersTable({
     const tabs: { key: OfferNameSpace.OfferStatus; label: string }[] = canApprove
         ? [
               { key: 'request', label: 'Requests' },
-              { key: 'approval', label: 'Approved' },
+              { key: 'approval', label: 'Pending Approval' },
               { key: 'approved', label: 'Sent' },
-              { key: 'accepted', label: 'Accepted' }
+              { key: 'accepted', label: 'Accepted' },
+              { key: 'declined', label: 'Cancelled' }
           ]
         : [
               { key: 'request', label: 'Requests' },
               { key: 'approved', label: 'Sent' },
-              { key: 'accepted', label: 'Accepted' }
+              { key: 'accepted', label: 'Accepted' },
+              { key: 'declined', label: 'Cancelled' }
           ];
 
     // Dynamic columns based on active tab
@@ -86,6 +90,13 @@ export default function OffersTable({
                 return notAcceptedColumn;
             case 'approved':
                 return notAcceptedColumn;
+            case 'declined':
+                return [
+                    ...baseColumns,
+                    { key: 'plots', label: 'Plots', width: 'w-20' },
+                    { key: 'squareMetre', label: 'Size (SQM)', width: 'w-28' },
+                    { key: 'cancelReason', label: 'Reason for Decline', width: 'w-48' }
+                ];
             case 'accepted':
                 return [
                     ...baseColumns,
@@ -158,7 +169,7 @@ export default function OffersTable({
             case 'approval':
                 return [
                     {
-                        label: 'Approve',
+                        label: 'Review Offer',
                         variant: 'success',
                         onClick: (offer) => handleButtonAction(offer, 'approval')
                     }
@@ -235,6 +246,7 @@ export default function OffersTable({
 
     // Render cell content
     const renderCellContent = (offer: Offer, columnKey: string) => {
+        console.log({ offer });
         // Format date helper
         const formatOfferDate = (dateString: string | undefined) => {
             if (!dateString) return 'N/A';
@@ -257,6 +269,8 @@ export default function OffersTable({
                 return formatOfferDate(dateValue);
             case 'investorName':
                 return offer.investorName;
+            case 'cancelReason':
+                return offer?.cancelReason || 'N/A';
             case 'districts':
                 return offer.district;
             case 'landUse':

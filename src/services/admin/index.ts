@@ -11,6 +11,7 @@ const { ADMIN } = ADMIN_URLS;
 
 export const adminApi = api.injectEndpoints({
     endpoints: (builder) => ({
+        
         findAllAdmin: builder.query<ApiArrayPagination<AdminResponse>, QueryArgs>({
 
             query: (params: QueryArgs) => {

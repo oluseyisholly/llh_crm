@@ -10,15 +10,20 @@ import { blobToFile, downloadfile, generatePDFBlob, sanitizeColors } from '@llh/
 import { pdf, PDFDownloadLink } from '@react-pdf/renderer';
 import OfferPDF from './offerDocumentCopy';
 import { SubDistrict } from '@llh/components/wallet/table/types';
+import { useSendOrApproveOfferMutation } from '@llh/services';
+import { set } from 'lodash';
 
 export interface IOfferDocumentProps {
     isOpen: boolean;
     onClose: () => void;
     onEdit?: () => void;
-    onSend?: (uploadurl: any) => void;
+    onSend?: (uploadurl: any, cancel: boolean) => void;
     preview?: boolean;
     offerData?: Partial<IOfferDocumentData & SubDistrict>;
     localUrl?: string;
+    isCancel?: boolean;
+    setIsCancel?: (value: boolean) => void;
+    setShowCancelModal?: (value: boolean) => void;
 }
 
 export default function OfferDocumentModal({
@@ -28,10 +33,14 @@ export default function OfferDocumentModal({
     onEdit,
     offerData,
     onSend,
-    localUrl
+    localUrl,
+    isCancel,
+    setIsCancel,
+    setShowCancelModal
 }: IOfferDocumentProps) {
     const documentRef = useRef<HTMLDivElement>(null);
     const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
+    const [sendOrApproveOffer, { isLoading }] = useSendOrApproveOfferMutation();
 
     if (!isOpen) return null;
 
@@ -132,12 +141,12 @@ export default function OfferDocumentModal({
         }
     };
 
-    const handleSendOffer = async () => {
+    const handleSendOffer = async (cancel: boolean = false) => {
+        setIsCancel && setIsCancel(true);
         setIsGeneratingPDF(true);
 
         try {
             const blob = await pdf(<OfferPDF offerData={offerData} />).toBlob();
-
 
             // 2. Convert Blob → File
             const pdfFile = blobToFile(blob, `OfferDocument_${Date.now()}.pdf`);
@@ -146,8 +155,7 @@ export default function OfferDocumentModal({
 
             const offerFileUrl = await uploadToCloudinary(pdfFile, true);
 
-
-            if (onSend) onSend(offerFileUrl);
+            if (onSend) onSend(offerFileUrl, cancel);
 
             onClose();
         } catch (err) {
@@ -197,12 +205,20 @@ export default function OfferDocumentModal({
                             </button>
 
                             <button
-                                onClick={handleSendOffer}
+                                onClick={() => handleSendOffer()}
                                 disabled={isGeneratingPDF}
                                 className="flex items-center gap-2 px-6 py-2 bg-teal-600 text-white rounded-md hover:bg-teal-700 transition-colors disabled:opacity-50"
                             >
                                 <Send className="h-4 w-4" />
                                 {isGeneratingPDF ? 'Approving...' : 'Approve Offer'}
+                            </button>
+
+                            <button
+                                onClick={() => setShowCancelModal && setShowCancelModal(true)}
+                                disabled={isGeneratingPDF}
+                                className="flex items-center gap-2 px-6 py-2 border border-red-300 text-red-700 rounded-md hover:bg-gray-50 transition-colors"
+                            >
+                                {'Cancel Offer'}
                             </button>
                         </div>
                     )}
