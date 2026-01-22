@@ -23,13 +23,13 @@ export default function PaymentScheduleTable({ data }: Props) {
                 <TableCaption></TableCaption>
                 <TableHeader>
                     <TableRow className="bg-[rgba(248,255,255,1)] *:leading-7">
-                        <TableHead className="whitespace-nowrap">Due Date</TableHead>
-                        <TableHead className="whitespace-nowrap">Investor Name</TableHead>
-                        <TableHead className="whitespace-nowrap">Offer No.</TableHead>
-                        <TableHead className="whitespace-nowrap">Property Value</TableHead>
-                        <TableHead className="whitespace-nowrap">Payment Made</TableHead>
-                        <TableHead className="whitespace-nowrap">Outstanding Balance</TableHead>
-                        <TableHead className="whitespace-nowrap">Payment Due</TableHead>
+                        <TableHead className="whitespace-nowrap font-bold">Due Date</TableHead>
+                        <TableHead className="whitespace-nowrap font-bold">Investor Name</TableHead>
+                        <TableHead className="whitespace-nowrap font-bold">Offer No.</TableHead>
+                        <TableHead className="whitespace-nowrap font-bold">Property Value</TableHead>
+                        <TableHead className="whitespace-nowrap font-bold">Payment Made</TableHead>
+                        <TableHead className="whitespace-nowrap font-bold">Outstanding Balance</TableHead>
+                        <TableHead className="whitespace-nowrap font-bold">Payment Due</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>

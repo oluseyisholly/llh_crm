@@ -159,22 +159,22 @@ export function InvestorsDashboard() {
               <Table className="">
                 <TableHeader className="">
                   <TableRow className="">
-                    <TableHead className="min-w-[150px] text-base font-medium">
+                    <TableHead className="min-w-[150px] text-base font-bold">
                       Investor Name
                     </TableHead>
-                    <TableHead className="min-w-[200px] text-base font-medium">
+                    <TableHead className="min-w-[200px] text-base font-bold">
                       Email Address
                     </TableHead>
-                    <TableHead className="min-w-[150px] text-base font-medium">
+                    <TableHead className="min-w-[150px] text-base font-bold">
                       Phone Number
                     </TableHead>
-                    <TableHead className="min-w-[120px] text-base font-medium">
+                    <TableHead className="min-w-[120px] text-base font-bold">
                       Date Added
                     </TableHead>
-                    <TableHead className="min-w-[120px] text-base font-medium">
+                    <TableHead className="min-w-[120px] text-base font-bold">
                       Agent
                     </TableHead>
-                    <TableHead className="min-w-[100px] text-base font-medium">
+                    <TableHead className="min-w-[100px] text-base font-bold">
                       Status
                     </TableHead>
                   </TableRow>
