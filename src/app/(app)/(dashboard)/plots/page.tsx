@@ -151,7 +151,7 @@ export default function PropertyManagementPage() {
                         onTabChange={(tab) => dispatch(setActiveTab(tab))}
                     />
                 )}
-                <div className=" w-full mx-auto p  py-8">{renderActiveView()}</div>
+                <div className="w-full mx-auto py-8 max-w-full overflow-x-hidden">{renderActiveView()}</div>
             </div>
         </div>
     );
