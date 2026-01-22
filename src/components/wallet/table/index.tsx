@@ -25,14 +25,14 @@ export default function TransactionLogsTable({ data }: TransactionTableProps) {
                 <TableCaption></TableCaption>
                 <TableHeader>
                     <TableRow className="bg-[rgba(248,255,255,1)]  *:leading-7">
-                        <TableHead className="">Date</TableHead>
-                        <TableHead className="">Transaction ID</TableHead>
-                        <TableHead className="">Investor Name</TableHead>
+                        <TableHead className="font-bold">Date</TableHead>
+                        <TableHead className="font-bold">Transaction ID</TableHead>
+                        <TableHead className="font-bold">Investor Name</TableHead>
 
-                        <TableHead>Account Nummber</TableHead>
-                        <TableHead>Bank</TableHead>
-                        <TableHead className="">Amount</TableHead>
-                        <TableHead className="">Status</TableHead>
+                        <TableHead className="font-bold">Account Nummber</TableHead>
+                        <TableHead className="font-bold">Bank</TableHead>
+                        <TableHead className="font-bold">Amount</TableHead>
+                        <TableHead className="font-bold">Status</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>

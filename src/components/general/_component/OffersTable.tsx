@@ -390,7 +390,7 @@ export default function OffersTable({
                             {getColumns().map((column) => (
                                 <th
                                     key={column.key}
-                                    className={`px-3 sm:px-6 py-3 text-left text-[12px] font-medium text-[#212934] tracking-wider whitespace-nowrap ${
+                                    className={`px-3 sm:px-6 py-3 text-left text-[12px] font-bold text-[#212934] tracking-wider whitespace-nowrap ${
                                         column.width || ''
                                     }`}
                                 >

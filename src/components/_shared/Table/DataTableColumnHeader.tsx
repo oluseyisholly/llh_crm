@@ -21,7 +21,7 @@ export function DataTableColumnHeader<TData, TValue>({
     className
 }: DataTableColumnHeaderProps<TData, TValue>) {
     if (!column.getCanSort()) {
-        return <div className={cn(`text-[12px] font-medium text-[#212934]`, className)}>{title}</div>;
+        return <div className={cn(`text-[12px] font-bold text-[#212934]`, className)}>{title}</div>;
     }
 
     const sortDirection = column.getIsSorted();
