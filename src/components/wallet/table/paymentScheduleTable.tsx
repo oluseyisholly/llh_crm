@@ -23,9 +23,10 @@ export default function PaymentScheduleTable({ data }: Props) {
                 <TableCaption></TableCaption>
                 <TableHeader>
                     <TableRow className="bg-[rgba(248,255,255,1)] *:leading-7">
+                        
                         <TableHead className="whitespace-nowrap font-bold">Due Date</TableHead>
-                        <TableHead className="whitespace-nowrap font-bold">Investor Name</TableHead>
                         <TableHead className="whitespace-nowrap font-bold">Offer No.</TableHead>
+                        <TableHead className="whitespace-nowrap font-bold">Investor Name</TableHead>
                         <TableHead className="whitespace-nowrap font-bold">Property Value</TableHead>
                         <TableHead className="whitespace-nowrap font-bold">Payment Made</TableHead>
                         <TableHead className="whitespace-nowrap font-bold">Outstanding Balance</TableHead>
@@ -52,14 +53,15 @@ export default function PaymentScheduleTable({ data }: Props) {
 
                             return (
                                 <TableRow key={transaction.id} className="*:py-3 text-sm md:text-base">
+                                    
                                     <TableCell className="whitespace-nowrap">
                                         {formatDateTime(dueDate)}
                                     </TableCell>
                                     <TableCell className="whitespace-nowrap">
-                                        {transaction?.firstName} {transaction?.lastName}
+                                        {transaction?.offerNumber || transaction?.landSerialNo || '—'}
                                     </TableCell>
                                     <TableCell className="whitespace-nowrap">
-                                        {transaction?.offerNumber || transaction?.landSerialNo || '—'}
+                                        {transaction?.firstName} {transaction?.lastName}
                                     </TableCell>
                                     <TableCell className="whitespace-nowrap">
                                         {formartToNaira(transaction?.totalPurchasePrice || 0)}
